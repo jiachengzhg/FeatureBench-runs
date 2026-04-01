@@ -1,0 +1,94 @@
+2025-12-19 14:40:44,498 - INFO - ============================================================
+2025-12-19 14:40:44,498 - INFO - Starting evaluation for instance: huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1
+2025-12-19 14:40:44,498 - INFO - Level: 1
+2025-12-19 14:40:44,498 - INFO - Attempt: 1
+2025-12-19 14:40:44,498 - INFO - ============================================================
+2025-12-19 14:40:44,510 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:40:44,510 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e
+2025-12-19 14:40:44,514 - INFO - Image docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e found locally
+2025-12-19 14:40:44,514 - INFO - Creating container: ace-eval-huggingface__transformers-e2e8dbed-test_video_processing_auto-c41f8df4-lv1-attempt-1
+2025-12-19 14:40:44,515 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:40:44,515 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:40:45,028 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:40:45,028 - INFO - Container ace-eval-huggingface__transformers-e2e8dbed-test_video_processing_auto-c41f8df4-lv1-attempt-1 created successfully
+2025-12-19 14:40:45,028 - INFO - Starting Level 1 evaluation for huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1
+2025-12-19 14:40:45,028 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:40:46,197 - INFO - Restore project exit code: 0
+2025-12-19 14:40:46,197 - INFO - Output: 
+2025-12-19 14:40:46,197 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:40:46,206 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:40:46,367 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:40:46,367 - INFO - Mask patch output: 
+2025-12-19 14:40:46,367 - INFO - Successfully applied mask patch
+2025-12-19 14:40:46,367 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:40:46,374 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:40:46,374 - INFO - Deleting F2P test file: /testbed/tests/models/auto/test_video_processing_auto.py
+2025-12-19 14:40:46,533 - INFO - Successfully deleted F2P test file: /testbed/tests/models/auto/test_video_processing_auto.py
+2025-12-19 14:40:46,533 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:40:50,683 - INFO - Step 4: Applying agent patch
+2025-12-19 14:40:50,696 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:40:50,852 - INFO - Patch apply exit code: 0
+2025-12-19 14:40:50,852 - INFO - Patch output: /tmp/agent_patch.diff:59: trailing whitespace.
+    
+/tmp/agent_patch.diff:62: trailing whitespace.
+    
+/tmp/agent_patch.diff:65: trailing whitespace.
+    
+/tmp/agent_patch.diff:69: trailing whitespace.
+        
+/tmp/agent_patch.diff:77: trailing whitespace.
+            
+Checking patch src/transformers/dynamic_module_utils.py...
+Checking patch src/transformers/models/auto/video_processing_auto.py...
+Applied patch src/transformers/dynamic_module_utils.py cleanly.
+Applied patch src/transformers/models/auto/video_processing_auto.py cleanly.
+warning: squelched 44 whitespace errors
+warning: 49 lines applied after fixing whitespace errors.
+
+2025-12-19 14:40:50,852 - INFO - >>>>> Applied Patch
+2025-12-19 14:40:50,852 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:40:50,852 - INFO - F2P test path: /testbed/tests/models/auto/test_video_processing_auto.py
+2025-12-19 14:40:50,994 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:40:50,994 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:40:51,184 - INFO - Reverse apply exit code: 0
+2025-12-19 14:40:51,184 - INFO - Reverse apply output: 
+2025-12-19 14:40:51,184 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:40:51,184 - INFO - Step 6: Running tests
+2025-12-19 14:40:51,184 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:40:51,184 - INFO - Test timeout: 600s
+2025-12-19 14:40:51,184 - INFO - Running F2P test: /testbed/tests/models/auto/test_video_processing_auto.py
+2025-12-19 14:40:59,452 - INFO - F2P test exit code: 2
+2025-12-19 14:40:59,453 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 0 it
+2025-12-19 14:40:59,453 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1/attempt-1/test_output.txt
+2025-12-19 14:40:59,453 - INFO - Running 5 P2P tests
+2025-12-19 14:40:59,453 - INFO - Running P2P test: /testbed/tests/quantization/fbgemm_fp8/test_fbgemm_fp8.py
+2025-12-19 14:41:06,706 - INFO - P2P test /testbed/tests/quantization/fbgemm_fp8/test_fbgemm_fp8.py exit code: 0
+2025-12-19 14:41:06,706 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1/attempt-1/test_output_p2p_test_fbgemm_fp8.txt
+2025-12-19 14:41:06,706 - INFO - Running P2P test: /testbed/tests/models/mgp_str/test_tokenization_mgp_str.py
+2025-12-19 14:41:14,456 - INFO - P2P test /testbed/tests/models/mgp_str/test_tokenization_mgp_str.py exit code: 0
+2025-12-19 14:41:14,461 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1/attempt-1/test_output_p2p_test_tokenization_mgp_str.txt
+2025-12-19 14:41:14,461 - INFO - Running P2P test: /testbed/tests/models/layoutlmv2/test_tokenization_layoutlmv2.py
+2025-12-19 14:42:11,467 - INFO - P2P test /testbed/tests/models/layoutlmv2/test_tokenization_layoutlmv2.py exit code: 0
+2025-12-19 14:42:11,468 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1/attempt-1/test_output_p2p_test_tokenization_layoutlmv2.txt
+2025-12-19 14:42:11,468 - INFO - Running P2P test: /testbed/tests/models/squeezebert/test_tokenization_squeezebert.py
+2025-12-19 14:43:23,857 - INFO - P2P test /testbed/tests/models/squeezebert/test_tokenization_squeezebert.py exit code: 0
+2025-12-19 14:43:23,857 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1/attempt-1/test_output_p2p_test_tokenization_squeezebert.txt
+2025-12-19 14:43:23,857 - INFO - Running P2P test: /testbed/tests/utils/test_backbone_utils.py
+2025-12-19 14:43:31,619 - INFO - P2P test /testbed/tests/utils/test_backbone_utils.py exit code: 0
+2025-12-19 14:43:31,619 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1/attempt-1/test_output_p2p_test_backbone_utils.txt
+2025-12-19 14:43:31,623 - INFO - ============================================================
+2025-12-19 14:43:31,623 - INFO - Evaluation completed for huggingface__transformers.e2e8dbed.test_video_processing_auto.c41f8df4.lv1
+2025-12-19 14:43:31,623 - INFO - Resolved: False
+2025-12-19 14:43:31,623 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:43:31,623 - INFO - ============================================================
+2025-12-19 14:43:31,623 - INFO - Stopping and removing container
+2025-12-19 14:43:43,051 - INFO - Container removed successfully

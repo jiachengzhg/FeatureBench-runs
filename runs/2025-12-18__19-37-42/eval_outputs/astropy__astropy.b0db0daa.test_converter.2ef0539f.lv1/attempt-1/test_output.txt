@@ -1,0 +1,440 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+
+Running tests with Astropy version 8.0.0.dev49+gb0db0daac.
+Running tests in /testbed/astropy/io/votable/tests/test_converter.py.
+
+Date: 2025-12-19T07:03:48
+
+Platform: Linux-5.15.0-163-generic-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python3.11
+
+Full Python Version: 
+3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]
+
+encodings: sys: utf-8, locale: utf-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 2.3.3
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.1.5
+Cython: not available
+Scikit-image: not available
+asdf-astropy: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, remotedata-0.4.1, doctestplus-1.5.0, filter-subpackage-0.2.0, astropy-header-0.2.2, astropy-0.11.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, hypothesis-6.147.0, arraydiff-0.6.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 27 items
+
+astropy/io/votable/tests/test_converter.py FFFFFFFFFFFFFFFFFFFFFFFFFFF   [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_invalid_arraysize ____________________________
+astropy/io/votable/tests/test_converter.py:18: in test_invalid_arraysize
+    field = tree.Field(None, name="broken", datatype="char", arraysize="foo")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+______________________________ test_oversize_char ______________________________
+astropy/io/votable/tests/test_converter.py:25: in test_oversize_char
+    field = tree.Field(None, name="c", datatype="char", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+
+During handling of the above exception, another exception occurred:
+astropy/io/votable/tests/test_converter.py:24: in test_oversize_char
+    with pytest.warns(exceptions.W47) as w:
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.io.votable.exceptions.W47'>,) were emitted.
+E    Emitted warnings: [].
+________________________________ test_char_mask ________________________________
+astropy/io/votable/tests/test_converter.py:36: in test_char_mask
+    field = tree.Field(None, name="c", arraysize="1", datatype="char", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+____________________________ test_oversize_unicode _____________________________
+astropy/io/votable/tests/test_converter.py:44: in test_oversize_unicode
+    field = tree.Field(
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+
+During handling of the above exception, another exception occurred:
+astropy/io/votable/tests/test_converter.py:43: in test_oversize_unicode
+    with pytest.warns(exceptions.W46) as w:
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.io.votable.exceptions.W46'>,) were emitted.
+E    Emitted warnings: [].
+______________________ test_bounded_variable_size_unicode ______________________
+astropy/io/votable/tests/test_converter.py:54: in test_bounded_variable_size_unicode
+    field = tree.Field(None, name="unicode", datatype="unicodeChar", arraysize="20*")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+______________________________ test_unicode_mask _______________________________
+astropy/io/votable/tests/test_converter.py:61: in test_unicode_mask
+    field = tree.Field(
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_____________________________ test_unicode_as_char _____________________________
+astropy/io/votable/tests/test_converter.py:70: in test_unicode_as_char
+    field = tree.Field(
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_________________________ test_unicode_as_char_binary __________________________
+astropy/io/votable/tests/test_converter.py:100: in test_unicode_as_char_binary
+    field = tree.Field(
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+________________________ test_wrong_number_of_elements _________________________
+astropy/io/votable/tests/test_converter.py:119: in test_wrong_number_of_elements
+    field = tree.Field(None, name="c", datatype="int", arraysize="2x3*", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_______________________________ test_float_mask ________________________________
+astropy/io/votable/tests/test_converter.py:127: in test_float_mask
+    field = tree.Field(None, name="c", datatype="float", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+__________________________ test_float_mask_permissive __________________________
+astropy/io/votable/tests/test_converter.py:136: in test_float_mask_permissive
+    field = tree.Field(None, name="c", datatype="float", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+______________________________ test_double_array _______________________________
+astropy/io/votable/tests/test_converter.py:146: in test_double_array
+    field = tree.Field(None, name="c", datatype="double", arraysize="3", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_________________________ test_complex_array_vararray __________________________
+astropy/io/votable/tests/test_converter.py:178: in test_complex_array_vararray
+    field = tree.Field(
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_________________________ test_complex_array_vararray2 _________________________
+astropy/io/votable/tests/test_converter.py:188: in test_complex_array_vararray2
+    field = tree.Field(
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_________________________ test_complex_array_vararray3 _________________________
+astropy/io/votable/tests/test_converter.py:198: in test_complex_array_vararray3
+    field = tree.Field(
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+____________________________ test_complex_vararray _____________________________
+astropy/io/votable/tests/test_converter.py:209: in test_complex_vararray
+    field = tree.Field(
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_________________________________ test_complex _________________________________
+astropy/io/votable/tests/test_converter.py:220: in test_complex
+    field = tree.Field(None, name="c", datatype="doubleComplex", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+___________________________________ test_bit ___________________________________
+astropy/io/votable/tests/test_converter.py:228: in test_bit
+    field = tree.Field(None, name="c", datatype="bit", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+________________________________ test_bit_mask _________________________________
+astropy/io/votable/tests/test_converter.py:237: in test_bit_mask
+    field = tree.Field(None, name="c", datatype="bit", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+
+During handling of the above exception, another exception occurred:
+astropy/io/votable/tests/test_converter.py:236: in test_bit_mask
+    with pytest.warns(exceptions.W39) as w:
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.io.votable.exceptions.W39'>,) were emitted.
+E    Emitted warnings: [].
+_________________________________ test_boolean _________________________________
+astropy/io/votable/tests/test_converter.py:245: in test_boolean
+    field = tree.Field(None, name="c", datatype="boolean", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+______________________________ test_boolean_array ______________________________
+astropy/io/votable/tests/test_converter.py:253: in test_boolean_array
+    field = tree.Field(None, name="c", datatype="boolean", arraysize="*", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+______________________________ test_invalid_type _______________________________
+astropy/io/votable/tests/test_converter.py:262: in test_invalid_type
+    field = tree.Field(None, name="c", datatype="foobar", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+________________________________ test_precision ________________________________
+astropy/io/votable/tests/test_converter.py:269: in test_precision
+    field = tree.Field(None, name="c", datatype="float", precision="E4", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+____________________________ test_integer_overflow _____________________________
+astropy/io/votable/tests/test_converter.py:281: in test_integer_overflow
+    field = tree.Field(None, name="c", datatype="int", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_________________________ test_float_default_precision _________________________
+astropy/io/votable/tests/test_converter.py:290: in test_float_default_precision
+    field = tree.Field(None, name="c", datatype="float", arraysize="4", config=config)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+________________________________ test_vararray _________________________________
+astropy/io/votable/tests/test_converter.py:312: in test_vararray
+    tree.Field(votable, name=heads[i], datatype=types[i], arraysize="*")
+astropy/io/votable/tree.py:1485: in __init__
+    self.name = name
+    ^^^^^^^^^
+astropy/io/votable/tree.py:414: in name
+    xmlutil.check_token(name, "name", self._config, self._pos)
+astropy/io/votable/xmlutil.py:63: in check_token
+    return token is None or xml_check.check_token(token)
+                            ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_token'
+_______________________________ test_gemini_v1_2 _______________________________
+astropy/io/votable/tests/test_converter.py:328: in test_gemini_v1_2
+    table = parse_single_table(get_pkg_data_filename("data/gemini.xml"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:182: in parse_single_table
+    votable = parse(source, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:161: in parse
+    with iterparser.get_xml_iterator(
+/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+astropy/utils/xml/iterparser.py:156: in get_xml_iterator
+    with _convert_to_fd_or_read_function(source) as fd:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_convert_to_fd_or_read_function' is not defined
+=========================== short test summary info ============================
+FAILED astropy/io/votable/tests/test_converter.py::test_invalid_arraysize - A...
+FAILED astropy/io/votable/tests/test_converter.py::test_oversize_char - Faile...
+FAILED astropy/io/votable/tests/test_converter.py::test_char_mask - Attribute...
+FAILED astropy/io/votable/tests/test_converter.py::test_oversize_unicode - Fa...
+FAILED astropy/io/votable/tests/test_converter.py::test_bounded_variable_size_unicode
+FAILED astropy/io/votable/tests/test_converter.py::test_unicode_mask - Attrib...
+FAILED astropy/io/votable/tests/test_converter.py::test_unicode_as_char - Att...
+FAILED astropy/io/votable/tests/test_converter.py::test_unicode_as_char_binary
+FAILED astropy/io/votable/tests/test_converter.py::test_wrong_number_of_elements
+FAILED astropy/io/votable/tests/test_converter.py::test_float_mask - Attribut...
+FAILED astropy/io/votable/tests/test_converter.py::test_float_mask_permissive
+FAILED astropy/io/votable/tests/test_converter.py::test_double_array - Attrib...
+FAILED astropy/io/votable/tests/test_converter.py::test_complex_array_vararray
+FAILED astropy/io/votable/tests/test_converter.py::test_complex_array_vararray2
+FAILED astropy/io/votable/tests/test_converter.py::test_complex_array_vararray3
+FAILED astropy/io/votable/tests/test_converter.py::test_complex_vararray - At...
+FAILED astropy/io/votable/tests/test_converter.py::test_complex - AttributeEr...
+FAILED astropy/io/votable/tests/test_converter.py::test_bit - AttributeError:...
+FAILED astropy/io/votable/tests/test_converter.py::test_bit_mask - Failed: DI...
+FAILED astropy/io/votable/tests/test_converter.py::test_boolean - AttributeEr...
+FAILED astropy/io/votable/tests/test_converter.py::test_boolean_array - Attri...
+FAILED astropy/io/votable/tests/test_converter.py::test_invalid_type - Attrib...
+FAILED astropy/io/votable/tests/test_converter.py::test_precision - Attribute...
+FAILED astropy/io/votable/tests/test_converter.py::test_integer_overflow - At...
+FAILED astropy/io/votable/tests/test_converter.py::test_float_default_precision
+FAILED astropy/io/votable/tests/test_converter.py::test_vararray - AttributeE...
+FAILED astropy/io/votable/tests/test_converter.py::test_gemini_v1_2 - NameErr...
+============================== 27 failed in 2.24s ==============================

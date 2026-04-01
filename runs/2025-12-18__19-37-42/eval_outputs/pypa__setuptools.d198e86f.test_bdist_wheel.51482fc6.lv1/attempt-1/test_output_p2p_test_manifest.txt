@@ -1,0 +1,144 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.4.0, enabler-3.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+created: 180/180 workers
+180 workers [67 items]
+
+...................................................................      [100%]
+==================================== PASSES ====================================
+___________________ TestFileListTest.test_recursive_exclude ____________________
+[gw64] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+------------------------------ Captured log call -------------------------------
+WARNING  root:egg_info.py:403 warning: no previously-included files matching '*.py' found under directory 'e'
+_____________________ TestFileListTest.test_global_exclude _____________________
+[gw62] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+------------------------------ Captured log call -------------------------------
+WARNING  root:egg_info.py:403 warning: no previously-included files matching '*.rb' found anywhere in distribution
+________________________ TestFileListTest.test_exclude _________________________
+[gw60] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+------------------------------ Captured log call -------------------------------
+WARNING  root:egg_info.py:403 warning: no previously-included files found matching '*.rb'
+___________________ TestFileListTest.test_recursive_include ____________________
+[gw63] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+------------------------------ Captured log call -------------------------------
+WARNING  root:egg_info.py:403 warning: no files found matching '*.py' under directory 'e'
+_________________________ TestFileListTest.test_prune __________________________
+[gw66] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+------------------------------ Captured log call -------------------------------
+WARNING  root:egg_info.py:403 no previously-included directories found matching 'e'
+_________________________ TestFileListTest.test_graft __________________________
+[gw65] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+------------------------------ Captured log call -------------------------------
+WARNING  root:egg_info.py:403 warning: no directories found matching 'e'
+_____________________ TestFileListTest.test_global_include _____________________
+[gw61] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+------------------------------ Captured log call -------------------------------
+WARNING  root:egg_info.py:403 warning: no files found matching '*.rb' anywhere in distribution
+________________________ TestFileListTest.test_include _________________________
+[gw59] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+------------------------------ Captured log call -------------------------------
+WARNING  root:egg_info.py:403 warning: no files found matching '*.rb'
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.19-final-0 _______________
+
+Name                                 Stmts   Miss  Cover   Missing
+------------------------------------------------------------------
+_distutils_hack/__init__.py            101     96     5%   2-101, 111-239
+conftest.py                             36      7    81%   44, 60-61, 68, 70, 75-76
+setuptools/__init__.py                  87     85     2%   8-170, 186-250
+setuptools/_core_metadata.py           158    105    34%   7-28, 36-131, 146-150, 163, 177, 180, 182, 185, 189, 193, 204, 208, 216, 220-225, 227, 232-240, 274, 278, 297-305
+setuptools/_entry_points.py             27     26     4%   1-79, 85-94
+setuptools/_normalization.py            44     39    11%   6-32, 44, 64-111, 120-173
+setuptools/_reqs.py                     13     11    15%   1-23, 38
+setuptools/_static.py                   38     37     3%   1-173, 187-188
+setuptools/command/_requirestxt.py      56     34    39%   10-29, 39, 50-52, 57, 78, 94-105, 109, 115, 123-124, 128-131
+setuptools/command/bdist_egg.py        282    278     1%   5-359, 364-365, 367-482
+setuptools/command/build_py.py         188    146    22%   1-46, 53-99, 109, 123, 141-239, 242, 255-272, 278, 281, 284, 300-301, 341-403
+setuptools/command/egg_info.py         360    136    62%   5-40, 95, 123-128, 131, 135, 159, 162, 164, 167-190, 200-221, 234-235, 246, 253-257, 269-275, 288-294, 302-304, 312, 316, 326-329, 335, 382-384, 405, 418, 424, 429, 438, 445, 455, 460, 472, 479, 486, 489, 499, 505-506, 511-512, 518, 523-530, 537-540, 554, 558, 570-581, 587, 599, 602, 605, 610, 613, 626-638, 651, 668-683, 690, 694, 702, 718
+setuptools/command/sdist.py            118     94    20%   1-20, 23-109, 113, 116-118, 125, 133-146, 156, 159-162, 168-199, 208-217
+setuptools/discovery.py                214    210     2%   40-303, 309-614
+setuptools/dist.py                     491    417    15%   1-94, 102-179, 184-210, 213, 218-225, 228-242, 300-303, 335-348, 358-359, 364, 366, 370-371, 374, 380, 387-393, 407-774, 792-793, 806, 812-839, 842, 846-848, 855-1059, 1067-1122
+setuptools/glob.py                      87     36    59%   9-23, 37, 50-51, 55, 65-66, 95, 98, 109, 113-114, 129, 140, 142-145, 158-162, 164, 169, 171, 176-185
+setuptools/tests/__init__.py             9      1    89%   9
+setuptools/tests/contexts.py            81     56    31%   14-21, 30-45, 55-65, 70-74, 79-82, 90-94, 101-108, 114-119, 125-131
+setuptools/tests/environment.py         50     38    24%   19-34, 38-43, 51-95
+setuptools/tests/fixtures.py           142     98    31%   26-31, 36-37, 51, 62-67, 72-73, 113-118, 123-128, 134-150, 156-160, 166-170, 180-187, 199-227, 237-263, 267, 308-364, 369-406
+setuptools/tests/test_manifest.py      294     11    96%   46-51, 345-350, 361
+setuptools/tests/textwrap.py             3      0   100%
+setuptools/unicode_utils.py             41     37    10%   1-22, 31-43, 47-88
+------------------------------------------------------------------
+TOTAL                                 2920   1998    32%
+=========================== short test summary info ============================
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match6]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match4]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match2]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match21]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match8]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match1]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch6]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch5]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch2]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch7]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch0]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch16]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch17]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch3]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match13]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match12]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch1]
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_recursive_exclude
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match24]
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_global_exclude
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_exclude
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match5]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch12]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match3]
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_recursive_include
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match15]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch15]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch13]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch4]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match22]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch18]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match25]
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_prune
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_graft
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_global_include
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match20]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match16]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match23]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch11]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch10]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch14]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match17]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match19]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match10]
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_include_pattern
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match11]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match7]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match18]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch9]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match14]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match9]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_match[pattern_match0]
+PASSED setuptools/tests/test_manifest.py::test_translated_pattern_mismatch[pattern_mismatch8]
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_exclude_pattern
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_process_template_line_invalid
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_include
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_graft
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_graft_prune
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_include_multiple
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_graft_glob_syntax
+PASSED setuptools/tests/test_manifest.py::TestFileListTest::test_process_template_line
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_include
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_graft_global_exclude
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_no_manifest
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_exclude
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_global_include
+PASSED setuptools/tests/test_manifest.py::TestManifestTest::test_empty_files
+============================== 67 passed in 9.71s ==============================

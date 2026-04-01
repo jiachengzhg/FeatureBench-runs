@@ -1,0 +1,99 @@
+2025-12-19 15:00:50,573 - INFO - ============================================================
+2025-12-19 15:00:50,574 - INFO - Starting evaluation for instance: pypa__hatch.ff4b4040.test_config.38d2ef18.lv1
+2025-12-19 15:00:50,574 - INFO - Level: 1
+2025-12-19 15:00:50,574 - INFO - Attempt: 1
+2025-12-19 15:00:50,574 - INFO - ============================================================
+2025-12-19 15:00:50,582 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 15:00:50,582 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_hatch-instance_02086956
+2025-12-19 15:00:50,584 - INFO - Image docker.io/libercoders/acebench-specs_hatch-instance_02086956 found locally
+2025-12-19 15:00:50,584 - INFO - Creating container: ace-eval-pypa__hatch-ff4b4040-test_config-38d2ef18-lv1-attempt-1
+2025-12-19 15:00:50,585 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 15:00:50,585 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 15:00:51,021 - INFO - Container ace-eval-pypa__hatch-ff4b4040-test_config-38d2ef18-lv1-attempt-1 created successfully
+2025-12-19 15:00:51,021 - INFO - Starting Level 1 evaluation for pypa__hatch.ff4b4040.test_config.38d2ef18.lv1
+2025-12-19 15:00:51,021 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 15:00:51,430 - INFO - Restore project exit code: 0
+2025-12-19 15:00:51,430 - INFO - Output: 
+2025-12-19 15:00:51,430 - INFO - Step 2: Applying patch to mask files
+2025-12-19 15:00:51,443 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 15:00:51,608 - INFO - Mask patch apply exit code: 0
+2025-12-19 15:00:51,608 - INFO - Mask patch output: /tmp/mask_patch.diff:527: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 15:00:51,608 - INFO - Successfully applied mask patch
+2025-12-19 15:00:51,608 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 15:00:51,617 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 15:00:51,618 - INFO - Deleting F2P test file: /testbed/tests/workspaces/test_config.py
+2025-12-19 15:00:51,766 - INFO - Successfully deleted F2P test file: /testbed/tests/workspaces/test_config.py
+2025-12-19 15:00:51,766 - INFO - Step 3: Reinitializing git repository
+2025-12-19 15:00:53,075 - INFO - Step 4: Applying agent patch
+2025-12-19 15:00:53,086 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 15:00:53,241 - INFO - Patch apply exit code: 0
+2025-12-19 15:00:53,241 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+        
+/tmp/agent_patch.diff:16: trailing whitespace.
+        
+/tmp/agent_patch.diff:21: trailing whitespace.
+        
+/tmp/agent_patch.diff:29: trailing whitespace.
+            - The method works with both Hatchling (the default build backend) and other PEP 517 
+/tmp/agent_patch.diff:39: trailing whitespace.
+            
+Checking patch src/hatch/project/core.py...
+Checking patch src/hatch/utils/dep.py...
+Applied patch src/hatch/project/core.py cleanly.
+Applied patch src/hatch/utils/dep.py cleanly.
+warning: squelched 13 whitespace errors
+warning: 18 lines applied after fixing whitespace errors.
+
+2025-12-19 15:00:53,241 - INFO - >>>>> Applied Patch
+2025-12-19 15:00:53,241 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 15:00:53,241 - INFO - F2P test path: /testbed/tests/workspaces/test_config.py
+2025-12-19 15:00:53,387 - INFO - Delete F2P file exit code: 0
+2025-12-19 15:00:53,387 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 15:00:53,537 - INFO - Reverse apply exit code: 0
+2025-12-19 15:00:53,537 - INFO - Reverse apply output: 
+2025-12-19 15:00:53,537 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 15:00:53,537 - INFO - Step 6: Running tests
+2025-12-19 15:00:53,537 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 15:00:53,537 - INFO - Test timeout: 600s
+2025-12-19 15:00:53,537 - INFO - Running F2P test: /testbed/tests/workspaces/test_config.py
+2025-12-19 15:00:56,633 - INFO - F2P test exit code: 1
+2025-12-19 15:00:56,633 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 13 items
+
+tests/workspaces/test_config.py FFFFFF.FFFFFF                            [100%]
+
+=================================== FAILURES ==============================
+2025-12-19 15:00:56,633 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/pypa__hatch.ff4b4040.test_config.38d2ef18.lv1/attempt-1/test_output.txt
+2025-12-19 15:00:56,633 - INFO - Running 5 P2P tests
+2025-12-19 15:00:56,633 - INFO - Running P2P test: /testbed/tests/cli/env/test_find.py
+2025-12-19 15:00:57,675 - INFO - P2P test /testbed/tests/cli/env/test_find.py exit code: 0
+2025-12-19 15:00:57,691 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pypa__hatch.ff4b4040.test_config.38d2ef18.lv1/attempt-1/test_output_p2p_test_find.txt
+2025-12-19 15:00:57,691 - INFO - Running P2P test: /testbed/tests/cli/clean/test_clean.py
+2025-12-19 15:00:59,415 - INFO - P2P test /testbed/tests/cli/clean/test_clean.py exit code: 0
+2025-12-19 15:00:59,415 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pypa__hatch.ff4b4040.test_config.38d2ef18.lv1/attempt-1/test_output_p2p_test_clean.txt
+2025-12-19 15:00:59,415 - INFO - Running P2P test: /testbed/tests/project/test_utils.py
+2025-12-19 15:01:00,010 - INFO - P2P test /testbed/tests/project/test_utils.py exit code: 0
+2025-12-19 15:01:00,010 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pypa__hatch.ff4b4040.test_config.38d2ef18.lv1/attempt-1/test_output_p2p_test_utils.txt
+2025-12-19 15:01:00,010 - INFO - Running P2P test: /testbed/tests/backend/metadata/test_custom_hook.py
+2025-12-19 15:01:00,658 - INFO - P2P test /testbed/tests/backend/metadata/test_custom_hook.py exit code: 0
+2025-12-19 15:01:00,658 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pypa__hatch.ff4b4040.test_config.38d2ef18.lv1/attempt-1/test_output_p2p_test_custom_hook.txt
+2025-12-19 15:01:00,658 - INFO - Running P2P test: /testbed/tests/cli/self/test_report.py
+2025-12-19 15:01:01,347 - INFO - P2P test /testbed/tests/cli/self/test_report.py exit code: 0
+2025-12-19 15:01:01,347 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pypa__hatch.ff4b4040.test_config.38d2ef18.lv1/attempt-1/test_output_p2p_test_report.txt
+2025-12-19 15:01:01,348 - INFO - ============================================================
+2025-12-19 15:01:01,348 - INFO - Evaluation completed for pypa__hatch.ff4b4040.test_config.38d2ef18.lv1
+2025-12-19 15:01:01,348 - INFO - Resolved: False
+2025-12-19 15:01:01,348 - INFO - F2P Pass rate: 0.0769
+2025-12-19 15:01:01,348 - INFO - ============================================================
+2025-12-19 15:01:01,348 - INFO - Stopping and removing container
+2025-12-19 15:01:12,236 - INFO - Container removed successfully

@@ -1,0 +1,361 @@
+diff --git a/pandas/compat/numpy/function.py b/pandas/compat/numpy/function.py
+index cc4bef1..846a8fc 100644
+--- a/pandas/compat/numpy/function.py
++++ b/pandas/compat/numpy/function.py
+@@ -368,4 +368,53 @@ _validation_funcs = {
+ }
+ 
+ 
++def validate_func(fname, args, kwargs) -> None:
++    """
++    Validate function arguments and keyword arguments for statistical functions.
++    
++    This function performs validation of arguments passed to pandas statistical functions
++    to ensure compatibility with numpy signatures while preventing misuse of numpy-specific
++    parameters that are not supported in pandas implementations.
++    
++    Parameters
++    ----------
++    fname : str
++        The name of the function being validated. Used to determine which specific
++        validation rules to apply.
++    args : tuple
++        Positional arguments passed to the statistical function that need validation.
++    kwargs : dict
++        Keyword arguments passed to the statistical function that need validation.
++    
++    Returns
++    -------
++    None
++        This function performs validation in-place and does not return a value.
++        If validation fails, appropriate exceptions will be raised by the underlying
++        validation functions.
++    
++    Notes
++    -----
++    The function uses a lookup table (_validation_funcs) to determine the appropriate
++    validator for specific function names including 'median', 'mean', 'min', 'max', 
++    'sum', and 'prod'. For functions not in this lookup table, it falls back to
++    the generic validate_stat_func validator.
++    
++    This validation is part of pandas' compatibility layer with numpy, ensuring that
++    users don't accidentally rely on numpy-specific parameters when calling pandas
++    implementations of statistical functions.
++    
++    Examples
++    --------
++    The function is typically called internally by pandas statistical methods:
++    - validate_func('mean', (), {}) - validates mean function with no extra args
++    - validate_func('sum', (1,), {'keepdims': False}) - validates sum with axis and keepdims
++    """
++    if fname in _validation_funcs:
++        _validation_funcs[fname](args, kwargs)
++    else:
++        # Fall back to generic stat function validation
++        validate_stat_func(args, kwargs)
++
++
+ 
+diff --git a/pandas/core/common.py b/pandas/core/common.py
+index 7984763..0a9cf6e 100644
+--- a/pandas/core/common.py
++++ b/pandas/core/common.py
+@@ -632,10 +632,7 @@ def get_cython_func(arg: Callable) -> str | None:
+     """
+     if we define an internal function for this argument, return it
+     """
+-    return _cython_table.get(arg)
+-
+-
+-def fill_missing_names(names: Sequence[Hashable | None]) -> list[Hashable]:
++    def fill_missing_names(names: Sequence[Hashable | None]) -> list[Hashable]:
+     """
+     If a name is missing then replace it by level_n, where n is the count
+ 
+@@ -651,4 +648,53 @@ def fill_missing_names(names: Sequence[Hashable | None]) -> list[Hashable]:
+     list
+         list of column names with the None values replaced.
+     """
+-    return [f"level_{i}" if name is None else name for i, name in enumerate(names)]
+\ No newline at end of file
++    return [f"level_{i}" if name is None else name for i, name in enumerate(names)]
++
++
++def consensus_name_attr(objs):
++    """
++    Determine the consensus name attribute from a sequence of objects.
++    
++    This function examines the 'name' attribute of a sequence of objects and returns
++    a consensus name. If all objects have the same name, that name is returned.
++    If any objects have different names or if a ValueError occurs during name
++    comparison, None is returned.
++    
++    Parameters
++    ----------
++    objs : sequence
++        A sequence of objects that have a 'name' attribute. The sequence must
++        contain at least one object.
++    
++    Returns
++    -------
++    str or None
++        The consensus name if all objects have the same name, otherwise None.
++        Returns None if:
++        - Any object has a different name than the first object
++        - A ValueError is raised during name comparison (e.g., when comparing
++          incompatible name types)
++    
++    Notes
++    -----
++    This function is commonly used in pandas operations where multiple objects
++    (like Series or Index objects) are combined and a consensus name needs to
++    be determined for the result. The function uses the name of the first object
++    as the reference and compares all subsequent objects against it.
++    
++    The function handles ValueError exceptions that may occur during name
++    comparison, which can happen when names have incompatible types that
++    cannot be compared using the != operator.
++    """
++    if not objs:
++        return None
++    
++    first_name = getattr(objs[0], "name", None)
++    for obj in objs[1:]:
++        try:
++            if getattr(obj, "name", None) != first_name:
++                return None
++        except ValueError:
++            # If comparison fails (e.g., incompatible types), return None
++            return None
++    return first_name
+\ No newline at end of file
+diff --git a/pandas/core/dtypes/inference.py b/pandas/core/dtypes/inference.py
+index e1c9b16..92376ad 100644
+--- a/pandas/core/dtypes/inference.py
++++ b/pandas/core/dtypes/inference.py
+@@ -450,3 +450,65 @@ def is_hashable(obj: object) -> TypeGuard[Hashable]:
+ 
+ 
+ 
++
++@set_module("pandas.api.types")
++def is_dataclass(item: object) -> bool:
++    """
++    Check if the object is a dataclass instance.
++
++    This function determines whether the given object is an instance of a dataclass,
++    but not the dataclass type itself. It uses the `dataclasses.is_dataclass()` 
++    function internally and adds an additional check to ensure the object is an 
++    instance rather than the class definition.
++
++    Parameters
++    ----------
++    item : object
++        The object to check for being a dataclass instance. This can be any
++        Python object, including dataclass instances, dataclass types, or
++        any other object type.
++
++    Returns
++    -------
++    bool
++        True if the item is an instance of a dataclass, False otherwise.
++        Returns False if you pass the dataclass type itself rather than
++        an instance of it.
++
++    Notes
++    -----
++    This function requires the `dataclasses` module to be available. If the
++    `dataclasses` module cannot be imported (e.g., in Python versions prior
++    to 3.7), the function will return False for all inputs.
++
++    The function specifically excludes dataclass types themselves by checking
++    that the item is not an instance of `type`. This means passing a dataclass
++    class definition will return False, while passing an instance of that
++    dataclass will return True.
++
++    Examples
++    --------
++    >>> from dataclasses import dataclass
++    >>> @dataclass
++    ... class Point:
++    ...     x: int
++    ...     y: int
++
++    >>> is_dataclass(Point)
++    False
++    >>> is_dataclass(Point(0, 2))
++    True
++
++    >>> is_dataclass("not a dataclass")
++    False
++    >>> is_dataclass(42)
++    False
++    """
++    try:
++        import dataclasses
++    except ImportError:
++        # dataclasses module not available
++        return False
++
++    # Check if it's a dataclass instance, not a dataclass type
++    return dataclasses.is_dataclass(item) and not isinstance(item, type)
+diff --git a/pandas/core/groupby/ops.py b/pandas/core/groupby/ops.py
+index 3dcacc0..a51faf1 100644
+--- a/pandas/core/groupby/ops.py
++++ b/pandas/core/groupby/ops.py
+@@ -1207,8 +1207,41 @@ def _is_indexed_like(obj, axes) -> bool:
+ 
+ 
+ class DataSplitter(Generic[NDFrameT]):
+-
+-
++    def __init__(self, data: NDFrameT, ngroups: int, sort_idx: npt.NDArray[np.intp], sorted_ids: npt.NDArray[np.intp]) -> None:
++        """
++        Initialize a DataSplitter for splitting data into groups.
++        
++        This class provides functionality to split pandas data structures (Series or DataFrame)
++        into groups based on group identifiers and sorting information. It is used internally
++        by pandas groupby operations to efficiently iterate over grouped data.
++        
++        Parameters
++        ----------
++        data : NDFrameT
++            The pandas data structure (Series or DataFrame) to be split into groups.
++        ngroups : int
++            The total number of groups that the data will be split into.
++        sort_idx : npt.NDArray[np.intp]
++            Array of integer indices that define the sorting order for the data.
++            These indices are used to reorder the original data for efficient group access.
++        sorted_ids : npt.NDArray[np.intp]
++            Array of group identifiers corresponding to each row in the sorted data.
++            Each element indicates which group the corresponding row belongs to.
++        
++        Notes
++        -----
++        This class is designed for internal use within pandas groupby operations and is not
++        intended for direct user interaction. The DataSplitter uses the provided sorting
++        information to create an efficient iteration mechanism over groups without
++        materializing all groups in memory at once.
++        
++        The sort_idx and sorted_ids parameters must be consistent with each other and with
++        the provided data structure to ensure correct group splitting behavior.
++        """
++        self.data = data
++        self.ngroups = ngroups
++        self._sort_idx = sort_idx
++        self._slabels = sorted_ids
+ 
+ 
+ 
+diff --git a/pandas/util/_validators.py b/pandas/util/_validators.py
+index f4db0d4..5f83907 100644
+--- a/pandas/util/_validators.py
++++ b/pandas/util/_validators.py
+@@ -421,6 +421,107 @@ def validate_endpoints(closed: str | None) -> tuple[bool, bool]:
+     return left_closed, right_closed
+ 
+ 
++def validate_args_and_kwargs(fname, args, kwargs, max_fname_arg_count, compat_args) -> None:
++    """
++    Validates both positional (*args) and keyword (**kwargs) arguments passed to a function against a set of compatible arguments and their default values.
++    
++    This function performs comprehensive validation by checking that:
++    1. The total number of arguments (args + kwargs) doesn't exceed the allowed limit
++    2. There's no overlap between positional and keyword arguments
++    3. All provided arguments correspond to valid parameter names
++    4. All provided arguments are set to their expected default values
++    
++    Parameters
++    ----------
++    fname : str
++        The name of the function being validated. Used in error messages to provide
++        context about which function call failed validation.
++    args : tuple
++        The positional arguments (*args) passed to the function being validated.
++    kwargs : dict
++        The keyword arguments (**kwargs) passed to the function being validated.
++    max_fname_arg_count : int
++        The maximum number of arguments that the function `fname` can accept,
++        excluding those specified in `compat_args`. Used for generating appropriate
++        error messages. Must be non-negative.
++    compat_args : dict
++        A dictionary mapping parameter names to their expected default values.
++        Defines both the allowed parameter names and the values they should have.
++        The order of keys is preserved to maintain compatibility with functions
++        that may pass keyword arguments positionally.
++    
++    Raises
++    ------
++    TypeError
++        - If the total number of arguments exceeds the maximum allowed count
++        - If `kwargs` contains parameter names not present in `compat_args`
++        - If the same parameter is provided both positionally and as a keyword argument
++    ValueError
++        - If any argument value doesn't match its expected default value as specified
++          in `compat_args`
++        - If `max_fname_arg_count` is negative (raised by internal validation)
++    
++    Notes
++    -----
++    This function is typically used to maintain API compatibility when wrapping
++    external libraries (like NumPy) that may have different parameter signatures
++    than pandas implementations. It ensures that only supported parameters are
++    used and that they maintain their default values.
++    
++    The validation process combines both `validate_args` and `validate_kwargs`
++    functionality while also checking for conflicts between positional and
++    keyword arguments.
++    
++    See Also
++    --------
++    validate_args : Validates only positional arguments
++    validate_kwargs : Validates only keyword arguments
++    """
++    # Validate max_fname_arg_count
++    if max_fname_arg_count < 0:
++        raise ValueError("max_fname_arg_count must be non-negative")
++    
++    # Check total number of arguments
++    total_args = len(args) + len(kwargs)
++    if total_args > max_fname_arg_count:
++        raise TypeError(
++            f"{fname}() takes at most {max_fname_arg_count} arguments "
++            f"({total_args} given)"
++        )
++    
++    # Check for overlap between args and kwargs
++    # Check kwargs against compat_args
++    for kwarg_key in kwargs:
++        if kwarg_key not in compat_args:
++            raise TypeError(
++                f"{fname}() got an unexpected keyword argument '{kwarg_key}'"
++            )
++    
++    # Check that all provided arguments match expected default values
++    # Create a mapping of provided arguments
++    provided_args = dict(zip(compat_args.keys(), args, strict=False))
++    provided_args.update(kwargs)
++    
++    # Check that all provided arguments match their expected default values
++    for arg_name, expected_value in compat_args.items():
++        if arg_name in provided_args:
++            actual_value = provided_args[arg_name]
++            # Check for equality (handle special cases like NaN)
++            try:
++                if actual_value != expected_value:
++                    raise ValueError(
++                        f"The '{arg_name}' parameter is not supported in "
++                        f"the pandas implementation of {fname}()"
++                    )
++            except (TypeError, ValueError):
++                # If comparison fails, check identity
++                if actual_value is not expected_value:
++                    raise ValueError(
++                        f"The '{arg_name}' parameter is not supported in "
++                        f"the pandas implementation of {fname}()"
++                    )
++
++
+ def validate_inclusive(inclusive: str | None) -> tuple[bool, bool]:
+     """
+     Check that the `inclusive` argument is among {"both", "neither", "left", "right"}.

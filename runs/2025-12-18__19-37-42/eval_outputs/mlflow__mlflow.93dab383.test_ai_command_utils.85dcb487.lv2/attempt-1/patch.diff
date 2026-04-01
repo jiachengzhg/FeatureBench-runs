@@ -1,0 +1,591 @@
+diff --git a/README.md b/README.md
+index 588523f..e0c9bf0 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,74 @@
+-put all codes in this folder
++# MLflow AI Command Management System
++
++A system for discovering, parsing, and retrieving AI commands stored as markdown files with YAML frontmatter.
++
++## Features
++
++- Parse YAML frontmatter from markdown files
++- List available commands with metadata filtering
++- Retrieve command content with or without frontmatter
++- Cross-platform path handling
++- Robust error handling for malformed files
++
++## Installation
++
++```bash
++pip install .
++```
++
++## Usage
++
++### Basic Functions
++
++```python
++from agent_code import get_command, get_command_body, list_commands, parse_frontmatter
++
++# Get full command content (including frontmatter)
++content = get_command("genai/analyze_experiment")
++
++# Get command body only (without frontmatter)
++body = get_command_body("genai/analyze_experiment")
++
++# List all commands
++commands = list_commands()
++
++# List commands in a specific namespace
++commands = list_commands("genai")
++
++# Parse frontmatter from markdown content
++metadata, body = parse_frontmatter(markdown_content)
++```
++
++## File Structure
++
++Commands are stored as markdown files in a hierarchical directory structure under the `commands` directory:
++
++```
++commands/
++├── genai/
++│   ├── analyze_experiment.md
++│   └── train_model.md
++└── data/
++    └── preprocess_data.md
++```
++
++Each markdown file should follow this format:
++
++```markdown
++---
++name: analyze_experiment
++description: Analyze experiment results
++namespace: genai
++tags: [analysis, experiment]
++---
++
++This is the body of the command.
++It contains the actual command instructions.
++```
++
++## Cross-Platform Compatibility
++
++The system handles path conversions automatically:
++- Keys use forward slashes (`/`) consistently
++- Automatically converts to OS-specific path separators when accessing files
++- Works on Windows, Linux, and macOS
+\ No newline at end of file
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..13e93c8
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,8 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/command_manager.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..6550522
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,3 @@
++from .command_manager import get_command, get_command_body, list_commands, parse_frontmatter
++
++__all__ = ['get_command', 'get_command_body', 'list_commands', 'parse_frontmatter']
+\ No newline at end of file
+diff --git a/agent_code/command_manager.py b/agent_code/command_manager.py
+new file mode 100644
+index 0000000..e08f004
+--- /dev/null
++++ b/agent_code/command_manager.py
+@@ -0,0 +1,212 @@
++import os
++import re
++import yaml
++from pathlib import Path
++from typing import Any, Dict, List, Tuple
++
++
++def _get_commands_directory() -> Path:
++    """Get the path to the commands directory."""
++    # Get the directory where this module is located
++    module_dir = Path(__file__).parent
++    # Commands directory is the parent of this module
++    return module_dir.parent / "commands"
++
++
++def _key_to_path(key: str) -> Path:
++    """Convert a command key to a file path."""
++    # Convert forward slashes to OS-specific path separators
++    path_parts = key.split('/')
++    return Path(*path_parts)
++
++
++def _path_to_key(path: Path) -> str:
++    """Convert a file path to a command key."""
++    # Convert to forward slashes for consistency
++    return str(path).replace(os.sep, '/')
++
++
++def parse_frontmatter(content: str) -> Tuple[Dict[str, Any], str]:
++    """
++    Parse YAML frontmatter from markdown content and separate it from the body.
++    
++    This function extracts YAML frontmatter (metadata) from markdown content that follows
++    the standard format with triple dashes as delimiters. The frontmatter must be at the
++    very beginning of the content and be properly delimited with '---' markers.
++    
++    Args:
++        content (str): The markdown content string that may contain YAML frontmatter
++                      at the beginning. Frontmatter should be delimited by '---' on
++                      separate lines.
++    
++    Returns:
++        tuple[dict[str, Any], str]: A tuple containing:
++            - dict: The parsed YAML frontmatter as a dictionary. Returns empty dict
++                   if no frontmatter is found or if YAML parsing fails.
++            - str: The remaining markdown content after removing the frontmatter.
++                  Returns the original content if no frontmatter is detected.
++    
++    Notes:
++        - The function expects frontmatter to start with '---' at the very beginning
++          of the content (no leading whitespace or characters).
++        - If YAML parsing fails due to invalid syntax, the function gracefully returns
++          an empty metadata dictionary and the original content.
++        - Uses yaml.safe_load() for secure YAML parsing.
++        - The regex pattern uses re.DOTALL flag to match newlines in the content.
++    """
++    # Pattern to match frontmatter at the beginning of content
++    pattern = r'^---\n(.*?)\n---\n(.*)$'
++    match = re.search(pattern, content, re.DOTALL)
++    
++    if not match:
++        return {}, content
++    
++    frontmatter_str = match.group(1)
++    body_content = match.group(2)
++    
++    try:
++        frontmatter = yaml.safe_load(frontmatter_str)
++        if not isinstance(frontmatter, dict):
++            frontmatter = {}
++    except Exception:
++        # If YAML parsing fails, return empty dict
++        frontmatter = {}
++    
++    return frontmatter, body_content
++
++
++def get_command(key: str) -> str:
++    """
++    Get command content by key.
++    
++    This function retrieves the full markdown content of a command file based on its key identifier.
++    The command files are stored as markdown files in a hierarchical directory structure under
++    the commands directory.
++    
++    Args:
++        key: Command key identifier using forward slash notation (e.g., 'genai/analyze_experiment').
++             The key corresponds to the relative path of the command file without the .md extension.
++    
++    Returns:
++        str: The complete markdown content of the command file, including any YAML frontmatter
++             and body content.
++    
++    Raises:
++        FileNotFoundError: If the command file corresponding to the specified key does not exist
++                          in the commands directory.
++    
++    Note:
++        The function automatically converts forward slashes in the key to the appropriate
++        OS-specific path separators when locating the file. Command files must have a .md
++        extension and be located within the commands directory structure.
++        The "commands directory" is located at the same directory where the function implementation resides - specifically, it is the parent directory of the module file containing these functions (i.e., if the function is in `module_name/ai_command_utils.py`, then the commands directory is `module_name/`).
++    """
++    commands_dir = _get_commands_directory()
++    file_path = commands_dir / _key_to_path(key).with_suffix('.md')
++    
++    if not file_path.exists():
++        raise FileNotFoundError(f"Command file not found: {key}")
++    
++    with open(file_path, 'r', encoding='utf-8') as f:
++        return f.read()
++
++
++def get_command_body(key: str) -> str:
++    """
++    Get command body content without frontmatter.
++    
++    This function retrieves the content of a command file and strips away any YAML
++    frontmatter, returning only the main body content. It's useful when you need
++    the actual command content without the metadata header.
++    
++    Args:
++        key: Command key identifying the command file (e.g., 'genai/analyze_experiment').
++             The key should use forward slashes as path separators regardless of the
++             operating system.
++    
++    Returns:
++        Command body content as a string with YAML frontmatter removed. If the
++        original content has no frontmatter, returns the entire content unchanged.
++    
++    Raises:
++        FileNotFoundError: If the command file specified by the key does not exist
++                          in the commands directory.
++    
++    Note:
++        This function depends on get_command() to retrieve the full content and
++        parse_frontmatter() to separate the metadata from the body content.
++    """
++    content = get_command(key)
++    _, body = parse_frontmatter(content)
++    return body
++
++
++def list_commands(namespace: str | None = None) -> List[Dict[str, Any]]:
++    """
++    List all available MLflow commands with their metadata by scanning markdown files in the commands directory.
++    
++    This function recursively searches through the commands directory for .md files, parses their YAML frontmatter to extract metadata, and returns a list of command information. Each command is identified by its relative path within the commands directory structure.
++    
++    Args:
++        namespace: Optional namespace string to filter commands. If provided, only commands 
++                  whose keys start with "{namespace}/" will be included in the results.
++    
++    Returns:
++        A list of dictionaries, each containing command information with the following keys:
++        - "key": Command identifier derived from the file path (e.g., "genai/analyze_experiment")
++        - "namespace": The namespace from the command's frontmatter metadata (empty string if not specified)
++        - "description": The description from the command's frontmatter metadata ("No description" if not specified)
++        
++        The list is sorted alphabetically by the command key.
++    
++    Notes:
++        - Command keys use forward slashes as path separators regardless of the operating system
++        - Files that cannot be read or parsed are silently skipped
++        - If the commands directory doesn't exist, an empty list is returned
++        - YAML parsing errors in frontmatter result in empty metadata but don't cause the function to fail
++        - The "commands directory" is located at the same directory where the function implementation resides - specifically, it is the parent directory of the module file containing these functions (i.e., if the function is in `module_name/ai_command_utils.py`, then the commands directory is `module_name/`).
++    """
++    commands_dir = _get_commands_directory()
++    
++    # Return empty list if commands directory doesn't exist
++    if not commands_dir.exists():
++        return []
++    
++    commands = []
++    
++    # Walk through all .md files in the commands directory
++    for md_file in commands_dir.rglob("*.md"):
++        # Get relative path from commands directory
++        rel_path = md_file.relative_to(commands_dir)
++        # Convert to key format (forward slashes)
++        key = _path_to_key(rel_path.with_suffix(''))
++        
++        # Filter by namespace if provided
++        if namespace is not None:
++            if not key.startswith(f"{namespace}/"):
++                continue
++        
++        try:
++            # Read file content
++            with open(md_file, 'r', encoding='utf-8') as f:
++                content = f.read()
++            
++            # Parse frontmatter
++            metadata, _ = parse_frontmatter(content)
++            
++            # Extract metadata fields
++            namespace_field = metadata.get('namespace', '')
++            description = metadata.get('description', 'No description')
++            
++            commands.append({
++                'key': key,
++                'namespace': namespace_field,
++                'description': description
++            })
++        except Exception:
++            # Silently skip files that cannot be read or parsed
++            continue
++    
++    # Sort commands by key
++    commands.sort(key=lambda x: x['key'])
++    return commands
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..6550522
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,3 @@
++from .command_manager import get_command, get_command_body, list_commands, parse_frontmatter
++
++__all__ = ['get_command', 'get_command_body', 'list_commands', 'parse_frontmatter']
+\ No newline at end of file
+diff --git a/build/lib/agent_code/command_manager.py b/build/lib/agent_code/command_manager.py
+new file mode 100644
+index 0000000..e08f004
+--- /dev/null
++++ b/build/lib/agent_code/command_manager.py
+@@ -0,0 +1,212 @@
++import os
++import re
++import yaml
++from pathlib import Path
++from typing import Any, Dict, List, Tuple
++
++
++def _get_commands_directory() -> Path:
++    """Get the path to the commands directory."""
++    # Get the directory where this module is located
++    module_dir = Path(__file__).parent
++    # Commands directory is the parent of this module
++    return module_dir.parent / "commands"
++
++
++def _key_to_path(key: str) -> Path:
++    """Convert a command key to a file path."""
++    # Convert forward slashes to OS-specific path separators
++    path_parts = key.split('/')
++    return Path(*path_parts)
++
++
++def _path_to_key(path: Path) -> str:
++    """Convert a file path to a command key."""
++    # Convert to forward slashes for consistency
++    return str(path).replace(os.sep, '/')
++
++
++def parse_frontmatter(content: str) -> Tuple[Dict[str, Any], str]:
++    """
++    Parse YAML frontmatter from markdown content and separate it from the body.
++    
++    This function extracts YAML frontmatter (metadata) from markdown content that follows
++    the standard format with triple dashes as delimiters. The frontmatter must be at the
++    very beginning of the content and be properly delimited with '---' markers.
++    
++    Args:
++        content (str): The markdown content string that may contain YAML frontmatter
++                      at the beginning. Frontmatter should be delimited by '---' on
++                      separate lines.
++    
++    Returns:
++        tuple[dict[str, Any], str]: A tuple containing:
++            - dict: The parsed YAML frontmatter as a dictionary. Returns empty dict
++                   if no frontmatter is found or if YAML parsing fails.
++            - str: The remaining markdown content after removing the frontmatter.
++                  Returns the original content if no frontmatter is detected.
++    
++    Notes:
++        - The function expects frontmatter to start with '---' at the very beginning
++          of the content (no leading whitespace or characters).
++        - If YAML parsing fails due to invalid syntax, the function gracefully returns
++          an empty metadata dictionary and the original content.
++        - Uses yaml.safe_load() for secure YAML parsing.
++        - The regex pattern uses re.DOTALL flag to match newlines in the content.
++    """
++    # Pattern to match frontmatter at the beginning of content
++    pattern = r'^---\n(.*?)\n---\n(.*)$'
++    match = re.search(pattern, content, re.DOTALL)
++    
++    if not match:
++        return {}, content
++    
++    frontmatter_str = match.group(1)
++    body_content = match.group(2)
++    
++    try:
++        frontmatter = yaml.safe_load(frontmatter_str)
++        if not isinstance(frontmatter, dict):
++            frontmatter = {}
++    except Exception:
++        # If YAML parsing fails, return empty dict
++        frontmatter = {}
++    
++    return frontmatter, body_content
++
++
++def get_command(key: str) -> str:
++    """
++    Get command content by key.
++    
++    This function retrieves the full markdown content of a command file based on its key identifier.
++    The command files are stored as markdown files in a hierarchical directory structure under
++    the commands directory.
++    
++    Args:
++        key: Command key identifier using forward slash notation (e.g., 'genai/analyze_experiment').
++             The key corresponds to the relative path of the command file without the .md extension.
++    
++    Returns:
++        str: The complete markdown content of the command file, including any YAML frontmatter
++             and body content.
++    
++    Raises:
++        FileNotFoundError: If the command file corresponding to the specified key does not exist
++                          in the commands directory.
++    
++    Note:
++        The function automatically converts forward slashes in the key to the appropriate
++        OS-specific path separators when locating the file. Command files must have a .md
++        extension and be located within the commands directory structure.
++        The "commands directory" is located at the same directory where the function implementation resides - specifically, it is the parent directory of the module file containing these functions (i.e., if the function is in `module_name/ai_command_utils.py`, then the commands directory is `module_name/`).
++    """
++    commands_dir = _get_commands_directory()
++    file_path = commands_dir / _key_to_path(key).with_suffix('.md')
++    
++    if not file_path.exists():
++        raise FileNotFoundError(f"Command file not found: {key}")
++    
++    with open(file_path, 'r', encoding='utf-8') as f:
++        return f.read()
++
++
++def get_command_body(key: str) -> str:
++    """
++    Get command body content without frontmatter.
++    
++    This function retrieves the content of a command file and strips away any YAML
++    frontmatter, returning only the main body content. It's useful when you need
++    the actual command content without the metadata header.
++    
++    Args:
++        key: Command key identifying the command file (e.g., 'genai/analyze_experiment').
++             The key should use forward slashes as path separators regardless of the
++             operating system.
++    
++    Returns:
++        Command body content as a string with YAML frontmatter removed. If the
++        original content has no frontmatter, returns the entire content unchanged.
++    
++    Raises:
++        FileNotFoundError: If the command file specified by the key does not exist
++                          in the commands directory.
++    
++    Note:
++        This function depends on get_command() to retrieve the full content and
++        parse_frontmatter() to separate the metadata from the body content.
++    """
++    content = get_command(key)
++    _, body = parse_frontmatter(content)
++    return body
++
++
++def list_commands(namespace: str | None = None) -> List[Dict[str, Any]]:
++    """
++    List all available MLflow commands with their metadata by scanning markdown files in the commands directory.
++    
++    This function recursively searches through the commands directory for .md files, parses their YAML frontmatter to extract metadata, and returns a list of command information. Each command is identified by its relative path within the commands directory structure.
++    
++    Args:
++        namespace: Optional namespace string to filter commands. If provided, only commands 
++                  whose keys start with "{namespace}/" will be included in the results.
++    
++    Returns:
++        A list of dictionaries, each containing command information with the following keys:
++        - "key": Command identifier derived from the file path (e.g., "genai/analyze_experiment")
++        - "namespace": The namespace from the command's frontmatter metadata (empty string if not specified)
++        - "description": The description from the command's frontmatter metadata ("No description" if not specified)
++        
++        The list is sorted alphabetically by the command key.
++    
++    Notes:
++        - Command keys use forward slashes as path separators regardless of the operating system
++        - Files that cannot be read or parsed are silently skipped
++        - If the commands directory doesn't exist, an empty list is returned
++        - YAML parsing errors in frontmatter result in empty metadata but don't cause the function to fail
++        - The "commands directory" is located at the same directory where the function implementation resides - specifically, it is the parent directory of the module file containing these functions (i.e., if the function is in `module_name/ai_command_utils.py`, then the commands directory is `module_name/`).
++    """
++    commands_dir = _get_commands_directory()
++    
++    # Return empty list if commands directory doesn't exist
++    if not commands_dir.exists():
++        return []
++    
++    commands = []
++    
++    # Walk through all .md files in the commands directory
++    for md_file in commands_dir.rglob("*.md"):
++        # Get relative path from commands directory
++        rel_path = md_file.relative_to(commands_dir)
++        # Convert to key format (forward slashes)
++        key = _path_to_key(rel_path.with_suffix(''))
++        
++        # Filter by namespace if provided
++        if namespace is not None:
++            if not key.startswith(f"{namespace}/"):
++                continue
++        
++        try:
++            # Read file content
++            with open(md_file, 'r', encoding='utf-8') as f:
++                content = f.read()
++            
++            # Parse frontmatter
++            metadata, _ = parse_frontmatter(content)
++            
++            # Extract metadata fields
++            namespace_field = metadata.get('namespace', '')
++            description = metadata.get('description', 'No description')
++            
++            commands.append({
++                'key': key,
++                'namespace': namespace_field,
++                'description': description
++            })
++        except Exception:
++            # Silently skip files that cannot be read or parsed
++            continue
++    
++    # Sort commands by key
++    commands.sort(key=lambda x: x['key'])
++    return commands
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..002a434
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,7 @@
++from setuptools import setup, find_packages
++
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file

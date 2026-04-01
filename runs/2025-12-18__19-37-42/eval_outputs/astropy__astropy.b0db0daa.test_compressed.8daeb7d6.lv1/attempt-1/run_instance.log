@@ -1,0 +1,112 @@
+2025-12-19 15:02:11,129 - INFO - ============================================================
+2025-12-19 15:02:11,129 - INFO - Starting evaluation for instance: astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1
+2025-12-19 15:02:11,129 - INFO - Level: 1
+2025-12-19 15:02:11,129 - INFO - Attempt: 1
+2025-12-19 15:02:11,129 - INFO - ============================================================
+2025-12-19 15:02:11,136 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 15:02:11,137 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_astropy-instance_493bb78b
+2025-12-19 15:02:11,138 - INFO - Image docker.io/libercoders/acebench-specs_astropy-instance_493bb78b found locally
+2025-12-19 15:02:11,138 - INFO - Creating container: ace-eval-astropy__astropy-b0db0daa-test_compressed-8daeb7d6-lv1-attempt-1
+2025-12-19 15:02:11,140 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 15:02:11,140 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 15:02:11,512 - INFO - Container ace-eval-astropy__astropy-b0db0daa-test_compressed-8daeb7d6-lv1-attempt-1 created successfully
+2025-12-19 15:02:11,512 - INFO - Starting Level 1 evaluation for astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1
+2025-12-19 15:02:11,512 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 15:02:11,990 - INFO - Restore project exit code: 0
+2025-12-19 15:02:11,990 - INFO - Output: 
+2025-12-19 15:02:11,990 - INFO - Step 2: Applying patch to mask files
+2025-12-19 15:02:12,001 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 15:02:12,145 - INFO - Mask patch apply exit code: 0
+2025-12-19 15:02:12,145 - INFO - Mask patch output: /tmp/mask_patch.diff:357: new blank line at EOF.
++
+/tmp/mask_patch.diff:686: new blank line at EOF.
++
+/tmp/mask_patch.diff:855: new blank line at EOF.
++
+/tmp/mask_patch.diff:1627: new blank line at EOF.
++
+/tmp/mask_patch.diff:2512: new blank line at EOF.
++
+warning: 5 lines add whitespace errors.
+
+2025-12-19 15:02:12,145 - INFO - Successfully applied mask patch
+2025-12-19 15:02:12,145 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 15:02:12,156 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 15:02:12,156 - INFO - Deleting F2P test file: /testbed/astropy/io/fits/hdu/compressed/tests/test_compressed.py
+2025-12-19 15:02:12,355 - INFO - Successfully deleted F2P test file: /testbed/astropy/io/fits/hdu/compressed/tests/test_compressed.py
+2025-12-19 15:02:12,355 - INFO - Step 3: Reinitializing git repository
+2025-12-19 15:02:14,061 - INFO - Step 4: Applying agent patch
+2025-12-19 15:02:14,069 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 15:02:14,217 - INFO - Patch apply exit code: 0
+2025-12-19 15:02:14,217 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+    
+/tmp/agent_patch.diff:16: trailing whitespace.
+    
+/tmp/agent_patch.diff:26: trailing whitespace.
+    
+/tmp/agent_patch.diff:38: trailing whitespace.
+    
+/tmp/agent_patch.diff:46: trailing whitespace.
+    
+Checking patch astropy/io/fits/column.py...
+Checking patch astropy/io/fits/file.py...
+Checking patch astropy/io/fits/hdu/compressed/section.py...
+Checking patch astropy/io/fits/hdu/image.py...
+Checking patch astropy/io/fits/header.py...
+Checking patch astropy/io/fits/util.py...
+Applied patch astropy/io/fits/column.py cleanly.
+Applied patch astropy/io/fits/file.py cleanly.
+Applied patch astropy/io/fits/hdu/compressed/section.py cleanly.
+Applied patch astropy/io/fits/hdu/image.py cleanly.
+Applied patch astropy/io/fits/header.py cleanly.
+Applied patch astropy/io/fits/util.py cleanly.
+warning: squelched 141 whitespace errors
+warning: 146 lines applied after fixing whitespace errors.
+
+2025-12-19 15:02:14,217 - INFO - >>>>> Applied Patch
+2025-12-19 15:02:14,217 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 15:02:14,217 - INFO - F2P test path: /testbed/astropy/io/fits/hdu/compressed/tests/test_compressed.py
+2025-12-19 15:02:14,387 - INFO - Delete F2P file exit code: 0
+2025-12-19 15:02:14,387 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 15:02:14,545 - INFO - Reverse apply exit code: 0
+2025-12-19 15:02:14,545 - INFO - Reverse apply output: 
+2025-12-19 15:02:14,545 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 15:02:14,545 - INFO - Step 6: Running tests
+2025-12-19 15:02:14,545 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 15:02:14,545 - INFO - Test timeout: 600s
+2025-12-19 15:02:14,545 - INFO - Running F2P test: /testbed/astropy/io/fits/hdu/compressed/tests/test_compressed.py
+2025-12-19 15:02:15,902 - INFO - F2P test exit code: 4
+2025-12-19 15:02:15,902 - INFO - F2P output (truncated): ImportError while loading conftest '/testbed/astropy/io/fits/hdu/compressed/tests/conftest.py'.
+astropy/io/fits/__init__.py:74: in <module>
+    from . import card, column, convenience, hdu
+astropy/io/fits/convenience.py:66: in <module>
+    from .diff import FITSDiff, HDUDiff
+astropy/io/fits/diff.py:29: in <module>
+    from .hdu.hdulist import HDUList, fitsopen  # pylint: disable=W0611
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/__init__.py:3: in <module>
+    from .base imp
+2025-12-19 15:02:15,902 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1/attempt-1/test_output.txt
+2025-12-19 15:02:15,902 - INFO - Running 5 P2P tests
+2025-12-19 15:02:15,902 - INFO - Running P2P test: /testbed/astropy/coordinates/tests/test_geodetic_representations.py
+2025-12-19 15:02:17,659 - INFO - P2P test /testbed/astropy/coordinates/tests/test_geodetic_representations.py exit code: 0
+2025-12-19 15:02:17,659 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1/attempt-1/test_output_p2p_test_geodetic_representations.txt
+2025-12-19 15:02:17,659 - INFO - Running P2P test: /testbed/astropy/modeling/tests/test_core.py
+2025-12-19 15:02:20,269 - INFO - P2P test /testbed/astropy/modeling/tests/test_core.py exit code: 0
+2025-12-19 15:02:20,270 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1/attempt-1/test_output_p2p_test_core.txt
+2025-12-19 15:02:20,270 - INFO - Running P2P test: /testbed/astropy/time/tests/test_basic.py
+2025-12-19 15:02:23,546 - INFO - P2P test /testbed/astropy/time/tests/test_basic.py exit code: 0
+2025-12-19 15:02:23,547 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1/attempt-1/test_output_p2p_test_basic.txt
+2025-12-19 15:02:23,547 - INFO - Running P2P test: /testbed/astropy/coordinates/tests/test_icrs_observed_transformations.py
+2025-12-19 15:02:25,467 - INFO - P2P test /testbed/astropy/coordinates/tests/test_icrs_observed_transformations.py exit code: 0
+2025-12-19 15:02:25,467 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1/attempt-1/test_output_p2p_test_icrs_observed_transformations.txt
+2025-12-19 15:02:25,467 - INFO - Running P2P test: /testbed/astropy/timeseries/periodograms/lombscargle/implementations/tests/test_utils.py
+2025-12-19 15:02:26,768 - INFO - P2P test /testbed/astropy/timeseries/periodograms/lombscargle/implementations/tests/test_utils.py exit code: 0
+2025-12-19 15:02:26,768 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1/attempt-1/test_output_p2p_test_utils.txt
+2025-12-19 15:02:26,772 - INFO - ============================================================
+2025-12-19 15:02:26,772 - INFO - Evaluation completed for astropy__astropy.b0db0daa.test_compressed.8daeb7d6.lv1
+2025-12-19 15:02:26,772 - INFO - Resolved: False
+2025-12-19 15:02:26,772 - INFO - F2P Pass rate: 0.0
+2025-12-19 15:02:26,772 - INFO - ============================================================
+2025-12-19 15:02:26,772 - INFO - Stopping and removing container
+2025-12-19 15:02:37,443 - INFO - Container removed successfully

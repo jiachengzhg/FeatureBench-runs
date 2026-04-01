@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 13 items
+
+tests/test_algorithms.py .FFFF..FFFF.F                                   [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_bootstrap_length _____________________________
+tests/test_algorithms.py:28: in test_bootstrap_length
+    out = algo.agent_code.bootstrap(a_norm)
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+_____________________________ test_bootstrap_range _____________________________
+tests/test_algorithms.py:40: in test_bootstrap_range
+    out = algo.agent_code.bootstrap(a_norm)
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+___________________________ test_bootstrap_multiarg ____________________________
+tests/test_algorithms.py:53: in test_bootstrap_multiarg
+    out_actual = algo.agent_code.bootstrap(x, y, n_boot=2, func=f)
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+_____________________________ test_bootstrap_axis ______________________________
+tests/test_algorithms.py:63: in test_bootstrap_axis
+    out_default = algo.agent_code.bootstrap(x, n_boot=n_boot)
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+_____________________________ test_bootstrap_units _____________________________
+tests/test_algorithms.py:112: in test_bootstrap_units
+    boots_orig = algo.agent_code.bootstrap(data_rm, seed=seed)
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+___________________________ test_bootstrap_arglength ___________________________
+tests/test_algorithms.py:120: in test_bootstrap_arglength
+    algo.agent_code.bootstrap(np.arange(5), np.arange(10))
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+__________________________ test_bootstrap_string_func __________________________
+tests/test_algorithms.py:127: in test_bootstrap_string_func
+    res_a = algo.agent_code.bootstrap(x, func="mean", seed=0)
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+________________________ test_bootstrap_reproducibility ________________________
+tests/test_algorithms.py:142: in test_bootstrap_reproducibility
+    boots1 = algo.agent_code.bootstrap(data, seed=100)
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+__________________________ test_nanaware_func_warning __________________________
+tests/test_algorithms.py:172: in test_nanaware_func_warning
+    boots = algo.agent_code.bootstrap(x, func="ptp")
+E   AttributeError: module 'seaborn.algorithms' has no attribute 'agent_code'
+
+During handling of the above exception, another exception occurred:
+tests/test_algorithms.py:171: in test_nanaware_func_warning
+    with pytest.warns(UserWarning, match="Data contain nans but"):
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_algorithms.py::test_bootstrap
+PASSED tests/test_algorithms.py::test_bootstrap_seed
+PASSED tests/test_algorithms.py::test_bootstrap_ols
+PASSED tests/test_algorithms.py::test_nanaware_func_auto
+FAILED tests/test_algorithms.py::test_bootstrap_length - AttributeError: modu...
+FAILED tests/test_algorithms.py::test_bootstrap_range - AttributeError: modul...
+FAILED tests/test_algorithms.py::test_bootstrap_multiarg - AttributeError: mo...
+FAILED tests/test_algorithms.py::test_bootstrap_axis - AttributeError: module...
+FAILED tests/test_algorithms.py::test_bootstrap_units - AttributeError: modul...
+FAILED tests/test_algorithms.py::test_bootstrap_arglength - AttributeError: m...
+FAILED tests/test_algorithms.py::test_bootstrap_string_func - AttributeError:...
+FAILED tests/test_algorithms.py::test_bootstrap_reproducibility - AttributeEr...
+FAILED tests/test_algorithms.py::test_nanaware_func_warning - Failed: DID NOT...
+========================= 9 failed, 4 passed in 3.30s ==========================

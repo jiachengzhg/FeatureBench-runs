@@ -1,0 +1,101 @@
+2025-12-19 14:53:15,719 - INFO - ============================================================
+2025-12-19 14:53:15,719 - INFO - Starting evaluation for instance: sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1
+2025-12-19 14:53:15,719 - INFO - Level: 1
+2025-12-19 14:53:15,719 - INFO - Attempt: 1
+2025-12-19 14:53:15,719 - INFO - ============================================================
+2025-12-19 14:53:15,729 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:53:15,730 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_sphinx-instance_6191afb1
+2025-12-19 14:53:15,735 - INFO - Image docker.io/libercoders/acebench-specs_sphinx-instance_6191afb1 found locally
+2025-12-19 14:53:15,735 - INFO - Creating container: ace-eval-sphinx-doc__sphinx-e347e59c-test_command_line-039d53a2-lv1-attempt-1
+2025-12-19 14:53:15,736 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:53:15,736 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:53:16,198 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:53:16,198 - INFO - Container ace-eval-sphinx-doc__sphinx-e347e59c-test_command_line-039d53a2-lv1-attempt-1 created successfully
+2025-12-19 14:53:16,198 - INFO - Starting Level 1 evaluation for sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1
+2025-12-19 14:53:16,198 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:53:16,654 - INFO - Restore project exit code: 0
+2025-12-19 14:53:16,655 - INFO - Output: 
+2025-12-19 14:53:16,655 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:53:16,666 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:53:16,820 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:53:16,820 - INFO - Mask patch output: /tmp/mask_patch.diff:524: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 14:53:16,820 - INFO - Successfully applied mask patch
+2025-12-19 14:53:16,820 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:53:16,831 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:53:16,831 - INFO - Deleting F2P test file: /testbed/tests/test_command_line.py
+2025-12-19 14:53:17,012 - INFO - Successfully deleted F2P test file: /testbed/tests/test_command_line.py
+2025-12-19 14:53:17,012 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:53:18,847 - INFO - Step 4: Applying agent patch
+2025-12-19 14:53:18,858 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:53:18,997 - INFO - Patch apply exit code: 0
+2025-12-19 14:53:18,998 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+    
+/tmp/agent_patch.diff:18: trailing whitespace.
+    
+/tmp/agent_patch.diff:28: trailing whitespace.
+    
+/tmp/agent_patch.diff:42: trailing whitespace.
+    
+/tmp/agent_patch.diff:60: trailing whitespace.
+    
+Checking patch sphinx/cmd/build.py...
+Checking patch sphinx/cmd/make_mode.py...
+Applied patch sphinx/cmd/build.py cleanly.
+Applied patch sphinx/cmd/make_mode.py cleanly.
+warning: squelched 14 whitespace errors
+warning: 19 lines applied after fixing whitespace errors.
+
+2025-12-19 14:53:18,998 - INFO - >>>>> Applied Patch
+2025-12-19 14:53:18,998 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:53:18,998 - INFO - F2P test path: /testbed/tests/test_command_line.py
+2025-12-19 14:53:19,128 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:53:19,129 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:53:19,272 - INFO - Reverse apply exit code: 0
+2025-12-19 14:53:19,273 - INFO - Reverse apply output: 
+2025-12-19 14:53:19,273 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:53:19,273 - INFO - Step 6: Running tests
+2025-12-19 14:53:19,273 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:53:19,273 - INFO - Test timeout: 600s
+2025-12-19 14:53:19,273 - INFO - Running F2P test: /testbed/tests/test_command_line.py
+2025-12-19 14:53:20,445 - INFO - F2P test exit code: 1
+2025-12-19 14:53:20,445 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+libraries: Sphinx-8.3.0+/8fc036b, docutils-0.22.3
+test roots directory: /testbed/tests/roots
+base tmp_path: /tmp/pytest-of-root/pytest-0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 10 items
+
+tests/test_command_line.py FFFxFFFFxF                    
+2025-12-19 14:53:20,446 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1/attempt-1/test_output.txt
+2025-12-19 14:53:20,446 - INFO - Running 5 P2P tests
+2025-12-19 14:53:20,446 - INFO - Running P2P test: /testbed/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py
+2025-12-19 14:53:22,632 - INFO - P2P test /testbed/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py exit code: 0
+2025-12-19 14:53:22,633 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1/attempt-1/test_output_p2p_test_ext_autodoc_autoclass.txt
+2025-12-19 14:53:22,633 - INFO - Running P2P test: /testbed/tests/test_builders/test_build_changes.py
+2025-12-19 14:53:23,632 - INFO - P2P test /testbed/tests/test_builders/test_build_changes.py exit code: 0
+2025-12-19 14:53:23,632 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1/attempt-1/test_output_p2p_test_build_changes.txt
+2025-12-19 14:53:23,632 - INFO - Running P2P test: /testbed/tests/test_builders/test_build_html_copyright.py
+2025-12-19 14:53:24,932 - INFO - P2P test /testbed/tests/test_builders/test_build_html_copyright.py exit code: 0
+2025-12-19 14:53:24,932 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1/attempt-1/test_output_p2p_test_build_html_copyright.txt
+2025-12-19 14:53:24,932 - INFO - Running P2P test: /testbed/tests/test_extensions/test_extension.py
+2025-12-19 14:53:25,863 - INFO - P2P test /testbed/tests/test_extensions/test_extension.py exit code: 0
+2025-12-19 14:53:25,863 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1/attempt-1/test_output_p2p_test_extension.txt
+2025-12-19 14:53:25,863 - INFO - Running P2P test: /testbed/tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py
+2025-12-19 14:53:27,407 - INFO - P2P test /testbed/tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py exit code: 0
+2025-12-19 14:53:27,407 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1/attempt-1/test_output_p2p_test_ext_autodoc_preserve_defaults.txt
+2025-12-19 14:53:27,408 - INFO - ============================================================
+2025-12-19 14:53:27,408 - INFO - Evaluation completed for sphinx-doc__sphinx.e347e59c.test_command_line.039d53a2.lv1
+2025-12-19 14:53:27,408 - INFO - Resolved: False
+2025-12-19 14:53:27,408 - INFO - F2P Pass rate: 0.2
+2025-12-19 14:53:27,409 - INFO - ============================================================
+2025-12-19 14:53:27,409 - INFO - Stopping and removing container
+2025-12-19 14:53:38,166 - INFO - Container removed successfully

@@ -1,0 +1,101 @@
+diff --git a/sphinx/builders/linkcheck.py b/sphinx/builders/linkcheck.py
+index 5e8560f..6124aed 100644
+--- a/sphinx/builders/linkcheck.py
++++ b/sphinx/builders/linkcheck.py
+@@ -30,6 +30,7 @@
+ from sphinx.transforms.post_transforms import SphinxPostTransform
+ from sphinx.util import logging, requests
+ from sphinx.util._uri import encode_uri
++from sphinx.util.http_date import epoch_to_rfc1123, rfc1123_to_epoch
+ 
+ 
+ 
+@@ -715,6 +716,51 @@ def __init__(
+ class AnchorCheckParser(HTMLParser):
+     """Specialised HTML parser that looks for a specific anchor."""
+ 
++    def __init__(self, search_anchor: str) -> None:
++        """
++        Initialize an AnchorCheckParser instance for searching a specific anchor in HTML content.
++        
++        This parser is a specialized HTML parser that extends HTMLParser to look for a specific
++        anchor element within HTML documents. It's designed to efficiently search for anchor
++        tags with matching 'id' or 'name' attributes during the link checking process.
++        
++        Parameters
++        ----------
++        search_anchor : str
++            The anchor name/ID to search for in the HTML content. This should be the
++            fragment part of a URL (the part after '#') that identifies a specific
++            location within an HTML document.
++        
++        Attributes
++        ----------
++        search_anchor : str
++            Stores the anchor name being searched for
++        found : bool
++            Boolean flag indicating whether the target anchor has been found during
++            parsing. Initially set to False and becomes True when a matching anchor
++            is discovered.
++        
++        Notes
++        -----
++        - The parser will search for both 'id' and 'name' attributes in HTML tags
++        - Once the target anchor is found, the 'found' attribute is set to True
++        - This parser is typically used in conjunction with HTTP response content
++          to verify that anchor links point to valid locations within documents
++        - The search is case-sensitive and looks for exact matches
++        """
++        super().__init__()
++        self.search_anchor = search_anchor
++        self.found = False
++
++    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
++        """Handle the start of an HTML tag."""
++        if tag in ('a', 'area'):
++            # Look for id or name attributes
++            for attr_name, attr_value in attrs:
++                if attr_name in ('id', 'name') and attr_value == self.search_anchor:
++                    self.found = True
++                    return
++
+ 
+ 
+ 
+@@ -830,4 +876,4 @@ def setup(app: Sphinx) -> ExtensionMetadata:
+         'version': 'builtin',
+         'parallel_read_safe': True,
+         'parallel_write_safe': True,
+-    }
+\ No newline at end of file
++    }
+diff --git a/sphinx/util/http_date.py b/sphinx/util/http_date.py
+index 86ee735..abd2727 100644
+--- a/sphinx/util/http_date.py
++++ b/sphinx/util/http_date.py
+@@ -5,9 +5,9 @@
+ 
+ from __future__ import annotations
+ 
++import email.utils
+ import time
+ import warnings
+-from email.utils import parsedate_tz
+ 
+ from sphinx.deprecation import RemovedInSphinx90Warning
+ 
+@@ -18,6 +18,14 @@
+ _GMT_OFFSET = float(time.localtime().tm_gmtoff)
+ 
+ 
++def rfc1123_to_epoch(date_string: str) -> float:
++    """Parse an RFC 1123 date string and return the corresponding epoch timestamp."""
++    parsed = email.utils.parsedate_tz(date_string)
++    if parsed is None:
++        raise ValueError(f"Unable to parse date string: {date_string}")
++    return float(email.utils.mktime_tz(parsed))
++
++
+ def epoch_to_rfc1123(epoch: float) -> str:
+     """Return HTTP-date string from epoch offset."""
+     yr, mn, dd, hh, mm, ss, wd, _yd, _tz = time.gmtime(epoch)

@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 10 items
+
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n] PASSED [ 10%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\ndef foo():\n    import os\n    return False\n] PASSED [ 20%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\ndef foo():\n    def bar():\n        if True:\n            import os\n        return False\n    return bar()\n] PASSED [ 30%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\nexcept ImportError:\n    raise ValueError()\n] PASSED [ 40%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\nexcept:\n    raise ValueError()\n] PASSED [ 50%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\n    import baz\nexcept ImportError:\n    raise ValueError()\n] PASSED [ 60%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\n    import baz\nexcept ImportError:\n    x = 1\n    raise ValueError()\n] PASSED [ 70%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\nexcept (ImportError, AttributeError):\n    raise ValueError()\n] PASSED [ 80%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\nexcept ImportError as e:\n    raise ValueError()\n] PASSED [ 90%]
+tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ndef foo():\n    try:\n        import bar\n    except ImportError:\n        raise ValueError()\n] PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\ndef foo():\n    import os\n    return False\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\ndef foo():\n    def bar():\n        if True:\n            import os\n        return False\n    return bar()\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\nexcept ImportError:\n    raise ValueError()\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\nexcept:\n    raise ValueError()\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\n    import baz\nexcept ImportError:\n    raise ValueError()\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\n    import baz\nexcept ImportError:\n    x = 1\n    raise ValueError()\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\nexcept (ImportError, AttributeError):\n    raise ValueError()\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ntry:\n    import bar\nexcept ImportError as e:\n    raise ValueError()\n]
+PASSED tests/utils/test_dynamic_module_utils.py::test_import_parsing[\nimport os\n\ndef foo():\n    try:\n        import bar\n    except ImportError:\n        raise ValueError()\n]
+============================== 10 passed in 0.04s ==============================

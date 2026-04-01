@@ -1,0 +1,411 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+libraries: Sphinx-8.3.0+/ab2c44c, docutils-0.22.3
+test roots directory: /testbed/tests/roots
+base tmp_path: /tmp/pytest-of-root/pytest-0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 28 items
+
+tests/test_ext_intersphinx/test_ext_intersphinx.py FFFFFFEFFF.FF.F...FFF [ 75%]
+E....FF                                                                  [100%]
+
+==================================== ERRORS ====================================
+______________ ERROR at setup of test_missing_reference_cppdomain ______________
+sphinx/testing/fixtures.py:159: in app
+    app_ = make_app(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/fixtures.py:202: in make
+    app_ = SphinxTestApp(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/util.py:178: in __init__
+    super().__init__(
+sphinx/application.py:293: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:499: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:562: in load_extension
+    metadata = setup(app)
+               ^^^^^^^^^^
+sphinx/ext/intersphinx/__init__.py:80: in setup
+    app.connect('builder-inited', load_mappings)
+                                  ^^^^^^^^^^^^^
+E   NameError: name 'load_mappings' is not defined
+___________________ ERROR at setup of test_intersphinx_role ____________________
+sphinx/testing/fixtures.py:159: in app
+    app_ = make_app(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/fixtures.py:202: in make
+    app_ = SphinxTestApp(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/util.py:178: in __init__
+    super().__init__(
+sphinx/application.py:293: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:499: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:562: in load_extension
+    metadata = setup(app)
+               ^^^^^^^^^^
+sphinx/ext/intersphinx/__init__.py:80: in setup
+    app.connect('builder-inited', load_mappings)
+                                  ^^^^^^^^^^^^^
+E   NameError: name 'load_mappings' is not defined
+=================================== FAILURES ===================================
+_______________________ test_fetch_inventory_redirection _______________________
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1375: in patched
+    with self.decoration_helper(patched,
+/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1357: in decoration_helper
+    arg = exit_stack.enter_context(patching)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:517: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'sphinx.util.requests' from '/testbed/sphinx/util/requests.py'> does not have the attribute 'get'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+____________________________ test_missing_reference ____________________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:178: in test_missing_reference
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+_______________________ test_missing_reference_pydomain ________________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:267: in test_missing_reference_pydomain
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+_______________________ test_missing_reference_stddomain _______________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:301: in test_missing_reference_stddomain
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+_______________ test_ambiguous_reference_handling[A TERM-False] ________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:362: in test_ambiguous_reference_handling
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+________________ test_ambiguous_reference_handling[B TERM-True] ________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:362: in test_ambiguous_reference_handling
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+_______________________ test_missing_reference_jsdomain ________________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:421: in test_missing_reference_jsdomain
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+____________________ test_missing_reference_disabled_domain ____________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:449: in test_missing_reference_disabled_domain
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+______________________ test_inventory_not_having_version _______________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:515: in test_inventory_not_having_version
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+_________________________ test_load_mappings_fallback __________________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:589: in test_load_mappings_fallback
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+____________________ TestStripBasicAuth.test_auth_stripped _____________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:624: in test_auth_stripped
+    actual = _strip_basic_auth(url)
+             ^^^^^^^^^^^^^^^^^^^^^^
+sphinx/ext/intersphinx/_load.py:735: in _strip_basic_auth
+    parsed.params,
+    ^^^^^^^^^^^^^
+E   AttributeError: 'SplitResult' object has no attribute 'params'
+_____________________ TestStripBasicAuth.test_having_port ______________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:640: in test_having_port
+    actual = _strip_basic_auth(url)
+             ^^^^^^^^^^^^^^^^^^^^^^
+sphinx/ext/intersphinx/_load.py:735: in _strip_basic_auth
+    parsed.params,
+    ^^^^^^^^^^^^^
+E   AttributeError: 'SplitResult' object has no attribute 'params'
+___________________________ test_inspect_main_noargs ___________________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:678: in test_inspect_main_noargs
+    assert stderr == expected + '\n'
+E   AssertionError: assert 'Usage: inspe...ile_or_url>\n' == 'Print out an...ntory file.\n'
+E     
+E     + Usage: inspect_inventory <inventory_file_or_url>
+E     - Print out an inventory file.
+E     - Error: must specify local path or URL to an inventory file.
+____________________________ test_inspect_main_file ____________________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:689: in test_inspect_main_file
+    assert stdout.startswith('c:function\n')
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x558b53ba6240>('c:function\n')
+E    +    where <built-in method startswith of str object at 0x558b53ba6240> = ''.startswith
+____________________________ test_inspect_main_url _____________________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:711: in test_inspect_main_url
+    assert stdout.startswith('c:function\n')
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0x558b53ba6240>('c:function\n')
+E    +    where <built-in method startswith of str object at 0x558b53ba6240> = ''.startswith
+__________________ test_intersphinx_fetch_inventory_group_url __________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:874: in test_intersphinx_fetch_inventory_group_url
+    mockfn.assert_any_call(
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1010: in assert_any_call
+    raise AssertionError(
+E   AssertionError: _fetch_inventory_data(target_uri='http://localhost:39259', inv_location='http://localhost:39259/objects.inv', config=Config(project='Project name not set', author='Author name not set', project_copyright='', copyright='', version='', release='', today='', today_fmt=None, language='en', locale_dirs=['locales'], figure_language_filename='{root}.{language}{ext}', gettext_allow_fuzzy_translations=False, translation_progress_classes=False, master_doc='index', root_doc='index', source_suffix={'.rst': 'restructuredtext'}, source_encoding='utf-8-sig', exclude_patterns=[], include_patterns=['**'], default_role=None, add_function_parentheses=True, add_module_names=True, toc_object_entries=True, toc_object_entries_show_parents='domain', trim_footnote_reference_space=False, show_authors=False, pygments_style=None, highlight_language='default', highlight_options={}, templates_path=[], template_bridge=None, keep_warnings=False, suppress_warnings=[], show_warning_types=True, modindex_common_prefix=[], rst_epilog=None, rst_prolog=None, trim_doctest_flags=True, primary_domain='py', needs_sphinx=None, needs_extensions={}, manpages_url=None, nitpicky=False, nitpick_ignore=[], nitpick_ignore_regex=[], numfig=False, numfig_secnum_depth=1, numfig_format={}, maximum_signature_line_length=None, math_number_all=False, math_eqref_format=None, math_numfig=True, math_numsep='.', tls_verify=True, tls_cacerts=None, user_agent=None, smartquotes=True, smartquotes_action='qDe', smartquotes_excludes={'languages': ['ja', 'zh_CN', 'zh_TW'], 'builders': ['man', 'text']}, option_emphasise_placeholders=False), srcdir=None, cache_path=None) call not found
+_________________________ test_inventory_text_version __________________________
+tests/test_ext_intersphinx/test_ext_intersphinx.py:919: in test_inventory_text_version
+    load_mappings(app)
+sphinx/ext/intersphinx/_load.py:794: in load_mappings
+    cache_dir = Path(app.cache_dir) / 'intersphinx'
+                     ^^^^^^^^^^^^^
+E   AttributeError: 'SphinxTestApp' object has no attribute 'cache_dir'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+==================================== PASSES ====================================
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+[31mERROR: Invalid intersphinx project identifier `''` in intersphinx_mapping. Project identifiers must be non-empty strings.[39;49;00m
+[31mERROR: Invalid intersphinx project identifier `12345` in intersphinx_mapping. Project identifiers must be non-empty strings.[39;49;00m
+[31mERROR: Invalid intersphinx project identifier `None` in intersphinx_mapping. Project identifiers must be non-empty strings.[39;49;00m
+[31mERROR: Invalid value `None` in intersphinx_mapping['https://example/']. Expected a two-element tuple or list.[39;49;00m
+[31mERROR: Invalid value `'inventory'` in intersphinx_mapping['https://server/']. Expected a two-element tuple or list.[39;49;00m
+[31mERROR: Invalid value `0` in intersphinx_mapping['bad-dict-item']. Expected a two-element tuple or list.[39;49;00m
+[31mERROR: Invalid value `[0]` in intersphinx_mapping['unpack-except-1']. Values must be a (target URI, inventory locations) pair.[39;49;00m
+[31mERROR: Invalid value `[]` in intersphinx_mapping['unpack-except-2']. Values must be a (target URI, inventory locations) pair.[39;49;00m
+[31mERROR: Invalid target URI value `123456789` in intersphinx_mapping['bad-uri-type-1'][0]. Target URIs must be unique non-empty strings.[39;49;00m
+[31mERROR: Invalid target URI value `None` in intersphinx_mapping['bad-uri-type-2'][0]. Target URIs must be unique non-empty strings.[39;49;00m
+[31mERROR: Invalid target URI value `''` in intersphinx_mapping['bad-uri-value'][0]. Target URIs must be unique non-empty strings.[39;49;00m
+[31mERROR: Invalid target URI value `'example.org'` in intersphinx_mapping['dedup-good'][0]. Target URIs must be unique (other instance in intersphinx_mapping['good']).[39;49;00m
+[31mERROR: Invalid inventory location value `1` in intersphinx_mapping['bad-location-1'][1]. Inventory locations must be non-empty strings or None.[39;49;00m
+[31mERROR: Invalid inventory location value `''` in intersphinx_mapping['bad-location-2'][1]. Inventory locations must be non-empty strings or None.[39;49;00m
+[31mERROR: Invalid inventory location value `2` in intersphinx_mapping['bad-location-3'][1]. Inventory locations must be non-empty strings or None.[39;49;00m
+[31mERROR: Invalid inventory location value `''` in intersphinx_mapping['bad-location-4'][1]. Inventory locations must be non-empty strings or None.[39;49;00m
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/ab2c44c[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+=========================== short test summary info ============================
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_validate_intersphinx_mapping_warnings
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::TestStripBasicAuth::test_no_auth
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_getsafeurl_authed
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_getsafeurl_authed_having_port
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_getsafeurl_unauthed
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_intersphinx_cache_limit[5-False]
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_intersphinx_cache_limit[1-True]
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_intersphinx_cache_limit[0-True]
+PASSED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_intersphinx_cache_limit[-1-False]
+ERROR tests/test_ext_intersphinx/test_ext_intersphinx.py::test_missing_reference_cppdomain
+ERROR tests/test_ext_intersphinx/test_ext_intersphinx.py::test_intersphinx_role
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_fetch_inventory_redirection
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_missing_reference
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_missing_reference_pydomain
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_missing_reference_stddomain
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_ambiguous_reference_handling[A TERM-False]
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_ambiguous_reference_handling[B TERM-True]
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_missing_reference_jsdomain
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_missing_reference_disabled_domain
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_inventory_not_having_version
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_load_mappings_fallback
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::TestStripBasicAuth::test_auth_stripped
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::TestStripBasicAuth::test_having_port
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_inspect_main_noargs
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_inspect_main_file
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_inspect_main_url
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_intersphinx_fetch_inventory_group_url
+FAILED tests/test_ext_intersphinx/test_ext_intersphinx.py::test_inventory_text_version
+==================== 17 failed, 9 passed, 2 errors in 1.38s ====================

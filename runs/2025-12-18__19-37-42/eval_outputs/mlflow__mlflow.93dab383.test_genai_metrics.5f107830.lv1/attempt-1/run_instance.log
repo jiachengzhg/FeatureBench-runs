@@ -1,0 +1,107 @@
+2025-12-19 13:56:46,543 - INFO - ============================================================
+2025-12-19 13:56:46,544 - INFO - Starting evaluation for instance: mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1
+2025-12-19 13:56:46,544 - INFO - Level: 1
+2025-12-19 13:56:46,544 - INFO - Attempt: 1
+2025-12-19 13:56:46,544 - INFO - ============================================================
+2025-12-19 13:56:46,551 - INFO - Docker runtime config: shm_size=4g, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 13:56:46,551 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e
+2025-12-19 13:56:46,553 - INFO - Image docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e found locally
+2025-12-19 13:56:46,553 - INFO - Creating container: ace-eval-mlflow__mlflow-93dab383-test_genai_metrics-5f107830-lv1-attempt-1
+2025-12-19 13:56:46,554 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 13:56:46,555 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 13:56:46,555 - INFO - Using shared memory size: 4g
+2025-12-19 13:56:46,992 - INFO - Container ace-eval-mlflow__mlflow-93dab383-test_genai_metrics-5f107830-lv1-attempt-1 created successfully
+2025-12-19 13:56:46,992 - INFO - Starting Level 1 evaluation for mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1
+2025-12-19 13:56:46,992 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 13:56:49,329 - INFO - Restore project exit code: 0
+2025-12-19 13:56:49,330 - INFO - Output: 
+2025-12-19 13:56:49,330 - INFO - Step 2: Applying patch to mask files
+2025-12-19 13:56:49,343 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 13:56:49,491 - INFO - Mask patch apply exit code: 0
+2025-12-19 13:56:49,491 - INFO - Mask patch output: /tmp/mask_patch.diff:35: new blank line at EOF.
++
+/tmp/mask_patch.diff:102: new blank line at EOF.
++
+/tmp/mask_patch.diff:1412: new blank line at EOF.
++
+/tmp/mask_patch.diff:2358: new blank line at EOF.
++
+warning: 4 lines add whitespace errors.
+
+2025-12-19 13:56:49,491 - INFO - Successfully applied mask patch
+2025-12-19 13:56:49,491 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 13:56:49,505 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 13:56:49,505 - INFO - Deleting F2P test file: /testbed/tests/metrics/genai/test_genai_metrics.py
+2025-12-19 13:56:49,675 - INFO - Successfully deleted F2P test file: /testbed/tests/metrics/genai/test_genai_metrics.py
+2025-12-19 13:56:49,675 - INFO - Step 3: Reinitializing git repository
+2025-12-19 13:57:21,251 - INFO - Step 4: Applying agent patch
+2025-12-19 13:57:21,265 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 13:57:21,433 - INFO - Patch apply exit code: 0
+2025-12-19 13:57:21,433 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+        
+/tmp/agent_patch.diff:17: trailing whitespace.
+        
+/tmp/agent_patch.diff:26: trailing whitespace.
+        
+/tmp/agent_patch.diff:36: trailing whitespace.
+        
+/tmp/agent_patch.diff:39: trailing whitespace.
+        
+Checking patch mlflow/metrics/genai/base.py...
+Checking patch mlflow/metrics/genai/genai_metric.py...
+Checking patch mlflow/metrics/genai/prompt_template.py...
+Checking patch mlflow/models/evaluation/base.py...
+Applied patch mlflow/metrics/genai/base.py cleanly.
+Applied patch mlflow/metrics/genai/genai_metric.py cleanly.
+Applied patch mlflow/metrics/genai/prompt_template.py cleanly.
+Applied patch mlflow/models/evaluation/base.py cleanly.
+warning: squelched 96 whitespace errors
+warning: 99 lines applied after fixing whitespace errors.
+
+2025-12-19 13:57:21,433 - INFO - >>>>> Applied Patch
+2025-12-19 13:57:21,433 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 13:57:21,433 - INFO - F2P test path: /testbed/tests/metrics/genai/test_genai_metrics.py
+2025-12-19 13:57:21,593 - INFO - Delete F2P file exit code: 0
+2025-12-19 13:57:21,593 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 13:57:21,783 - INFO - Reverse apply exit code: 0
+2025-12-19 13:57:21,783 - INFO - Reverse apply output: 
+2025-12-19 13:57:21,783 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 13:57:21,783 - INFO - Step 6: Running tests
+2025-12-19 13:57:21,783 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 13:57:21,783 - INFO - Test timeout: 1200s
+2025-12-19 13:57:21,783 - INFO - Running F2P test: /testbed/tests/metrics/genai/test_genai_metrics.py
+2025-12-19 13:57:25,933 - INFO - F2P test exit code: 1
+2025-12-19 13:57:25,934 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_d
+2025-12-19 13:57:25,934 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1/attempt-1/test_output.txt
+2025-12-19 13:57:25,934 - INFO - Running 5 P2P tests
+2025-12-19 13:57:25,934 - INFO - Running P2P test: /testbed/tests/store/artifact/test_presigned_url_artifact_repo.py
+2025-12-19 13:57:28,166 - INFO - P2P test /testbed/tests/store/artifact/test_presigned_url_artifact_repo.py exit code: 0
+2025-12-19 13:57:28,166 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1/attempt-1/test_output_p2p_test_presigned_url_artifact_repo.txt
+2025-12-19 13:57:28,166 - INFO - Running P2P test: /testbed/tests/tracing/test_assessment.py
+2025-12-19 13:57:58,910 - INFO - P2P test /testbed/tests/tracing/test_assessment.py exit code: 0
+2025-12-19 13:57:58,910 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1/attempt-1/test_output_p2p_test_assessment.txt
+2025-12-19 13:57:58,910 - INFO - Running P2P test: /testbed/tests/store/artifact/test_databricks_artifact_repo.py
+2025-12-19 13:58:07,565 - INFO - P2P test /testbed/tests/store/artifact/test_databricks_artifact_repo.py exit code: 0
+2025-12-19 13:58:07,566 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1/attempt-1/test_output_p2p_test_databricks_artifact_repo.txt
+2025-12-19 13:58:07,566 - INFO - Running P2P test: /testbed/tests/evaluate/logging/test_evaluation.py
+2025-12-19 13:58:09,691 - INFO - P2P test /testbed/tests/evaluate/logging/test_evaluation.py exit code: 0
+2025-12-19 13:58:09,691 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1/attempt-1/test_output_p2p_test_evaluation.txt
+2025-12-19 13:58:09,692 - INFO - Running P2P test: /testbed/tests/genai/scorers/test_aggregation.py
+2025-12-19 13:58:12,768 - INFO - P2P test /testbed/tests/genai/scorers/test_aggregation.py exit code: 0
+2025-12-19 13:58:12,768 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1/attempt-1/test_output_p2p_test_aggregation.txt
+2025-12-19 13:58:12,772 - INFO - ============================================================
+2025-12-19 13:58:12,772 - INFO - Evaluation completed for mlflow__mlflow.93dab383.test_genai_metrics.5f107830.lv1
+2025-12-19 13:58:12,772 - INFO - Resolved: False
+2025-12-19 13:58:12,772 - INFO - F2P Pass rate: 0.0
+2025-12-19 13:58:12,772 - INFO - ============================================================
+2025-12-19 13:58:12,772 - INFO - Stopping and removing container
+2025-12-19 13:58:25,671 - INFO - Container removed successfully

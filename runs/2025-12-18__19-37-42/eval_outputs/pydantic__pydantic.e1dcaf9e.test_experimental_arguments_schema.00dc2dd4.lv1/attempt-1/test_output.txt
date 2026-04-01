@@ -1,0 +1,747 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.12
+codspeed: 4.2.0 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=True warmup_iterations=100000)
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, run-parallel-0.7.1, examples-0.0.18, mock-3.15.1, Faker-38.0.0, codspeed-4.2.0, benchmark-5.2.3, pretty-1.3.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 10 items
+Collected 0 items to run in parallel
+
+tests/test_experimental_arguments_schema.py::test_generate_arguments_v3_schema FAILED [ 10%] [ 10%]
+tests/test_experimental_arguments_schema.py:18 test_generate_arguments_v3_schema
+tests/test_experimental_arguments_schema.py::test_generate_arguments_schema FAILED [ 20%] [ 20%]
+tests/test_experimental_arguments_schema.py:35 test_generate_arguments_schema
+tests/test_experimental_arguments_schema.py::test_arguments_v3 FAILED    [ 30%] [ 30%]
+tests/test_experimental_arguments_schema.py:54 test_arguments_v3
+tests/test_experimental_arguments_schema.py::test_arguments_v3_alias_generator FAILED [ 40%] [ 40%]
+tests/test_experimental_arguments_schema.py:68 test_arguments_v3_alias_generator
+tests/test_experimental_arguments_schema.py::test_arguments_v3_kwargs_uniform FAILED [ 50%] [ 50%]
+tests/test_experimental_arguments_schema.py:86 test_arguments_v3_kwargs_uniform
+tests/test_experimental_arguments_schema.py::test_unpacked_typed_dict_kwargs_invalid_type FAILED [ 60%] [ 60%]
+tests/test_experimental_arguments_schema.py:99 test_unpacked_typed_dict_kwargs_invalid_type
+tests/test_experimental_arguments_schema.py::test_unpacked_typed_dict_kwargs_overlaps FAILED [ 70%] [ 70%]
+tests/test_experimental_arguments_schema.py:111 test_unpacked_typed_dict_kwargs_overlaps
+tests/test_experimental_arguments_schema.py::test_arguments_v3_kwargs_unpacked_typed_dict FAILED [ 80%] [ 80%]
+tests/test_experimental_arguments_schema.py:142 test_arguments_v3_kwargs_unpacked_typed_dict
+tests/test_experimental_arguments_schema.py::test_unpacked_generic_typed_dict_kwargs FAILED [ 90%] [ 90%]
+tests/test_experimental_arguments_schema.py:155 test_unpacked_generic_typed_dict_kwargs
+tests/test_experimental_arguments_schema.py::test_multiple_references FAILED [100%] [100%]
+tests/test_experimental_arguments_schema.py:173 test_multiple_references
+=================================== FAILURES ===================================
+______________________ test_generate_arguments_v3_schema _______________________
+
+    def test_generate_arguments_v3_schema() -> None:
+>       arguments_schema = generate_arguments_schema(
+            func=func,
+            parameters_callback=skip_first_parameter,
+        )
+
+tests/test_experimental_arguments_schema.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function func at 0x7fc0c4e7d080>, schema_type = 'arguments-v3'
+parameters_callback = <function skip_first_parameter at 0x7fc0c4e7d580>
+config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+________________________ test_generate_arguments_schema ________________________
+
+    def test_generate_arguments_schema() -> None:
+>       arguments_schema = generate_arguments_schema(
+            func=func,
+            schema_type='arguments',
+            parameters_callback=skip_first_parameter,
+        )
+
+tests/test_experimental_arguments_schema.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function func at 0x7fc0c4e7d080>, schema_type = 'arguments'
+parameters_callback = <function skip_first_parameter at 0x7fc0c4e7d580>
+config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+______________________________ test_arguments_v3 _______________________________
+
+    def test_arguments_v3() -> None:
+        def func(a, /, b: Annotated[int, Field(alias='b_alias')], *args: int, c: int = 6) -> None: ...
+    
+>       arguments_schema = generate_arguments_schema(
+            func=func,
+            schema_type='arguments-v3',
+        )
+
+tests/test_experimental_arguments_schema.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function test_arguments_v3.<locals>.func at 0x7fc0c6a713a0>
+schema_type = 'arguments-v3', parameters_callback = None, config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+______________________ test_arguments_v3_alias_generator _______________________
+
+    def test_arguments_v3_alias_generator() -> None:
+        def func(*, a: int) -> None: ...
+    
+>       arguments_schema = generate_arguments_schema(
+            func=func, schema_type='arguments-v3', config={'alias_generator': lambda f: 'b'}
+        )
+
+tests/test_experimental_arguments_schema.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function test_arguments_v3_alias_generator.<locals>.func at 0x7fc0c6a716c0>
+schema_type = 'arguments-v3', parameters_callback = None
+config = {'alias_generator': <function test_arguments_v3_alias_generator.<locals>.<lambda> at 0x7fc0c6a71440>}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+_______________________ test_arguments_v3_kwargs_uniform _______________________
+
+    def test_arguments_v3_kwargs_uniform() -> None:
+        def func(**kwargs: int) -> None: ...
+    
+>       arguments_schema = generate_arguments_schema(
+            func=func,
+            schema_type='arguments-v3',
+        )
+
+tests/test_experimental_arguments_schema.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function test_arguments_v3_kwargs_uniform.<locals>.func at 0x7fc0c6a71bc0>
+schema_type = 'arguments-v3', parameters_callback = None, config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+_________________ test_unpacked_typed_dict_kwargs_invalid_type _________________
+
+    def test_unpacked_typed_dict_kwargs_invalid_type() -> None:
+        def func(**kwargs: Unpack[int]): ...
+    
+        with pytest.raises(PydanticUserError) as exc:
+>           generate_arguments_schema(
+                func=func,
+                schema_type='arguments-v3',
+            )
+
+tests/test_experimental_arguments_schema.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function test_unpacked_typed_dict_kwargs_invalid_type.<locals>.func at 0x7fc0c6a72020>
+schema_type = 'arguments-v3', parameters_callback = None, config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+___________________ test_unpacked_typed_dict_kwargs_overlaps ___________________
+
+    def test_unpacked_typed_dict_kwargs_overlaps() -> None:
+        class TD(TypedDict, total=False):
+            a: int
+            b: int
+            c: int
+    
+        def func(a: int, b: int, **kwargs: Unpack[TD]): ...
+    
+        with pytest.raises(PydanticUserError) as exc:
+>           generate_arguments_schema(
+                func=func,
+                schema_type='arguments-v3',
+            )
+
+tests/test_experimental_arguments_schema.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function test_unpacked_typed_dict_kwargs_overlaps.<locals>.func at 0x7fc0c6a71a80>
+schema_type = 'arguments-v3', parameters_callback = None, config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+_________________ test_arguments_v3_kwargs_unpacked_typed_dict _________________
+
+    def test_arguments_v3_kwargs_unpacked_typed_dict() -> None:
+        def func(**kwargs: int) -> None: ...
+    
+>       arguments_schema = generate_arguments_schema(
+            func=func,
+            schema_type='arguments-v3',
+        )
+
+tests/test_experimental_arguments_schema.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function test_arguments_v3_kwargs_unpacked_typed_dict.<locals>.func at 0x7fc0c6a723e0>
+schema_type = 'arguments-v3', parameters_callback = None, config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+___________________ test_unpacked_generic_typed_dict_kwargs ____________________
+
+    def test_unpacked_generic_typed_dict_kwargs() -> None:
+        T = TypeVar('T')
+    
+        class TD(TypedDict, Generic[T]):
+            t: T
+    
+        def func(**kwargs: Unpack[TD[int]]): ...
+    
+>       arguments_schema = generate_arguments_schema(
+            func=func,
+            schema_type='arguments-v3',
+        )
+
+tests/test_experimental_arguments_schema.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function test_unpacked_generic_typed_dict_kwargs.<locals>.func at 0x7fc0c6a727a0>
+schema_type = 'arguments-v3', parameters_callback = None, config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+___________________________ test_multiple_references ___________________________
+
+    def test_multiple_references() -> None:
+        class TD(TypedDict):
+            pass
+    
+        def func(a: TD, b: TD) -> None: ...
+    
+>       arguments_schema = generate_arguments_schema(
+            func=func,
+            schema_type='arguments-v3',
+        )
+
+tests/test_experimental_arguments_schema.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <function test_multiple_references.<locals>.func at 0x7fc0c6a72ca0>
+schema_type = 'arguments-v3', parameters_callback = None, config = {}
+
+    def generate_arguments_schema(
+        func: Callable[..., Any],
+        schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
+        parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+        config: ConfigDict | None = None,
+    ) -> CoreSchema:
+        """
+        Generate the schema for the arguments of a function.
+    
+        This function creates a Pydantic core schema that can be used to validate the arguments
+        passed to a given callable. It supports two schema types and allows for parameter filtering
+        through a callback mechanism.
+    
+        Args:
+            func: The function to generate the schema for. Can be any callable object.
+            schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
+                - 'arguments': Uses the legacy arguments schema generation
+                - 'arguments-v3': Uses the newer v3 arguments schema generation
+            parameters_callback: Optional callback function that will be invoked for each parameter
+                of the target function. The callback receives three arguments:
+                - index (int): The zero-based index of the parameter
+                - name (str): The name of the parameter
+                - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
+                The callback can return 'skip' to exclude the parameter from the resulting schema,
+                or None to include it.
+            config: Optional Pydantic configuration dictionary to customize schema generation behavior.
+                If None, default configuration will be used.
+    
+        Returns:
+            CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
+                The schema structure depends on the chosen schema_type.
+    
+        Notes:
+            - This is an experimental function and its API may change in future versions
+            - The function uses internal Pydantic modules that may not be stable across versions
+            - The generated schema will respect the function's signature including parameter types,
+              defaults, and argument kinds (positional, keyword, etc.)
+            - Type annotations are resolved using the function's namespace context
+        """
+        # Get function signature
+        sig = inspect.signature(func)
+    
+        # Prepare config
+        if config is None:
+            config = {}
+    
+        # Get the namespace for resolving annotations
+>       namespace = _namespace_utils.ns_for_function(func)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'pydantic._internal._namespace_utils' has no attribute 'ns_for_function'
+
+pydantic/experimental/arguments_schema.py:62: AttributeError
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃               ┃               ┃  Function     ┃              ┃               ┃
+┃  File         ┃  Function     ┃  Line         ┃  Error Line  ┃  Error        ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│  tests/test…  │  test_gener…  │  19           │  20          │  AttributeE…  │
+│  tests/test…  │  test_gener…  │  36           │  37          │  AttributeE…  │
+│  tests/test…  │  test_argum…  │  55           │  58          │  AttributeE…  │
+│  tests/test…  │  test_argum…  │  69           │  72          │  AttributeE…  │
+│  tests/test…  │  test_argum…  │  87           │  90          │  AttributeE…  │
+│  tests/test…  │  test_unpac…  │  100          │  104         │  AttributeE…  │
+│  tests/test…  │  test_unpac…  │  112          │  121         │  AttributeE…  │
+│  tests/test…  │  test_argum…  │  143          │  146         │  AttributeE…  │
+│  tests/test…  │  test_unpac…  │  156          │  164         │  AttributeE…  │
+│  tests/test…  │  test_multi…  │  174          │  180         │  AttributeE…  │
+└───────────────┴───────────────┴───────────────┴──────────────┴───────────────┘
+Results (0.21s):
+        10 failed

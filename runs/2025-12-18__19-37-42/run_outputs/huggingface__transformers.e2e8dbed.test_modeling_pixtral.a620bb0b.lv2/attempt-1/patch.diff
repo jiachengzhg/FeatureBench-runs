@@ -1,0 +1,517 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..003d6b7
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,8 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/config.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..632132a
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,4 @@
++from .config import PixtralVisionConfig
++from .config import RopeParameters
++
++__all__ = ['PixtralVisionConfig', 'RopeParameters']
+\ No newline at end of file
+diff --git a/agent_code/config.py b/agent_code/config.py
+new file mode 100644
+index 0000000..37dfb8a
+--- /dev/null
++++ b/agent_code/config.py
+@@ -0,0 +1,215 @@
++from typing import Optional, Union, Dict, Any
++from dataclasses import dataclass
++
++# Mock PreTrainedConfig since we can't use transformers library
++class PreTrainedConfig:
++    def __init__(self, **kwargs):
++        for key, value in kwargs.items():
++            setattr(self, key, value)
++
++@dataclass
++class RopeParameters:
++    """Configuration for Rotary Position Embeddings (RoPE)"""
++    rope_theta: float = 10000.0
++    rope_scaling: Optional[Dict[str, Any]] = None
++
++class PixtralVisionConfig(PreTrainedConfig):
++    """
++    
++        This is the configuration class to store the configuration of a [`PixtralVisionModel`]. It is used to instantiate an
++        Pixtral vision encoder according to the specified arguments, defining the model architecture. Instantiating a configuration
++        with the defaults will yield a similar configuration to the vision encoder used by Pixtral-12B.
++    
++        e.g. [pixtral-hf/pixtral-9b](https://huggingface.co/pixtral-hf/pixtral-9b)
++    
++        Configuration objects inherit from [`PreTrainedConfig`] and can be used to control the model outputs. Read the
++        documentation from [`PreTrainedConfig`] for more information.
++    
++        Args:
++            hidden_size (`int`, *optional*, defaults to 1024):
++                Dimension of the hidden representations.
++            intermediate_size (`int`, *optional*, defaults to 4096):
++                Dimension of the MLP representations.
++            num_hidden_layers (`int`, *optional*, defaults to 24):
++                Number of hidden layers in the Transformer encoder.
++            num_attention_heads (`int`, *optional*, defaults to 16):
++                Number of attention heads in the Transformer encoder.
++            num_channels (`int`, *optional*, defaults to 3):
++                Number of input channels in the input images.
++            image_size (`int`, *optional*, defaults to 1024):
++                Max dimension of the input images.
++            patch_size (`int`, *optional*, defaults to 16):
++                Size of the image patches.
++            hidden_act (`str`, *optional*, defaults to `"gelu"`):
++                Activation function used in the hidden layers.
++            attention_dropout (`float`, *optional*, defaults to 0.0):
++                Dropout probability for the attention layers.
++            rope_parameters (`RopeParameters`, *optional*):
++                The RopeParameters
++            initializer_range (`float`, *optional*, defaults to 0.02):
++                The standard deviation of the truncated_normal_initializer for initializing all weight matrices.
++    
++        Example:
++    
++        >>> from transformers import PixtralVisionModel, PixtralVisionConfig
++    
++        >>> # Initializing a Pixtral-12B style configuration
++        >>> config = PixtralVisionConfig()
++    
++        >>> # Initializing a model (with randomly initialized weights) from the configuration
++        >>> model = PixtralVisionModel(configuration)
++    
++        >>> # Accessing the model configuration
++        >>> configuration = model.config
++    """
++    model_type = "pixtral"
++
++    def __init__(self, hidden_size: Optional[int] = 1024, intermediate_size: Optional[int] = 4096, num_hidden_layers: Optional[int] = 24, num_attention_heads: Optional[int] = 16, num_channels: Optional[int] = 3, image_size: Optional[int] = 1024, patch_size: Optional[int] = 16, hidden_act: Optional[str] = 'gelu', attention_dropout: Optional[float] = 0.0, rope_parameters: Optional[Union[RopeParameters, Dict[str, Any]]] = None, initializer_range: Optional[float] = 0.02, **kwargs):
++        """
++        Initialize a PixtralVisionConfig instance for configuring a Pixtral vision model.
++        
++        This constructor sets up the configuration parameters for the Pixtral vision encoder, which is used
++        to process images in the Pixtral multimodal model. The configuration defines the architecture
++        parameters including transformer layers, attention mechanisms, image processing settings, and
++        rotary position embeddings.
++        
++        Args:
++            hidden_size (int, optional): Dimension of the hidden representations. Defaults to 1024.
++            intermediate_size (int, optional): Dimension of the MLP (feed-forward) representations. 
++                Defaults to 4096.
++            num_hidden_layers (int, optional): Number of hidden layers in the Transformer encoder. 
++                Defaults to 24.
++            num_attention_heads (int, optional): Number of attention heads in each Transformer layer. 
++                Defaults to 16.
++            num_channels (int, optional): Number of input channels in the input images (typically 3 for RGB). 
++                Defaults to 3.
++            image_size (int, optional): Maximum dimension of the input images in pixels. Defaults to 1024.
++            patch_size (int, optional): Size of the square image patches that images are divided into. 
++                Defaults to 16.
++            hidden_act (str, optional): Activation function used in the hidden layers. Defaults to "gelu".
++            attention_dropout (float, optional): Dropout probability applied to attention weights. 
++                Defaults to 0.0.
++            rope_parameters (RopeParameters or dict, optional): Configuration for Rotary Position 
++                Embeddings (RoPE). Can be a RopeParameters object or dictionary. Defaults to None.
++            initializer_range (float, optional): Standard deviation for truncated normal weight 
++                initialization. Defaults to 0.02.
++            **kwargs: Additional keyword arguments passed to the parent PreTrainedConfig class.
++        
++        Returns:
++            None: This is a constructor method.
++        
++        Notes:
++            - The head_dim is automatically calculated as hidden_size // num_attention_heads
++            - RoPE parameters are validated and standardized during initialization
++            - The rope_scaling parameter from kwargs takes precedence over rope_parameters if both are provided
++            - All configuration parameters are stored as instance attributes for later use by the model
++        
++        Raises:
++            Validation errors may be raised during rope_config_validation() if RoPE parameters are invalid.
++        """
++        # Store the original rope_parameters for potential validation
++        self._original_rope_parameters = rope_parameters
++        
++        # Extract rope_scaling from kwargs if present (takes precedence)
++        rope_scaling = kwargs.pop('rope_scaling', None)
++        
++        # Get rope_theta from kwargs with default value
++        rope_theta = kwargs.get('rope_theta', 10000.0)
++        
++        # Debug prints
++        # print(f"DEBUG: rope_parameters={rope_parameters}")
++        # print(f"DEBUG: rope_scaling={rope_scaling}")
++        # print(f"DEBUG: rope_theta={rope_theta}")
++        
++        # Standardize rope parameters
++        standardized_rope_params = self.standardize_rope_params(rope_theta, rope_parameters, rope_scaling)
++        
++        # Debug print
++        # print(f"DEBUG: standardized_rope_params={standardized_rope_params}")
++        
++        # Set the standardized rope parameters
++        self.rope_parameters = standardized_rope_params
++        
++        # Calculate head_dim
++        self.head_dim = hidden_size // num_attention_heads
++        
++        # Call parent constructor with remaining kwargs
++        super().__init__(
++            hidden_size=hidden_size,
++            intermediate_size=intermediate_size,
++            num_hidden_layers=num_hidden_layers,
++            num_attention_heads=num_attention_heads,
++            num_channels=num_channels,
++            image_size=image_size,
++            patch_size=patch_size,
++            hidden_act=hidden_act,
++            attention_dropout=attention_dropout,
++            initializer_range=initializer_range,
++            **kwargs
++        )
++        
++        # Validate rope configuration if parameters were provided
++        if self.rope_parameters is not None:
++            self.rope_config_validation()
++
++    def standardize_rope_params(self, rope_theta: float, rope_parameters: Optional[Union[RopeParameters, Dict]], rope_scaling: Optional[Dict]) -> Optional[RopeParameters]:
++        """
++        Standardize rope parameters to ensure consistent format.
++        
++        Args:
++            rope_theta (float): Base frequency for RoPE
++            rope_parameters (RopeParameters or dict, optional): Original rope parameters
++            rope_scaling (dict, optional): Rope scaling configuration
++            
++        Returns:
++            RopeParameters: Standardized rope parameters
++        """
++        # If rope_parameters is already a RopeParameters object, return it
++        if rope_parameters is not None and hasattr(rope_parameters, 'rope_theta'):
++            # If rope_scaling is provided in kwargs, override it in the RopeParameters object
++            if rope_scaling is not None:
++                rope_parameters.rope_scaling = rope_scaling
++            return rope_parameters
++        
++        # If rope_parameters is a dict, convert to RopeParameters
++        if isinstance(rope_parameters, dict):
++            # If rope_scaling is also provided in kwargs, it takes precedence
++            if rope_scaling is not None:
++                rope_parameters['rope_scaling'] = rope_scaling
++            return RopeParameters(rope_theta=rope_theta, **rope_parameters)
++        
++        # If rope_parameters is None, but rope_scaling is provided in kwargs, create from scratch
++        if rope_scaling is not None:
++            return RopeParameters(rope_theta=rope_theta, rope_scaling=rope_scaling)
++        
++        # If rope_parameters is None and no rope_scaling, return None
++        return None
++
++    def rope_config_validation(self):
++        """
++        Validate the RoPE configuration parameters.
++        
++        Raises:
++            ValueError: If RoPE parameters are invalid
++        """
++        if self.rope_parameters is None:
++            return
++            
++        # Basic validation for rope_theta
++        if not isinstance(self.rope_parameters.rope_theta, (int, float)) or self.rope_parameters.rope_theta <= 0:
++            raise ValueError("rope_theta must be a positive number")
++            
++        # Validate rope_scaling if present
++        if self.rope_parameters.rope_scaling is not None:
++            if not isinstance(self.rope_parameters.rope_scaling, dict):
++                raise ValueError("rope_scaling must be a dictionary")
++                
++            # Check for valid scaling types
++            scaling_type = self.rope_parameters.rope_scaling.get('type')
++            if scaling_type is not None and scaling_type not in ['linear', 'dynamic']:
++                raise ValueError("rope_scaling type must be 'linear' or 'dynamic'")
++                
++            # Validate scaling factor if present
++            scaling_factor = self.rope_parameters.rope_scaling.get('factor')
++            if scaling_factor is not None and (not isinstance(scaling_factor, (int, float)) or scaling_factor <= 0):
++                raise ValueError("rope_scaling factor must be a positive number")
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..632132a
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,4 @@
++from .config import PixtralVisionConfig
++from .config import RopeParameters
++
++__all__ = ['PixtralVisionConfig', 'RopeParameters']
+\ No newline at end of file
+diff --git a/build/lib/agent_code/config.py b/build/lib/agent_code/config.py
+new file mode 100644
+index 0000000..37dfb8a
+--- /dev/null
++++ b/build/lib/agent_code/config.py
+@@ -0,0 +1,215 @@
++from typing import Optional, Union, Dict, Any
++from dataclasses import dataclass
++
++# Mock PreTrainedConfig since we can't use transformers library
++class PreTrainedConfig:
++    def __init__(self, **kwargs):
++        for key, value in kwargs.items():
++            setattr(self, key, value)
++
++@dataclass
++class RopeParameters:
++    """Configuration for Rotary Position Embeddings (RoPE)"""
++    rope_theta: float = 10000.0
++    rope_scaling: Optional[Dict[str, Any]] = None
++
++class PixtralVisionConfig(PreTrainedConfig):
++    """
++    
++        This is the configuration class to store the configuration of a [`PixtralVisionModel`]. It is used to instantiate an
++        Pixtral vision encoder according to the specified arguments, defining the model architecture. Instantiating a configuration
++        with the defaults will yield a similar configuration to the vision encoder used by Pixtral-12B.
++    
++        e.g. [pixtral-hf/pixtral-9b](https://huggingface.co/pixtral-hf/pixtral-9b)
++    
++        Configuration objects inherit from [`PreTrainedConfig`] and can be used to control the model outputs. Read the
++        documentation from [`PreTrainedConfig`] for more information.
++    
++        Args:
++            hidden_size (`int`, *optional*, defaults to 1024):
++                Dimension of the hidden representations.
++            intermediate_size (`int`, *optional*, defaults to 4096):
++                Dimension of the MLP representations.
++            num_hidden_layers (`int`, *optional*, defaults to 24):
++                Number of hidden layers in the Transformer encoder.
++            num_attention_heads (`int`, *optional*, defaults to 16):
++                Number of attention heads in the Transformer encoder.
++            num_channels (`int`, *optional*, defaults to 3):
++                Number of input channels in the input images.
++            image_size (`int`, *optional*, defaults to 1024):
++                Max dimension of the input images.
++            patch_size (`int`, *optional*, defaults to 16):
++                Size of the image patches.
++            hidden_act (`str`, *optional*, defaults to `"gelu"`):
++                Activation function used in the hidden layers.
++            attention_dropout (`float`, *optional*, defaults to 0.0):
++                Dropout probability for the attention layers.
++            rope_parameters (`RopeParameters`, *optional*):
++                The RopeParameters
++            initializer_range (`float`, *optional*, defaults to 0.02):
++                The standard deviation of the truncated_normal_initializer for initializing all weight matrices.
++    
++        Example:
++    
++        >>> from transformers import PixtralVisionModel, PixtralVisionConfig
++    
++        >>> # Initializing a Pixtral-12B style configuration
++        >>> config = PixtralVisionConfig()
++    
++        >>> # Initializing a model (with randomly initialized weights) from the configuration
++        >>> model = PixtralVisionModel(configuration)
++    
++        >>> # Accessing the model configuration
++        >>> configuration = model.config
++    """
++    model_type = "pixtral"
++
++    def __init__(self, hidden_size: Optional[int] = 1024, intermediate_size: Optional[int] = 4096, num_hidden_layers: Optional[int] = 24, num_attention_heads: Optional[int] = 16, num_channels: Optional[int] = 3, image_size: Optional[int] = 1024, patch_size: Optional[int] = 16, hidden_act: Optional[str] = 'gelu', attention_dropout: Optional[float] = 0.0, rope_parameters: Optional[Union[RopeParameters, Dict[str, Any]]] = None, initializer_range: Optional[float] = 0.02, **kwargs):
++        """
++        Initialize a PixtralVisionConfig instance for configuring a Pixtral vision model.
++        
++        This constructor sets up the configuration parameters for the Pixtral vision encoder, which is used
++        to process images in the Pixtral multimodal model. The configuration defines the architecture
++        parameters including transformer layers, attention mechanisms, image processing settings, and
++        rotary position embeddings.
++        
++        Args:
++            hidden_size (int, optional): Dimension of the hidden representations. Defaults to 1024.
++            intermediate_size (int, optional): Dimension of the MLP (feed-forward) representations. 
++                Defaults to 4096.
++            num_hidden_layers (int, optional): Number of hidden layers in the Transformer encoder. 
++                Defaults to 24.
++            num_attention_heads (int, optional): Number of attention heads in each Transformer layer. 
++                Defaults to 16.
++            num_channels (int, optional): Number of input channels in the input images (typically 3 for RGB). 
++                Defaults to 3.
++            image_size (int, optional): Maximum dimension of the input images in pixels. Defaults to 1024.
++            patch_size (int, optional): Size of the square image patches that images are divided into. 
++                Defaults to 16.
++            hidden_act (str, optional): Activation function used in the hidden layers. Defaults to "gelu".
++            attention_dropout (float, optional): Dropout probability applied to attention weights. 
++                Defaults to 0.0.
++            rope_parameters (RopeParameters or dict, optional): Configuration for Rotary Position 
++                Embeddings (RoPE). Can be a RopeParameters object or dictionary. Defaults to None.
++            initializer_range (float, optional): Standard deviation for truncated normal weight 
++                initialization. Defaults to 0.02.
++            **kwargs: Additional keyword arguments passed to the parent PreTrainedConfig class.
++        
++        Returns:
++            None: This is a constructor method.
++        
++        Notes:
++            - The head_dim is automatically calculated as hidden_size // num_attention_heads
++            - RoPE parameters are validated and standardized during initialization
++            - The rope_scaling parameter from kwargs takes precedence over rope_parameters if both are provided
++            - All configuration parameters are stored as instance attributes for later use by the model
++        
++        Raises:
++            Validation errors may be raised during rope_config_validation() if RoPE parameters are invalid.
++        """
++        # Store the original rope_parameters for potential validation
++        self._original_rope_parameters = rope_parameters
++        
++        # Extract rope_scaling from kwargs if present (takes precedence)
++        rope_scaling = kwargs.pop('rope_scaling', None)
++        
++        # Get rope_theta from kwargs with default value
++        rope_theta = kwargs.get('rope_theta', 10000.0)
++        
++        # Debug prints
++        # print(f"DEBUG: rope_parameters={rope_parameters}")
++        # print(f"DEBUG: rope_scaling={rope_scaling}")
++        # print(f"DEBUG: rope_theta={rope_theta}")
++        
++        # Standardize rope parameters
++        standardized_rope_params = self.standardize_rope_params(rope_theta, rope_parameters, rope_scaling)
++        
++        # Debug print
++        # print(f"DEBUG: standardized_rope_params={standardized_rope_params}")
++        
++        # Set the standardized rope parameters
++        self.rope_parameters = standardized_rope_params
++        
++        # Calculate head_dim
++        self.head_dim = hidden_size // num_attention_heads
++        
++        # Call parent constructor with remaining kwargs
++        super().__init__(
++            hidden_size=hidden_size,
++            intermediate_size=intermediate_size,
++            num_hidden_layers=num_hidden_layers,
++            num_attention_heads=num_attention_heads,
++            num_channels=num_channels,
++            image_size=image_size,
++            patch_size=patch_size,
++            hidden_act=hidden_act,
++            attention_dropout=attention_dropout,
++            initializer_range=initializer_range,
++            **kwargs
++        )
++        
++        # Validate rope configuration if parameters were provided
++        if self.rope_parameters is not None:
++            self.rope_config_validation()
++
++    def standardize_rope_params(self, rope_theta: float, rope_parameters: Optional[Union[RopeParameters, Dict]], rope_scaling: Optional[Dict]) -> Optional[RopeParameters]:
++        """
++        Standardize rope parameters to ensure consistent format.
++        
++        Args:
++            rope_theta (float): Base frequency for RoPE
++            rope_parameters (RopeParameters or dict, optional): Original rope parameters
++            rope_scaling (dict, optional): Rope scaling configuration
++            
++        Returns:
++            RopeParameters: Standardized rope parameters
++        """
++        # If rope_parameters is already a RopeParameters object, return it
++        if rope_parameters is not None and hasattr(rope_parameters, 'rope_theta'):
++            # If rope_scaling is provided in kwargs, override it in the RopeParameters object
++            if rope_scaling is not None:
++                rope_parameters.rope_scaling = rope_scaling
++            return rope_parameters
++        
++        # If rope_parameters is a dict, convert to RopeParameters
++        if isinstance(rope_parameters, dict):
++            # If rope_scaling is also provided in kwargs, it takes precedence
++            if rope_scaling is not None:
++                rope_parameters['rope_scaling'] = rope_scaling
++            return RopeParameters(rope_theta=rope_theta, **rope_parameters)
++        
++        # If rope_parameters is None, but rope_scaling is provided in kwargs, create from scratch
++        if rope_scaling is not None:
++            return RopeParameters(rope_theta=rope_theta, rope_scaling=rope_scaling)
++        
++        # If rope_parameters is None and no rope_scaling, return None
++        return None
++
++    def rope_config_validation(self):
++        """
++        Validate the RoPE configuration parameters.
++        
++        Raises:
++            ValueError: If RoPE parameters are invalid
++        """
++        if self.rope_parameters is None:
++            return
++            
++        # Basic validation for rope_theta
++        if not isinstance(self.rope_parameters.rope_theta, (int, float)) or self.rope_parameters.rope_theta <= 0:
++            raise ValueError("rope_theta must be a positive number")
++            
++        # Validate rope_scaling if present
++        if self.rope_parameters.rope_scaling is not None:
++            if not isinstance(self.rope_parameters.rope_scaling, dict):
++                raise ValueError("rope_scaling must be a dictionary")
++                
++            # Check for valid scaling types
++            scaling_type = self.rope_parameters.rope_scaling.get('type')
++            if scaling_type is not None and scaling_type not in ['linear', 'dynamic']:
++                raise ValueError("rope_scaling type must be 'linear' or 'dynamic'")
++                
++            # Validate scaling factor if present
++            scaling_factor = self.rope_parameters.rope_scaling.get('factor')
++            if scaling_factor is not None and (not isinstance(scaling_factor, (int, float)) or scaling_factor <= 0):
++                raise ValueError("rope_scaling factor must be a positive number")
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..b2ab9e9
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,6 @@
++from setuptools import setup, find_packages
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file

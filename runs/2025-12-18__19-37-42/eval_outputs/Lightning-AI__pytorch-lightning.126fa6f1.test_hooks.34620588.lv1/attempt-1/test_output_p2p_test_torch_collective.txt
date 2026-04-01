@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 24 items
+
+tests/tests_fabric/plugins/collectives/test_torch_collective.py ........ [ 33%]
+..........ss.X..                                                         [100%]
+
+==================================== PASSES ====================================
+__________________________ test_default_process_group __________________________
+----------------------------- Captured stdout call -----------------------------
+[Gloo] Rank 0 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+[Gloo] Rank 2 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+[Gloo] Rank 1 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+=================================== XPASSES ====================================
+_______________________________ test_two_groups ________________________________
+----------------------------- Captured stdout call -----------------------------
+[Gloo] Rank 0 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+[Gloo] Rank 2 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+[Gloo] Rank 1 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+=========================== short test summary info ============================
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[send-kwargs0-None]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[recv-kwargs1-tensor]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[broadcast-kwargs2-tensor]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[all_reduce-kwargs3-tensor]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[reduce-kwargs4-tensor]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[all_gather-kwargs5-tensor_list]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[gather-kwargs6-gather_list]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[scatter-kwargs7-tensor]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[reduce_scatter-kwargs8-output]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[all_to_all-kwargs9-output_tensor_list]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[barrier-kwargs10-None]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[all_gather_object-kwargs11-object_list]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[broadcast_object_list-kwargs12-object_list]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[gather_object-kwargs13-object_gather_list]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[scatter_object_list-kwargs14-scatter_object_output_list]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_calls_with_created_group[monitored_barrier-kwargs15-None]
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_convert_ops
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_repeated_create_and_destroy
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collectives_distributed_cuda
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_default_process_group
+PASSED tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_collective_manages_default_group
+SKIPPED [2] tests/tests_fabric/plugins/collectives/test_torch_collective.py:235: test hangs too often
+XPASS tests/tests_fabric/plugins/collectives/test_torch_collective.py::test_two_groups
+============ 21 passed, 2 skipped, 1 xpassed, 2 warnings in 15.28s =============

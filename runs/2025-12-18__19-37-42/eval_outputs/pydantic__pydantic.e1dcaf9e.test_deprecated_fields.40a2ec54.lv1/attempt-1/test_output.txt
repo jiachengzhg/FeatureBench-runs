@@ -1,0 +1,1234 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.12
+codspeed: 4.2.0 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=True warmup_iterations=100000)
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, run-parallel-0.7.1, examples-0.0.18, mock-3.15.1, Faker-38.0.0, codspeed-4.2.0, benchmark-5.2.3, pretty-1.3.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 12 items
+Collected 0 items to run in parallel
+
+tests/test_deprecated_fields.py::test_deprecated_fields FAILED           [  8%] [  8%]
+tests/test_deprecated_fields.py:8 test_deprecated_fields - Attribute…
+tests/test_deprecated_fields.py::test_deprecated_fields_deprecated_class FAILED [ 16%] [ 16%]
+tests/test_deprecated_fields.py:35 test_deprecated_fields_deprecated_class
+tests/test_deprecated_fields.py::test_deprecated_fields_field_validator FAILED [ 25%] [ 25%]
+tests/test_deprecated_fields.py:59 test_deprecated_fields_field_validator
+tests/test_deprecated_fields.py::test_deprecated_fields_model_validator FAILED [ 33%] [ 33%]
+tests/test_deprecated_fields.py:74 test_deprecated_fields_model_validator
+tests/test_deprecated_fields.py::test_deprecated_fields_validate_assignment FAILED [ 41%] [ 41%]
+tests/test_deprecated_fields.py:88 test_deprecated_fields_validate_assignment
+tests/test_deprecated_fields.py::test_computed_field_deprecated FAILED   [ 50%] [ 50%]
+tests/test_deprecated_fields.py:105 test_computed_field_deprecated
+tests/test_deprecated_fields.py::test_computed_field_deprecated_deprecated_class FAILED [ 58%] [ 58%]
+tests/test_deprecated_fields.py:160 test_computed_field_deprecated_deprecated_class
+tests/test_deprecated_fields.py::test_deprecated_with_boolean FAILED     [ 66%] [ 66%]
+tests/test_deprecated_fields.py:204 test_deprecated_with_boolean
+tests/test_deprecated_fields.py::test_computed_field_deprecated_class_access FAILED [ 75%] [ 75%]
+tests/test_deprecated_fields.py:224 test_computed_field_deprecated_class_access
+tests/test_deprecated_fields.py::test_computed_field_deprecated_subclass FAILED [ 83%] [ 83%]
+tests/test_deprecated_fields.py:233 test_computed_field_deprecated_subclass
+tests/test_deprecated_fields.py::test_deprecated_field_forward_annotation FAILED [ 91%] [ 91%]
+tests/test_deprecated_fields.py:245 test_deprecated_field_forward_annotation
+tests/test_deprecated_fields.py::test_deprecated_field_with_assignment FAILED [100%] [100%]
+tests/test_deprecated_fields.py:262 test_deprecated_field_with_assignment
+=================================== FAILURES ===================================
+____________________________ test_deprecated_fields ____________________________
+
+    def test_deprecated_fields():
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/_internal/_model_construction.py:255: in __new__
+    complete_model_class(
+pydantic/_internal/_model_construction.py:667: in complete_model_class
+    set_deprecated_descriptors(cls)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tests.test_deprecated_fields.test_deprecated_fields.<locals>.Model'>
+
+    def set_deprecated_descriptors(cls: type[BaseModel]) -> None:
+        """Set data descriptors on the class for deprecated fields."""
+        for field, field_info in cls.__pydantic_fields__.items():
+            if (msg := field_info.deprecation_message) is not None:
+                desc = _DeprecatedFieldDescriptor(msg)
+>               desc.__set_name__(cls, field)
+                ^^^^^^^^^^^^^^^^^
+E               AttributeError: '_DeprecatedFieldDescriptor' object has no attribute '__set_name__'. Did you mean: '__getstate__'?
+
+pydantic/_internal/_model_construction.py:709: AttributeError
+___________________ test_deprecated_fields_deprecated_class ____________________
+
+    def test_deprecated_fields_deprecated_class():
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/_internal/_model_construction.py:255: in __new__
+    complete_model_class(
+pydantic/_internal/_model_construction.py:667: in complete_model_class
+    set_deprecated_descriptors(cls)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tests.test_deprecated_fields.test_deprecated_fields_deprecated_class.<locals>.Model'>
+
+    def set_deprecated_descriptors(cls: type[BaseModel]) -> None:
+        """Set data descriptors on the class for deprecated fields."""
+        for field, field_info in cls.__pydantic_fields__.items():
+            if (msg := field_info.deprecation_message) is not None:
+                desc = _DeprecatedFieldDescriptor(msg)
+>               desc.__set_name__(cls, field)
+                ^^^^^^^^^^^^^^^^^
+E               AttributeError: '_DeprecatedFieldDescriptor' object has no attribute '__set_name__'. Did you mean: '__getstate__'?
+
+pydantic/_internal/_model_construction.py:709: AttributeError
+____________________ test_deprecated_fields_field_validator ____________________
+
+    def test_deprecated_fields_field_validator():
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/_internal/_model_construction.py:255: in __new__
+    complete_model_class(
+pydantic/_internal/_model_construction.py:648: in complete_model_class
+    schema = gen_schema.generate_schema(cls)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic/_internal/_generate_schema.py:729: in generate_schema
+    schema = self._generate_schema_inner(obj)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic/_internal/_generate_schema.py:1023: in _generate_schema_inner
+    return self._model_schema(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+pydantic/_internal/_generate_schema.py:856: in _model_schema
+    {k: self._generate_md_field_schema(k, v, decorators) for k, v in fields.items()},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic/_internal/_generate_schema.py:1230: in _generate_md_field_schema
+    schema, metadata = self._common_field_schema(name, field_info, decorators)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic/_internal/_generate_schema.py:1275: in _common_field_schema
+    for decorator in filter_field_decorator_info_by_field(decorators.field_validators.values(), name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+validator_functions = dict_values([Decorator(cls_ref='tests.test_deprecated_fields.test_deprecated_fields_field_validator.<locals>.Model:947...ieldValidatorDecoratorInfo(fields=('x',), mode='after', check_fields=None, json_schema_input_type=PydanticUndefined))])
+field = 'x'
+
+    def filter_field_decorator_info_by_field(
+        validator_functions: Iterable[Decorator[FieldDecoratorInfoType]], field: str
+    ) -> list[Decorator[FieldDecoratorInfoType]]:
+>       return [dec for dec in validator_functions if check_validator_fields_against_field_name(dec.info, field)]
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       NameError: name 'check_validator_fields_against_field_name' is not defined
+
+pydantic/_internal/_generate_schema.py:243: NameError
+____________________ test_deprecated_fields_model_validator ____________________
+
+    def test_deprecated_fields_model_validator():
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/_internal/_model_construction.py:255: in __new__
+    complete_model_class(
+pydantic/_internal/_model_construction.py:667: in complete_model_class
+    set_deprecated_descriptors(cls)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tests.test_deprecated_fields.test_deprecated_fields_model_validator.<locals>.Model'>
+
+    def set_deprecated_descriptors(cls: type[BaseModel]) -> None:
+        """Set data descriptors on the class for deprecated fields."""
+        for field, field_info in cls.__pydantic_fields__.items():
+            if (msg := field_info.deprecation_message) is not None:
+                desc = _DeprecatedFieldDescriptor(msg)
+>               desc.__set_name__(cls, field)
+                ^^^^^^^^^^^^^^^^^
+E               AttributeError: '_DeprecatedFieldDescriptor' object has no attribute '__set_name__'. Did you mean: '__getstate__'?
+
+pydantic/_internal/_model_construction.py:709: AttributeError
+__________________ test_deprecated_fields_validate_assignment __________________
+
+    def test_deprecated_fields_validate_assignment():
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/_internal/_model_construction.py:255: in __new__
+    complete_model_class(
+pydantic/_internal/_model_construction.py:667: in complete_model_class
+    set_deprecated_descriptors(cls)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tests.test_deprecated_fields.test_deprecated_fields_validate_assignment.<locals>.Model'>
+
+    def set_deprecated_descriptors(cls: type[BaseModel]) -> None:
+        """Set data descriptors on the class for deprecated fields."""
+        for field, field_info in cls.__pydantic_fields__.items():
+            if (msg := field_info.deprecation_message) is not None:
+                desc = _DeprecatedFieldDescriptor(msg)
+>               desc.__set_name__(cls, field)
+                ^^^^^^^^^^^^^^^^^
+E               AttributeError: '_DeprecatedFieldDescriptor' object has no attribute '__set_name__'. Did you mean: '__getstate__'?
+
+pydantic/_internal/_model_construction.py:709: AttributeError
+________________________ test_computed_field_deprecated ________________________
+
+    def test_computed_field_deprecated():
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deprecated_fields.py:108: in Model
+    @computed_field
+     ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = <property object at 0x7ff0bc6e2110>
+
+    def computed_field(
+        func: PropertyT | None = None,
+        /,
+        *,
+        alias: str | None = None,
+        alias_priority: int | None = None,
+        title: str | None = None,
+        field_title_generator: Callable[[str, ComputedFieldInfo], str] | None = None,
+        description: str | None = None,
+        deprecated: Deprecated | str | bool | None = None,
+        examples: list[Any] | None = None,
+        json_schema_extra: JsonDict | Callable[[JsonDict], None] | None = None,
+        repr: bool | None = None,
+        return_type: Any = PydanticUndefined,
+    ) -> PropertyT | Callable[[PropertyT], PropertyT]:
+        """!!! abstract "Usage Documentation"
+            [The `computed_field` decorator](../concepts/fields.md#the-computed_field-decorator)
+    
+        Decorator to include `property` and `cached_property` when serializing models or dataclasses.
+    
+        This is useful for fields that are computed from other fields, or for fields that are expensive to compute and should be cached.
+    
+        ```python
+        from pydantic import BaseModel, computed_field
+    
+        class Rectangle(BaseModel):
+            width: int
+            length: int
+    
+            @computed_field
+            @property
+            def area(self) -> int:
+                return self.width * self.length
+    
+        print(Rectangle(width=3, length=2).model_dump())
+        #> {'width': 3, 'length': 2, 'area': 6}
+        ```
+    
+        If applied to functions not yet decorated with `@property` or `@cached_property`, the function is
+        automatically wrapped with `property`. Although this is more concise, you will lose IntelliSense in your IDE,
+        and confuse static type checkers, thus explicit use of `@property` is recommended.
+    
+        !!! warning "Mypy Warning"
+            Even with the `@property` or `@cached_property` applied to your function before `@computed_field`,
+            mypy may throw a `Decorated property not supported` error.
+            See [mypy issue #1362](https://github.com/python/mypy/issues/1362), for more information.
+            To avoid this error message, add `# type: ignore[prop-decorator]` to the `@computed_field` line.
+    
+            [pyright](https://github.com/microsoft/pyright) supports `@computed_field` without error.
+    
+        ```python
+        import random
+    
+        from pydantic import BaseModel, computed_field
+    
+        class Square(BaseModel):
+            width: float
+    
+            @computed_field
+            def area(self) -> float:  # converted to a `property` by `computed_field`
+                return round(self.width**2, 2)
+    
+            @area.setter
+            def area(self, new_area: float) -> None:
+                self.width = new_area**0.5
+    
+            @computed_field(alias='the magic number', repr=False)
+            def random_number(self) -> int:
+                return random.randint(0, 1_000)
+    
+        square = Square(width=1.3)
+    
+        # `random_number` does not appear in representation
+        print(repr(square))
+        #> Square(width=1.3, area=1.69)
+    
+        print(square.random_number)
+        #> 3
+    
+        square.area = 4
+    
+        print(square.model_dump_json(by_alias=True))
+        #> {"width":2.0,"area":4.0,"the magic number":3}
+        ```
+    
+        !!! warning "Overriding with `computed_field`"
+            You can't override a field from a parent class with a `computed_field` in the child class.
+            `mypy` complains about this behavior if allowed, and `dataclasses` doesn't allow this pattern either.
+            See the example below:
+    
+        ```python
+        from pydantic import BaseModel, computed_field
+    
+        class Parent(BaseModel):
+            a: str
+    
+        try:
+    
+            class Child(Parent):
+                @computed_field
+                @property
+                def a(self) -> str:
+                    return 'new a'
+    
+        except TypeError as e:
+            print(e)
+            '''
+            Field 'a' of class 'Child' overrides symbol of same name in a parent class. This override with a computed_field is incompatible.
+            '''
+        ```
+    
+        Private properties decorated with `@computed_field` have `repr=False` by default.
+    
+        ```python
+        from functools import cached_property
+    
+        from pydantic import BaseModel, computed_field
+    
+        class Model(BaseModel):
+            foo: int
+    
+            @computed_field
+            @cached_property
+            def _private_cached_property(self) -> int:
+                return -self.foo
+    
+            @computed_field
+            @property
+            def _private_property(self) -> int:
+                return -self.foo
+    
+        m = Model(foo=1)
+        print(repr(m))
+        #> Model(foo=1)
+        ```
+    
+        Args:
+            func: the function to wrap.
+            alias: alias to use when serializing this computed field, only used when `by_alias=True`
+            alias_priority: priority of the alias. This affects whether an alias generator is used
+            title: Title to use when including this computed field in JSON Schema
+            field_title_generator: A callable that takes a field name and returns title for it.
+            description: Description to use when including this computed field in JSON Schema, defaults to the function's
+                docstring
+            deprecated: A deprecation message (or an instance of `warnings.deprecated` or the `typing_extensions.deprecated` backport).
+                to be emitted when accessing the field. Or a boolean. This will automatically be set if the property is decorated with the
+                `deprecated` decorator.
+            examples: Example values to use when including this computed field in JSON Schema
+            json_schema_extra: A dict or callable to provide extra JSON schema properties.
+            repr: whether to include this computed field in model repr.
+                Default is `False` for private properties and `True` for public properties.
+            return_type: optional return for serialization logic to expect when serializing to JSON, if included
+                this must be correct, otherwise a `TypeError` is raised.
+                If you don't include a return type Any is used, which does runtime introspection to handle arbitrary
+                objects.
+    
+        Returns:
+            A proxy wrapper for the property.
+        """
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        if func is None:
+            return dec
+        else:
+>           return dec(func)
+                   ^^^
+E           NameError: name 'dec' is not defined
+
+pydantic/fields.py:1838: NameError
+_______________ test_computed_field_deprecated_deprecated_class ________________
+
+    def test_computed_field_deprecated_deprecated_class():
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deprecated_fields.py:163: in Model
+    @computed_field(deprecated=deprecated('This is deprecated'))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = None
+
+    def computed_field(
+        func: PropertyT | None = None,
+        /,
+        *,
+        alias: str | None = None,
+        alias_priority: int | None = None,
+        title: str | None = None,
+        field_title_generator: Callable[[str, ComputedFieldInfo], str] | None = None,
+        description: str | None = None,
+        deprecated: Deprecated | str | bool | None = None,
+        examples: list[Any] | None = None,
+        json_schema_extra: JsonDict | Callable[[JsonDict], None] | None = None,
+        repr: bool | None = None,
+        return_type: Any = PydanticUndefined,
+    ) -> PropertyT | Callable[[PropertyT], PropertyT]:
+        """!!! abstract "Usage Documentation"
+            [The `computed_field` decorator](../concepts/fields.md#the-computed_field-decorator)
+    
+        Decorator to include `property` and `cached_property` when serializing models or dataclasses.
+    
+        This is useful for fields that are computed from other fields, or for fields that are expensive to compute and should be cached.
+    
+        ```python
+        from pydantic import BaseModel, computed_field
+    
+        class Rectangle(BaseModel):
+            width: int
+            length: int
+    
+            @computed_field
+            @property
+            def area(self) -> int:
+                return self.width * self.length
+    
+        print(Rectangle(width=3, length=2).model_dump())
+        #> {'width': 3, 'length': 2, 'area': 6}
+        ```
+    
+        If applied to functions not yet decorated with `@property` or `@cached_property`, the function is
+        automatically wrapped with `property`. Although this is more concise, you will lose IntelliSense in your IDE,
+        and confuse static type checkers, thus explicit use of `@property` is recommended.
+    
+        !!! warning "Mypy Warning"
+            Even with the `@property` or `@cached_property` applied to your function before `@computed_field`,
+            mypy may throw a `Decorated property not supported` error.
+            See [mypy issue #1362](https://github.com/python/mypy/issues/1362), for more information.
+            To avoid this error message, add `# type: ignore[prop-decorator]` to the `@computed_field` line.
+    
+            [pyright](https://github.com/microsoft/pyright) supports `@computed_field` without error.
+    
+        ```python
+        import random
+    
+        from pydantic import BaseModel, computed_field
+    
+        class Square(BaseModel):
+            width: float
+    
+            @computed_field
+            def area(self) -> float:  # converted to a `property` by `computed_field`
+                return round(self.width**2, 2)
+    
+            @area.setter
+            def area(self, new_area: float) -> None:
+                self.width = new_area**0.5
+    
+            @computed_field(alias='the magic number', repr=False)
+            def random_number(self) -> int:
+                return random.randint(0, 1_000)
+    
+        square = Square(width=1.3)
+    
+        # `random_number` does not appear in representation
+        print(repr(square))
+        #> Square(width=1.3, area=1.69)
+    
+        print(square.random_number)
+        #> 3
+    
+        square.area = 4
+    
+        print(square.model_dump_json(by_alias=True))
+        #> {"width":2.0,"area":4.0,"the magic number":3}
+        ```
+    
+        !!! warning "Overriding with `computed_field`"
+            You can't override a field from a parent class with a `computed_field` in the child class.
+            `mypy` complains about this behavior if allowed, and `dataclasses` doesn't allow this pattern either.
+            See the example below:
+    
+        ```python
+        from pydantic import BaseModel, computed_field
+    
+        class Parent(BaseModel):
+            a: str
+    
+        try:
+    
+            class Child(Parent):
+                @computed_field
+                @property
+                def a(self) -> str:
+                    return 'new a'
+    
+        except TypeError as e:
+            print(e)
+            '''
+            Field 'a' of class 'Child' overrides symbol of same name in a parent class. This override with a computed_field is incompatible.
+            '''
+        ```
+    
+        Private properties decorated with `@computed_field` have `repr=False` by default.
+    
+        ```python
+        from functools import cached_property
+    
+        from pydantic import BaseModel, computed_field
+    
+        class Model(BaseModel):
+            foo: int
+    
+            @computed_field
+            @cached_property
+            def _private_cached_property(self) -> int:
+                return -self.foo
+    
+            @computed_field
+            @property
+            def _private_property(self) -> int:
+                return -self.foo
+    
+        m = Model(foo=1)
+        print(repr(m))
+        #> Model(foo=1)
+        ```
+    
+        Args:
+            func: the function to wrap.
+            alias: alias to use when serializing this computed field, only used when `by_alias=True`
+            alias_priority: priority of the alias. This affects whether an alias generator is used
+            title: Title to use when including this computed field in JSON Schema
+            field_title_generator: A callable that takes a field name and returns title for it.
+            description: Description to use when including this computed field in JSON Schema, defaults to the function's
+                docstring
+            deprecated: A deprecation message (or an instance of `warnings.deprecated` or the `typing_extensions.deprecated` backport).
+                to be emitted when accessing the field. Or a boolean. This will automatically be set if the property is decorated with the
+                `deprecated` decorator.
+            examples: Example values to use when including this computed field in JSON Schema
+            json_schema_extra: A dict or callable to provide extra JSON schema properties.
+            repr: whether to include this computed field in model repr.
+                Default is `False` for private properties and `True` for public properties.
+            return_type: optional return for serialization logic to expect when serializing to JSON, if included
+                this must be correct, otherwise a `TypeError` is raised.
+                If you don't include a return type Any is used, which does runtime introspection to handle arbitrary
+                objects.
+    
+        Returns:
+            A proxy wrapper for the property.
+        """
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        if func is None:
+>           return dec
+                   ^^^
+E           NameError: name 'dec' is not defined
+
+pydantic/fields.py:1836: NameError
+_________________________ test_deprecated_with_boolean _________________________
+
+    def test_deprecated_with_boolean() -> None:
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/_internal/_model_construction.py:255: in __new__
+    complete_model_class(
+pydantic/_internal/_model_construction.py:667: in complete_model_class
+    set_deprecated_descriptors(cls)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tests.test_deprecated_fields.test_deprecated_with_boolean.<locals>.Model'>
+
+    def set_deprecated_descriptors(cls: type[BaseModel]) -> None:
+        """Set data descriptors on the class for deprecated fields."""
+        for field, field_info in cls.__pydantic_fields__.items():
+            if (msg := field_info.deprecation_message) is not None:
+                desc = _DeprecatedFieldDescriptor(msg)
+>               desc.__set_name__(cls, field)
+                ^^^^^^^^^^^^^^^^^
+E               AttributeError: '_DeprecatedFieldDescriptor' object has no attribute '__set_name__'. Did you mean: '__getstate__'?
+
+pydantic/_internal/_model_construction.py:709: AttributeError
+_________________ test_computed_field_deprecated_class_access __________________
+
+    def test_computed_field_deprecated_class_access() -> None:
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:226: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deprecated_fields.py:227: in Model
+    @computed_field(deprecated=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = None
+
+    def computed_field(
+        func: PropertyT | None = None,
+        /,
+        *,
+        alias: str | None = None,
+        alias_priority: int | None = None,
+        title: str | None = None,
+        field_title_generator: Callable[[str, ComputedFieldInfo], str] | None = None,
+        description: str | None = None,
+        deprecated: Deprecated | str | bool | None = None,
+        examples: list[Any] | None = None,
+        json_schema_extra: JsonDict | Callable[[JsonDict], None] | None = None,
+        repr: bool | None = None,
+        return_type: Any = PydanticUndefined,
+    ) -> PropertyT | Callable[[PropertyT], PropertyT]:
+        """!!! abstract "Usage Documentation"
+            [The `computed_field` decorator](../concepts/fields.md#the-computed_field-decorator)
+    
+        Decorator to include `property` and `cached_property` when serializing models or dataclasses.
+    
+        This is useful for fields that are computed from other fields, or for fields that are expensive to compute and should be cached.
+    
+        ```python
+        from pydantic import BaseModel, computed_field
+    
+        class Rectangle(BaseModel):
+            width: int
+            length: int
+    
+            @computed_field
+            @property
+            def area(self) -> int:
+                return self.width * self.length
+    
+        print(Rectangle(width=3, length=2).model_dump())
+        #> {'width': 3, 'length': 2, 'area': 6}
+        ```
+    
+        If applied to functions not yet decorated with `@property` or `@cached_property`, the function is
+        automatically wrapped with `property`. Although this is more concise, you will lose IntelliSense in your IDE,
+        and confuse static type checkers, thus explicit use of `@property` is recommended.
+    
+        !!! warning "Mypy Warning"
+            Even with the `@property` or `@cached_property` applied to your function before `@computed_field`,
+            mypy may throw a `Decorated property not supported` error.
+            See [mypy issue #1362](https://github.com/python/mypy/issues/1362), for more information.
+            To avoid this error message, add `# type: ignore[prop-decorator]` to the `@computed_field` line.
+    
+            [pyright](https://github.com/microsoft/pyright) supports `@computed_field` without error.
+    
+        ```python
+        import random
+    
+        from pydantic import BaseModel, computed_field
+    
+        class Square(BaseModel):
+            width: float
+    
+            @computed_field
+            def area(self) -> float:  # converted to a `property` by `computed_field`
+                return round(self.width**2, 2)
+    
+            @area.setter
+            def area(self, new_area: float) -> None:
+                self.width = new_area**0.5
+    
+            @computed_field(alias='the magic number', repr=False)
+            def random_number(self) -> int:
+                return random.randint(0, 1_000)
+    
+        square = Square(width=1.3)
+    
+        # `random_number` does not appear in representation
+        print(repr(square))
+        #> Square(width=1.3, area=1.69)
+    
+        print(square.random_number)
+        #> 3
+    
+        square.area = 4
+    
+        print(square.model_dump_json(by_alias=True))
+        #> {"width":2.0,"area":4.0,"the magic number":3}
+        ```
+    
+        !!! warning "Overriding with `computed_field`"
+            You can't override a field from a parent class with a `computed_field` in the child class.
+            `mypy` complains about this behavior if allowed, and `dataclasses` doesn't allow this pattern either.
+            See the example below:
+    
+        ```python
+        from pydantic import BaseModel, computed_field
+    
+        class Parent(BaseModel):
+            a: str
+    
+        try:
+    
+            class Child(Parent):
+                @computed_field
+                @property
+                def a(self) -> str:
+                    return 'new a'
+    
+        except TypeError as e:
+            print(e)
+            '''
+            Field 'a' of class 'Child' overrides symbol of same name in a parent class. This override with a computed_field is incompatible.
+            '''
+        ```
+    
+        Private properties decorated with `@computed_field` have `repr=False` by default.
+    
+        ```python
+        from functools import cached_property
+    
+        from pydantic import BaseModel, computed_field
+    
+        class Model(BaseModel):
+            foo: int
+    
+            @computed_field
+            @cached_property
+            def _private_cached_property(self) -> int:
+                return -self.foo
+    
+            @computed_field
+            @property
+            def _private_property(self) -> int:
+                return -self.foo
+    
+        m = Model(foo=1)
+        print(repr(m))
+        #> Model(foo=1)
+        ```
+    
+        Args:
+            func: the function to wrap.
+            alias: alias to use when serializing this computed field, only used when `by_alias=True`
+            alias_priority: priority of the alias. This affects whether an alias generator is used
+            title: Title to use when including this computed field in JSON Schema
+            field_title_generator: A callable that takes a field name and returns title for it.
+            description: Description to use when including this computed field in JSON Schema, defaults to the function's
+                docstring
+            deprecated: A deprecation message (or an instance of `warnings.deprecated` or the `typing_extensions.deprecated` backport).
+                to be emitted when accessing the field. Or a boolean. This will automatically be set if the property is decorated with the
+                `deprecated` decorator.
+            examples: Example values to use when including this computed field in JSON Schema
+            json_schema_extra: A dict or callable to provide extra JSON schema properties.
+            repr: whether to include this computed field in model repr.
+                Default is `False` for private properties and `True` for public properties.
+            return_type: optional return for serialization logic to expect when serializing to JSON, if included
+                this must be correct, otherwise a `TypeError` is raised.
+                If you don't include a return type Any is used, which does runtime introspection to handle arbitrary
+                objects.
+    
+        Returns:
+            A proxy wrapper for the property.
+        """
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        if func is None:
+>           return dec
+                   ^^^
+E           NameError: name 'dec' is not defined
+
+pydantic/fields.py:1836: NameError
+___________________ test_computed_field_deprecated_subclass ____________________
+
+    def test_computed_field_deprecated_subclass() -> None:
+        """https://github.com/pydantic/pydantic/issues/10384"""
+    
+>       class Base(BaseModel):
+
+tests/test_deprecated_fields.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deprecated_fields.py:238: in Base
+    @computed_field(deprecated=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+func = None
+
+    def computed_field(
+        func: PropertyT | None = None,
+        /,
+        *,
+        alias: str | None = None,
+        alias_priority: int | None = None,
+        title: str | None = None,
+        field_title_generator: Callable[[str, ComputedFieldInfo], str] | None = None,
+        description: str | None = None,
+        deprecated: Deprecated | str | bool | None = None,
+        examples: list[Any] | None = None,
+        json_schema_extra: JsonDict | Callable[[JsonDict], None] | None = None,
+        repr: bool | None = None,
+        return_type: Any = PydanticUndefined,
+    ) -> PropertyT | Callable[[PropertyT], PropertyT]:
+        """!!! abstract "Usage Documentation"
+            [The `computed_field` decorator](../concepts/fields.md#the-computed_field-decorator)
+    
+        Decorator to include `property` and `cached_property` when serializing models or dataclasses.
+    
+        This is useful for fields that are computed from other fields, or for fields that are expensive to compute and should be cached.
+    
+        ```python
+        from pydantic import BaseModel, computed_field
+    
+        class Rectangle(BaseModel):
+            width: int
+            length: int
+    
+            @computed_field
+            @property
+            def area(self) -> int:
+                return self.width * self.length
+    
+        print(Rectangle(width=3, length=2).model_dump())
+        #> {'width': 3, 'length': 2, 'area': 6}
+        ```
+    
+        If applied to functions not yet decorated with `@property` or `@cached_property`, the function is
+        automatically wrapped with `property`. Although this is more concise, you will lose IntelliSense in your IDE,
+        and confuse static type checkers, thus explicit use of `@property` is recommended.
+    
+        !!! warning "Mypy Warning"
+            Even with the `@property` or `@cached_property` applied to your function before `@computed_field`,
+            mypy may throw a `Decorated property not supported` error.
+            See [mypy issue #1362](https://github.com/python/mypy/issues/1362), for more information.
+            To avoid this error message, add `# type: ignore[prop-decorator]` to the `@computed_field` line.
+    
+            [pyright](https://github.com/microsoft/pyright) supports `@computed_field` without error.
+    
+        ```python
+        import random
+    
+        from pydantic import BaseModel, computed_field
+    
+        class Square(BaseModel):
+            width: float
+    
+            @computed_field
+            def area(self) -> float:  # converted to a `property` by `computed_field`
+                return round(self.width**2, 2)
+    
+            @area.setter
+            def area(self, new_area: float) -> None:
+                self.width = new_area**0.5
+    
+            @computed_field(alias='the magic number', repr=False)
+            def random_number(self) -> int:
+                return random.randint(0, 1_000)
+    
+        square = Square(width=1.3)
+    
+        # `random_number` does not appear in representation
+        print(repr(square))
+        #> Square(width=1.3, area=1.69)
+    
+        print(square.random_number)
+        #> 3
+    
+        square.area = 4
+    
+        print(square.model_dump_json(by_alias=True))
+        #> {"width":2.0,"area":4.0,"the magic number":3}
+        ```
+    
+        !!! warning "Overriding with `computed_field`"
+            You can't override a field from a parent class with a `computed_field` in the child class.
+            `mypy` complains about this behavior if allowed, and `dataclasses` doesn't allow this pattern either.
+            See the example below:
+    
+        ```python
+        from pydantic import BaseModel, computed_field
+    
+        class Parent(BaseModel):
+            a: str
+    
+        try:
+    
+            class Child(Parent):
+                @computed_field
+                @property
+                def a(self) -> str:
+                    return 'new a'
+    
+        except TypeError as e:
+            print(e)
+            '''
+            Field 'a' of class 'Child' overrides symbol of same name in a parent class. This override with a computed_field is incompatible.
+            '''
+        ```
+    
+        Private properties decorated with `@computed_field` have `repr=False` by default.
+    
+        ```python
+        from functools import cached_property
+    
+        from pydantic import BaseModel, computed_field
+    
+        class Model(BaseModel):
+            foo: int
+    
+            @computed_field
+            @cached_property
+            def _private_cached_property(self) -> int:
+                return -self.foo
+    
+            @computed_field
+            @property
+            def _private_property(self) -> int:
+                return -self.foo
+    
+        m = Model(foo=1)
+        print(repr(m))
+        #> Model(foo=1)
+        ```
+    
+        Args:
+            func: the function to wrap.
+            alias: alias to use when serializing this computed field, only used when `by_alias=True`
+            alias_priority: priority of the alias. This affects whether an alias generator is used
+            title: Title to use when including this computed field in JSON Schema
+            field_title_generator: A callable that takes a field name and returns title for it.
+            description: Description to use when including this computed field in JSON Schema, defaults to the function's
+                docstring
+            deprecated: A deprecation message (or an instance of `warnings.deprecated` or the `typing_extensions.deprecated` backport).
+                to be emitted when accessing the field. Or a boolean. This will automatically be set if the property is decorated with the
+                `deprecated` decorator.
+            examples: Example values to use when including this computed field in JSON Schema
+            json_schema_extra: A dict or callable to provide extra JSON schema properties.
+            repr: whether to include this computed field in model repr.
+                Default is `False` for private properties and `True` for public properties.
+            return_type: optional return for serialization logic to expect when serializing to JSON, if included
+                this must be correct, otherwise a `TypeError` is raised.
+                If you don't include a return type Any is used, which does runtime introspection to handle arbitrary
+                objects.
+    
+        Returns:
+            A proxy wrapper for the property.
+        """
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        if func is None:
+>           return dec
+                   ^^^
+E           NameError: name 'dec' is not defined
+
+pydantic/fields.py:1836: NameError
+___________________ test_deprecated_field_forward_annotation ___________________
+
+cls = <class 'tests.test_deprecated_fields.test_deprecated_field_forward_annotation.<locals>.Model'>
+config_wrapper = ConfigWrapper()
+ns_resolver = <pydantic._internal._namespace_utils.NsResolver object at 0x7ff0be02f740>
+
+    def complete_model_class(
+        cls: type[BaseModel],
+        config_wrapper: ConfigWrapper,
+        ns_resolver: NsResolver,
+        *,
+        raise_errors: bool = True,
+        call_on_complete_hook: bool = True,
+        create_model_module: str | None = None,
+    ) -> bool:
+        """Finish building a model class.
+    
+        This logic must be called after class has been created since validation functions must be bound
+        and `get_type_hints` requires a class object.
+    
+        Args:
+            cls: BaseModel or dataclass.
+            config_wrapper: The config wrapper instance.
+            ns_resolver: The namespace resolver instance to use during schema building.
+            raise_errors: Whether to raise errors.
+            call_on_complete_hook: Whether to call the `__pydantic_on_complete__` hook.
+            create_model_module: The module of the class to be created, if created by `create_model`.
+    
+        Returns:
+            `True` if the model is successfully completed, else `False`.
+    
+        Raises:
+            PydanticUndefinedAnnotation: If `PydanticUndefinedAnnotation` occurs in`__get_pydantic_core_schema__`
+                and `raise_errors=True`.
+        """
+        typevars_map = get_model_typevars_map(cls)
+    
+        if not cls.__pydantic_fields_complete__:
+            # Note: when coming from `ModelMetaclass.__new__()`, this results in fields being built twice.
+            # We do so a second time here so that we can get the `NameError` for the specific undefined annotation.
+            # Alternatively, we could let `GenerateSchema()` raise the error, but there are cases where incomplete
+            # fields are inherited in `collect_model_fields()` and can actually have their annotation resolved in the
+            # generate schema process. As we want to avoid having `__pydantic_fields_complete__` set to `False`
+            # when `__pydantic_complete__` is `True`, we rebuild here:
+            try:
+>               cls.__pydantic_fields__ = rebuild_model_fields(
+                                          ^^^^^^^^^^^^^^^^^^^^
+                    cls,
+                    config_wrapper=config_wrapper,
+                    ns_resolver=ns_resolver,
+                    typevars_map=typevars_map,
+                )
+E               NameError: name 'rebuild_model_fields' is not defined
+
+pydantic/_internal/_model_construction.py:623: NameError
+
+During handling of the above exception, another exception occurred:
+
+    def test_deprecated_field_forward_annotation() -> None:
+        """https://github.com/pydantic/pydantic/issues/11390"""
+    
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:249: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/_internal/_model_construction.py:255: in __new__
+    complete_model_class(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tests.test_deprecated_fields.test_deprecated_field_forward_annotation.<locals>.Model'>
+config_wrapper = ConfigWrapper()
+ns_resolver = <pydantic._internal._namespace_utils.NsResolver object at 0x7ff0be02f740>
+
+    def complete_model_class(
+        cls: type[BaseModel],
+        config_wrapper: ConfigWrapper,
+        ns_resolver: NsResolver,
+        *,
+        raise_errors: bool = True,
+        call_on_complete_hook: bool = True,
+        create_model_module: str | None = None,
+    ) -> bool:
+        """Finish building a model class.
+    
+        This logic must be called after class has been created since validation functions must be bound
+        and `get_type_hints` requires a class object.
+    
+        Args:
+            cls: BaseModel or dataclass.
+            config_wrapper: The config wrapper instance.
+            ns_resolver: The namespace resolver instance to use during schema building.
+            raise_errors: Whether to raise errors.
+            call_on_complete_hook: Whether to call the `__pydantic_on_complete__` hook.
+            create_model_module: The module of the class to be created, if created by `create_model`.
+    
+        Returns:
+            `True` if the model is successfully completed, else `False`.
+    
+        Raises:
+            PydanticUndefinedAnnotation: If `PydanticUndefinedAnnotation` occurs in`__get_pydantic_core_schema__`
+                and `raise_errors=True`.
+        """
+        typevars_map = get_model_typevars_map(cls)
+    
+        if not cls.__pydantic_fields_complete__:
+            # Note: when coming from `ModelMetaclass.__new__()`, this results in fields being built twice.
+            # We do so a second time here so that we can get the `NameError` for the specific undefined annotation.
+            # Alternatively, we could let `GenerateSchema()` raise the error, but there are cases where incomplete
+            # fields are inherited in `collect_model_fields()` and can actually have their annotation resolved in the
+            # generate schema process. As we want to avoid having `__pydantic_fields_complete__` set to `False`
+            # when `__pydantic_complete__` is `True`, we rebuild here:
+            try:
+                cls.__pydantic_fields__ = rebuild_model_fields(
+                    cls,
+                    config_wrapper=config_wrapper,
+                    ns_resolver=ns_resolver,
+                    typevars_map=typevars_map,
+                )
+            except NameError as e:
+                exc = PydanticUndefinedAnnotation.from_name_error(e)
+>               set_model_mocks(cls, f'`{exc.name}`')
+                ^^^^^^^^^^^^^^^
+E               NameError: name 'set_model_mocks' is not defined
+
+pydantic/_internal/_model_construction.py:631: NameError
+____________________ test_deprecated_field_with_assignment _____________________
+
+    def test_deprecated_field_with_assignment() -> None:
+>       class Model(BaseModel):
+
+tests/test_deprecated_fields.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/_internal/_model_construction.py:255: in __new__
+    complete_model_class(
+pydantic/_internal/_model_construction.py:667: in complete_model_class
+    set_deprecated_descriptors(cls)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tests.test_deprecated_fields.test_deprecated_field_with_assignment.<locals>.Model'>
+
+    def set_deprecated_descriptors(cls: type[BaseModel]) -> None:
+        """Set data descriptors on the class for deprecated fields."""
+        for field, field_info in cls.__pydantic_fields__.items():
+            if (msg := field_info.deprecation_message) is not None:
+                desc = _DeprecatedFieldDescriptor(msg)
+>               desc.__set_name__(cls, field)
+                ^^^^^^^^^^^^^^^^^
+E               AttributeError: '_DeprecatedFieldDescriptor' object has no attribute '__set_name__'. Did you mean: '__getstate__'?
+
+pydantic/_internal/_model_construction.py:709: AttributeError
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃               ┃               ┃  Function     ┃              ┃               ┃
+┃  File         ┃  Function     ┃  Line         ┃  Error Line  ┃  Error        ┃
+┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│  tests/test…  │  test_depre…  │  9            │  10          │  AttributeE…  │
+│  tests/test…  │  test_depre…  │  36           │  37          │  AttributeE…  │
+│  tests/test…  │  test_depre…  │  60           │  61          │  NameError    │
+│  tests/test…  │  test_depre…  │  75           │  76          │  AttributeE…  │
+│  tests/test…  │  test_depre…  │  89           │  90          │  AttributeE…  │
+│  tests/test…  │  test_compu…  │  106          │  107         │  NameError    │
+│  tests/test…  │  test_compu…  │  161          │  162         │  NameError    │
+│  tests/test…  │  test_depre…  │  205          │  206         │  AttributeE…  │
+│  tests/test…  │  test_compu…  │  225          │  226         │  NameError    │
+│  tests/test…  │  test_compu…  │  234          │  237         │  NameError    │
+│  tests/test…  │  test_depre…  │  246          │  249         │  NameError    │
+│  tests/test…  │  test_depre…  │  263          │  264         │  AttributeE…  │
+└───────────────┴───────────────┴───────────────┴──────────────┴───────────────┘
+Results (0.52s):
+        12 failed

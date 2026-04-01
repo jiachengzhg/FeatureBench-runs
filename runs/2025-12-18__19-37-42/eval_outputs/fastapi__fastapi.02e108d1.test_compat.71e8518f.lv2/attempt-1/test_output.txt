@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0, inline-snapshot-0.31.1, anyio-4.11.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 10 items
+
+tests/test_compat.py ......FF.F                                          [100%]
+
+=================================== FAILURES ===================================
+___________________ test_is_bytes_sequence_annotation_union ____________________
+tests/test_compat.py:129: in test_is_bytes_sequence_annotation_union
+    assert agent_code.is_bytes_sequence_annotation(Union[List[str], List[bytes]])
+E   AttributeError: module 'agent_code' has no attribute 'is_bytes_sequence_annotation'
+____________________ test_is_uploadfile_sequence_annotation ____________________
+tests/test_compat.py:137: in test_is_uploadfile_sequence_annotation
+    assert agent_code.is_uploadfile_sequence_annotation(Union[List[str], List[UploadFile]])
+E   AttributeError: module 'agent_code' has no attribute 'is_uploadfile_sequence_annotation'
+_________________________ test_get_model_fields_cached _________________________
+tests/test_compat.py:161: in test_get_model_fields_cached
+    cached_fields = agent_code.get_cached_model_fields(Model)
+E   AttributeError: module 'agent_code' has no attribute 'get_cached_model_fields'. Did you mean: 'get_model_fields'?
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_compat.py::test_model_field_default_required
+PASSED tests/test_compat.py::test_v1_plain_validator_function
+PASSED tests/test_compat.py::test_is_model_field
+PASSED tests/test_compat.py::test_get_model_config
+PASSED tests/test_compat.py::test_complex
+PASSED tests/test_compat.py::test_propagates_pydantic2_model_config
+PASSED tests/test_compat.py::test_is_pv1_scalar_field
+FAILED tests/test_compat.py::test_is_bytes_sequence_annotation_union - Attrib...
+FAILED tests/test_compat.py::test_is_uploadfile_sequence_annotation - Attribu...
+FAILED tests/test_compat.py::test_get_model_fields_cached - AttributeError: m...
+========================= 3 failed, 7 passed in 0.48s ==========================

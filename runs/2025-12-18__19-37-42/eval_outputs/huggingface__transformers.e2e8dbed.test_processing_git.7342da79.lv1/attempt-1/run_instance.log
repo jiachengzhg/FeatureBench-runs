@@ -1,0 +1,97 @@
+2025-12-19 14:49:51,494 - INFO - ============================================================
+2025-12-19 14:49:51,494 - INFO - Starting evaluation for instance: huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1
+2025-12-19 14:49:51,494 - INFO - Level: 1
+2025-12-19 14:49:51,494 - INFO - Attempt: 1
+2025-12-19 14:49:51,494 - INFO - ============================================================
+2025-12-19 14:49:51,501 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:49:51,501 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e
+2025-12-19 14:49:51,503 - INFO - Image docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e found locally
+2025-12-19 14:49:51,503 - INFO - Creating container: ace-eval-huggingface__transformers-e2e8dbed-test_processing_git-7342da79-lv1-attempt-1
+2025-12-19 14:49:51,504 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:49:51,504 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:49:51,988 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:49:51,989 - INFO - Container ace-eval-huggingface__transformers-e2e8dbed-test_processing_git-7342da79-lv1-attempt-1 created successfully
+2025-12-19 14:49:51,989 - INFO - Starting Level 1 evaluation for huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1
+2025-12-19 14:49:51,989 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:49:53,160 - INFO - Restore project exit code: 0
+2025-12-19 14:49:53,160 - INFO - Output: 
+2025-12-19 14:49:53,160 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:49:53,170 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:49:53,340 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:49:53,340 - INFO - Mask patch output: /tmp/mask_patch.diff:120: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 14:49:53,340 - INFO - Successfully applied mask patch
+2025-12-19 14:49:53,340 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:49:53,349 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:49:53,349 - INFO - Deleting F2P test file: /testbed/tests/models/git/test_processing_git.py
+2025-12-19 14:49:53,490 - INFO - Successfully deleted F2P test file: /testbed/tests/models/git/test_processing_git.py
+2025-12-19 14:49:53,491 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:49:57,735 - INFO - Step 4: Applying agent patch
+2025-12-19 14:49:57,744 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:49:57,887 - INFO - Patch apply exit code: 0
+2025-12-19 14:49:57,887 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+    
+/tmp/agent_patch.diff:14: trailing whitespace.
+    
+/tmp/agent_patch.diff:17: trailing whitespace.
+    
+/tmp/agent_patch.diff:20: trailing whitespace.
+    
+/tmp/agent_patch.diff:23: trailing whitespace.
+        - Only PIL.Image.Image objects are converted; other types pass through unchanged  
+Checking patch src/transformers/image_transforms.py...
+Checking patch src/transformers/models/clip/image_processing_clip.py...
+Applied patch src/transformers/image_transforms.py cleanly.
+Applied patch src/transformers/models/clip/image_processing_clip.py cleanly.
+warning: squelched 49 whitespace errors
+warning: 54 lines applied after fixing whitespace errors.
+
+2025-12-19 14:49:57,887 - INFO - >>>>> Applied Patch
+2025-12-19 14:49:57,887 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:49:57,887 - INFO - F2P test path: /testbed/tests/models/git/test_processing_git.py
+2025-12-19 14:49:58,038 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:49:58,038 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:49:58,196 - INFO - Reverse apply exit code: 0
+2025-12-19 14:49:58,196 - INFO - Reverse apply output: 
+2025-12-19 14:49:58,196 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:49:58,196 - INFO - Step 6: Running tests
+2025-12-19 14:49:58,196 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:49:58,196 - INFO - Test timeout: 600s
+2025-12-19 14:49:58,196 - INFO - Running F2P test: /testbed/tests/models/git/test_processing_git.py
+2025-12-19 14:50:10,917 - INFO - F2P test exit code: 1
+2025-12-19 14:50:10,917 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 54 i
+2025-12-19 14:50:10,917 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1/attempt-1/test_output.txt
+2025-12-19 14:50:10,917 - INFO - Running 5 P2P tests
+2025-12-19 14:50:10,917 - INFO - Running P2P test: /testbed/tests/models/video_llama_3/test_video_processing_video_llama_3.py
+2025-12-19 14:50:18,645 - INFO - P2P test /testbed/tests/models/video_llama_3/test_video_processing_video_llama_3.py exit code: 0
+2025-12-19 14:50:18,646 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1/attempt-1/test_output_p2p_test_video_processing_video_llama_3.txt
+2025-12-19 14:50:18,646 - INFO - Running P2P test: /testbed/tests/models/splinter/test_modeling_splinter.py
+2025-12-19 14:50:55,628 - INFO - P2P test /testbed/tests/models/splinter/test_modeling_splinter.py exit code: 1
+2025-12-19 14:50:55,629 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1/attempt-1/test_output_p2p_test_modeling_splinter.txt
+2025-12-19 14:50:55,629 - INFO - Running P2P test: /testbed/tests/models/tapas/test_tokenization_tapas.py
+2025-12-19 14:51:03,107 - INFO - P2P test /testbed/tests/models/tapas/test_tokenization_tapas.py exit code: 0
+2025-12-19 14:51:03,107 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1/attempt-1/test_output_p2p_test_tokenization_tapas.txt
+2025-12-19 14:51:03,107 - INFO - Running P2P test: /testbed/tests/models/bertweet/test_tokenization_bertweet.py
+2025-12-19 14:51:10,774 - INFO - P2P test /testbed/tests/models/bertweet/test_tokenization_bertweet.py exit code: 0
+2025-12-19 14:51:10,775 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1/attempt-1/test_output_p2p_test_tokenization_bertweet.txt
+2025-12-19 14:51:10,775 - INFO - Running P2P test: /testbed/tests/models/perceiver/test_image_processing_perceiver.py
+2025-12-19 14:51:19,363 - INFO - P2P test /testbed/tests/models/perceiver/test_image_processing_perceiver.py exit code: 0
+2025-12-19 14:51:19,363 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1/attempt-1/test_output_p2p_test_image_processing_perceiver.txt
+2025-12-19 14:51:19,367 - INFO - ============================================================
+2025-12-19 14:51:19,367 - INFO - Evaluation completed for huggingface__transformers.e2e8dbed.test_processing_git.7342da79.lv1
+2025-12-19 14:51:19,367 - INFO - Resolved: False
+2025-12-19 14:51:19,367 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:51:19,367 - INFO - ============================================================
+2025-12-19 14:51:19,367 - INFO - Stopping and removing container
+2025-12-19 14:51:30,193 - INFO - Container removed successfully

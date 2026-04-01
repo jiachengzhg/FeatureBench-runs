@@ -1,0 +1,378 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 24 items
+
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model FAILED [  4%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_from_pretrained FAILED [  8%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_from_pretrained_configs FAILED [ 12%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_from_pretrained_return_dict FAILED [ 16%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_generate FAILED [ 20%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_output_attentions FAILED [ 25%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_with_inputs FAILED [ 29%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_real_model_save_load_from_pretrained SKIPPED [ 33%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_save_and_load_from_encoder_decoder_pretrained FAILED [ 37%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_save_and_load_from_pretrained FAILED [ 41%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_sdpa_can_dispatch_composite_models SKIPPED [ 45%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_training_gradient_checkpointing FAILED [ 50%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model FAILED [ 54%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_from_pretrained FAILED [ 58%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_from_pretrained_configs SKIPPED [ 62%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_from_pretrained_return_dict FAILED [ 66%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_generate FAILED [ 70%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_output_attentions FAILED [ 75%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_with_inputs FAILED [ 79%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_real_model_save_load_from_pretrained SKIPPED [ 83%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_save_and_load_from_encoder_decoder_pretrained FAILED [ 87%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_save_and_load_from_pretrained SKIPPED [ 91%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_sdpa_can_dispatch_composite_models SKIPPED [ 95%]
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_training_gradient_checkpointing FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ Wav2Vec2BertModelTest.test_encoder_decoder_model _______________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:378: in test_encoder_decoder_model
+    self.check_encoder_decoder_model(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:102: in check_encoder_decoder_model
+    encoder_model, decoder_model = self.get_encoder_decoder_model(config, decoder_config)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+_______ Wav2Vec2BertModelTest.test_encoder_decoder_model_from_pretrained _______
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:390: in test_encoder_decoder_model_from_pretrained
+    self.check_encoder_decoder_model_from_pretrained(**input_ids_dict, return_dict=False)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:180: in check_encoder_decoder_model_from_pretrained
+    encoder_model, decoder_model = self.get_encoder_decoder_model(config, decoder_config)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+___ Wav2Vec2BertModelTest.test_encoder_decoder_model_from_pretrained_configs ___
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:386: in test_encoder_decoder_model_from_pretrained_configs
+    self.check_encoder_decoder_model_from_pretrained_configs(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:69: in check_encoder_decoder_model_from_pretrained_configs
+    encoder_decoder_config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(config, decoder_config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+_ Wav2Vec2BertModelTest.test_encoder_decoder_model_from_pretrained_return_dict _
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:394: in test_encoder_decoder_model_from_pretrained_return_dict
+    self.check_encoder_decoder_model_from_pretrained(**input_ids_dict, return_dict=True)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:180: in check_encoder_decoder_model_from_pretrained
+    encoder_model, decoder_model = self.get_encoder_decoder_model(config, decoder_config)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+__________ Wav2Vec2BertModelTest.test_encoder_decoder_model_generate ___________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:410: in test_encoder_decoder_model_generate
+    self.check_encoder_decoder_model_generate(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:354: in check_encoder_decoder_model_generate
+    encoder_model, decoder_model = self.get_encoder_decoder_model(config, decoder_config)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+______ Wav2Vec2BertModelTest.test_encoder_decoder_model_output_attentions ______
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:406: in test_encoder_decoder_model_output_attentions
+    self.check_encoder_decoder_model_output_attentions(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:309: in check_encoder_decoder_model_output_attentions
+    encoder_model, decoder_model = self.get_encoder_decoder_model(config, decoder_config)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+_________ Wav2Vec2BertModelTest.test_encoder_decoder_model_with_inputs _________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:382: in test_encoder_decoder_model_with_inputs
+    self.check_encoder_decoder_model_with_inputs(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:143: in check_encoder_decoder_model_with_inputs
+    encoder_model, decoder_model = self.get_encoder_decoder_model(config, decoder_config)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+___ Wav2Vec2BertModelTest.test_save_and_load_from_encoder_decoder_pretrained ___
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:402: in test_save_and_load_from_encoder_decoder_pretrained
+    self.check_save_and_load_encoder_decoder_model(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:252: in check_save_and_load_encoder_decoder_model
+    encoder_model, decoder_model = self.get_encoder_decoder_model(config, decoder_config)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+___________ Wav2Vec2BertModelTest.test_save_and_load_from_pretrained ___________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:398: in test_save_and_load_from_pretrained
+    self.check_save_and_load(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:209: in check_save_and_load
+    encoder_model, decoder_model = self.get_encoder_decoder_model(config, decoder_config)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+__________ Wav2Vec2BertModelTest.test_training_gradient_checkpointing __________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:414: in test_training_gradient_checkpointing
+    encoder_model, decoder_model = self.get_encoder_decoder_model(
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:530: in get_encoder_decoder_model
+    encoder_model = Wav2Vec2Model(config).eval()
+                    ^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:1276: in __init__
+    self.feature_extractor = Wav2Vec2FeatureEncoder(config)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/wav2vec2/modeling_wav2vec2.py:394: in __init__
+    Wav2Vec2NoLayerNormConvLayer(config, layer_id=i + 1) for i in range(config.num_feat_extract_layers - 1)
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/configuration_utils.py:198: in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Wav2Vec2Config' object has no attribute 'num_feat_extract_layers'
+_____________ Speech2TextBertModelTest.test_encoder_decoder_model ______________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:378: in test_encoder_decoder_model
+    self.check_encoder_decoder_model(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:103: in check_encoder_decoder_model
+    enc_dec_model = SpeechEncoderDecoderModel(encoder=encoder_model, decoder=decoder_model)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py:89: in __init__
+    config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(encoder.config, decoder.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+_____ Speech2TextBertModelTest.test_encoder_decoder_model_from_pretrained ______
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:390: in test_encoder_decoder_model_from_pretrained
+    self.check_encoder_decoder_model_from_pretrained(**input_ids_dict, return_dict=False)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:182: in check_encoder_decoder_model_from_pretrained
+    enc_dec_model = SpeechEncoderDecoderModel.from_encoder_decoder_pretrained(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py:305: in from_encoder_decoder_pretrained
+    config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(encoder.config, decoder.config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+_ Speech2TextBertModelTest.test_encoder_decoder_model_from_pretrained_return_dict _
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:394: in test_encoder_decoder_model_from_pretrained_return_dict
+    self.check_encoder_decoder_model_from_pretrained(**input_ids_dict, return_dict=True)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:182: in check_encoder_decoder_model_from_pretrained
+    enc_dec_model = SpeechEncoderDecoderModel.from_encoder_decoder_pretrained(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py:305: in from_encoder_decoder_pretrained
+    config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(encoder.config, decoder.config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+_________ Speech2TextBertModelTest.test_encoder_decoder_model_generate _________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:410: in test_encoder_decoder_model_generate
+    self.check_encoder_decoder_model_generate(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:355: in check_encoder_decoder_model_generate
+    enc_dec_model = SpeechEncoderDecoderModel(encoder=encoder_model, decoder=decoder_model)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py:89: in __init__
+    config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(encoder.config, decoder.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+____ Speech2TextBertModelTest.test_encoder_decoder_model_output_attentions _____
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:406: in test_encoder_decoder_model_output_attentions
+    self.check_encoder_decoder_model_output_attentions(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:310: in check_encoder_decoder_model_output_attentions
+    enc_dec_model = SpeechEncoderDecoderModel(encoder=encoder_model, decoder=decoder_model)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py:89: in __init__
+    config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(encoder.config, decoder.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+_______ Speech2TextBertModelTest.test_encoder_decoder_model_with_inputs ________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:382: in test_encoder_decoder_model_with_inputs
+    self.check_encoder_decoder_model_with_inputs(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:144: in check_encoder_decoder_model_with_inputs
+    enc_dec_model = SpeechEncoderDecoderModel(encoder=encoder_model, decoder=decoder_model)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py:89: in __init__
+    config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(encoder.config, decoder.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+_ Speech2TextBertModelTest.test_save_and_load_from_encoder_decoder_pretrained __
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:402: in test_save_and_load_from_encoder_decoder_pretrained
+    self.check_save_and_load_encoder_decoder_model(**input_ids_dict)
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:253: in check_save_and_load_encoder_decoder_model
+    enc_dec_model = SpeechEncoderDecoderModel(encoder=encoder_model, decoder=decoder_model)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py:89: in __init__
+    config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(encoder.config, decoder.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+________ Speech2TextBertModelTest.test_training_gradient_checkpointing _________
+tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:418: in test_training_gradient_checkpointing
+    model = SpeechEncoderDecoderModel(encoder=encoder_model, decoder=decoder_model)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/modeling_speech_encoder_decoder.py:89: in __init__
+    config = SpeechEncoderDecoderConfig.from_encoder_decoder_configs(encoder.config, decoder.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:109: in from_encoder_decoder_configs
+    return cls(encoder=encoder_config.to_dict(), decoder=decoder_config.to_dict(), **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/speech_encoder_decoder/configuration_speech_encoder_decoder.py:90: in __init__
+    self.encoder = AutoConfig.for_model(encoder_model_type, **encoder_config)
+                   ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'AutoConfig' has no attribute 'for_model'
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:435: test is slow
+SKIPPED [2] tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:457: TODO Arthur I have to skip for now because I don't understand it
+SKIPPED [1] tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:636: Cannot save full model as Speech2TextModel != Speech2TextEncoder
+SKIPPED [1] tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:645: Cannot save full model as Speech2TextModel != Speech2TextEncoder
+SKIPPED [1] tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py:640: Cannot save full model as Speech2TextModel != Speech2TextEncoder
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_from_pretrained
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_from_pretrained_configs
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_from_pretrained_return_dict
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_generate
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_output_attentions
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_encoder_decoder_model_with_inputs
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_save_and_load_from_encoder_decoder_pretrained
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_save_and_load_from_pretrained
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Wav2Vec2BertModelTest::test_training_gradient_checkpointing
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_from_pretrained
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_from_pretrained_return_dict
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_generate
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_output_attentions
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_encoder_decoder_model_with_inputs
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_save_and_load_from_encoder_decoder_pretrained
+FAILED tests/models/speech_encoder_decoder/test_modeling_speech_encoder_decoder.py::Speech2TextBertModelTest::test_training_gradient_checkpointing
+================== 18 failed, 6 skipped, 2 warnings in 7.73s ===================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

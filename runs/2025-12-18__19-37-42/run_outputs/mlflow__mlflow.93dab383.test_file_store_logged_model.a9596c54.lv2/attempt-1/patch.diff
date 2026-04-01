@@ -1,0 +1,3736 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..f51c164
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,14 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/entities.py
++agent_code/file_store.py
++agent_code/logged_model.py
++agent_code/mlflow_object.py
++agent_code/sql_alchemy_store.py
++agent_code/tracking_service_client.py
++agent_code/utils.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..c576800
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,28 @@
++# Import all necessary classes and functions for the MLflow tracking system
++from .file_store import FileStore
++from .sql_alchemy_store import SqlAlchemyStore
++from .entities import (
++    Experiment, RunInfo, Metric, Param, RunTag, ExperimentTag,
++    LoggedModel, LoggedModelTag, LoggedModelParameter, LoggedModelStatus
++)
++from .tracking_service_client import TrackingServiceClient
++from .utils import (
++    find, is_directory, list_all, make_containing_dirs, write_to,
++    _validate_experiment_id, _validate_logged_model_name, _validate_tag_name,
++    bad_character_message, invalid_value, missing_value, check_run_is_active,
++    _read_persisted_experiment_dict, _read_persisted_run_info_dict
++)
++from .mlflow_object import _MlflowObject
++from .logged_model import initialize_logged_model
++
++# Export all the main classes and functions
++__all__ = [
++    'FileStore', 'SqlAlchemyStore', 'TrackingServiceClient',
++    'Experiment', 'RunInfo', 'Metric', 'Param', 'RunTag', 'ExperimentTag',
++    'LoggedModel', 'LoggedModelTag', 'LoggedModelParameter', 'LoggedModelStatus',
++    '_MlflowObject', 'initialize_logged_model',
++    'find', 'is_directory', 'list_all', 'make_containing_dirs', 'write_to',
++    '_validate_experiment_id', '_validate_logged_model_name', '_validate_tag_name',
++    'bad_character_message', 'invalid_value', 'missing_value', 'check_run_is_active',
++    '_read_persisted_experiment_dict', '_read_persisted_run_info_dict'
++]
+\ No newline at end of file
+diff --git a/agent_code/entities.py b/agent_code/entities.py
+new file mode 100644
+index 0000000..4c1bf36
+--- /dev/null
++++ b/agent_code/entities.py
+@@ -0,0 +1,167 @@
++"""
++MLflow Entities for tracking experiments, runs, models, datasets, and traces.
++"""
++
++from typing import Any, Dict, List, Optional, Union
++from enum import Enum
++import time
++import uuid
++
++
++class LifecycleStage(Enum):
++    """Lifecycle stages for MLflow entities."""
++    ACTIVE = "active"
++    DELETED = "deleted"
++
++
++class LoggedModelStatus(Enum):
++    """Status of logged models."""
++    PENDING = "pending"
++    READY = "ready"
++    FAILED = "failed"
++
++
++class Experiment:
++    """Represents an MLflow experiment."""
++    
++    def __init__(self, experiment_id: str, name: str, artifact_location: str, 
++                 lifecycle_stage: LifecycleStage = LifecycleStage.ACTIVE,
++                 creation_time: int = None, last_update_time: int = None,
++                 tags: List['ExperimentTag'] = None):
++        self.experiment_id = experiment_id
++        self.name = name
++        self.artifact_location = artifact_location
++        self.lifecycle_stage = lifecycle_stage
++        self.creation_time = creation_time or int(time.time() * 1000)
++        self.last_update_time = last_update_time or self.creation_time
++        self.tags = tags or []
++    
++    def __repr__(self):
++        return f"Experiment(id={self.experiment_id}, name={self.name})"
++
++
++class RunInfo:
++    """Represents information about an MLflow run."""
++    
++    def __init__(self, run_id: str, experiment_id: str, 
++                 status: str = "RUNNING", start_time: int = None, 
++                 end_time: int = None, artifact_uri: str = None,
++                 user_id: str = None, lifecycle_stage: LifecycleStage = LifecycleStage.ACTIVE,
++                 run_name: str = None):
++        self.run_id = run_id
++        self.experiment_id = experiment_id
++        self.status = status
++        self.start_time = start_time or int(time.time() * 1000)
++        self.end_time = end_time
++        self.artifact_uri = artifact_uri
++        self.user_id = user_id
++        self.lifecycle_stage = lifecycle_stage
++        self.run_name = run_name
++    
++    def __repr__(self):
++        return f"RunInfo(id={self.run_id}, experiment_id={self.experiment_id})"
++
++
++class Metric:
++    """Represents a metric logged for an MLflow run."""
++    
++    def __init__(self, key: str, value: float, timestamp: int, step: int = 0,
++                 model_id: str = None, dataset_name: str = None, dataset_digest: str = None):
++        self.key = key
++        self.value = value
++        self.timestamp = timestamp
++        self.step = step
++        self.model_id = model_id
++        self.dataset_name = dataset_name
++        self.dataset_digest = dataset_digest
++    
++    def __repr__(self):
++        return f"Metric(key={self.key}, value={self.value})"
++
++
++class Param:
++    """Represents a parameter logged for an MLflow run."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"Param(key={self.key}, value={self.value})"
++
++
++class RunTag:
++    """Represents a tag logged for an MLflow run."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"RunTag(key={self.key}, value={self.value})"
++
++
++class ExperimentTag:
++    """Represents a tag logged for an MLflow experiment."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"ExperimentTag(key={self.key}, value={self.value})"
++
++
++class LoggedModel:
++    """Represents a logged model in MLflow."""
++    
++    def __init__(self, model_id: str, experiment_id: str, name: str,
++                 source_run_id: str = None, tags: List['LoggedModelTag'] = None,
++                 params: List['LoggedModelParameter'] = None, model_type: str = None,
++                 status: LoggedModelStatus = LoggedModelStatus.PENDING,
++                 creation_timestamp: int = None, last_updated_timestamp: int = None,
++                 artifact_location: str = None, lifecycle_stage: LifecycleStage = LifecycleStage.ACTIVE):
++        self.model_id = model_id
++        self.experiment_id = experiment_id
++        self.name = name
++        self.source_run_id = source_run_id
++        self.tags = tags or []
++        self.params = params or []
++        self.model_type = model_type
++        self.status = status
++        self.creation_timestamp = creation_timestamp or int(time.time() * 1000)
++        self.last_updated_timestamp = last_updated_timestamp or self.creation_timestamp
++        self.artifact_location = artifact_location
++        self.lifecycle_stage = lifecycle_stage
++    
++    def __repr__(self):
++        return f"LoggedModel(id={self.model_id}, name={self.name})"
++
++
++class LoggedModelTag:
++    """Represents a tag for a logged model."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"LoggedModelTag(key={self.key}, value={self.value})"
++
++
++class LoggedModelParameter:
++    """Represents a parameter for a logged model."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"LoggedModelParameter(key={self.key}, value={self.value})"
++
++
++# Define ViewType for experiment filtering
++class ViewType(Enum):
++    ACTIVE_ONLY = "active_only"
++    DELETED_ONLY = "deleted_only"
++    ALL = "all"
+\ No newline at end of file
+diff --git a/agent_code/file_store.py b/agent_code/file_store.py
+new file mode 100644
+index 0000000..739379a
+--- /dev/null
++++ b/agent_code/file_store.py
+@@ -0,0 +1,865 @@
++"""
++File-based storage backend for MLflow tracking system.
++"""
++
++import os
++import shutil
++import time
++import yaml
++import uuid
++from typing import List, Tuple, Optional, Dict, Any
++from pathlib import Path
++
++from .entities import (
++    Experiment, RunInfo, Metric, Param, RunTag, ExperimentTag,
++    LoggedModel, LoggedModelTag, LoggedModelParameter, LoggedModelStatus,
++    LifecycleStage, ViewType
++)
++from .utils import (
++    find, is_directory, list_all, make_containing_dirs, write_to,
++    _validate_experiment_id, _validate_logged_model_name, _validate_tag_name,
++    _read_persisted_experiment_dict, _read_persisted_run_info_dict
++)
++from .mlflow_object import _MlflowObject
++
++
++class AbstractStore:
++    """Abstract base class for MLflow stores."""
++    
++    def __init__(self):
++        pass
++
++
++class FileStore(AbstractStore):
++    """File-based storage backend for MLflow tracking system."""
++    
++    TRASH_FOLDER_NAME = '.trash'
++    ARTIFACTS_FOLDER_NAME = 'artifacts'
++    METRICS_FOLDER_NAME = 'metrics'
++    PARAMS_FOLDER_NAME = 'params'
++    TAGS_FOLDER_NAME = 'tags'
++    EXPERIMENT_TAGS_FOLDER_NAME = 'tags'
++    DATASETS_FOLDER_NAME = 'datasets'
++    INPUTS_FOLDER_NAME = 'inputs'
++    OUTPUTS_FOLDER_NAME = 'outputs'
++    META_DATA_FILE_NAME = 'meta.yaml'
++    DEFAULT_EXPERIMENT_ID = '0'
++    TRACE_INFO_FILE_NAME = 'trace_info.yaml'
++    TRACES_FOLDER_NAME = 'traces'
++    TRACE_TAGS_FOLDER_NAME = 'tags'
++    ASSESSMENTS_FOLDER_NAME = 'assessments'
++    TRACE_TRACE_METADATA_FOLDER_NAME = 'request_metadata'
++    MODELS_FOLDER_NAME = 'models'
++    RESERVED_EXPERIMENT_FOLDERS = [
++        EXPERIMENT_TAGS_FOLDER_NAME, 
++        DATASETS_FOLDER_NAME, 
++        TRACES_FOLDER_NAME, 
++        MODELS_FOLDER_NAME
++    ]
++
++    def __init__(self, root_directory: str):
++        self.root_directory = root_directory
++        self.trash_folder = os.path.join(root_directory, self.TRASH_FOLDER_NAME)
++        self._check_root_dir()
++
++    def _check_root_dir(self):
++        """Check if the root directory exists and is valid."""
++        if not os.path.exists(self.root_directory):
++            raise Exception(f"'{self.root_directory}' does not exist.")
++        if not os.path.isdir(self.root_directory):
++            raise Exception(f"'{self.root_directory}' is not a directory.")
++
++    def _find_run_root(self, run_uuid: str) -> Tuple[Optional[str], Optional[str]]:
++        """Find the root directory and experiment ID for a given run UUID."""
++        # Validate run UUID format
++        self._validate_run_id(run_uuid)
++        
++        # Check active experiments
++        active_experiments = self._get_active_experiments(full_path=True)
++        for exp_dir in active_experiments:
++            run_dir = os.path.join(exp_dir, run_uuid)
++            if os.path.exists(run_dir) and os.path.isdir(run_dir):
++                # Extract experiment ID from path
++                exp_id = os.path.basename(exp_dir)
++                return exp_id, run_dir
++        
++        # Check deleted experiments
++        deleted_experiments = self._get_deleted_experiments(full_path=True)
++        for exp_dir in deleted_experiments:
++            run_dir = os.path.join(exp_dir, run_uuid)
++            if os.path.exists(run_dir) and os.path.isdir(run_dir):
++                # Extract experiment ID from path
++                exp_id = os.path.basename(exp_dir)
++                return exp_id, run_dir
++        
++        return None, None
++
++    def _validate_run_id(self, run_uuid: str) -> None:
++        """Validate run UUID format."""
++        # Basic UUID validation - should be a valid UUID format
++        try:
++            uuid.UUID(run_uuid)
++        except ValueError:
++            raise Exception(f"Invalid run UUID: {run_uuid}")
++
++    def _get_active_experiments(self, full_path: bool = False) -> List[str]:
++        """Retrieve a list of active experiment directories."""
++        experiments = []
++        try:
++            # Get all directories in root except trash and models
++            items = list_all(self.root_directory, full_path=False)
++            for item in items:
++                if item not in [self.TRASH_FOLDER_NAME, self.MODELS_FOLDER_NAME] and \
++                   is_directory(os.path.join(self.root_directory, item)):
++                    experiments.append(item)
++        except Exception:
++            pass  # Return empty list if error occurs
++        
++        if full_path:
++            return [os.path.join(self.root_directory, exp) for exp in experiments]
++        return experiments
++
++    def _get_all_metrics(self, run_info) -> List[Metric]:
++        """Retrieve all metrics associated with a specific run."""
++        metrics = []
++        run_dir = self._get_run_dir(run_info.experiment_id, run_info.run_id)
++        metrics_dir = os.path.join(run_dir, self.METRICS_FOLDER_NAME)
++        
++        if not os.path.exists(metrics_dir):
++            return metrics
++            
++        try:
++            # Get all metric files
++            metric_files = list_all(metrics_dir, full_path=True)
++            for metric_file in metric_files:
++                metric_name = os.path.basename(metric_file)
++                try:
++                    with open(metric_file, 'r') as f:
++                        lines = f.readlines()
++                    
++                    # Process each line to get the latest metric value
++                    latest_metric = None
++                    best_tuple = None
++                    
++                    for line in lines:
++                        line = line.strip()
++                        if not line:
++                            continue
++                            
++                        parts = line.split()
++                        if len(parts) < 2:
++                            raise ValueError(f"Malformed metric line: {line}")
++                        
++                        try:
++                            timestamp = int(parts[0])
++                            value = float(parts[1])
++                            step = int(parts[2]) if len(parts) > 2 else 0
++                            
++                            # For metrics with dataset info
++                            dataset_name = parts[3] if len(parts) > 3 else None
++                            dataset_digest = parts[4] if len(parts) > 4 else None
++                            
++                            metric_tuple = (step, timestamp, value)
++                            
++                            if best_tuple is None or metric_tuple > best_tuple:
++                                best_tuple = metric_tuple
++                                latest_metric = Metric(
++                                    key=metric_name,
++                                    value=value,
++                                    timestamp=timestamp,
++                                    step=step,
++                                    dataset_name=dataset_name,
++                                    dataset_digest=dataset_digest
++                                )
++                        except (ValueError, IndexError):
++                            raise ValueError(f"Malformed metric data in file {metric_file}: {line}")
++                    
++                    if latest_metric:
++                        metrics.append(latest_metric)
++                        
++                except Exception as e:
++                    raise Exception(f"Error reading metric file {metric_file}: {str(e)}")
++        except Exception as e:
++            raise Exception(f"Error reading metrics: {str(e)}")
++            
++        return metrics
++
++    def _get_all_params(self, run_info) -> List[Param]:
++        """Retrieve all parameters associated with a specific run."""
++        params = []
++        run_dir = self._get_run_dir(run_info.experiment_id, run_info.run_id)
++        params_dir = os.path.join(run_dir, self.PARAMS_FOLDER_NAME)
++        
++        if not os.path.exists(params_dir):
++            return params
++            
++        try:
++            param_files = list_all(params_dir, full_path=True)
++            for param_file in param_files:
++                param_name = os.path.basename(param_file)
++                try:
++                    with open(param_file, 'r') as f:
++                        param_value = f.read().strip()
++                    params.append(Param(key=param_name, value=param_value))
++                except Exception as e:
++                    raise Exception(f"Error reading parameter file {param_file}: {str(e)}")
++        except Exception as e:
++            raise Exception(f"Error reading parameters: {str(e)}")
++            
++        return params
++
++    def _get_all_tags(self, run_info) -> List[RunTag]:
++        """Retrieve all tags associated with a specific run."""
++        tags = []
++        run_dir = self._get_run_dir(run_info.experiment_id, run_info.run_id)
++        tags_dir = os.path.join(run_dir, self.TAGS_FOLDER_NAME)
++        
++        if not os.path.exists(tags_dir):
++            return tags
++            
++        try:
++            tag_files = list_all(tags_dir, full_path=True)
++            for tag_file in tag_files:
++                tag_name = os.path.basename(tag_file)
++                try:
++                    with open(tag_file, 'r') as f:
++                        tag_value = f.read().strip()
++                    tags.append(RunTag(key=tag_name, value=tag_value))
++                except Exception as e:
++                    raise Exception(f"Error reading tag file {tag_file}: {str(e)}")
++        except Exception as e:
++            raise Exception(f"Error reading tags: {str(e)}")
++            
++        return tags
++
++    def _get_deleted_experiments(self, full_path: bool = False) -> List[str]:
++        """Retrieve a list of deleted experiment directories."""
++        experiments = []
++        try:
++            if os.path.exists(self.trash_folder) and os.path.isdir(self.trash_folder):
++                items = list_all(self.trash_folder, full_path=False)
++                for item in items:
++                    if is_directory(os.path.join(self.trash_folder, item)):
++                        experiments.append(item)
++        except Exception:
++            pass  # Return empty list if error occurs
++        
++        if full_path:
++            return [os.path.join(self.trash_folder, exp) for exp in experiments]
++        return experiments
++
++    def _get_experiment(self, experiment_id: str, view_type: ViewType = ViewType.ALL) -> Optional[Experiment]:
++        """Retrieve an experiment by its ID."""
++        exp_path = self._get_experiment_path(experiment_id, view_type, assert_exists=False)
++        if not exp_path:
++            return None
++            
++        try:
++            # Read meta.yaml file
++            meta_file = os.path.join(exp_path, 'meta.yaml')
++            if not os.path.exists(meta_file):
++                raise Exception(f"Missing meta.yaml file in experiment directory: {exp_path}")
++                
++            with open(meta_file, 'r') as f:
++                exp_data = yaml.safe_load(f) or {}
++                
++            # Validate experiment ID matches
++            if 'experiment_id' in exp_data and exp_data['experiment_id'] != experiment_id:
++                # Log warning and return None
++                return None
++                
++            # Load experiment tags
++            exp_tags = self._get_experiment_tags(experiment_id)
++            exp_data['tags'] = exp_tags
++            
++            # Create and return Experiment object
++            return _read_persisted_experiment_dict(exp_data)
++            
++        except Exception as e:
++            # Log warning and return None
++            return None
++
++    def _get_experiment_tags(self, experiment_id: str) -> List[ExperimentTag]:
++        """Get experiment tags from the file system."""
++        tags = []
++        try:
++            exp_path = self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=True)
++            tags_dir = os.path.join(exp_path, self.EXPERIMENT_TAGS_FOLDER_NAME)
++            
++            if os.path.exists(tags_dir) and os.path.isdir(tags_dir):
++                tag_files = list_all(tags_dir, full_path=True)
++                for tag_file in tag_files:
++                    tag_name = os.path.basename(tag_file)
++                    try:
++                        with open(tag_file, 'r') as f:
++                            tag_value = f.read().strip()
++                        tags.append(ExperimentTag(key=tag_name, value=tag_value))
++                    except Exception:
++                        pass  # Skip malformed tag files
++        except Exception:
++            pass  # Return empty list if error occurs
++            
++        return tags
++
++    def _get_experiment_files(self, experiment_id: str) -> Tuple[str, List[str]]:
++        """Retrieve experiment-level resource files."""
++        exp_path = self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=True)
++        tags_dir = os.path.join(exp_path, self.EXPERIMENT_TAGS_FOLDER_NAME)
++        
++        if not os.path.exists(tags_dir):
++            return exp_path, []
++            
++        try:
++            tag_files = list_all(tags_dir, full_path=False)
++            # Convert to relative paths
++            rel_paths = [os.path.join(self.EXPERIMENT_TAGS_FOLDER_NAME, f) for f in tag_files]
++            return exp_path, rel_paths
++        except Exception:
++            return exp_path, []
++
++    def _get_experiment_path(self, experiment_id: str, view_type: ViewType = ViewType.ALL, 
++                           assert_exists: bool = False) -> Optional[str]:
++        """Get the file system path for an experiment directory."""
++        # Check active experiments
++        if view_type in [ViewType.ACTIVE_ONLY, ViewType.ALL]:
++            exp_path = os.path.join(self.root_directory, experiment_id)
++            if os.path.exists(exp_path) and os.path.isdir(exp_path):
++                return exp_path
++                
++        # Check deleted experiments
++        if view_type in [ViewType.DELETED_ONLY, ViewType.ALL]:
++            exp_path = os.path.join(self.trash_folder, experiment_id)
++            if os.path.exists(exp_path) and os.path.isdir(exp_path):
++                return exp_path
++                
++        if assert_exists:
++            raise Exception(f"Experiment with ID '{experiment_id}' not found.")
++        return None
++
++    def _get_resource_files(self, root_dir: str, subfolder_name: str) -> Tuple[str, List[str]]:
++        """Retrieve resource files from a specified subdirectory."""
++        subfolder_path = os.path.join(root_dir, subfolder_name)
++        if not os.path.exists(subfolder_path):
++            return root_dir, []
++            
++        try:
++            files = []
++            for root, dirs, filenames in os.walk(subfolder_path):
++                for filename in filenames:
++                    # Create relative path
++                    rel_path = os.path.relpath(os.path.join(root, filename), subfolder_path)
++                    files.append(rel_path)
++            
++            # Convert backslashes to forward slashes on Windows
++            if os.name == 'nt':
++                files = [f.replace('\\', '/') for f in files]
++                
++            return subfolder_path, files
++        except Exception:
++            return root_dir, []
++
++    def _get_run_dir(self, experiment_id: str, run_uuid: str) -> Optional[str]:
++        """Get the directory path for a specific run within an experiment."""
++        self._validate_run_id(run_uuid)
++        
++        # Check if experiment exists
++        exp_path = self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=False)
++        if not exp_path:
++            return None
++            
++        run_dir = os.path.join(exp_path, run_uuid)
++        return run_dir
++
++    def _get_run_info(self, run_uuid: str) -> Optional[RunInfo]:
++        """Retrieve run information for a specific run ID."""
++        # Find the run root directory
++        experiment_id, run_dir = self._find_run_root(run_uuid)
++        if not experiment_id or not run_dir:
++            raise Exception(f"Run with ID '{run_uuid}' not found.")
++            
++        # Read metadata file
++        meta_file = os.path.join(run_dir, self.META_DATA_FILE_NAME)
++        if not os.path.exists(meta_file):
++            raise Exception(f"Run metadata file not found: {meta_file}")
++            
++        try:
++            with open(meta_file, 'r') as f:
++                run_data = yaml.safe_load(f) or {}
++                
++            # Validate experiment ID matches
++            if 'experiment_id' in run_data and run_data['experiment_id'] != experiment_id:
++                raise Exception(f"Run metadata mismatch: expected experiment_id '{experiment_id}', "
++                              f"found '{run_data['experiment_id']}'")
++                
++            # Create and return RunInfo object
++            return _read_persisted_run_info_dict(run_data)
++            
++        except Exception as e:
++            raise Exception(f"Error reading run metadata: {str(e)}")
++
++    def _get_run_info_from_dir(self, run_dir: str) -> RunInfo:
++        """Extract run information from a run directory."""
++        meta_file = os.path.join(run_dir, self.META_DATA_FILE_NAME)
++        if not os.path.exists(meta_file):
++            raise Exception(f"Run metadata file not found: {meta_file}")
++            
++        try:
++            with open(meta_file, 'r') as f:
++                run_data = yaml.safe_load(f) or {}
++                
++            # Handle backward compatibility
++            if 'lifecycle_stage' not in run_data:
++                run_data['lifecycle_stage'] = LifecycleStage.ACTIVE
++                
++            if 'status' in run_data and isinstance(run_data['status'], int):
++                # Convert integer status to string representation
++                status_map = {0: 'RUNNING', 1: 'SCHEDULED', 2: 'FINISHED', 3: 'FAILED', 4: 'KILLED'}
++                run_data['status'] = status_map.get(run_data['status'], 'RUNNING')
++                
++            if 'experiment_id' in run_data and isinstance(run_data['experiment_id'], int):
++                run_data['experiment_id'] = str(run_data['experiment_id'])
++                
++            # Create and return RunInfo object
++            return _read_persisted_run_info_dict(run_data)
++            
++        except Exception as e:
++            raise Exception(f"Error reading run metadata from directory {run_dir}: {str(e)}")
++
++    def _has_experiment(self, experiment_id: str) -> bool:
++        """Check if an experiment with the given ID exists."""
++        return self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=False) is not None
++
++    @staticmethod
++    def _read_yaml(root: str, file_name: str, retries: int = 2) -> Optional[Dict]:
++        """Read data from yaml file with retry logic."""
++        for attempt in range(retries + 1):
++            try:
++                file_path = os.path.join(root, file_name)
++                if not os.path.exists(file_path):
++                    return None
++                    
++                with open(file_path, 'r') as f:
++                    data = yaml.safe_load(f)
++                    
++                # If data is empty and we're not on the last attempt, retry
++                if data is None and attempt < retries:
++                    time.sleep(0.1 * (retries - attempt))
++                    continue
++                    
++                return data
++            except Exception:
++                if attempt == retries:
++                    return None
++                time.sleep(0.1 * (retries - attempt))
++        return None
++
++    def _writeable_value(self, tag_value) -> str:
++        """Convert a tag value to a writeable string format."""
++        if tag_value is None:
++            return ""
++        elif isinstance(tag_value, str):
++            return tag_value
++        else:
++            return str(tag_value)
++
++    def create_logged_model(self, experiment_id: str = '0', name: str = None, 
++                          source_run_id: str = None, tags: List[LoggedModelTag] = None,
++                          params: List[LoggedModelParameter] = None, 
++                          model_type: str = None) -> LoggedModel:
++        """Create a new logged model."""
++        # Validate experiment exists and is active
++        exp = self.get_experiment(experiment_id)
++        if not exp or exp.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Experiment {experiment_id} does not exist or is not active")
++            
++        # Validate model name
++        if name:
++            _validate_logged_model_name(name)
++            
++        # Generate model ID
++        model_id = f"m-{uuid.uuid4().hex}"
++        
++        # Create model directory structure
++        exp_path = self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=True)
++        model_dir = os.path.join(exp_path, self.MODELS_FOLDER_NAME, model_id)
++        os.makedirs(model_dir, exist_ok=True)
++        
++        # Create artifact location
++        artifact_location = os.path.join(model_dir, self.ARTIFACTS_FOLDER_NAME)
++        os.makedirs(artifact_location, exist_ok=True)
++        
++        # Create model object
++        model = LoggedModel(
++            model_id=model_id,
++            experiment_id=experiment_id,
++            name=name or f"model_{model_id}",
++            source_run_id=source_run_id,
++            tags=tags or [],
++            params=params or [],
++            model_type=model_type,
++            status=LoggedModelStatus.PENDING,
++            artifact_location=artifact_location,
++            lifecycle_stage=LifecycleStage.ACTIVE
++        )
++        
++        # Save model metadata
++        meta_file = os.path.join(model_dir, 'meta.yaml')
++        meta_data = {
++            'model_id': model.model_id,
++            'experiment_id': model.experiment_id,
++            'name': model.name,
++            'source_run_id': model.source_run_id,
++            'model_type': model.model_type,
++            'status': model.status.value,
++            'creation_timestamp': model.creation_timestamp,
++            'last_updated_timestamp': model.last_updated_timestamp,
++            'artifact_location': model.artifact_location,
++            'lifecycle_stage': model.lifecycle_stage.value
++        }
++        
++        with open(meta_file, 'w') as f:
++            yaml.dump(meta_data, f)
++            
++        # Save tags
++        if model.tags:
++            tags_dir = os.path.join(model_dir, self.TAGS_FOLDER_NAME)
++            os.makedirs(tags_dir, exist_ok=True)
++            for tag in model.tags:
++                tag_file = os.path.join(tags_dir, tag.key)
++                with open(tag_file, 'w') as f:
++                    f.write(self._writeable_value(tag.value))
++        
++        # Save parameters
++        if model.params:
++            params_dir = os.path.join(model_dir, self.PARAMS_FOLDER_NAME)
++            os.makedirs(params_dir, exist_ok=True)
++            for param in model.params:
++                param_file = os.path.join(params_dir, param.key)
++                with open(param_file, 'w') as f:
++                    f.write(self._writeable_value(param.value))
++        
++        return model
++
++    def delete_logged_model(self, model_id: str) -> None:
++        """Delete a logged model."""
++        # Find the model directory
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Update lifecycle stage in metadata
++        meta_file = os.path.join(model_dir, 'meta.yaml')
++        if os.path.exists(meta_file):
++            with open(meta_file, 'r') as f:
++                meta_data = yaml.safe_load(f) or {}
++                
++            meta_data['lifecycle_stage'] = LifecycleStage.DELETED.value
++            
++            with open(meta_file, 'w') as f:
++                yaml.dump(meta_data, f)
++
++    def _find_model_dir(self, model_id: str) -> Optional[str]:
++        """Find the directory of a model by its ID."""
++        # Search in all experiments
++        active_experiments = self._get_active_experiments(full_path=True)
++        for exp_dir in active_experiments:
++            model_dir = os.path.join(exp_dir, self.MODELS_FOLDER_NAME, model_id)
++            if os.path.exists(model_dir):
++                return model_dir
++                
++        deleted_experiments = self._get_deleted_experiments(full_path=True)
++        for exp_dir in deleted_experiments:
++            model_dir = os.path.join(exp_dir, self.MODELS_FOLDER_NAME, model_id)
++            if os.path.exists(model_dir):
++                return model_dir
++                
++        return None
++
++    def delete_logged_model_tag(self, model_id: str, key: str) -> None:
++        """Delete a tag on the specified logged model."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        tags_dir = os.path.join(model_dir, self.TAGS_FOLDER_NAME)
++        tag_file = os.path.join(tags_dir, key)
++        
++        if os.path.exists(tag_file):
++            os.remove(tag_file)
++        else:
++            raise Exception(f"Tag '{key}' not found on model '{model_id}'")
++
++    def finalize_logged_model(self, model_id: str, status: LoggedModelStatus) -> LoggedModel:
++        """Finalize a logged model by updating its status."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Read current metadata
++        meta_file = os.path.join(model_dir, 'meta.yaml')
++        with open(meta_file, 'r') as f:
++            meta_data = yaml.safe_load(f) or {}
++            
++        # Update status and timestamp
++        meta_data['status'] = status.value
++        meta_data['last_updated_timestamp'] = int(time.time() * 1000)
++        
++        # Save updated metadata
++        with open(meta_file, 'w') as f:
++            yaml.dump(meta_data, f)
++            
++        # Reload model to return updated object
++        return self.get_logged_model(model_id)
++
++    def get_all_experiment_tags(self, exp_id: str) -> List[ExperimentTag]:
++        """Retrieve all tags associated with the specified experiment."""
++        return self._get_experiment_tags(exp_id)
++
++    def get_experiment(self, experiment_id: str) -> Experiment:
++        """Fetch the experiment."""
++        if experiment_id is None:
++            experiment_id = self.DEFAULT_EXPERIMENT_ID
++            
++        exp = self._get_experiment(experiment_id, ViewType.ALL)
++        if not exp:
++            raise Exception(f"Experiment with ID '{experiment_id}' not found")
++            
++        return exp
++
++    def get_logged_model(self, model_id: str) -> LoggedModel:
++        """Fetch the logged model with the specified ID."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Read metadata
++        meta_file = os.path.join(model_dir, 'meta.yaml')
++        if not os.path.exists(meta_file):
++            raise Exception(f"Model metadata file not found for model '{model_id}'")
++            
++        with open(meta_file, 'r') as f:
++            meta_data = yaml.safe_load(f) or {}
++            
++        # Check if model is deleted
++        if 'lifecycle_stage' in meta_data and meta_data['lifecycle_stage'] == LifecycleStage.DELETED.value:
++            raise Exception(f"Model with ID '{model_id}' has been deleted")
++            
++        # Load tags
++        tags = []
++        tags_dir = os.path.join(model_dir, self.TAGS_FOLDER_NAME)
++        if os.path.exists(tags_dir):
++            tag_files = list_all(tags_dir, full_path=True)
++            for tag_file in tag_files:
++                tag_name = os.path.basename(tag_file)
++                with open(tag_file, 'r') as f:
++                    tag_value = f.read().strip()
++                tags.append(LoggedModelTag(key=tag_name, value=tag_value))
++                
++        # Load parameters
++        params = []
++        params_dir = os.path.join(model_dir, self.PARAMS_FOLDER_NAME)
++        if os.path.exists(params_dir):
++            param_files = list_all(params_dir, full_path=True)
++            for param_file in param_files:
++                param_name = os.path.basename(param_file)
++                with open(param_file, 'r') as f:
++                    param_value = f.read().strip()
++                params.append(LoggedModelParameter(key=param_name, value=param_value))
++                
++        # Create model object
++        model = LoggedModel(
++            model_id=meta_data.get('model_id'),
++            experiment_id=meta_data.get('experiment_id'),
++            name=meta_data.get('name'),
++            source_run_id=meta_data.get('source_run_id'),
++            tags=tags,
++            params=params,
++            model_type=meta_data.get('model_type'),
++            status=LoggedModelStatus(meta_data.get('status')),
++            creation_timestamp=meta_data.get('creation_timestamp'),
++            last_updated_timestamp=meta_data.get('last_updated_timestamp'),
++            artifact_location=meta_data.get('artifact_location'),
++            lifecycle_stage=LifecycleStage(meta_data.get('lifecycle_stage'))
++        )
++        
++        return model
++
++    def log_batch(self, run_id: str, metrics: List[Metric], params: List[Param], tags: List[RunTag]) -> None:
++        """Log a batch of metrics, parameters, and tags for a run."""
++        # Validate run exists and is active
++        run_info = self._get_run_info(run_id)
++        if not run_info or run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Run with ID '{run_id}' not found or not active")
++            
++        # Log metrics
++        for metric in metrics:
++            self.log_metric(run_id, metric)
++            
++        # Log parameters
++        for param in params:
++            self.log_param(run_id, param)
++            
++        # Log tags
++        for tag in tags:
++            self.set_tag(run_id, tag)
++
++    def log_logged_model_params(self, model_id: str, params: List[LoggedModelParameter]) -> None:
++        """Set parameters on the specified logged model."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Create parameters directory
++        params_dir = os.path.join(model_dir, self.PARAMS_FOLDER_NAME)
++        os.makedirs(params_dir, exist_ok=True)
++        
++        # Save each parameter
++        for param in params:
++            param_file = os.path.join(params_dir, param.key)
++            with open(param_file, 'w') as f:
++                f.write(self._writeable_value(param.value))
++
++    def log_metric(self, run_id: str, metric: Metric) -> None:
++        """Log a metric for a run."""
++        # Validate run exists and is active
++        run_info = self._get_run_info(run_id)
++        if not run_info or run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Run with ID '{run_id}' not found or not active")
++            
++        # Get run directory
++        run_dir = self._get_run_dir(run_info.experiment_id, run_id)
++        if not run_dir:
++            raise Exception(f"Run directory not found for run ID '{run_id}'")
++            
++        # Create metrics directory
++        metrics_dir = os.path.join(run_dir, self.METRICS_FOLDER_NAME)
++        os.makedirs(metrics_dir, exist_ok=True)
++        
++        # Write metric to file
++        metric_file = os.path.join(metrics_dir, metric.key)
++        metric_line = f"{metric.timestamp} {metric.value} {metric.step}"
++        if metric.dataset_name and metric.dataset_digest:
++            metric_line += f" {metric.dataset_name} {metric.dataset_digest}"
++            
++        with open(metric_file, 'a') as f:
++            f.write(f"{metric_line}\n")
++            
++        # If model_id is specified, also log to model metrics
++        if metric.model_id:
++            self._log_metric_to_model(metric.model_id, metric)
++
++    def _log_metric_to_model(self, model_id: str, metric: Metric) -> None:
++        """Log a metric to a specific model's metrics."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            return  # Model not found, ignore
++            
++        # Create metrics directory for model
++        model_metrics_dir = os.path.join(model_dir, self.METRICS_FOLDER_NAME)
++        os.makedirs(model_metrics_dir, exist_ok=True)
++        
++        # Write metric to file
++        metric_file = os.path.join(model_metrics_dir, metric.key)
++        metric_line = f"{metric.timestamp} {metric.value} {metric.step}"
++        if metric.dataset_name and metric.dataset_digest:
++            metric_line += f" {metric.dataset_name} {metric.dataset_digest}"
++            
++        with open(metric_file, 'a') as f:
++            f.write(f"{metric_line}\n")
++
++    def log_param(self, run_id: str, param: Param) -> None:
++        """Log a parameter for a run."""
++        # Validate run exists and is active
++        run_info = self._get_run_info(run_id)
++        if not run_info or run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Run with ID '{run_id}' not found or not active")
++            
++        # Get run directory
++        run_dir = self._get_run_dir(run_info.experiment_id, run_id)
++        if not run_dir:
++            raise Exception(f"Run directory not found for run ID '{run_id}'")
++            
++        # Create parameters directory
++        params_dir = os.path.join(run_dir, self.PARAMS_FOLDER_NAME)
++        os.makedirs(params_dir, exist_ok=True)
++        
++        # Write parameter to file
++        param_file = os.path.join(params_dir, param.key)
++        with open(param_file, 'w') as f:
++            f.write(param.value)
++
++    def set_tag(self, run_id: str, tag: RunTag) -> None:
++        """Set a tag for a run."""
++        # Validate run exists and is active
++        run_info = self._get_run_info(run_id)
++        if not run_info or run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Run with ID '{run_id}' not found or not active")
++            
++        # Validate tag name
++        _validate_tag_name(tag.key)
++        
++        # Get run directory
++        run_dir = self._get_run_dir(run_info.experiment_id, run_id)
++        if not run_dir:
++            raise Exception(f"Run directory not found for run ID '{run_id}'")
++            
++        # Create tags directory
++        tags_dir = os.path.join(run_dir, self.TAGS_FOLDER_NAME)
++        os.makedirs(tags_dir, exist_ok=True)
++        
++        # Write tag to file
++        tag_file = os.path.join(tags_dir, tag.key)
++        with open(tag_file, 'w') as f:
++            f.write(tag.value)
++
++    def search_logged_models(self, experiment_ids: List[str], filter_string: str = None,
++                           datasets: List[Dict] = None, max_results: int = 100,
++                           order_by: List[Dict] = None, page_token: str = None) -> List[LoggedModel]:
++        """Search for logged models that match the specified search criteria."""
++        # For simplicity, we'll return all models from specified experiments
++        # In a real implementation, this would involve more complex filtering and ordering
++        
++        models = []
++        for exp_id in experiment_ids:
++            exp_path = self._get_experiment_path(exp_id, ViewType.ALL, assert_exists=True)
++            models_dir = os.path.join(exp_path, self.MODELS_FOLDER_NAME)
++            
++            if os.path.exists(models_dir):
++                # Get all model directories
++                model_dirs = [d for d in os.listdir(models_dir) 
++                             if os.path.isdir(os.path.join(models_dir, d))]
++                
++                for model_dir_name in model_dirs:
++                    try:
++                        model = self.get_logged_model(model_dir_name)
++                        # Skip deleted models
++                        if model.lifecycle_stage != LifecycleStage.DELETED:
++                            models.append(model)
++                    except Exception:
++                        # Skip malformed models
++                        continue
++                        
++        # Apply ordering if specified
++        if order_by:
++            # Simple ordering by creation timestamp descending
++            models.sort(key=lambda m: m.creation_timestamp, reverse=True)
++            
++        # Apply limit
++        return models[:max_results]
++
++    def set_logged_model_tags(self, model_id: str, tags: List[LoggedModelTag]) -> None:
++        """Set tags on the specified logged model."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Create tags directory
++        tags_dir = os.path.join(model_dir, self.TAGS_FOLDER_NAME)
++        os.makedirs(tags_dir, exist_ok=True)
++        
++        # Save each tag
++        for tag in tags:
++            _validate_tag_name(tag.key)
++            tag_file = os.path.join(tags_dir, tag.key)
++            with open(tag_file, 'w') as f:
++                f.write(self._writeable_value(tag.value))
+\ No newline at end of file
+diff --git a/agent_code/logged_model.py b/agent_code/logged_model.py
+new file mode 100644
+index 0000000..e9acee1
+--- /dev/null
++++ b/agent_code/logged_model.py
+@@ -0,0 +1,57 @@
++"""
++Functions for initializing and managing logged models.
++"""
++
++from typing import Optional, Dict, Any
++from .entities import LoggedModel
++from .file_store import FileStore
++from .utils import _validate_logged_model_name
++
++
++def initialize_logged_model(name: str = None, source_run_id: str = None, 
++                          tags: Dict[str, str] = None, params: Dict[str, str] = None,
++                          model_type: str = None, experiment_id: str = None) -> LoggedModel:
++    """
++    Initialize a LoggedModel. Creates a LoggedModel with status ``PENDING`` and no artifacts.
++    
++    Args:
++        name: The name of the model. If not specified, a random name will be generated.
++        source_run_id: The ID of the run that the model is associated with.
++        tags: A dictionary of string keys and values to set as tags on the model.
++        params: A dictionary of string keys and values to set as parameters on the model.
++        model_type: The type of the model.
++        experiment_id: The experiment ID of the experiment to which the model belongs.
++    
++    Returns:
++        A new :py:class:`mlflow.entities.LoggedModel` object with status ``PENDING``.
++    """
++    # Validate model name
++    if name:
++        _validate_logged_model_name(name)
++    
++    # For simplicity, we'll use a default FileStore for now
++    # In a real implementation, this would use the active store
++    store = FileStore("/tmp/mlflow")  # Placeholder path
++    
++    # Convert dicts to proper objects
++    logged_model_tags = []
++    if tags:
++        for key, value in tags.items():
++            logged_model_tags.append({'key': key, 'value': value})
++    
++    logged_model_params = []
++    if params:
++        for key, value in params.items():
++            logged_model_params.append({'key': key, 'value': value})
++    
++    # Create the model
++    model = store.create_logged_model(
++        experiment_id=experiment_id or "0",
++        name=name,
++        source_run_id=source_run_id,
++        tags=logged_model_tags,
++        params=logged_model_params,
++        model_type=model_type
++    )
++    
++    return model
+\ No newline at end of file
+diff --git a/agent_code/mlflow_object.py b/agent_code/mlflow_object.py
+new file mode 100644
+index 0000000..7828a94
+--- /dev/null
++++ b/agent_code/mlflow_object.py
+@@ -0,0 +1,38 @@
++"""
++Base class for MLflow objects with common functionality.
++"""
++
++from typing import List, Dict, Any
++import json
++
++
++class _MlflowObject:
++    """Base class for MLflow objects that provides common functionality."""
++    
++    @classmethod
++    def _get_properties_helper(cls):
++        """Retrieve and return a sorted list of property names defined in the class."""
++        properties = []
++        for attr_name in dir(cls):
++            attr = getattr(cls, attr_name)
++            if isinstance(attr, property):
++                properties.append(attr_name)
++        return sorted(properties)
++    
++    @classmethod
++    def _properties(cls):
++        """Get all property names defined in the class."""
++        return cls._get_properties_helper()
++    
++    @classmethod
++    def from_dictionary(cls, the_dict):
++        """Create an instance of the class from a dictionary representation."""
++        # Filter the dictionary to only include keys that correspond to valid properties
++        filtered_dict = {}
++        properties = cls._properties()
++        for key, value in the_dict.items():
++            if key in properties:
++                filtered_dict[key] = value
++        
++        # Create instance with filtered dictionary
++        return cls(**filtered_dict)
+\ No newline at end of file
+diff --git a/agent_code/sql_alchemy_store.py b/agent_code/sql_alchemy_store.py
+new file mode 100644
+index 0000000..57bd12d
+--- /dev/null
++++ b/agent_code/sql_alchemy_store.py
+@@ -0,0 +1,228 @@
++"""
++SQLAlchemy-based storage backend for MLflow tracking system.
++"""
++
++import threading
++import time
++import uuid
++from typing import List, Optional, Dict, Any
++from sqlalchemy import create_engine, Column, String, Integer, Text, DateTime, Enum
++from sqlalchemy.ext.declarative import declarative_base
++from sqlalchemy.orm import sessionmaker, Session
++from sqlalchemy.exc import SQLAlchemyError
++
++from .entities import (
++    Experiment, RunInfo, Metric, Param, RunTag, ExperimentTag,
++    LoggedModel, LoggedModelTag, LoggedModelParameter, LoggedModelStatus,
++    LifecycleStage, ViewType
++)
++from .file_store import FileStore
++from .utils import _validate_experiment_id, _validate_logged_model_name
++
++
++Base = declarative_base()
++
++
++class SqlExperiment(Base):
++    """SQLAlchemy model for experiments."""
++    __tablename__ = 'experiments'
++    
++    experiment_id = Column(String, primary_key=True)
++    name = Column(String, nullable=False)
++    artifact_location = Column(String)
++    lifecycle_stage = Column(Enum(LifecycleStage), default=LifecycleStage.ACTIVE)
++    creation_time = Column(DateTime)
++    last_update_time = Column(DateTime)
++
++
++class SqlRun(Base):
++    """SQLAlchemy model for runs."""
++    __tablename__ = 'runs'
++    
++    run_id = Column(String, primary_key=True)
++    experiment_id = Column(String, nullable=False)
++    status = Column(String, default='RUNNING')
++    start_time = Column(DateTime)
++    end_time = Column(DateTime)
++    artifact_uri = Column(String)
++    user_id = Column(String)
++    lifecycle_stage = Column(Enum(LifecycleStage), default=LifecycleStage.ACTIVE)
++    run_name = Column(String)
++
++
++class SqlMetric(Base):
++    """SQLAlchemy model for metrics."""
++    __tablename__ = 'metrics'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    run_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++    timestamp = Column(DateTime, nullable=False)
++    step = Column(Integer, default=0)
++    model_id = Column(String)
++    dataset_name = Column(String)
++    dataset_digest = Column(String)
++
++
++class SqlParam(Base):
++    """SQLAlchemy model for parameters."""
++    __tablename__ = 'params'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    run_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++
++
++class SqlTag(Base):
++    """SQLAlchemy model for tags."""
++    __tablename__ = 'tags'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    run_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++
++
++class SqlLoggedModel(Base):
++    """SQLAlchemy model for logged models."""
++    __tablename__ = 'logged_models'
++    
++    model_id = Column(String, primary_key=True)
++    experiment_id = Column(String, nullable=False)
++    name = Column(String, nullable=False)
++    source_run_id = Column(String)
++    model_type = Column(String)
++    status = Column(Enum(LoggedModelStatus), default=LoggedModelStatus.PENDING)
++    creation_timestamp = Column(DateTime)
++    last_updated_timestamp = Column(DateTime)
++    artifact_location = Column(String)
++    lifecycle_stage = Column(Enum(LifecycleStage), default=LifecycleStage.ACTIVE)
++
++
++class SqlLoggedModelTag(Base):
++    """SQLAlchemy model for logged model tags."""
++    __tablename__ = 'logged_model_tags'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    model_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++
++
++class SqlLoggedModelParameter(Base):
++    """SQLAlchemy model for logged model parameters."""
++    __tablename__ = 'logged_model_parameters'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    model_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++
++
++class SqlAlchemyStore(FileStore):
++    """SQLAlchemy-based storage backend for MLflow tracking system."""
++    
++    ARTIFACTS_FOLDER_NAME = 'artifacts'
++    MODELS_FOLDER_NAME = 'models'
++    TRACE_FOLDER_NAME = 'traces'
++    DEFAULT_EXPERIMENT_ID = '0'
++    EVALUATION_DATASET_ID_PREFIX = 'd-'
++    _db_uri_sql_alchemy_engine_map = {}
++    _db_uri_sql_alchemy_engine_map_lock = threading.Lock()
++
++    def __init__(self, db_uri: str):
++        self.db_uri = db_uri
++        self.engine = self._get_sql_alchemy_engine()
++        Base.metadata.create_all(self.engine)
++        self.Session = sessionmaker(bind=self.engine)
++
++    def _get_sql_alchemy_engine(self):
++        """Get SQLAlchemy engine for the database."""
++        with self._db_uri_sql_alchemy_engine_map_lock:
++            if self.db_uri not in self._db_uri_sql_alchemy_engine_map:
++                engine = create_engine(self.db_uri)
++                self._db_uri_sql_alchemy_engine_map[self.db_uri] = engine
++            return self._db_uri_sql_alchemy_engine_map[self.db_uri]
++
++    def create_logged_model(self, experiment_id: str, name: str = None, 
++                          source_run_id: str = None, tags: List[LoggedModelTag] = None,
++                          params: List[LoggedModelParameter] = None, 
++                          model_type: str = None) -> LoggedModel:
++        """Create a new logged model in the database."""
++        # Validate experiment exists and is active
++        session: Session = self.Session()
++        try:
++            # Check if experiment exists
++            experiment = session.query(SqlExperiment).filter_by(
++                experiment_id=experiment_id
++            ).first()
++            
++            if not experiment or experiment.lifecycle_stage != LifecycleStage.ACTIVE:
++                raise Exception(f"Experiment {experiment_id} does not exist or is not active")
++            
++            # Validate model name
++            if name:
++                _validate_logged_model_name(name)
++            
++            # Generate model ID
++            model_id = f"m-{uuid.uuid4().hex}"
++            
++            # Create model record
++            model_record = SqlLoggedModel(
++                model_id=model_id,
++                experiment_id=experiment_id,
++                name=name or f"model_{model_id}",
++                source_run_id=source_run_id,
++                model_type=model_type,
++                status=LoggedModelStatus.PENDING,
++                creation_timestamp=int(time.time() * 1000),
++                last_updated_timestamp=int(time.time() * 1000),
++                lifecycle_stage=LifecycleStage.ACTIVE
++            )
++            
++            session.add(model_record)
++            
++            # Add tags
++            if tags:
++                for tag in tags:
++                    tag_record = SqlLoggedModelTag(
++                        model_id=model_id,
++                        key=tag.key,
++                        value=tag.value
++                    )
++                    session.add(tag_record)
++            
++            # Add parameters
++            if params:
++                for param in params:
++                    param_record = SqlLoggedModelParameter(
++                        model_id=model_id,
++                        key=param.key,
++                        value=param.value
++                    )
++                    session.add(param_record)
++            
++            session.commit()
++            
++            # Create and return LoggedModel object
++            return LoggedModel(
++                model_id=model_id,
++                experiment_id=experiment_id,
++                name=name or f"model_{model_id}",
++                source_run_id=source_run_id,
++                tags=tags or [],
++                params=params or [],
++                model_type=model_type,
++                status=LoggedModelStatus.PENDING,
++                creation_timestamp=int(time.time() * 1000),
++                last_updated_timestamp=int(time.time() * 1000),
++                lifecycle_stage=LifecycleStage.ACTIVE
++            )
++            
++        except SQLAlchemyError as e:
++            session.rollback()
++            raise Exception(f"Database error creating logged model: {str(e)}")
++        finally:
++            session.close()
+\ No newline at end of file
+diff --git a/agent_code/tracking_service_client.py b/agent_code/tracking_service_client.py
+new file mode 100644
+index 0000000..11a1b91
+--- /dev/null
++++ b/agent_code/tracking_service_client.py
+@@ -0,0 +1,60 @@
++"""
++Client for interacting with the MLflow Tracking Service.
++"""
++
++from typing import List, Optional, Dict, Any
++from .entities import LoggedModel
++from .file_store import FileStore
++from .utils import _validate_experiment_id
++
++
++class TrackingServiceClient:
++    """
++    Client of an MLflow Tracking Server that creates and manages experiments and runs.
++    """
++    
++    def __init__(self, store: FileStore):
++        self.store = store
++
++    def create_logged_model(self, experiment_id: str, name: str = None, 
++                          source_run_id: str = None, tags: Dict[str, str] = None,
++                          params: Dict[str, str] = None, model_type: str = None,
++                          flavor: str = None) -> LoggedModel:
++        """
++        Create a logged model in the specified experiment.
++        
++        Args:
++            experiment_id: The ID of the experiment where the logged model will be created.
++            name: Optional name for the logged model.
++            source_run_id: Optional ID of the run that produced this model.
++            tags: Optional dictionary of key-value pairs to be converted into LoggedModelTag objects.
++            params: Optional dictionary of model parameters to be converted into LoggedModelParameter objects.
++            model_type: Optional string indicating the type of model.
++            flavor: Optional string specifying the MLflow model flavor.
++        
++        Returns:
++            LoggedModel: The created logged model entity.
++        """
++        # Validate experiment ID
++        _validate_experiment_id(experiment_id)
++        
++        # Convert dictionaries to proper objects
++        logged_model_tags = []
++        if tags:
++            for key, value in tags.items():
++                logged_model_tags.append({'key': key, 'value': value})
++        
++        logged_model_params = []
++        if params:
++            for key, value in params.items():
++                logged_model_params.append({'key': key, 'value': value})
++        
++        # Call store method
++        return self.store.create_logged_model(
++            experiment_id=experiment_id,
++            name=name,
++            source_run_id=source_run_id,
++            tags=logged_model_tags,
++            params=logged_model_params,
++            model_type=model_type
++        )
+\ No newline at end of file
+diff --git a/agent_code/utils.py b/agent_code/utils.py
+new file mode 100644
+index 0000000..a4c04b1
+--- /dev/null
++++ b/agent_code/utils.py
+@@ -0,0 +1,293 @@
++"""
++Utility functions for MLflow tracking system.
++"""
++
++import os
++import re
++import json
++import threading
++from typing import List, Callable, Any, Optional
++from pathlib import Path
++
++from .entities import Experiment, RunInfo, LifecycleStage, LoggedModelStatus
++
++
++def find(root: str, name: str, full_path: bool = False) -> List[str]:
++    """
++    Search for a file or directory in a root directory. Equivalent to the UNIX command:
++    ``find $root -name "$name" -depth 1``
++    
++    Args:
++        root (str): Name of the root directory to search in.
++        name (str): Name of the file or directory to find directly under the root directory.
++        full_path (bool, optional): If True, returns results as full paths including the root
++            directory. If False, returns only the matching names. Defaults to False.
++    
++    Returns:
++        list: A list of matching files or directories.
++    """
++    try:
++        if not os.path.exists(root):
++            raise Exception(f"'{root}' does not exist.")
++        if not os.path.isdir(root):
++            raise Exception(f"'{root}' is not a directory.")
++        
++        results = []
++        for item in os.listdir(root):
++            if item == name:
++                if full_path:
++                    results.append(os.path.join(root, item))
++                else:
++                    results.append(item)
++        return results
++    except Exception as e:
++        raise Exception(str(e))
++
++
++def is_directory(name: str) -> bool:
++    """
++    Check if a given path refers to an existing directory.
++    
++    Args:
++        name (str): The filesystem path to check.
++    
++    Returns:
++        bool: True if the path exists and is a directory, False otherwise.
++    """
++    return os.path.isdir(name)
++
++
++def list_all(root: str, filter_func: Callable[[str], bool] = lambda x: True, 
++            full_path: bool = False) -> List[str]:
++    """
++    List all entities directly under the specified root directory that satisfy the given filter function.
++    
++    Args:
++        root (str): Path to the directory to search.
++        filter_func (callable, optional): A function that takes a file path as input
++            and returns True if the item should be included in the results.
++        full_path (bool, optional): If True, returns results as absolute paths including the
++            root directory. If False, returns only the item names relative to root.
++    
++    Returns:
++        list: A list of file and directory names that satisfy the filter function criteria.
++    """
++    try:
++        if not os.path.exists(root):
++            raise Exception(f"'{root}' does not exist.")
++        if not os.path.isdir(root):
++            raise Exception(f"'{root}' is not a directory.")
++        
++        results = []
++        for item in os.listdir(root):
++            item_path = os.path.join(root, item)
++            if filter_func(item_path):
++                if full_path:
++                    results.append(item_path)
++                else:
++                    results.append(item)
++        return results
++    except Exception as e:
++        raise Exception(str(e))
++
++
++def make_containing_dirs(path: str) -> None:
++    """
++    Create the base directory for a given file path if it does not exist.
++    
++    Args:
++        path (str): The full file path for which to create the containing directory structure.
++    """
++    dir_path = os.path.dirname(path)
++    if dir_path and not os.path.exists(dir_path):
++        os.makedirs(dir_path, exist_ok=True)
++
++
++def write_to(filename: str, data: str) -> None:
++    """
++    Write data to a file using UTF-8 encoding.
++    
++    Args:
++        filename (str): The path to the file where data should be written.
++        data (str): The string data to write to the file.
++    """
++    make_containing_dirs(filename)
++    with open(filename, 'w', encoding='utf-8') as f:
++        f.write(data)
++
++
++def _validate_experiment_id(exp_id: str) -> None:
++    """
++    Validate that an experiment ID is properly formatted.
++    
++    Args:
++        exp_id (str or None): The experiment ID to validate.
++    
++    Raises:
++        MlflowException: If the experiment ID is not None and doesn't match the required format.
++    """
++    if exp_id is None:
++        return
++    
++    # Pattern for valid experiment ID: alphanumeric, underscore, dash, max 64 chars
++    pattern = r'^[a-zA-Z0-9][\w\-]{0,63}$'
++    if not re.match(pattern, exp_id):
++        raise Exception(f"Invalid experiment ID '{exp_id}'. Experiment IDs must be alphanumeric "
++                        f"strings starting with an alphanumeric character, optionally followed "
++                        f"by up to 63 characters including alphanumerics, underscores, or dashes.")
++
++
++def _validate_logged_model_name(name: str) -> None:
++    """
++    Validate that a logged model name meets MLflow's naming requirements.
++    
++    Args:
++        name (str or None): The model name to validate.
++    
++    Raises:
++        MlflowException: If the model name is invalid.
++    """
++    if name is None:
++        return
++    
++    if not name:
++        raise Exception("Model name cannot be empty.")
++    
++    # Forbidden characters
++    forbidden_chars = ['/', ':', '.', '%', '"', "'"]
++    for char in forbidden_chars:
++        if char in name:
++            raise Exception(f"Model name '{name}' contains forbidden character: '{char}'")
++
++
++def _validate_tag_name(name: str, path: str = 'key') -> None:
++    """
++    Validate that a tag name is valid according to MLflow's naming conventions.
++    
++    Args:
++        name (str or None): The tag name to validate.
++        path (str, optional): The JSON path context for error reporting.
++    
++    Raises:
++        MlflowException: If the tag name is invalid.
++    """
++    if name is None:
++        raise Exception(f"Tag name cannot be null at path '{path}'")
++    
++    # Check for forbidden characters (Windows-specific)
++    forbidden_chars = [':']
++    for char in forbidden_chars:
++        if char in name:
++            raise Exception(f"Tag name '{name}' at path '{path}' contains forbidden character: '{char}'")
++    
++    # Check for path normalization issues
++    if '..' in name or name.startswith('/'):
++        raise Exception(f"Tag name '{name}' at path '{path}' resolves to a different path when normalized")
++
++
++def bad_character_message() -> str:
++    """
++    Generate a platform-specific error message for invalid characters in parameter and metric names.
++    
++    Returns:
++        str: A formatted error message string describing valid character requirements.
++    """
++    return "Names may only contain alphanumerics, underscores (_), dashes (-), periods (.), spaces ( ), and slashes (/)."
++
++
++def invalid_value(path: str, value: Any, message: str = None) -> str:
++    """
++    Compose a standardized error message for invalid parameter values.
++    
++    Args:
++        path (str): The parameter path or name that contains the invalid value.
++        value (Any): The invalid value that failed validation.
++        message (str, optional): Additional descriptive message.
++    
++    Returns:
++        str: A formatted error message string.
++    """
++    # Serialize value to JSON for consistent representation
++    try:
++        json_value = json.dumps(value, separators=(',', ':'), sort_keys=True)
++    except Exception:
++        json_value = str(value)
++    
++    if message:
++        return f"Invalid value for parameter '{path}': {json_value}. {message}"
++    else:
++        return f"Invalid value for parameter '{path}': {json_value}. Supplied value is invalid."
++
++
++def missing_value(path: str) -> str:
++    """
++    Generate a standardized error message for missing required parameter values.
++    
++    Args:
++        path (str): The name or path of the missing parameter.
++    
++    Returns:
++        str: A formatted error message string.
++    """
++    return f"Missing value for required parameter '{path}'."
++
++
++def check_run_is_active(run_info) -> None:
++    """
++    Validates that a run is in an active lifecycle stage.
++    
++    Args:
++        run_info (RunInfo): A RunInfo object containing metadata about the MLflow run to validate.
++    
++    Raises:
++        Exception: If the run's lifecycle_stage is not LifecycleStage.ACTIVE.
++    """
++    if hasattr(run_info, 'lifecycle_stage') and run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++        raise Exception(f"Run {run_info.run_id} is not in ACTIVE state. Current state: {run_info.lifecycle_stage}")
++
++
++def _read_persisted_experiment_dict(experiment_dict):
++    """
++    Read and convert a persisted experiment dictionary to an Experiment object.
++    
++    Args:
++        experiment_dict (dict): A dictionary containing experiment data fields.
++    
++    Returns:
++        Experiment: An Experiment entity object created from the provided dictionary data.
++    """
++    # Handle backward compatibility for experiment_id (int -> str)
++    if 'experiment_id' in experiment_dict and isinstance(experiment_dict['experiment_id'], int):
++        experiment_dict['experiment_id'] = str(experiment_dict['experiment_id'])
++    
++    # Create a copy to avoid modifying the original
++    exp_dict_copy = experiment_dict.copy()
++    
++    # Create and return Experiment object
++    return Experiment(**exp_dict_copy)
++
++
++def _read_persisted_run_info_dict(run_info_dict):
++    """
++    Read and convert a persisted run info dictionary to a RunInfo object.
++    
++    Args:
++        run_info_dict (dict): A dictionary containing persisted run information fields.
++    
++    Returns:
++        RunInfo: A RunInfo object constructed from the dictionary data.
++    """
++    # Handle backward compatibility
++    if 'lifecycle_stage' not in run_info_dict:
++        run_info_dict['lifecycle_stage'] = LifecycleStage.ACTIVE
++    
++    if 'status' in run_info_dict and isinstance(run_info_dict['status'], int):
++        # Convert integer status to string representation
++        status_map = {0: 'RUNNING', 1: 'SCHEDULED', 2: 'FINISHED', 3: 'FAILED', 4: 'KILLED'}
++        run_info_dict['status'] = status_map.get(run_info_dict['status'], 'RUNNING')
++    
++    if 'experiment_id' in run_info_dict and isinstance(run_info_dict['experiment_id'], int):
++        run_info_dict['experiment_id'] = str(run_info_dict['experiment_id'])
++    
++    # Create and return RunInfo object
++    return RunInfo(**run_info_dict)
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..c576800
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,28 @@
++# Import all necessary classes and functions for the MLflow tracking system
++from .file_store import FileStore
++from .sql_alchemy_store import SqlAlchemyStore
++from .entities import (
++    Experiment, RunInfo, Metric, Param, RunTag, ExperimentTag,
++    LoggedModel, LoggedModelTag, LoggedModelParameter, LoggedModelStatus
++)
++from .tracking_service_client import TrackingServiceClient
++from .utils import (
++    find, is_directory, list_all, make_containing_dirs, write_to,
++    _validate_experiment_id, _validate_logged_model_name, _validate_tag_name,
++    bad_character_message, invalid_value, missing_value, check_run_is_active,
++    _read_persisted_experiment_dict, _read_persisted_run_info_dict
++)
++from .mlflow_object import _MlflowObject
++from .logged_model import initialize_logged_model
++
++# Export all the main classes and functions
++__all__ = [
++    'FileStore', 'SqlAlchemyStore', 'TrackingServiceClient',
++    'Experiment', 'RunInfo', 'Metric', 'Param', 'RunTag', 'ExperimentTag',
++    'LoggedModel', 'LoggedModelTag', 'LoggedModelParameter', 'LoggedModelStatus',
++    '_MlflowObject', 'initialize_logged_model',
++    'find', 'is_directory', 'list_all', 'make_containing_dirs', 'write_to',
++    '_validate_experiment_id', '_validate_logged_model_name', '_validate_tag_name',
++    'bad_character_message', 'invalid_value', 'missing_value', 'check_run_is_active',
++    '_read_persisted_experiment_dict', '_read_persisted_run_info_dict'
++]
+\ No newline at end of file
+diff --git a/build/lib/agent_code/entities.py b/build/lib/agent_code/entities.py
+new file mode 100644
+index 0000000..4c1bf36
+--- /dev/null
++++ b/build/lib/agent_code/entities.py
+@@ -0,0 +1,167 @@
++"""
++MLflow Entities for tracking experiments, runs, models, datasets, and traces.
++"""
++
++from typing import Any, Dict, List, Optional, Union
++from enum import Enum
++import time
++import uuid
++
++
++class LifecycleStage(Enum):
++    """Lifecycle stages for MLflow entities."""
++    ACTIVE = "active"
++    DELETED = "deleted"
++
++
++class LoggedModelStatus(Enum):
++    """Status of logged models."""
++    PENDING = "pending"
++    READY = "ready"
++    FAILED = "failed"
++
++
++class Experiment:
++    """Represents an MLflow experiment."""
++    
++    def __init__(self, experiment_id: str, name: str, artifact_location: str, 
++                 lifecycle_stage: LifecycleStage = LifecycleStage.ACTIVE,
++                 creation_time: int = None, last_update_time: int = None,
++                 tags: List['ExperimentTag'] = None):
++        self.experiment_id = experiment_id
++        self.name = name
++        self.artifact_location = artifact_location
++        self.lifecycle_stage = lifecycle_stage
++        self.creation_time = creation_time or int(time.time() * 1000)
++        self.last_update_time = last_update_time or self.creation_time
++        self.tags = tags or []
++    
++    def __repr__(self):
++        return f"Experiment(id={self.experiment_id}, name={self.name})"
++
++
++class RunInfo:
++    """Represents information about an MLflow run."""
++    
++    def __init__(self, run_id: str, experiment_id: str, 
++                 status: str = "RUNNING", start_time: int = None, 
++                 end_time: int = None, artifact_uri: str = None,
++                 user_id: str = None, lifecycle_stage: LifecycleStage = LifecycleStage.ACTIVE,
++                 run_name: str = None):
++        self.run_id = run_id
++        self.experiment_id = experiment_id
++        self.status = status
++        self.start_time = start_time or int(time.time() * 1000)
++        self.end_time = end_time
++        self.artifact_uri = artifact_uri
++        self.user_id = user_id
++        self.lifecycle_stage = lifecycle_stage
++        self.run_name = run_name
++    
++    def __repr__(self):
++        return f"RunInfo(id={self.run_id}, experiment_id={self.experiment_id})"
++
++
++class Metric:
++    """Represents a metric logged for an MLflow run."""
++    
++    def __init__(self, key: str, value: float, timestamp: int, step: int = 0,
++                 model_id: str = None, dataset_name: str = None, dataset_digest: str = None):
++        self.key = key
++        self.value = value
++        self.timestamp = timestamp
++        self.step = step
++        self.model_id = model_id
++        self.dataset_name = dataset_name
++        self.dataset_digest = dataset_digest
++    
++    def __repr__(self):
++        return f"Metric(key={self.key}, value={self.value})"
++
++
++class Param:
++    """Represents a parameter logged for an MLflow run."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"Param(key={self.key}, value={self.value})"
++
++
++class RunTag:
++    """Represents a tag logged for an MLflow run."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"RunTag(key={self.key}, value={self.value})"
++
++
++class ExperimentTag:
++    """Represents a tag logged for an MLflow experiment."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"ExperimentTag(key={self.key}, value={self.value})"
++
++
++class LoggedModel:
++    """Represents a logged model in MLflow."""
++    
++    def __init__(self, model_id: str, experiment_id: str, name: str,
++                 source_run_id: str = None, tags: List['LoggedModelTag'] = None,
++                 params: List['LoggedModelParameter'] = None, model_type: str = None,
++                 status: LoggedModelStatus = LoggedModelStatus.PENDING,
++                 creation_timestamp: int = None, last_updated_timestamp: int = None,
++                 artifact_location: str = None, lifecycle_stage: LifecycleStage = LifecycleStage.ACTIVE):
++        self.model_id = model_id
++        self.experiment_id = experiment_id
++        self.name = name
++        self.source_run_id = source_run_id
++        self.tags = tags or []
++        self.params = params or []
++        self.model_type = model_type
++        self.status = status
++        self.creation_timestamp = creation_timestamp or int(time.time() * 1000)
++        self.last_updated_timestamp = last_updated_timestamp or self.creation_timestamp
++        self.artifact_location = artifact_location
++        self.lifecycle_stage = lifecycle_stage
++    
++    def __repr__(self):
++        return f"LoggedModel(id={self.model_id}, name={self.name})"
++
++
++class LoggedModelTag:
++    """Represents a tag for a logged model."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"LoggedModelTag(key={self.key}, value={self.value})"
++
++
++class LoggedModelParameter:
++    """Represents a parameter for a logged model."""
++    
++    def __init__(self, key: str, value: str):
++        self.key = key
++        self.value = value
++    
++    def __repr__(self):
++        return f"LoggedModelParameter(key={self.key}, value={self.value})"
++
++
++# Define ViewType for experiment filtering
++class ViewType(Enum):
++    ACTIVE_ONLY = "active_only"
++    DELETED_ONLY = "deleted_only"
++    ALL = "all"
+\ No newline at end of file
+diff --git a/build/lib/agent_code/file_store.py b/build/lib/agent_code/file_store.py
+new file mode 100644
+index 0000000..739379a
+--- /dev/null
++++ b/build/lib/agent_code/file_store.py
+@@ -0,0 +1,865 @@
++"""
++File-based storage backend for MLflow tracking system.
++"""
++
++import os
++import shutil
++import time
++import yaml
++import uuid
++from typing import List, Tuple, Optional, Dict, Any
++from pathlib import Path
++
++from .entities import (
++    Experiment, RunInfo, Metric, Param, RunTag, ExperimentTag,
++    LoggedModel, LoggedModelTag, LoggedModelParameter, LoggedModelStatus,
++    LifecycleStage, ViewType
++)
++from .utils import (
++    find, is_directory, list_all, make_containing_dirs, write_to,
++    _validate_experiment_id, _validate_logged_model_name, _validate_tag_name,
++    _read_persisted_experiment_dict, _read_persisted_run_info_dict
++)
++from .mlflow_object import _MlflowObject
++
++
++class AbstractStore:
++    """Abstract base class for MLflow stores."""
++    
++    def __init__(self):
++        pass
++
++
++class FileStore(AbstractStore):
++    """File-based storage backend for MLflow tracking system."""
++    
++    TRASH_FOLDER_NAME = '.trash'
++    ARTIFACTS_FOLDER_NAME = 'artifacts'
++    METRICS_FOLDER_NAME = 'metrics'
++    PARAMS_FOLDER_NAME = 'params'
++    TAGS_FOLDER_NAME = 'tags'
++    EXPERIMENT_TAGS_FOLDER_NAME = 'tags'
++    DATASETS_FOLDER_NAME = 'datasets'
++    INPUTS_FOLDER_NAME = 'inputs'
++    OUTPUTS_FOLDER_NAME = 'outputs'
++    META_DATA_FILE_NAME = 'meta.yaml'
++    DEFAULT_EXPERIMENT_ID = '0'
++    TRACE_INFO_FILE_NAME = 'trace_info.yaml'
++    TRACES_FOLDER_NAME = 'traces'
++    TRACE_TAGS_FOLDER_NAME = 'tags'
++    ASSESSMENTS_FOLDER_NAME = 'assessments'
++    TRACE_TRACE_METADATA_FOLDER_NAME = 'request_metadata'
++    MODELS_FOLDER_NAME = 'models'
++    RESERVED_EXPERIMENT_FOLDERS = [
++        EXPERIMENT_TAGS_FOLDER_NAME, 
++        DATASETS_FOLDER_NAME, 
++        TRACES_FOLDER_NAME, 
++        MODELS_FOLDER_NAME
++    ]
++
++    def __init__(self, root_directory: str):
++        self.root_directory = root_directory
++        self.trash_folder = os.path.join(root_directory, self.TRASH_FOLDER_NAME)
++        self._check_root_dir()
++
++    def _check_root_dir(self):
++        """Check if the root directory exists and is valid."""
++        if not os.path.exists(self.root_directory):
++            raise Exception(f"'{self.root_directory}' does not exist.")
++        if not os.path.isdir(self.root_directory):
++            raise Exception(f"'{self.root_directory}' is not a directory.")
++
++    def _find_run_root(self, run_uuid: str) -> Tuple[Optional[str], Optional[str]]:
++        """Find the root directory and experiment ID for a given run UUID."""
++        # Validate run UUID format
++        self._validate_run_id(run_uuid)
++        
++        # Check active experiments
++        active_experiments = self._get_active_experiments(full_path=True)
++        for exp_dir in active_experiments:
++            run_dir = os.path.join(exp_dir, run_uuid)
++            if os.path.exists(run_dir) and os.path.isdir(run_dir):
++                # Extract experiment ID from path
++                exp_id = os.path.basename(exp_dir)
++                return exp_id, run_dir
++        
++        # Check deleted experiments
++        deleted_experiments = self._get_deleted_experiments(full_path=True)
++        for exp_dir in deleted_experiments:
++            run_dir = os.path.join(exp_dir, run_uuid)
++            if os.path.exists(run_dir) and os.path.isdir(run_dir):
++                # Extract experiment ID from path
++                exp_id = os.path.basename(exp_dir)
++                return exp_id, run_dir
++        
++        return None, None
++
++    def _validate_run_id(self, run_uuid: str) -> None:
++        """Validate run UUID format."""
++        # Basic UUID validation - should be a valid UUID format
++        try:
++            uuid.UUID(run_uuid)
++        except ValueError:
++            raise Exception(f"Invalid run UUID: {run_uuid}")
++
++    def _get_active_experiments(self, full_path: bool = False) -> List[str]:
++        """Retrieve a list of active experiment directories."""
++        experiments = []
++        try:
++            # Get all directories in root except trash and models
++            items = list_all(self.root_directory, full_path=False)
++            for item in items:
++                if item not in [self.TRASH_FOLDER_NAME, self.MODELS_FOLDER_NAME] and \
++                   is_directory(os.path.join(self.root_directory, item)):
++                    experiments.append(item)
++        except Exception:
++            pass  # Return empty list if error occurs
++        
++        if full_path:
++            return [os.path.join(self.root_directory, exp) for exp in experiments]
++        return experiments
++
++    def _get_all_metrics(self, run_info) -> List[Metric]:
++        """Retrieve all metrics associated with a specific run."""
++        metrics = []
++        run_dir = self._get_run_dir(run_info.experiment_id, run_info.run_id)
++        metrics_dir = os.path.join(run_dir, self.METRICS_FOLDER_NAME)
++        
++        if not os.path.exists(metrics_dir):
++            return metrics
++            
++        try:
++            # Get all metric files
++            metric_files = list_all(metrics_dir, full_path=True)
++            for metric_file in metric_files:
++                metric_name = os.path.basename(metric_file)
++                try:
++                    with open(metric_file, 'r') as f:
++                        lines = f.readlines()
++                    
++                    # Process each line to get the latest metric value
++                    latest_metric = None
++                    best_tuple = None
++                    
++                    for line in lines:
++                        line = line.strip()
++                        if not line:
++                            continue
++                            
++                        parts = line.split()
++                        if len(parts) < 2:
++                            raise ValueError(f"Malformed metric line: {line}")
++                        
++                        try:
++                            timestamp = int(parts[0])
++                            value = float(parts[1])
++                            step = int(parts[2]) if len(parts) > 2 else 0
++                            
++                            # For metrics with dataset info
++                            dataset_name = parts[3] if len(parts) > 3 else None
++                            dataset_digest = parts[4] if len(parts) > 4 else None
++                            
++                            metric_tuple = (step, timestamp, value)
++                            
++                            if best_tuple is None or metric_tuple > best_tuple:
++                                best_tuple = metric_tuple
++                                latest_metric = Metric(
++                                    key=metric_name,
++                                    value=value,
++                                    timestamp=timestamp,
++                                    step=step,
++                                    dataset_name=dataset_name,
++                                    dataset_digest=dataset_digest
++                                )
++                        except (ValueError, IndexError):
++                            raise ValueError(f"Malformed metric data in file {metric_file}: {line}")
++                    
++                    if latest_metric:
++                        metrics.append(latest_metric)
++                        
++                except Exception as e:
++                    raise Exception(f"Error reading metric file {metric_file}: {str(e)}")
++        except Exception as e:
++            raise Exception(f"Error reading metrics: {str(e)}")
++            
++        return metrics
++
++    def _get_all_params(self, run_info) -> List[Param]:
++        """Retrieve all parameters associated with a specific run."""
++        params = []
++        run_dir = self._get_run_dir(run_info.experiment_id, run_info.run_id)
++        params_dir = os.path.join(run_dir, self.PARAMS_FOLDER_NAME)
++        
++        if not os.path.exists(params_dir):
++            return params
++            
++        try:
++            param_files = list_all(params_dir, full_path=True)
++            for param_file in param_files:
++                param_name = os.path.basename(param_file)
++                try:
++                    with open(param_file, 'r') as f:
++                        param_value = f.read().strip()
++                    params.append(Param(key=param_name, value=param_value))
++                except Exception as e:
++                    raise Exception(f"Error reading parameter file {param_file}: {str(e)}")
++        except Exception as e:
++            raise Exception(f"Error reading parameters: {str(e)}")
++            
++        return params
++
++    def _get_all_tags(self, run_info) -> List[RunTag]:
++        """Retrieve all tags associated with a specific run."""
++        tags = []
++        run_dir = self._get_run_dir(run_info.experiment_id, run_info.run_id)
++        tags_dir = os.path.join(run_dir, self.TAGS_FOLDER_NAME)
++        
++        if not os.path.exists(tags_dir):
++            return tags
++            
++        try:
++            tag_files = list_all(tags_dir, full_path=True)
++            for tag_file in tag_files:
++                tag_name = os.path.basename(tag_file)
++                try:
++                    with open(tag_file, 'r') as f:
++                        tag_value = f.read().strip()
++                    tags.append(RunTag(key=tag_name, value=tag_value))
++                except Exception as e:
++                    raise Exception(f"Error reading tag file {tag_file}: {str(e)}")
++        except Exception as e:
++            raise Exception(f"Error reading tags: {str(e)}")
++            
++        return tags
++
++    def _get_deleted_experiments(self, full_path: bool = False) -> List[str]:
++        """Retrieve a list of deleted experiment directories."""
++        experiments = []
++        try:
++            if os.path.exists(self.trash_folder) and os.path.isdir(self.trash_folder):
++                items = list_all(self.trash_folder, full_path=False)
++                for item in items:
++                    if is_directory(os.path.join(self.trash_folder, item)):
++                        experiments.append(item)
++        except Exception:
++            pass  # Return empty list if error occurs
++        
++        if full_path:
++            return [os.path.join(self.trash_folder, exp) for exp in experiments]
++        return experiments
++
++    def _get_experiment(self, experiment_id: str, view_type: ViewType = ViewType.ALL) -> Optional[Experiment]:
++        """Retrieve an experiment by its ID."""
++        exp_path = self._get_experiment_path(experiment_id, view_type, assert_exists=False)
++        if not exp_path:
++            return None
++            
++        try:
++            # Read meta.yaml file
++            meta_file = os.path.join(exp_path, 'meta.yaml')
++            if not os.path.exists(meta_file):
++                raise Exception(f"Missing meta.yaml file in experiment directory: {exp_path}")
++                
++            with open(meta_file, 'r') as f:
++                exp_data = yaml.safe_load(f) or {}
++                
++            # Validate experiment ID matches
++            if 'experiment_id' in exp_data and exp_data['experiment_id'] != experiment_id:
++                # Log warning and return None
++                return None
++                
++            # Load experiment tags
++            exp_tags = self._get_experiment_tags(experiment_id)
++            exp_data['tags'] = exp_tags
++            
++            # Create and return Experiment object
++            return _read_persisted_experiment_dict(exp_data)
++            
++        except Exception as e:
++            # Log warning and return None
++            return None
++
++    def _get_experiment_tags(self, experiment_id: str) -> List[ExperimentTag]:
++        """Get experiment tags from the file system."""
++        tags = []
++        try:
++            exp_path = self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=True)
++            tags_dir = os.path.join(exp_path, self.EXPERIMENT_TAGS_FOLDER_NAME)
++            
++            if os.path.exists(tags_dir) and os.path.isdir(tags_dir):
++                tag_files = list_all(tags_dir, full_path=True)
++                for tag_file in tag_files:
++                    tag_name = os.path.basename(tag_file)
++                    try:
++                        with open(tag_file, 'r') as f:
++                            tag_value = f.read().strip()
++                        tags.append(ExperimentTag(key=tag_name, value=tag_value))
++                    except Exception:
++                        pass  # Skip malformed tag files
++        except Exception:
++            pass  # Return empty list if error occurs
++            
++        return tags
++
++    def _get_experiment_files(self, experiment_id: str) -> Tuple[str, List[str]]:
++        """Retrieve experiment-level resource files."""
++        exp_path = self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=True)
++        tags_dir = os.path.join(exp_path, self.EXPERIMENT_TAGS_FOLDER_NAME)
++        
++        if not os.path.exists(tags_dir):
++            return exp_path, []
++            
++        try:
++            tag_files = list_all(tags_dir, full_path=False)
++            # Convert to relative paths
++            rel_paths = [os.path.join(self.EXPERIMENT_TAGS_FOLDER_NAME, f) for f in tag_files]
++            return exp_path, rel_paths
++        except Exception:
++            return exp_path, []
++
++    def _get_experiment_path(self, experiment_id: str, view_type: ViewType = ViewType.ALL, 
++                           assert_exists: bool = False) -> Optional[str]:
++        """Get the file system path for an experiment directory."""
++        # Check active experiments
++        if view_type in [ViewType.ACTIVE_ONLY, ViewType.ALL]:
++            exp_path = os.path.join(self.root_directory, experiment_id)
++            if os.path.exists(exp_path) and os.path.isdir(exp_path):
++                return exp_path
++                
++        # Check deleted experiments
++        if view_type in [ViewType.DELETED_ONLY, ViewType.ALL]:
++            exp_path = os.path.join(self.trash_folder, experiment_id)
++            if os.path.exists(exp_path) and os.path.isdir(exp_path):
++                return exp_path
++                
++        if assert_exists:
++            raise Exception(f"Experiment with ID '{experiment_id}' not found.")
++        return None
++
++    def _get_resource_files(self, root_dir: str, subfolder_name: str) -> Tuple[str, List[str]]:
++        """Retrieve resource files from a specified subdirectory."""
++        subfolder_path = os.path.join(root_dir, subfolder_name)
++        if not os.path.exists(subfolder_path):
++            return root_dir, []
++            
++        try:
++            files = []
++            for root, dirs, filenames in os.walk(subfolder_path):
++                for filename in filenames:
++                    # Create relative path
++                    rel_path = os.path.relpath(os.path.join(root, filename), subfolder_path)
++                    files.append(rel_path)
++            
++            # Convert backslashes to forward slashes on Windows
++            if os.name == 'nt':
++                files = [f.replace('\\', '/') for f in files]
++                
++            return subfolder_path, files
++        except Exception:
++            return root_dir, []
++
++    def _get_run_dir(self, experiment_id: str, run_uuid: str) -> Optional[str]:
++        """Get the directory path for a specific run within an experiment."""
++        self._validate_run_id(run_uuid)
++        
++        # Check if experiment exists
++        exp_path = self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=False)
++        if not exp_path:
++            return None
++            
++        run_dir = os.path.join(exp_path, run_uuid)
++        return run_dir
++
++    def _get_run_info(self, run_uuid: str) -> Optional[RunInfo]:
++        """Retrieve run information for a specific run ID."""
++        # Find the run root directory
++        experiment_id, run_dir = self._find_run_root(run_uuid)
++        if not experiment_id or not run_dir:
++            raise Exception(f"Run with ID '{run_uuid}' not found.")
++            
++        # Read metadata file
++        meta_file = os.path.join(run_dir, self.META_DATA_FILE_NAME)
++        if not os.path.exists(meta_file):
++            raise Exception(f"Run metadata file not found: {meta_file}")
++            
++        try:
++            with open(meta_file, 'r') as f:
++                run_data = yaml.safe_load(f) or {}
++                
++            # Validate experiment ID matches
++            if 'experiment_id' in run_data and run_data['experiment_id'] != experiment_id:
++                raise Exception(f"Run metadata mismatch: expected experiment_id '{experiment_id}', "
++                              f"found '{run_data['experiment_id']}'")
++                
++            # Create and return RunInfo object
++            return _read_persisted_run_info_dict(run_data)
++            
++        except Exception as e:
++            raise Exception(f"Error reading run metadata: {str(e)}")
++
++    def _get_run_info_from_dir(self, run_dir: str) -> RunInfo:
++        """Extract run information from a run directory."""
++        meta_file = os.path.join(run_dir, self.META_DATA_FILE_NAME)
++        if not os.path.exists(meta_file):
++            raise Exception(f"Run metadata file not found: {meta_file}")
++            
++        try:
++            with open(meta_file, 'r') as f:
++                run_data = yaml.safe_load(f) or {}
++                
++            # Handle backward compatibility
++            if 'lifecycle_stage' not in run_data:
++                run_data['lifecycle_stage'] = LifecycleStage.ACTIVE
++                
++            if 'status' in run_data and isinstance(run_data['status'], int):
++                # Convert integer status to string representation
++                status_map = {0: 'RUNNING', 1: 'SCHEDULED', 2: 'FINISHED', 3: 'FAILED', 4: 'KILLED'}
++                run_data['status'] = status_map.get(run_data['status'], 'RUNNING')
++                
++            if 'experiment_id' in run_data and isinstance(run_data['experiment_id'], int):
++                run_data['experiment_id'] = str(run_data['experiment_id'])
++                
++            # Create and return RunInfo object
++            return _read_persisted_run_info_dict(run_data)
++            
++        except Exception as e:
++            raise Exception(f"Error reading run metadata from directory {run_dir}: {str(e)}")
++
++    def _has_experiment(self, experiment_id: str) -> bool:
++        """Check if an experiment with the given ID exists."""
++        return self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=False) is not None
++
++    @staticmethod
++    def _read_yaml(root: str, file_name: str, retries: int = 2) -> Optional[Dict]:
++        """Read data from yaml file with retry logic."""
++        for attempt in range(retries + 1):
++            try:
++                file_path = os.path.join(root, file_name)
++                if not os.path.exists(file_path):
++                    return None
++                    
++                with open(file_path, 'r') as f:
++                    data = yaml.safe_load(f)
++                    
++                # If data is empty and we're not on the last attempt, retry
++                if data is None and attempt < retries:
++                    time.sleep(0.1 * (retries - attempt))
++                    continue
++                    
++                return data
++            except Exception:
++                if attempt == retries:
++                    return None
++                time.sleep(0.1 * (retries - attempt))
++        return None
++
++    def _writeable_value(self, tag_value) -> str:
++        """Convert a tag value to a writeable string format."""
++        if tag_value is None:
++            return ""
++        elif isinstance(tag_value, str):
++            return tag_value
++        else:
++            return str(tag_value)
++
++    def create_logged_model(self, experiment_id: str = '0', name: str = None, 
++                          source_run_id: str = None, tags: List[LoggedModelTag] = None,
++                          params: List[LoggedModelParameter] = None, 
++                          model_type: str = None) -> LoggedModel:
++        """Create a new logged model."""
++        # Validate experiment exists and is active
++        exp = self.get_experiment(experiment_id)
++        if not exp or exp.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Experiment {experiment_id} does not exist or is not active")
++            
++        # Validate model name
++        if name:
++            _validate_logged_model_name(name)
++            
++        # Generate model ID
++        model_id = f"m-{uuid.uuid4().hex}"
++        
++        # Create model directory structure
++        exp_path = self._get_experiment_path(experiment_id, ViewType.ALL, assert_exists=True)
++        model_dir = os.path.join(exp_path, self.MODELS_FOLDER_NAME, model_id)
++        os.makedirs(model_dir, exist_ok=True)
++        
++        # Create artifact location
++        artifact_location = os.path.join(model_dir, self.ARTIFACTS_FOLDER_NAME)
++        os.makedirs(artifact_location, exist_ok=True)
++        
++        # Create model object
++        model = LoggedModel(
++            model_id=model_id,
++            experiment_id=experiment_id,
++            name=name or f"model_{model_id}",
++            source_run_id=source_run_id,
++            tags=tags or [],
++            params=params or [],
++            model_type=model_type,
++            status=LoggedModelStatus.PENDING,
++            artifact_location=artifact_location,
++            lifecycle_stage=LifecycleStage.ACTIVE
++        )
++        
++        # Save model metadata
++        meta_file = os.path.join(model_dir, 'meta.yaml')
++        meta_data = {
++            'model_id': model.model_id,
++            'experiment_id': model.experiment_id,
++            'name': model.name,
++            'source_run_id': model.source_run_id,
++            'model_type': model.model_type,
++            'status': model.status.value,
++            'creation_timestamp': model.creation_timestamp,
++            'last_updated_timestamp': model.last_updated_timestamp,
++            'artifact_location': model.artifact_location,
++            'lifecycle_stage': model.lifecycle_stage.value
++        }
++        
++        with open(meta_file, 'w') as f:
++            yaml.dump(meta_data, f)
++            
++        # Save tags
++        if model.tags:
++            tags_dir = os.path.join(model_dir, self.TAGS_FOLDER_NAME)
++            os.makedirs(tags_dir, exist_ok=True)
++            for tag in model.tags:
++                tag_file = os.path.join(tags_dir, tag.key)
++                with open(tag_file, 'w') as f:
++                    f.write(self._writeable_value(tag.value))
++        
++        # Save parameters
++        if model.params:
++            params_dir = os.path.join(model_dir, self.PARAMS_FOLDER_NAME)
++            os.makedirs(params_dir, exist_ok=True)
++            for param in model.params:
++                param_file = os.path.join(params_dir, param.key)
++                with open(param_file, 'w') as f:
++                    f.write(self._writeable_value(param.value))
++        
++        return model
++
++    def delete_logged_model(self, model_id: str) -> None:
++        """Delete a logged model."""
++        # Find the model directory
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Update lifecycle stage in metadata
++        meta_file = os.path.join(model_dir, 'meta.yaml')
++        if os.path.exists(meta_file):
++            with open(meta_file, 'r') as f:
++                meta_data = yaml.safe_load(f) or {}
++                
++            meta_data['lifecycle_stage'] = LifecycleStage.DELETED.value
++            
++            with open(meta_file, 'w') as f:
++                yaml.dump(meta_data, f)
++
++    def _find_model_dir(self, model_id: str) -> Optional[str]:
++        """Find the directory of a model by its ID."""
++        # Search in all experiments
++        active_experiments = self._get_active_experiments(full_path=True)
++        for exp_dir in active_experiments:
++            model_dir = os.path.join(exp_dir, self.MODELS_FOLDER_NAME, model_id)
++            if os.path.exists(model_dir):
++                return model_dir
++                
++        deleted_experiments = self._get_deleted_experiments(full_path=True)
++        for exp_dir in deleted_experiments:
++            model_dir = os.path.join(exp_dir, self.MODELS_FOLDER_NAME, model_id)
++            if os.path.exists(model_dir):
++                return model_dir
++                
++        return None
++
++    def delete_logged_model_tag(self, model_id: str, key: str) -> None:
++        """Delete a tag on the specified logged model."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        tags_dir = os.path.join(model_dir, self.TAGS_FOLDER_NAME)
++        tag_file = os.path.join(tags_dir, key)
++        
++        if os.path.exists(tag_file):
++            os.remove(tag_file)
++        else:
++            raise Exception(f"Tag '{key}' not found on model '{model_id}'")
++
++    def finalize_logged_model(self, model_id: str, status: LoggedModelStatus) -> LoggedModel:
++        """Finalize a logged model by updating its status."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Read current metadata
++        meta_file = os.path.join(model_dir, 'meta.yaml')
++        with open(meta_file, 'r') as f:
++            meta_data = yaml.safe_load(f) or {}
++            
++        # Update status and timestamp
++        meta_data['status'] = status.value
++        meta_data['last_updated_timestamp'] = int(time.time() * 1000)
++        
++        # Save updated metadata
++        with open(meta_file, 'w') as f:
++            yaml.dump(meta_data, f)
++            
++        # Reload model to return updated object
++        return self.get_logged_model(model_id)
++
++    def get_all_experiment_tags(self, exp_id: str) -> List[ExperimentTag]:
++        """Retrieve all tags associated with the specified experiment."""
++        return self._get_experiment_tags(exp_id)
++
++    def get_experiment(self, experiment_id: str) -> Experiment:
++        """Fetch the experiment."""
++        if experiment_id is None:
++            experiment_id = self.DEFAULT_EXPERIMENT_ID
++            
++        exp = self._get_experiment(experiment_id, ViewType.ALL)
++        if not exp:
++            raise Exception(f"Experiment with ID '{experiment_id}' not found")
++            
++        return exp
++
++    def get_logged_model(self, model_id: str) -> LoggedModel:
++        """Fetch the logged model with the specified ID."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Read metadata
++        meta_file = os.path.join(model_dir, 'meta.yaml')
++        if not os.path.exists(meta_file):
++            raise Exception(f"Model metadata file not found for model '{model_id}'")
++            
++        with open(meta_file, 'r') as f:
++            meta_data = yaml.safe_load(f) or {}
++            
++        # Check if model is deleted
++        if 'lifecycle_stage' in meta_data and meta_data['lifecycle_stage'] == LifecycleStage.DELETED.value:
++            raise Exception(f"Model with ID '{model_id}' has been deleted")
++            
++        # Load tags
++        tags = []
++        tags_dir = os.path.join(model_dir, self.TAGS_FOLDER_NAME)
++        if os.path.exists(tags_dir):
++            tag_files = list_all(tags_dir, full_path=True)
++            for tag_file in tag_files:
++                tag_name = os.path.basename(tag_file)
++                with open(tag_file, 'r') as f:
++                    tag_value = f.read().strip()
++                tags.append(LoggedModelTag(key=tag_name, value=tag_value))
++                
++        # Load parameters
++        params = []
++        params_dir = os.path.join(model_dir, self.PARAMS_FOLDER_NAME)
++        if os.path.exists(params_dir):
++            param_files = list_all(params_dir, full_path=True)
++            for param_file in param_files:
++                param_name = os.path.basename(param_file)
++                with open(param_file, 'r') as f:
++                    param_value = f.read().strip()
++                params.append(LoggedModelParameter(key=param_name, value=param_value))
++                
++        # Create model object
++        model = LoggedModel(
++            model_id=meta_data.get('model_id'),
++            experiment_id=meta_data.get('experiment_id'),
++            name=meta_data.get('name'),
++            source_run_id=meta_data.get('source_run_id'),
++            tags=tags,
++            params=params,
++            model_type=meta_data.get('model_type'),
++            status=LoggedModelStatus(meta_data.get('status')),
++            creation_timestamp=meta_data.get('creation_timestamp'),
++            last_updated_timestamp=meta_data.get('last_updated_timestamp'),
++            artifact_location=meta_data.get('artifact_location'),
++            lifecycle_stage=LifecycleStage(meta_data.get('lifecycle_stage'))
++        )
++        
++        return model
++
++    def log_batch(self, run_id: str, metrics: List[Metric], params: List[Param], tags: List[RunTag]) -> None:
++        """Log a batch of metrics, parameters, and tags for a run."""
++        # Validate run exists and is active
++        run_info = self._get_run_info(run_id)
++        if not run_info or run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Run with ID '{run_id}' not found or not active")
++            
++        # Log metrics
++        for metric in metrics:
++            self.log_metric(run_id, metric)
++            
++        # Log parameters
++        for param in params:
++            self.log_param(run_id, param)
++            
++        # Log tags
++        for tag in tags:
++            self.set_tag(run_id, tag)
++
++    def log_logged_model_params(self, model_id: str, params: List[LoggedModelParameter]) -> None:
++        """Set parameters on the specified logged model."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Create parameters directory
++        params_dir = os.path.join(model_dir, self.PARAMS_FOLDER_NAME)
++        os.makedirs(params_dir, exist_ok=True)
++        
++        # Save each parameter
++        for param in params:
++            param_file = os.path.join(params_dir, param.key)
++            with open(param_file, 'w') as f:
++                f.write(self._writeable_value(param.value))
++
++    def log_metric(self, run_id: str, metric: Metric) -> None:
++        """Log a metric for a run."""
++        # Validate run exists and is active
++        run_info = self._get_run_info(run_id)
++        if not run_info or run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Run with ID '{run_id}' not found or not active")
++            
++        # Get run directory
++        run_dir = self._get_run_dir(run_info.experiment_id, run_id)
++        if not run_dir:
++            raise Exception(f"Run directory not found for run ID '{run_id}'")
++            
++        # Create metrics directory
++        metrics_dir = os.path.join(run_dir, self.METRICS_FOLDER_NAME)
++        os.makedirs(metrics_dir, exist_ok=True)
++        
++        # Write metric to file
++        metric_file = os.path.join(metrics_dir, metric.key)
++        metric_line = f"{metric.timestamp} {metric.value} {metric.step}"
++        if metric.dataset_name and metric.dataset_digest:
++            metric_line += f" {metric.dataset_name} {metric.dataset_digest}"
++            
++        with open(metric_file, 'a') as f:
++            f.write(f"{metric_line}\n")
++            
++        # If model_id is specified, also log to model metrics
++        if metric.model_id:
++            self._log_metric_to_model(metric.model_id, metric)
++
++    def _log_metric_to_model(self, model_id: str, metric: Metric) -> None:
++        """Log a metric to a specific model's metrics."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            return  # Model not found, ignore
++            
++        # Create metrics directory for model
++        model_metrics_dir = os.path.join(model_dir, self.METRICS_FOLDER_NAME)
++        os.makedirs(model_metrics_dir, exist_ok=True)
++        
++        # Write metric to file
++        metric_file = os.path.join(model_metrics_dir, metric.key)
++        metric_line = f"{metric.timestamp} {metric.value} {metric.step}"
++        if metric.dataset_name and metric.dataset_digest:
++            metric_line += f" {metric.dataset_name} {metric.dataset_digest}"
++            
++        with open(metric_file, 'a') as f:
++            f.write(f"{metric_line}\n")
++
++    def log_param(self, run_id: str, param: Param) -> None:
++        """Log a parameter for a run."""
++        # Validate run exists and is active
++        run_info = self._get_run_info(run_id)
++        if not run_info or run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Run with ID '{run_id}' not found or not active")
++            
++        # Get run directory
++        run_dir = self._get_run_dir(run_info.experiment_id, run_id)
++        if not run_dir:
++            raise Exception(f"Run directory not found for run ID '{run_id}'")
++            
++        # Create parameters directory
++        params_dir = os.path.join(run_dir, self.PARAMS_FOLDER_NAME)
++        os.makedirs(params_dir, exist_ok=True)
++        
++        # Write parameter to file
++        param_file = os.path.join(params_dir, param.key)
++        with open(param_file, 'w') as f:
++            f.write(param.value)
++
++    def set_tag(self, run_id: str, tag: RunTag) -> None:
++        """Set a tag for a run."""
++        # Validate run exists and is active
++        run_info = self._get_run_info(run_id)
++        if not run_info or run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++            raise Exception(f"Run with ID '{run_id}' not found or not active")
++            
++        # Validate tag name
++        _validate_tag_name(tag.key)
++        
++        # Get run directory
++        run_dir = self._get_run_dir(run_info.experiment_id, run_id)
++        if not run_dir:
++            raise Exception(f"Run directory not found for run ID '{run_id}'")
++            
++        # Create tags directory
++        tags_dir = os.path.join(run_dir, self.TAGS_FOLDER_NAME)
++        os.makedirs(tags_dir, exist_ok=True)
++        
++        # Write tag to file
++        tag_file = os.path.join(tags_dir, tag.key)
++        with open(tag_file, 'w') as f:
++            f.write(tag.value)
++
++    def search_logged_models(self, experiment_ids: List[str], filter_string: str = None,
++                           datasets: List[Dict] = None, max_results: int = 100,
++                           order_by: List[Dict] = None, page_token: str = None) -> List[LoggedModel]:
++        """Search for logged models that match the specified search criteria."""
++        # For simplicity, we'll return all models from specified experiments
++        # In a real implementation, this would involve more complex filtering and ordering
++        
++        models = []
++        for exp_id in experiment_ids:
++            exp_path = self._get_experiment_path(exp_id, ViewType.ALL, assert_exists=True)
++            models_dir = os.path.join(exp_path, self.MODELS_FOLDER_NAME)
++            
++            if os.path.exists(models_dir):
++                # Get all model directories
++                model_dirs = [d for d in os.listdir(models_dir) 
++                             if os.path.isdir(os.path.join(models_dir, d))]
++                
++                for model_dir_name in model_dirs:
++                    try:
++                        model = self.get_logged_model(model_dir_name)
++                        # Skip deleted models
++                        if model.lifecycle_stage != LifecycleStage.DELETED:
++                            models.append(model)
++                    except Exception:
++                        # Skip malformed models
++                        continue
++                        
++        # Apply ordering if specified
++        if order_by:
++            # Simple ordering by creation timestamp descending
++            models.sort(key=lambda m: m.creation_timestamp, reverse=True)
++            
++        # Apply limit
++        return models[:max_results]
++
++    def set_logged_model_tags(self, model_id: str, tags: List[LoggedModelTag]) -> None:
++        """Set tags on the specified logged model."""
++        model_dir = self._find_model_dir(model_id)
++        if not model_dir:
++            raise Exception(f"Model with ID '{model_id}' not found")
++            
++        # Create tags directory
++        tags_dir = os.path.join(model_dir, self.TAGS_FOLDER_NAME)
++        os.makedirs(tags_dir, exist_ok=True)
++        
++        # Save each tag
++        for tag in tags:
++            _validate_tag_name(tag.key)
++            tag_file = os.path.join(tags_dir, tag.key)
++            with open(tag_file, 'w') as f:
++                f.write(self._writeable_value(tag.value))
+\ No newline at end of file
+diff --git a/build/lib/agent_code/logged_model.py b/build/lib/agent_code/logged_model.py
+new file mode 100644
+index 0000000..e9acee1
+--- /dev/null
++++ b/build/lib/agent_code/logged_model.py
+@@ -0,0 +1,57 @@
++"""
++Functions for initializing and managing logged models.
++"""
++
++from typing import Optional, Dict, Any
++from .entities import LoggedModel
++from .file_store import FileStore
++from .utils import _validate_logged_model_name
++
++
++def initialize_logged_model(name: str = None, source_run_id: str = None, 
++                          tags: Dict[str, str] = None, params: Dict[str, str] = None,
++                          model_type: str = None, experiment_id: str = None) -> LoggedModel:
++    """
++    Initialize a LoggedModel. Creates a LoggedModel with status ``PENDING`` and no artifacts.
++    
++    Args:
++        name: The name of the model. If not specified, a random name will be generated.
++        source_run_id: The ID of the run that the model is associated with.
++        tags: A dictionary of string keys and values to set as tags on the model.
++        params: A dictionary of string keys and values to set as parameters on the model.
++        model_type: The type of the model.
++        experiment_id: The experiment ID of the experiment to which the model belongs.
++    
++    Returns:
++        A new :py:class:`mlflow.entities.LoggedModel` object with status ``PENDING``.
++    """
++    # Validate model name
++    if name:
++        _validate_logged_model_name(name)
++    
++    # For simplicity, we'll use a default FileStore for now
++    # In a real implementation, this would use the active store
++    store = FileStore("/tmp/mlflow")  # Placeholder path
++    
++    # Convert dicts to proper objects
++    logged_model_tags = []
++    if tags:
++        for key, value in tags.items():
++            logged_model_tags.append({'key': key, 'value': value})
++    
++    logged_model_params = []
++    if params:
++        for key, value in params.items():
++            logged_model_params.append({'key': key, 'value': value})
++    
++    # Create the model
++    model = store.create_logged_model(
++        experiment_id=experiment_id or "0",
++        name=name,
++        source_run_id=source_run_id,
++        tags=logged_model_tags,
++        params=logged_model_params,
++        model_type=model_type
++    )
++    
++    return model
+\ No newline at end of file
+diff --git a/build/lib/agent_code/mlflow_object.py b/build/lib/agent_code/mlflow_object.py
+new file mode 100644
+index 0000000..7828a94
+--- /dev/null
++++ b/build/lib/agent_code/mlflow_object.py
+@@ -0,0 +1,38 @@
++"""
++Base class for MLflow objects with common functionality.
++"""
++
++from typing import List, Dict, Any
++import json
++
++
++class _MlflowObject:
++    """Base class for MLflow objects that provides common functionality."""
++    
++    @classmethod
++    def _get_properties_helper(cls):
++        """Retrieve and return a sorted list of property names defined in the class."""
++        properties = []
++        for attr_name in dir(cls):
++            attr = getattr(cls, attr_name)
++            if isinstance(attr, property):
++                properties.append(attr_name)
++        return sorted(properties)
++    
++    @classmethod
++    def _properties(cls):
++        """Get all property names defined in the class."""
++        return cls._get_properties_helper()
++    
++    @classmethod
++    def from_dictionary(cls, the_dict):
++        """Create an instance of the class from a dictionary representation."""
++        # Filter the dictionary to only include keys that correspond to valid properties
++        filtered_dict = {}
++        properties = cls._properties()
++        for key, value in the_dict.items():
++            if key in properties:
++                filtered_dict[key] = value
++        
++        # Create instance with filtered dictionary
++        return cls(**filtered_dict)
+\ No newline at end of file
+diff --git a/build/lib/agent_code/sql_alchemy_store.py b/build/lib/agent_code/sql_alchemy_store.py
+new file mode 100644
+index 0000000..57bd12d
+--- /dev/null
++++ b/build/lib/agent_code/sql_alchemy_store.py
+@@ -0,0 +1,228 @@
++"""
++SQLAlchemy-based storage backend for MLflow tracking system.
++"""
++
++import threading
++import time
++import uuid
++from typing import List, Optional, Dict, Any
++from sqlalchemy import create_engine, Column, String, Integer, Text, DateTime, Enum
++from sqlalchemy.ext.declarative import declarative_base
++from sqlalchemy.orm import sessionmaker, Session
++from sqlalchemy.exc import SQLAlchemyError
++
++from .entities import (
++    Experiment, RunInfo, Metric, Param, RunTag, ExperimentTag,
++    LoggedModel, LoggedModelTag, LoggedModelParameter, LoggedModelStatus,
++    LifecycleStage, ViewType
++)
++from .file_store import FileStore
++from .utils import _validate_experiment_id, _validate_logged_model_name
++
++
++Base = declarative_base()
++
++
++class SqlExperiment(Base):
++    """SQLAlchemy model for experiments."""
++    __tablename__ = 'experiments'
++    
++    experiment_id = Column(String, primary_key=True)
++    name = Column(String, nullable=False)
++    artifact_location = Column(String)
++    lifecycle_stage = Column(Enum(LifecycleStage), default=LifecycleStage.ACTIVE)
++    creation_time = Column(DateTime)
++    last_update_time = Column(DateTime)
++
++
++class SqlRun(Base):
++    """SQLAlchemy model for runs."""
++    __tablename__ = 'runs'
++    
++    run_id = Column(String, primary_key=True)
++    experiment_id = Column(String, nullable=False)
++    status = Column(String, default='RUNNING')
++    start_time = Column(DateTime)
++    end_time = Column(DateTime)
++    artifact_uri = Column(String)
++    user_id = Column(String)
++    lifecycle_stage = Column(Enum(LifecycleStage), default=LifecycleStage.ACTIVE)
++    run_name = Column(String)
++
++
++class SqlMetric(Base):
++    """SQLAlchemy model for metrics."""
++    __tablename__ = 'metrics'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    run_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++    timestamp = Column(DateTime, nullable=False)
++    step = Column(Integer, default=0)
++    model_id = Column(String)
++    dataset_name = Column(String)
++    dataset_digest = Column(String)
++
++
++class SqlParam(Base):
++    """SQLAlchemy model for parameters."""
++    __tablename__ = 'params'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    run_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++
++
++class SqlTag(Base):
++    """SQLAlchemy model for tags."""
++    __tablename__ = 'tags'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    run_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++
++
++class SqlLoggedModel(Base):
++    """SQLAlchemy model for logged models."""
++    __tablename__ = 'logged_models'
++    
++    model_id = Column(String, primary_key=True)
++    experiment_id = Column(String, nullable=False)
++    name = Column(String, nullable=False)
++    source_run_id = Column(String)
++    model_type = Column(String)
++    status = Column(Enum(LoggedModelStatus), default=LoggedModelStatus.PENDING)
++    creation_timestamp = Column(DateTime)
++    last_updated_timestamp = Column(DateTime)
++    artifact_location = Column(String)
++    lifecycle_stage = Column(Enum(LifecycleStage), default=LifecycleStage.ACTIVE)
++
++
++class SqlLoggedModelTag(Base):
++    """SQLAlchemy model for logged model tags."""
++    __tablename__ = 'logged_model_tags'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    model_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++
++
++class SqlLoggedModelParameter(Base):
++    """SQLAlchemy model for logged model parameters."""
++    __tablename__ = 'logged_model_parameters'
++    
++    id = Column(Integer, primary_key=True, autoincrement=True)
++    model_id = Column(String, nullable=False)
++    key = Column(String, nullable=False)
++    value = Column(Text, nullable=False)
++
++
++class SqlAlchemyStore(FileStore):
++    """SQLAlchemy-based storage backend for MLflow tracking system."""
++    
++    ARTIFACTS_FOLDER_NAME = 'artifacts'
++    MODELS_FOLDER_NAME = 'models'
++    TRACE_FOLDER_NAME = 'traces'
++    DEFAULT_EXPERIMENT_ID = '0'
++    EVALUATION_DATASET_ID_PREFIX = 'd-'
++    _db_uri_sql_alchemy_engine_map = {}
++    _db_uri_sql_alchemy_engine_map_lock = threading.Lock()
++
++    def __init__(self, db_uri: str):
++        self.db_uri = db_uri
++        self.engine = self._get_sql_alchemy_engine()
++        Base.metadata.create_all(self.engine)
++        self.Session = sessionmaker(bind=self.engine)
++
++    def _get_sql_alchemy_engine(self):
++        """Get SQLAlchemy engine for the database."""
++        with self._db_uri_sql_alchemy_engine_map_lock:
++            if self.db_uri not in self._db_uri_sql_alchemy_engine_map:
++                engine = create_engine(self.db_uri)
++                self._db_uri_sql_alchemy_engine_map[self.db_uri] = engine
++            return self._db_uri_sql_alchemy_engine_map[self.db_uri]
++
++    def create_logged_model(self, experiment_id: str, name: str = None, 
++                          source_run_id: str = None, tags: List[LoggedModelTag] = None,
++                          params: List[LoggedModelParameter] = None, 
++                          model_type: str = None) -> LoggedModel:
++        """Create a new logged model in the database."""
++        # Validate experiment exists and is active
++        session: Session = self.Session()
++        try:
++            # Check if experiment exists
++            experiment = session.query(SqlExperiment).filter_by(
++                experiment_id=experiment_id
++            ).first()
++            
++            if not experiment or experiment.lifecycle_stage != LifecycleStage.ACTIVE:
++                raise Exception(f"Experiment {experiment_id} does not exist or is not active")
++            
++            # Validate model name
++            if name:
++                _validate_logged_model_name(name)
++            
++            # Generate model ID
++            model_id = f"m-{uuid.uuid4().hex}"
++            
++            # Create model record
++            model_record = SqlLoggedModel(
++                model_id=model_id,
++                experiment_id=experiment_id,
++                name=name or f"model_{model_id}",
++                source_run_id=source_run_id,
++                model_type=model_type,
++                status=LoggedModelStatus.PENDING,
++                creation_timestamp=int(time.time() * 1000),
++                last_updated_timestamp=int(time.time() * 1000),
++                lifecycle_stage=LifecycleStage.ACTIVE
++            )
++            
++            session.add(model_record)
++            
++            # Add tags
++            if tags:
++                for tag in tags:
++                    tag_record = SqlLoggedModelTag(
++                        model_id=model_id,
++                        key=tag.key,
++                        value=tag.value
++                    )
++                    session.add(tag_record)
++            
++            # Add parameters
++            if params:
++                for param in params:
++                    param_record = SqlLoggedModelParameter(
++                        model_id=model_id,
++                        key=param.key,
++                        value=param.value
++                    )
++                    session.add(param_record)
++            
++            session.commit()
++            
++            # Create and return LoggedModel object
++            return LoggedModel(
++                model_id=model_id,
++                experiment_id=experiment_id,
++                name=name or f"model_{model_id}",
++                source_run_id=source_run_id,
++                tags=tags or [],
++                params=params or [],
++                model_type=model_type,
++                status=LoggedModelStatus.PENDING,
++                creation_timestamp=int(time.time() * 1000),
++                last_updated_timestamp=int(time.time() * 1000),
++                lifecycle_stage=LifecycleStage.ACTIVE
++            )
++            
++        except SQLAlchemyError as e:
++            session.rollback()
++            raise Exception(f"Database error creating logged model: {str(e)}")
++        finally:
++            session.close()
+\ No newline at end of file
+diff --git a/build/lib/agent_code/tracking_service_client.py b/build/lib/agent_code/tracking_service_client.py
+new file mode 100644
+index 0000000..11a1b91
+--- /dev/null
++++ b/build/lib/agent_code/tracking_service_client.py
+@@ -0,0 +1,60 @@
++"""
++Client for interacting with the MLflow Tracking Service.
++"""
++
++from typing import List, Optional, Dict, Any
++from .entities import LoggedModel
++from .file_store import FileStore
++from .utils import _validate_experiment_id
++
++
++class TrackingServiceClient:
++    """
++    Client of an MLflow Tracking Server that creates and manages experiments and runs.
++    """
++    
++    def __init__(self, store: FileStore):
++        self.store = store
++
++    def create_logged_model(self, experiment_id: str, name: str = None, 
++                          source_run_id: str = None, tags: Dict[str, str] = None,
++                          params: Dict[str, str] = None, model_type: str = None,
++                          flavor: str = None) -> LoggedModel:
++        """
++        Create a logged model in the specified experiment.
++        
++        Args:
++            experiment_id: The ID of the experiment where the logged model will be created.
++            name: Optional name for the logged model.
++            source_run_id: Optional ID of the run that produced this model.
++            tags: Optional dictionary of key-value pairs to be converted into LoggedModelTag objects.
++            params: Optional dictionary of model parameters to be converted into LoggedModelParameter objects.
++            model_type: Optional string indicating the type of model.
++            flavor: Optional string specifying the MLflow model flavor.
++        
++        Returns:
++            LoggedModel: The created logged model entity.
++        """
++        # Validate experiment ID
++        _validate_experiment_id(experiment_id)
++        
++        # Convert dictionaries to proper objects
++        logged_model_tags = []
++        if tags:
++            for key, value in tags.items():
++                logged_model_tags.append({'key': key, 'value': value})
++        
++        logged_model_params = []
++        if params:
++            for key, value in params.items():
++                logged_model_params.append({'key': key, 'value': value})
++        
++        # Call store method
++        return self.store.create_logged_model(
++            experiment_id=experiment_id,
++            name=name,
++            source_run_id=source_run_id,
++            tags=logged_model_tags,
++            params=logged_model_params,
++            model_type=model_type
++        )
+\ No newline at end of file
+diff --git a/build/lib/agent_code/utils.py b/build/lib/agent_code/utils.py
+new file mode 100644
+index 0000000..a4c04b1
+--- /dev/null
++++ b/build/lib/agent_code/utils.py
+@@ -0,0 +1,293 @@
++"""
++Utility functions for MLflow tracking system.
++"""
++
++import os
++import re
++import json
++import threading
++from typing import List, Callable, Any, Optional
++from pathlib import Path
++
++from .entities import Experiment, RunInfo, LifecycleStage, LoggedModelStatus
++
++
++def find(root: str, name: str, full_path: bool = False) -> List[str]:
++    """
++    Search for a file or directory in a root directory. Equivalent to the UNIX command:
++    ``find $root -name "$name" -depth 1``
++    
++    Args:
++        root (str): Name of the root directory to search in.
++        name (str): Name of the file or directory to find directly under the root directory.
++        full_path (bool, optional): If True, returns results as full paths including the root
++            directory. If False, returns only the matching names. Defaults to False.
++    
++    Returns:
++        list: A list of matching files or directories.
++    """
++    try:
++        if not os.path.exists(root):
++            raise Exception(f"'{root}' does not exist.")
++        if not os.path.isdir(root):
++            raise Exception(f"'{root}' is not a directory.")
++        
++        results = []
++        for item in os.listdir(root):
++            if item == name:
++                if full_path:
++                    results.append(os.path.join(root, item))
++                else:
++                    results.append(item)
++        return results
++    except Exception as e:
++        raise Exception(str(e))
++
++
++def is_directory(name: str) -> bool:
++    """
++    Check if a given path refers to an existing directory.
++    
++    Args:
++        name (str): The filesystem path to check.
++    
++    Returns:
++        bool: True if the path exists and is a directory, False otherwise.
++    """
++    return os.path.isdir(name)
++
++
++def list_all(root: str, filter_func: Callable[[str], bool] = lambda x: True, 
++            full_path: bool = False) -> List[str]:
++    """
++    List all entities directly under the specified root directory that satisfy the given filter function.
++    
++    Args:
++        root (str): Path to the directory to search.
++        filter_func (callable, optional): A function that takes a file path as input
++            and returns True if the item should be included in the results.
++        full_path (bool, optional): If True, returns results as absolute paths including the
++            root directory. If False, returns only the item names relative to root.
++    
++    Returns:
++        list: A list of file and directory names that satisfy the filter function criteria.
++    """
++    try:
++        if not os.path.exists(root):
++            raise Exception(f"'{root}' does not exist.")
++        if not os.path.isdir(root):
++            raise Exception(f"'{root}' is not a directory.")
++        
++        results = []
++        for item in os.listdir(root):
++            item_path = os.path.join(root, item)
++            if filter_func(item_path):
++                if full_path:
++                    results.append(item_path)
++                else:
++                    results.append(item)
++        return results
++    except Exception as e:
++        raise Exception(str(e))
++
++
++def make_containing_dirs(path: str) -> None:
++    """
++    Create the base directory for a given file path if it does not exist.
++    
++    Args:
++        path (str): The full file path for which to create the containing directory structure.
++    """
++    dir_path = os.path.dirname(path)
++    if dir_path and not os.path.exists(dir_path):
++        os.makedirs(dir_path, exist_ok=True)
++
++
++def write_to(filename: str, data: str) -> None:
++    """
++    Write data to a file using UTF-8 encoding.
++    
++    Args:
++        filename (str): The path to the file where data should be written.
++        data (str): The string data to write to the file.
++    """
++    make_containing_dirs(filename)
++    with open(filename, 'w', encoding='utf-8') as f:
++        f.write(data)
++
++
++def _validate_experiment_id(exp_id: str) -> None:
++    """
++    Validate that an experiment ID is properly formatted.
++    
++    Args:
++        exp_id (str or None): The experiment ID to validate.
++    
++    Raises:
++        MlflowException: If the experiment ID is not None and doesn't match the required format.
++    """
++    if exp_id is None:
++        return
++    
++    # Pattern for valid experiment ID: alphanumeric, underscore, dash, max 64 chars
++    pattern = r'^[a-zA-Z0-9][\w\-]{0,63}$'
++    if not re.match(pattern, exp_id):
++        raise Exception(f"Invalid experiment ID '{exp_id}'. Experiment IDs must be alphanumeric "
++                        f"strings starting with an alphanumeric character, optionally followed "
++                        f"by up to 63 characters including alphanumerics, underscores, or dashes.")
++
++
++def _validate_logged_model_name(name: str) -> None:
++    """
++    Validate that a logged model name meets MLflow's naming requirements.
++    
++    Args:
++        name (str or None): The model name to validate.
++    
++    Raises:
++        MlflowException: If the model name is invalid.
++    """
++    if name is None:
++        return
++    
++    if not name:
++        raise Exception("Model name cannot be empty.")
++    
++    # Forbidden characters
++    forbidden_chars = ['/', ':', '.', '%', '"', "'"]
++    for char in forbidden_chars:
++        if char in name:
++            raise Exception(f"Model name '{name}' contains forbidden character: '{char}'")
++
++
++def _validate_tag_name(name: str, path: str = 'key') -> None:
++    """
++    Validate that a tag name is valid according to MLflow's naming conventions.
++    
++    Args:
++        name (str or None): The tag name to validate.
++        path (str, optional): The JSON path context for error reporting.
++    
++    Raises:
++        MlflowException: If the tag name is invalid.
++    """
++    if name is None:
++        raise Exception(f"Tag name cannot be null at path '{path}'")
++    
++    # Check for forbidden characters (Windows-specific)
++    forbidden_chars = [':']
++    for char in forbidden_chars:
++        if char in name:
++            raise Exception(f"Tag name '{name}' at path '{path}' contains forbidden character: '{char}'")
++    
++    # Check for path normalization issues
++    if '..' in name or name.startswith('/'):
++        raise Exception(f"Tag name '{name}' at path '{path}' resolves to a different path when normalized")
++
++
++def bad_character_message() -> str:
++    """
++    Generate a platform-specific error message for invalid characters in parameter and metric names.
++    
++    Returns:
++        str: A formatted error message string describing valid character requirements.
++    """
++    return "Names may only contain alphanumerics, underscores (_), dashes (-), periods (.), spaces ( ), and slashes (/)."
++
++
++def invalid_value(path: str, value: Any, message: str = None) -> str:
++    """
++    Compose a standardized error message for invalid parameter values.
++    
++    Args:
++        path (str): The parameter path or name that contains the invalid value.
++        value (Any): The invalid value that failed validation.
++        message (str, optional): Additional descriptive message.
++    
++    Returns:
++        str: A formatted error message string.
++    """
++    # Serialize value to JSON for consistent representation
++    try:
++        json_value = json.dumps(value, separators=(',', ':'), sort_keys=True)
++    except Exception:
++        json_value = str(value)
++    
++    if message:
++        return f"Invalid value for parameter '{path}': {json_value}. {message}"
++    else:
++        return f"Invalid value for parameter '{path}': {json_value}. Supplied value is invalid."
++
++
++def missing_value(path: str) -> str:
++    """
++    Generate a standardized error message for missing required parameter values.
++    
++    Args:
++        path (str): The name or path of the missing parameter.
++    
++    Returns:
++        str: A formatted error message string.
++    """
++    return f"Missing value for required parameter '{path}'."
++
++
++def check_run_is_active(run_info) -> None:
++    """
++    Validates that a run is in an active lifecycle stage.
++    
++    Args:
++        run_info (RunInfo): A RunInfo object containing metadata about the MLflow run to validate.
++    
++    Raises:
++        Exception: If the run's lifecycle_stage is not LifecycleStage.ACTIVE.
++    """
++    if hasattr(run_info, 'lifecycle_stage') and run_info.lifecycle_stage != LifecycleStage.ACTIVE:
++        raise Exception(f"Run {run_info.run_id} is not in ACTIVE state. Current state: {run_info.lifecycle_stage}")
++
++
++def _read_persisted_experiment_dict(experiment_dict):
++    """
++    Read and convert a persisted experiment dictionary to an Experiment object.
++    
++    Args:
++        experiment_dict (dict): A dictionary containing experiment data fields.
++    
++    Returns:
++        Experiment: An Experiment entity object created from the provided dictionary data.
++    """
++    # Handle backward compatibility for experiment_id (int -> str)
++    if 'experiment_id' in experiment_dict and isinstance(experiment_dict['experiment_id'], int):
++        experiment_dict['experiment_id'] = str(experiment_dict['experiment_id'])
++    
++    # Create a copy to avoid modifying the original
++    exp_dict_copy = experiment_dict.copy()
++    
++    # Create and return Experiment object
++    return Experiment(**exp_dict_copy)
++
++
++def _read_persisted_run_info_dict(run_info_dict):
++    """
++    Read and convert a persisted run info dictionary to a RunInfo object.
++    
++    Args:
++        run_info_dict (dict): A dictionary containing persisted run information fields.
++    
++    Returns:
++        RunInfo: A RunInfo object constructed from the dictionary data.
++    """
++    # Handle backward compatibility
++    if 'lifecycle_stage' not in run_info_dict:
++        run_info_dict['lifecycle_stage'] = LifecycleStage.ACTIVE
++    
++    if 'status' in run_info_dict and isinstance(run_info_dict['status'], int):
++        # Convert integer status to string representation
++        status_map = {0: 'RUNNING', 1: 'SCHEDULED', 2: 'FINISHED', 3: 'FAILED', 4: 'KILLED'}
++        run_info_dict['status'] = status_map.get(run_info_dict['status'], 'RUNNING')
++    
++    if 'experiment_id' in run_info_dict and isinstance(run_info_dict['experiment_id'], int):
++        run_info_dict['experiment_id'] = str(run_info_dict['experiment_id'])
++    
++    # Create and return RunInfo object
++    return RunInfo(**run_info_dict)
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..002a434
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,7 @@
++from setuptools import setup, find_packages
++
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file
+diff --git a/test_mlflow_implementation.py b/test_mlflow_implementation.py
+new file mode 100644
+index 0000000..648ab8c
+--- /dev/null
++++ b/test_mlflow_implementation.py
+@@ -0,0 +1,87 @@
++#!/usr/bin/env python3
++"""
++Simple test to verify the MLflow implementation works correctly.
++"""
++
++import tempfile
++import os
++from agent_code.file_store import FileStore
++from agent_code.entities import Experiment, RunInfo, Metric, Param, RunTag, LoggedModel
++from agent_code.utils import _validate_experiment_id, _validate_logged_model_name
++
++
++def test_basic_functionality():
++    """Test basic functionality of the MLflow implementation."""
++    
++    # Create a temporary directory for testing
++    with tempfile.TemporaryDirectory() as temp_dir:
++        print(f"Testing in directory: {temp_dir}")
++        
++        # Test FileStore initialization
++        store = FileStore(temp_dir)
++        print("✓ FileStore initialized successfully")
++        
++        # Test experiment ID validation
++        try:
++            _validate_experiment_id("valid_experiment_id")
++            _validate_experiment_id("123abc")
++            _validate_experiment_id(None)
++            print("✓ Experiment ID validation works")
++        except Exception as e:
++            print(f"✗ Experiment ID validation failed: {e}")
++            
++        # Test model name validation
++        try:
++            _validate_logged_model_name("valid_model_name")
++            _validate_logged_model_name(None)
++            print("✓ Model name validation works")
++        except Exception as e:
++            print(f"✗ Model name validation failed: {e}")
++            
++        # Test creating an experiment (this would normally be done through the store)
++        try:
++            # Create a basic experiment structure manually
++            exp_dir = os.path.join(temp_dir, "0")
++            os.makedirs(exp_dir, exist_ok=True)
++            meta_file = os.path.join(exp_dir, "meta.yaml")
++            
++            # Write basic experiment metadata
++            with open(meta_file, 'w') as f:
++                f.write("experiment_id: '0'\nname: 'Default Experiment'\nartifact_location: ''\n")
++            
++            print("✓ Basic experiment structure created")
++        except Exception as e:
++            print(f"✗ Failed to create experiment structure: {e}")
++            
++        # Test creating a simple run
++        try:
++            # Create a run directory structure
++            run_dir = os.path.join(temp_dir, "0", "run123")
++            os.makedirs(run_dir, exist_ok=True)
++            
++            # Create meta.yaml for the run
++            meta_file = os.path.join(run_dir, "meta.yaml")
++            with open(meta_file, 'w') as f:
++                f.write("run_id: 'run123'\nexperiment_id: '0'\nstatus: 'RUNNING'\n")
++            
++            print("✓ Basic run structure created")
++        except Exception as e:
++            print(f"✗ Failed to create run structure: {e}")
++            
++        # Test creating a logged model
++        try:
++            # This will test the create_logged_model method
++            model = store.create_logged_model(
++                experiment_id="0",
++                name="test_model",
++                model_type="sklearn"
++            )
++            print(f"✓ Logged model created: {model.model_id}")
++        except Exception as e:
++            print(f"✗ Failed to create logged model: {e}")
++            
++        print("Basic functionality test completed!")
++
++
++if __name__ == "__main__":
++    test_basic_functionality()
+\ No newline at end of file

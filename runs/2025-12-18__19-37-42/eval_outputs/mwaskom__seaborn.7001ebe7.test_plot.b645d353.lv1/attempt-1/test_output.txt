@@ -1,0 +1,1659 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 202 items
+
+tests/_core/test_plot.py .................FFFFFFx...FFFFFFFFFxFFFxFFFFFF [ 23%]
+FFFFFFFFFFxFx...FFFFFFFFFFFFFFF....FFFFFFFF.....F...FFFFFFF...FF..FF.F.. [ 58%]
+FFF..FF.......FFFFFFFFFFFFFF.FFFFFFFFFFFFFFFF.....FFFFFFFFFFFFFFFFFFFFF. [ 94%]
+.....F.....                                                              [100%]
+
+=================================== FAILURES ===================================
+_____________________ TestLayerAddition.test_without_data ______________________
+tests/_core/test_plot.py:199: in test_without_data
+    p = Plot(long_df, x="x", y="y").add(MockMark()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________ TestLayerAddition.test_with_new_variable_by_name _______________
+tests/_core/test_plot.py:205: in test_with_new_variable_by_name
+    p = Plot(long_df, x="x").add(MockMark(), y="y").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________ TestLayerAddition.test_with_new_variable_by_vector ______________
+tests/_core/test_plot.py:213: in test_with_new_variable_by_vector
+    p = Plot(long_df, x="x").add(MockMark(), y=long_df["y"]).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________ TestLayerAddition.test_with_late_data_definition _______________
+tests/_core/test_plot.py:221: in test_with_late_data_definition
+    p = Plot().add(MockMark(), data=long_df, x="x", y="y").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1698: in _extract_data
+    spec["data"] = common_data.join(layer.get("source"), layer.get("vars"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:232: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Could not interpret value `x` for `x`. Value is a string, but `data` was not passed.
+_______________ TestLayerAddition.test_with_new_data_definition ________________
+tests/_core/test_plot.py:231: in test_with_new_data_definition
+    p = Plot(long_df, x="x", y="y").add(MockMark(), data=long_df_sub).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_____________________ TestLayerAddition.test_drop_variable _____________________
+tests/_core/test_plot.py:241: in test_drop_variable
+    p = Plot(long_df, x="x", y="y").add(MockMark(), y=None).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________________ TestLayerAddition.test_orient[v-x] ______________________
+tests/_core/test_plot.py:288: in test_orient
+    assert s.orient_at_call == expected
+E   AssertionError: assert 'v' == 'x'
+E     
+E     - x
+E     + v
+______________________ TestLayerAddition.test_orient[h-y] ______________________
+tests/_core/test_plot.py:288: in test_orient
+    assert s.orient_at_call == expected
+E   AssertionError: assert 'h' == 'y'
+E     
+E     - y
+E     + h
+_____________________ TestLayerAddition.test_variable_list _____________________
+tests/_core/test_plot.py:313: in test_variable_list
+    assert p._variables == ["y", "x0", "x1"]
+E   AssertionError: assert ['y', 'x'] == ['y', 'x0', 'x1']
+E     
+E     At index 1 diff: 'x' != 'x0'
+E     Right contains one more item: 'x1'
+E     Use -v to get more diff
+______________________ TestLayerAddition.test_type_checks ______________________
+tests/_core/test_plot.py:319: in test_type_checks
+    p.add(MockMark)
+seaborn/_core/plot.py:1051: in add
+    raise TypeError("mark must be an instance of Mark")
+E   TypeError: mark must be an instance of Mark
+
+During handling of the above exception, another exception occurred:
+tests/_core/test_plot.py:318: in test_type_checks
+    with pytest.raises(TypeError, match="mark must be a Mark instance"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'mark must be a Mark instance'
+E     Actual message: 'mark must be an instance of Mark'
+__________________________ TestScaling.test_inference __________________________
+tests/_core/test_plot.py:344: in test_inference
+    p = Plot(long_df, x=col, y=col).add(MockMark()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+__________________ TestScaling.test_inference_from_layer_data __________________
+tests/_core/test_plot.py:350: in test_inference_from_layer_data
+    p = Plot().add(MockMark(), x=["a", "b", "c"]).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestScaling.test_inference_joins _______________________
+tests/_core/test_plot.py:359: in test_inference_joins
+    .plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________ TestScaling.test_inferred_categorical_converter ________________
+tests/_core/test_plot.py:365: in test_inferred_categorical_converter
+    p = Plot(x=["b", "c", "a"]).add(MockMark()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________ TestScaling.test_explicit_categorical_converter ________________
+tests/_core/test_plot.py:371: in test_explicit_categorical_converter
+    p = Plot(y=[2, 1, 3]).scale(y=Nominal()).add(MockMark()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________________ TestScaling.test_faceted_log_scale ______________________
+tests/_core/test_plot.py:385: in test_faceted_log_scale
+    p = Plot(y=[1, 10]).facet(col=["a", "b"]).scale(y="log").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+___________________ TestScaling.test_paired_single_log_scale ___________________
+seaborn/_core/plot.py:1992: in _setup_scales
+    self._scales[var] = scale._setup(var_df[var], prop)
+seaborn/_core/scales.py:266: in _setup
+    units_seed = categorical_order(data, new.order)
+seaborn/_core/rules.py:169: in categorical_order
+    order = list(filter(pd.notnull, vector.unique()))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/series.py:2419: in unique
+    return super().unique()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/base.py:1029: in unique
+    result = algorithms.unique1d(values)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/algorithms.py:401: in unique
+    return unique_with_mask(values)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/algorithms.py:440: in unique_with_mask
+    uniques = table.unique(values)
+pandas/_libs/hashtable_class_helper.pxi:7260: in pandas._libs.hashtable.PyObjectHashTable.unique
+    ???
+pandas/_libs/hashtable_class_helper.pxi:7203: in pandas._libs.hashtable.PyObjectHashTable._unique
+    ???
+E   TypeError: unhashable type: 'list'
+
+The above exception was the direct cause of the following exception:
+tests/_core/test_plot.py:393: in test_paired_single_log_scale
+    p = Plot().pair(x=[x0, x1]).scale(x1="log").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1563: in _plot
+    plotter._setup_scales(self, common, layers, coord_vars)
+seaborn/_core/plot.py:1994: in _setup_scales
+    raise PlotSpecError._during("Scale setup", var) from err
+E   seaborn._core.exceptions.PlotSpecError: Scale setup failed for the `x` variable. See the traceback above for more information.
+_________________ TestScaling.test_paired_with_common_fallback _________________
+tests/_core/test_plot.py:404: in test_paired_with_common_fallback
+    ax_pow, ax_log = p._figure.axes
+E   ValueError: not enough values to unpack (expected 2, got 1)
+_____________ TestScaling.test_mark_data_log_transform_is_inverted _____________
+tests/_core/test_plot.py:422: in test_mark_data_log_transform_is_inverted
+    Plot(long_df, x=col).scale(x="log").add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________ TestScaling.test_mark_data_log_transfrom_with_stat ______________
+tests/_core/test_plot.py:439: in test_mark_data_log_transfrom_with_stat
+    Plot(long_df, x=grouper, y=col).scale(y="log").add(m, s).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________ TestScaling.test_mark_data_from_categorical __________________
+tests/_core/test_plot.py:455: in test_mark_data_from_categorical
+    Plot(long_df, x=col).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+___________________ TestScaling.test_mark_data_from_datetime ___________________
+tests/_core/test_plot.py:465: in test_mark_data_from_datetime
+    Plot(long_df, x=col).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_____________________ TestScaling.test_computed_var_ticks ______________________
+tests/_core/test_plot.py:479: in test_computed_var_ticks
+    p = Plot(long_df, "x").add(MockMark(), Identity()).scale(y=scale).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+___________________ TestScaling.test_computed_var_transform ____________________
+tests/_core/test_plot.py:490: in test_computed_var_transform
+    p = Plot(long_df, "x").add(MockMark(), Identity()).scale(y="log").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________ TestScaling.test_explicit_range_with_axis_scaling _______________
+tests/_core/test_plot.py:501: in test_explicit_range_with_axis_scaling
+    Plot(x=x, ymin=ymin, ymax=ymax).add(m).scale(y="log").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________ TestScaling.test_derived_range_with_axis_scaling _______________
+tests/_core/test_plot.py:513: in test_derived_range_with_axis_scaling
+    Plot(x, y).add(m, AddOne()).scale(y="log").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________________ TestScaling.test_facet_categories _______________________
+tests/_core/test_plot.py:519: in test_facet_categories
+    p = Plot(x=["a", "b", "a", "c"]).facet(col=["x", "x", "y", "y"]).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+__________________ TestScaling.test_facet_categories_unshared __________________
+tests/_core/test_plot.py:534: in test_facet_categories_unshared
+    .plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_____________ TestScaling.test_facet_categories_single_dim_shared ______________
+tests/_core/test_plot.py:557: in test_facet_categories_single_dim_shared
+    .plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_______________________ TestScaling.test_pair_categories _______________________
+tests/_core/test_plot.py:574: in test_pair_categories
+    p = Plot(df, y="y").pair(x=["x1", "x2"]).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+___________________ TestScaling.test_pair_categories_shared ____________________
+tests/_core/test_plot.py:587: in test_pair_categories_shared
+    p = Plot(df, y="y").pair(x=["x1", "x2"]).add(m).share(x=True).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________ TestScaling.test_identity_mapping_linewidth __________________
+tests/_core/test_plot.py:600: in test_identity_mapping_linewidth
+    Plot(x=x, y=y, linewidth=lw).scale(linewidth=None).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_____________ TestScaling.test_pair_single_coordinate_stat_orient ______________
+tests/_core/test_plot.py:611: in test_pair_single_coordinate_stat_orient
+    Plot(long_df).pair(x=["x", "y"]).add(MockMark(), s).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+_______________ TestScaling.test_inferred_nominal_passed_to_stat _______________
+tests/_core/test_plot.py:623: in test_inferred_nominal_passed_to_stat
+    Plot(y=y).add(MockMark(), s).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+________________ TestScaling.test_identity_mapping_color_tuples ________________
+tests/_core/test_plot.py:644: in test_identity_mapping_color_tuples
+    Plot(x=x, y=y, color=c).scale(color=None).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+___________________________ TestPlotting.test_empty ____________________________
+tests/_core/test_plot.py:693: in test_empty
+    Plot().add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_____________________ TestPlotting.test_no_orient_variance _____________________
+tests/_core/test_plot.py:701: in test_no_orient_variance
+    Plot(x, y).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________ TestPlotting.test_single_split_single_layer __________________
+tests/_core/test_plot.py:708: in test_single_split_single_layer
+    p = Plot(long_df, x="f", y="z").add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+__________________ TestPlotting.test_single_split_multi_layer __________________
+tests/_core/test_plot.py:724: in test_single_split_multi_layer
+    Plot(long_df).add(ms[0], **vs[0]).add(ms[1], **vs[1]).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+________________ TestPlotting.test_one_grouping_variable[color] ________________
+tests/_core/test_plot.py:775: in test_one_grouping_variable
+    p = Plot(long_df, **data_vars).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+________________ TestPlotting.test_one_grouping_variable[group] ________________
+tests/_core/test_plot.py:775: in test_one_grouping_variable
+    p = Plot(long_df, **data_vars).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+___________________ TestPlotting.test_two_grouping_variables ___________________
+tests/_core/test_plot.py:791: in test_two_grouping_variables
+    p = Plot(long_df, **data_vars).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________________ TestPlotting.test_specified_width _______________________
+tests/_core/test_plot.py:805: in test_specified_width
+    Plot(long_df, x="x", y="y").add(m, width="z").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+____________________ TestPlotting.test_facets_no_subgroups _____________________
+tests/_core/test_plot.py:815: in test_facets_no_subgroups
+    p = Plot(long_df, **data_vars).facet(**{split_var: split_col}).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+____________________ TestPlotting.test_facets_one_subgroup _____________________
+tests/_core/test_plot.py:835: in test_facets_one_subgroup
+    .plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_______________ TestPlotting.test_layer_specific_facet_disabling _______________
+tests/_core/test_plot.py:854: in test_layer_specific_facet_disabling
+    p = Plot(long_df, **axis_vars).facet(row=row_var).add(m, row=None).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+______________________ TestPlotting.test_paired_variables ______________________
+tests/_core/test_plot.py:869: in test_paired_variables
+    Plot(long_df).pair(x, y).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+____________________ TestPlotting.test_paired_one_dimension ____________________
+tests/_core/test_plot.py:882: in test_paired_one_dimension
+    Plot(long_df).pair(x).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+________________ TestPlotting.test_paired_variables_one_subset _________________
+tests/_core/test_plot.py:896: in test_paired_variables_one_subset
+    Plot(long_df, group=group).pair(x, y).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+_____________________ TestPlotting.test_paired_and_faceted _____________________
+tests/_core/test_plot.py:913: in test_paired_and_faceted
+    Plot(long_df, y=y).facet(row=row).pair(x).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+____________________________ TestPlotting.test_stat ____________________________
+tests/_core/test_plot.py:955: in test_stat
+    Plot(long_df, x="a", y="z").add(m, Agg()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+____________________________ TestPlotting.test_move ____________________________
+tests/_core/test_plot.py:967: in test_move
+    Plot(long_df, x="z", y="z").add(m, Shift(x=1)).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestPlotting.test_stat_and_move ________________________
+tests/_core/test_plot.py:976: in test_stat_and_move
+    Plot(long_df, x="a", y="z").add(m, Agg(), Shift(y=1)).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestPlotting.test_stat_log_scale _______________________
+tests/_core/test_plot.py:986: in test_stat_log_scale
+    Plot(long_df, x="a", y="z").add(m, Agg()).scale(y="log").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestPlotting.test_move_log_scale _______________________
+tests/_core/test_plot.py:1000: in test_move_log_scale
+    ).scale(x="log").add(m, Shift(x=-1)).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________________ TestPlotting.test_multi_move _________________________
+tests/_core/test_plot.py:1007: in test_multi_move
+    Plot(long_df, x="x", y="y").add(m, *move_stack).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+__________________ TestPlotting.test_multi_move_with_pairing ___________________
+tests/_core/test_plot.py:1013: in test_multi_move_with_pairing
+    Plot(long_df, x="x").pair(y=["y", "z"]).add(m, *move_stack).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `y` has length 2.
+______________________ TestPlotting.test_move_with_range _______________________
+tests/_core/test_plot.py:1025: in test_move_with_range
+    Plot(x=x, group=group, ymin=ymin, ymax=ymax).add(m, Dodge()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+________________________ TestPlotting.test_layout_size _________________________
+tests/_core/test_plot.py:1092: in test_layout_size
+    assert tuple(p._figure.get_size_inches()) == size
+E   assert (np.float64(6....float64(4.8)) == (4, 2)
+E     
+E     At index 0 diff: np.float64(6.4) != 4
+E     Use -v to get more diff
+__________________________ TestPlotting.test_on_axes ___________________________
+tests/_core/test_plot.py:1124: in test_on_axes
+    p = Plot([1], [2]).on(ax).add(m).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________________ TestPlotting.test_on_figure[True] _______________________
+tests/_core/test_plot.py:1136: in test_on_figure
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+______________________ TestPlotting.test_on_figure[False] ______________________
+tests/_core/test_plot.py:1136: in test_on_figure
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_____________________ TestPlotting.test_on_subfigure[True] _____________________
+tests/_core/test_plot.py:1149: in test_on_subfigure
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+____________________ TestPlotting.test_on_subfigure[False] _____________________
+tests/_core/test_plot.py:1149: in test_on_subfigure
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestPlotting.test_on_type_check ________________________
+tests/_core/test_plot.py:1157: in test_on_type_check
+    p.on([])
+seaborn/_core/plot.py:1372: in on
+    raise TypeError(
+E   TypeError: target must be an instance of matplotlib.axes.Axes, matplotlib.figure.SubFigure, or matplotlib.figure.Figure
+
+During handling of the above exception, another exception occurred:
+tests/_core/test_plot.py:1156: in test_on_type_check
+    with pytest.raises(TypeError, match="The `Plot.on`.+<class 'list'>"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "The `Plot.on`.+<class 'list'>"
+E     Actual message: 'target must be an instance of matplotlib.axes.Axes, matplotlib.figure.SubFigure, or matplotlib.figure.Figure'
+________________ TestPlotting.test_on_axes_with_subplots_error _________________
+tests/_core/test_plot.py:1165: in test_on_axes_with_subplots_error
+    p1.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+___________________ TestPlotting.test_axis_labels_from_layer ___________________
+tests/_core/test_plot.py:1210: in test_axis_labels_from_layer
+    ax, = Plot(long_df).add(m, x="a", y="b").plot()._figure.axes
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________ TestPlotting.test_axis_labels_are_first_name _________________
+tests/_core/test_plot.py:1227: in test_axis_labels_are_first_name
+    ax, = p.plot()._figure.axes
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestPlotting.test_labels_legend ________________________
+tests/_core/test_plot.py:1265: in test_labels_legend
+    p = Plot(long_df, x="x", y="y", color="a").add(m).label(color=label).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestPlotting.test_labels_facets ________________________
+tests/_core/test_plot.py:1275: in test_labels_facets
+    p = Plot(data).facet("a", "x").label(col=str.capitalize, row="$x$").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+____________________ TestPlotting.test_title_facet_function ____________________
+tests/_core/test_plot.py:1290: in test_title_facet_function
+    p = Plot().facet(titles).label(title=str.capitalize).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_____________________ TestExceptions.test_semantic_scaling _____________________
+tests/_core/test_plot.py:1344: in test_semantic_scaling
+    p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestFacetInterface.test_1d[row] ________________________
+tests/_core/test_plot.py:1382: in test_1d
+    self.check_facet_results_1d(p, long_df, dim, key)
+tests/_core/test_plot.py:1365: in check_facet_results_1d
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+__________________ TestFacetInterface.test_1d_as_vector[row] ___________________
+tests/_core/test_plot.py:1388: in test_1d_as_vector
+    self.check_facet_results_1d(p, long_df, dim, key)
+tests/_core/test_plot.py:1365: in check_facet_results_1d
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_______________________ TestFacetInterface.test_1d[col] ________________________
+tests/_core/test_plot.py:1382: in test_1d
+    self.check_facet_results_1d(p, long_df, dim, key)
+tests/_core/test_plot.py:1365: in check_facet_results_1d
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+__________________ TestFacetInterface.test_1d_as_vector[col] ___________________
+tests/_core/test_plot.py:1388: in test_1d_as_vector
+    self.check_facet_results_1d(p, long_df, dim, key)
+tests/_core/test_plot.py:1365: in check_facet_results_1d
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+__________________________ TestFacetInterface.test_2d __________________________
+tests/_core/test_plot.py:1421: in test_2d
+    self.check_facet_results_2d(p, long_df, variables)
+tests/_core/test_plot.py:1399: in check_facet_results_2d
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+__________________ TestFacetInterface.test_layout_algo[tight] __________________
+tests/_core/test_plot.py:1439: in test_layout_algo
+    p1 = p.layout(engine=algo).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_______________ TestFacetInterface.test_layout_algo[constrained] _______________
+tests/_core/test_plot.py:1439: in test_layout_algo
+    p1 = p.layout(engine=algo).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_____________________ TestFacetInterface.test_axis_sharing _____________________
+tests/_core/test_plot.py:1459: in test_axis_sharing
+    p1 = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+___________________ TestFacetInterface.test_unshared_spacing ___________________
+tests/_core/test_plot.py:1495: in test_unshared_spacing
+    Plot(x, y).facet(col).add(m).share(x=False).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_____________________ TestFacetInterface.test_col_wrapping _____________________
+tests/_core/test_plot.py:1503: in test_col_wrapping
+    p = Plot().facet(col=cols, wrap=wrap).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_____________________ TestFacetInterface.test_row_wrapping _____________________
+tests/_core/test_plot.py:1514: in test_row_wrapping
+    p = Plot().facet(row=rows, wrap=wrap).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+___________________ TestPairInterface.test_all_numeric[list] ___________________
+tests/_core/test_plot.py:1539: in test_all_numeric
+    p = Plot(long_df).pair(vector_type(x), vector_type(y)).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 3.
+__________________ TestPairInterface.test_all_numeric[Index] ___________________
+tests/_core/test_plot.py:1539: in test_all_numeric
+    p = Plot(long_df).pair(vector_type(x), vector_type(y)).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of Index vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 3.
+______________ TestPairInterface.test_single_variable_key_raises _______________
+tests/_core/test_plot.py:1546: in test_single_variable_key_raises
+    with pytest.raises(TypeError, match=err):
+E   Failed: DID NOT RAISE <class 'TypeError'>
+__________________ TestPairInterface.test_single_dimension[x] __________________
+tests/_core/test_plot.py:1554: in test_single_dimension
+    p = Plot(long_df).pair(**variables).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 3.
+__________________ TestPairInterface.test_single_dimension[y] __________________
+tests/_core/test_plot.py:1554: in test_single_dimension
+    p = Plot(long_df).pair(**variables).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `y` has length 3.
+_______________________ TestPairInterface.test_non_cross _______________________
+tests/_core/test_plot.py:1563: in test_non_cross
+    p = Plot(long_df).pair(x, y, cross=False).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+____________________ TestPairInterface.test_list_of_vectors ____________________
+tests/_core/test_plot.py:1579: in test_list_of_vectors
+    p = Plot(long_df, y="y").pair(x=[long_df[x] for x in x_vars]).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+______________________ TestPairInterface.test_with_facets ______________________
+tests/_core/test_plot.py:1595: in test_with_facets
+    p = Plot(long_df, x=x).facet(col).pair(y=y).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `y` has length 2.
+__________ TestPairInterface.test_error_on_facet_overlap[variables0] ___________
+tests/_core/test_plot.py:1615: in test_error_on_facet_overlap
+    p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `y` has length 2.
+__________ TestPairInterface.test_error_on_facet_overlap[variables1] ___________
+tests/_core/test_plot.py:1615: in test_error_on_facet_overlap
+    p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+___________ TestPairInterface.test_error_on_wrap_overlap[variables0] ___________
+tests/_core/test_plot.py:1628: in test_error_on_wrap_overlap
+    p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `y` has length 2.
+___________ TestPairInterface.test_error_on_wrap_overlap[variables1] ___________
+tests/_core/test_plot.py:1628: in test_error_on_wrap_overlap
+    p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+_____________________ TestPairInterface.test_axis_sharing ______________________
+tests/_core/test_plot.py:1635: in test_axis_sharing
+    p1 = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+_______________ TestPairInterface.test_axis_sharing_with_facets ________________
+tests/_core/test_plot.py:1658: in test_axis_sharing_with_facets
+    p = Plot(long_df, y="y").pair(x=["a", "b"]).facet(row="c").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+______________________ TestPairInterface.test_x_wrapping _______________________
+tests/_core/test_plot.py:1679: in test_x_wrapping
+    p = Plot(long_df, y="y").pair(x=x_vars, wrap=wrap).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 4.
+______________________ TestPairInterface.test_y_wrapping _______________________
+tests/_core/test_plot.py:1692: in test_y_wrapping
+    p = Plot(long_df, x="x").pair(y=y_vars, wrap=wrap).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `y` has length 4.
+__________________ TestPairInterface.test_non_cross_wrapping ___________________
+tests/_core/test_plot.py:1715: in test_non_cross_wrapping
+    .plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 4.
+_______________ TestPairInterface.test_cross_mismatched_lengths ________________
+tests/_core/test_plot.py:1724: in test_cross_mismatched_lengths
+    with pytest.raises(ValueError, match="Lengths of the `x` and `y`"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ TestPairInterface.test_orient_inference ____________________
+tests/_core/test_plot.py:1740: in test_orient_inference
+    .plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `y` has length 2.
+_________ TestPairInterface.test_computed_coordinate_orient_inference __________
+tests/_core/test_plot.py:1753: in test_computed_coordinate_orient_inference
+    Plot(long_df, y="y").add(m, MockComputeStat()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1566: in _plot
+    plotter._compute_stats(self, layers)
+seaborn/_core/plot.py:1865: in _compute_stats
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+___________ TestPairInterface.test_two_variables_single_order_error ____________
+tests/_core/test_plot.py:1760: in test_two_variables_single_order_error
+    with pytest.raises(RuntimeError, match=err):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+________________________ TestPairInterface.test_limits _________________________
+tests/_core/test_plot.py:1766: in test_limits
+    p = Plot(long_df, y="y").pair(x=["x", "z"]).limit(x=lims[0], x1=lims[1]).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+________________________ TestPairInterface.test_labels _________________________
+tests/_core/test_plot.py:1778: in test_labels
+    ax0, ax1 = p.plot()._figure.axes
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 2.
+__________________ TestLabelVisibility.test_1d_column_wrapped __________________
+tests/_core/test_plot.py:1855: in test_1d_column_wrapped
+    p = Plot().facet(col=["a", "b", "c", "d"], wrap=3).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+___________________ TestLabelVisibility.test_1d_row_wrapped ____________________
+tests/_core/test_plot.py:1880: in test_1d_row_wrapped
+    p = Plot().facet(row=["a", "b", "c", "d"], wrap=3).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_____________ TestLabelVisibility.test_1d_column_wrapped_non_cross _____________
+tests/_core/test_plot.py:1908: in test_1d_column_wrapped_non_cross
+    .plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1558: in _plot
+    common, layers = plotter._extract_data(self)
+seaborn/_core/plot.py:1692: in _extract_data
+    .join(None, p._pair_spec.get("variables"))
+seaborn/_core/data.py:99: in join
+    new = PlotData(data, variables)
+seaborn/_core/data.py:58: in __init__
+    frame, names, ids = self._assign_variables(data, variables)
+seaborn/_core/data.py:251: in _assign_variables
+    raise ValueError(err)
+E   ValueError: Length of list vectors must match length of `data` when both are used, but `data` has length 100 and the vector passed to `x` has length 3.
+_________________________ TestLabelVisibility.test_2d __________________________
+tests/_core/test_plot.py:1919: in test_2d
+    p = Plot().facet(col=["a", "b"], row=["x", "y"]).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_____________________ TestLabelVisibility.test_2d_unshared _____________________
+tests/_core/test_plot.py:1948: in test_2d_unshared
+    .plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1559: in _plot
+    plotter._setup_figure(self, common, layers)
+seaborn/_core/plot.py:1736: in _setup_figure
+    if dim in common.frame and dim not in facet_spec["structure"]:
+E   KeyError: 'structure'
+_________________ TestLegend.test_single_layer_single_variable _________________
+tests/_core/test_plot.py:1982: in test_single_layer_single_variable
+    p = Plot(**xy).add(MockMark(), color=s).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________ TestLegend.test_single_layer_common_variable _________________
+tests/_core/test_plot.py:2001: in test_single_layer_common_variable
+    p = Plot(**xy).add(MockMark(), **sem).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_____________ TestLegend.test_single_layer_common_unnamed_variable _____________
+tests/_core/test_plot.py:2020: in test_single_layer_common_unnamed_variable
+    p = Plot(**xy).add(MockMark(), **sem).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________ TestLegend.test_single_layer_multi_variable __________________
+tests/_core/test_plot.py:2041: in test_single_layer_multi_variable
+    p = Plot(**xy).add(MockMark(), **sem).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________ TestLegend.test_multi_layer_single_variable __________________
+tests/_core/test_plot.py:2062: in test_multi_layer_single_variable
+    p = Plot(**xy, color=s).add(MockMark()).add(MockMark()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+__________________ TestLegend.test_multi_layer_multi_variable __________________
+tests/_core/test_plot.py:2086: in test_multi_layer_multi_variable
+    p = Plot(**xy).add(MockMark(), **sem[0]).add(MockMark(), **sem[1]).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+________________ TestLegend.test_multi_layer_different_artists _________________
+tests/_core/test_plot.py:2113: in test_multi_layer_different_artists
+    p = Plot(**xy, color=s).add(MockMark1()).add(MockMark2()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________________ TestLegend.test_three_layers _________________________
+tests/_core/test_plot.py:2136: in test_three_layers
+    p = p.plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+____________________ TestLegend.test_identity_scale_ignored ____________________
+tests/_core/test_plot.py:2143: in test_identity_scale_ignored
+    p = Plot(**xy).add(MockMark(), color=s).scale(color=None).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+__________________ TestLegend.test_suppression_in_add_method ___________________
+tests/_core/test_plot.py:2149: in test_suppression_in_add_method
+    p = Plot(**xy).add(MockMark(), color=s, legend=False).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestLegend.test_anonymous_title ________________________
+tests/_core/test_plot.py:2154: in test_anonymous_title
+    p = Plot(**xy, color=["a", "b", "c", "d"]).add(MockMark()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_______________________ TestLegend.test_legendless_mark ________________________
+tests/_core/test_plot.py:2164: in test_legendless_mark
+    p = Plot(**xy, color=["a", "b", "c", "d"]).add(NoLegendMark()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_____________________ TestLegend.test_legend_has_no_offset _____________________
+tests/_core/test_plot.py:2170: in test_legend_has_no_offset
+    p = Plot(**xy, color=color).add(MockMark()).plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+_________________________ TestLegend.test_layer_legend _________________________
+tests/_core/test_plot.py:2178: in test_layer_legend
+    p = Plot(**xy).add(MockMark(), label="a").add(MockMark(), label="b").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+________________ TestLegend.test_layer_legend_with_scale_legend ________________
+tests/_core/test_plot.py:2187: in test_layer_legend_with_scale_legend
+    p = Plot(**xy, color=s).add(MockMark(), label="x").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+______________________ TestLegend.test_layer_legend_title ______________________
+tests/_core/test_plot.py:2197: in test_layer_legend_title
+    p = Plot(**xy).add(MockMark(), label="x").label(legend="layer").plot()
+seaborn/_core/plot.py:1548: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:1578: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:2046: in _plot_layer
+    orient = layer["orient"] or mark._infer_orient(scales)
+E   KeyError: 'orient'
+________________________ TestThemeConfig.test_html_repr ________________________
+tests/_core/test_plot.py:2262: in test_html_repr
+    assert f"<td>{key}:</td>" in res
+E   assert '<td>axes.autolimit_mode:</td>' in '\n        <div style="height: 300px; overflow: auto; border: inset; padding: 5px;">\n        <table><tr><td style="te...le="text-align: left;">ytick.right</td><td style="text-align: left;">False</td></tr></table>\n        </div>\n        '
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/_core/test_plot.py::TestInit::test_empty
+PASSED tests/_core/test_plot.py::TestInit::test_data_only
+PASSED tests/_core/test_plot.py::TestInit::test_df_and_named_variables
+PASSED tests/_core/test_plot.py::TestInit::test_df_and_mixed_variables
+PASSED tests/_core/test_plot.py::TestInit::test_vector_variables_only
+PASSED tests/_core/test_plot.py::TestInit::test_vector_variables_no_index
+PASSED tests/_core/test_plot.py::TestInit::test_data_only_named
+PASSED tests/_core/test_plot.py::TestInit::test_positional_and_named_data
+PASSED tests/_core/test_plot.py::TestInit::test_positional_and_named_xy[x]
+PASSED tests/_core/test_plot.py::TestInit::test_positional_and_named_xy[y]
+PASSED tests/_core/test_plot.py::TestInit::test_positional_data_x_y
+PASSED tests/_core/test_plot.py::TestInit::test_positional_x_y
+PASSED tests/_core/test_plot.py::TestInit::test_positional_data_x
+PASSED tests/_core/test_plot.py::TestInit::test_positional_x
+PASSED tests/_core/test_plot.py::TestInit::test_positional_interchangeable_dataframe
+PASSED tests/_core/test_plot.py::TestInit::test_positional_too_many
+PASSED tests/_core/test_plot.py::TestInit::test_unknown_keywords
+PASSED tests/_core/test_plot.py::TestLayerAddition::test_stat_nondefault
+PASSED tests/_core/test_plot.py::TestLayerAddition::test_orient[x-x]
+PASSED tests/_core/test_plot.py::TestLayerAddition::test_orient[y-y]
+PASSED tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks
+PASSED tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks
+PASSED tests/_core/test_plot.py::TestPlotting::test_matplotlib_object_creation
+PASSED tests/_core/test_plot.py::TestPlotting::test_theme_default
+PASSED tests/_core/test_plot.py::TestPlotting::test_theme_params
+PASSED tests/_core/test_plot.py::TestPlotting::test_theme_error
+PASSED tests/_core/test_plot.py::TestPlotting::test_theme_validation
+PASSED tests/_core/test_plot.py::TestPlotting::test_methods_clone
+PASSED tests/_core/test_plot.py::TestPlotting::test_default_is_no_pyplot
+PASSED tests/_core/test_plot.py::TestPlotting::test_with_pyplot
+PASSED tests/_core/test_plot.py::TestPlotting::test_show
+PASSED tests/_core/test_plot.py::TestPlotting::test_save
+PASSED tests/_core/test_plot.py::TestPlotting::test_layout_extent
+PASSED tests/_core/test_plot.py::TestPlotting::test_constrained_layout_extent
+PASSED tests/_core/test_plot.py::TestPlotting::test_base_layout_extent
+PASSED tests/_core/test_plot.py::TestPlotting::test_on_layout_algo_default
+PASSED tests/_core/test_plot.py::TestPlotting::test_on_layout_algo_spec
+PASSED tests/_core/test_plot.py::TestPlotting::test_axis_labels_from_constructor
+PASSED tests/_core/test_plot.py::TestPlotting::test_limits
+PASSED tests/_core/test_plot.py::TestPlotting::test_labels_axis
+PASSED tests/_core/test_plot.py::TestPlotting::test_title_single
+PASSED tests/_core/test_plot.py::TestExceptions::test_scale_setup
+PASSED tests/_core/test_plot.py::TestExceptions::test_coordinate_scaling
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_1d_with_order[row-reverse]
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_1d_with_order[col-reverse]
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_1d_with_order[col-subset]
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_1d_with_order[row-subset]
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_2d_with_order[subset]
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_1d_with_order[col-expand]
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_1d_with_order[row-expand]
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_2d_with_order[expand]
+PASSED tests/_core/test_plot.py::TestFacetInterface::test_2d_with_order[reverse]
+PASSED tests/_core/test_plot.py::TestPairInterface::test_with_no_variables
+PASSED tests/_core/test_plot.py::TestLabelVisibility::test_single_subplot
+PASSED tests/_core/test_plot.py::TestLabelVisibility::test_1d_column[facet_kws0-pair_kws0]
+PASSED tests/_core/test_plot.py::TestLabelVisibility::test_1d_column[facet_kws1-pair_kws1]
+PASSED tests/_core/test_plot.py::TestLabelVisibility::test_1d_row[facet_kws0-pair_kws0]
+PASSED tests/_core/test_plot.py::TestLabelVisibility::test_1d_row[facet_kws1-pair_kws1]
+PASSED tests/_core/test_plot.py::TestDefaultObject::test_default_repr
+PASSED tests/_core/test_plot.py::TestThemeConfig::test_default
+PASSED tests/_core/test_plot.py::TestThemeConfig::test_setitem
+PASSED tests/_core/test_plot.py::TestThemeConfig::test_update
+PASSED tests/_core/test_plot.py::TestThemeConfig::test_reset
+PASSED tests/_core/test_plot.py::TestThemeConfig::test_copy
+PASSED tests/_core/test_plot.py::TestDisplayConfig::test_png_format
+PASSED tests/_core/test_plot.py::TestDisplayConfig::test_svg_format
+PASSED tests/_core/test_plot.py::TestDisplayConfig::test_png_scaling
+PASSED tests/_core/test_plot.py::TestDisplayConfig::test_svg_scaling
+PASSED tests/_core/test_plot.py::TestDisplayConfig::test_png_hidpi
+XFAIL tests/_core/test_plot.py::TestLayerAddition::test_stat_default - Need decision on default stat
+XFAIL tests/_core/test_plot.py::TestScaling::test_categorical_as_datetime - Temporal auto-conversion not implemented
+XFAIL tests/_core/test_plot.py::TestScaling::test_log_scale_name - Custom log scale needs log name for consistency
+XFAIL tests/_core/test_plot.py::TestScaling::test_identity_mapping_color_strings - Correct output representation for color with identity scale undefined
+XFAIL tests/_core/test_plot.py::TestScaling::test_undefined_variable_raises - Need decision on what to do with scale defined for unused variable
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_without_data - KeyEr...
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_with_new_variable_by_name
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_with_new_variable_by_vector
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_with_late_data_definition
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_with_new_data_definition
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_drop_variable - KeyE...
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_orient[v-x] - Assert...
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_orient[h-y] - Assert...
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_variable_list - Asse...
+FAILED tests/_core/test_plot.py::TestLayerAddition::test_type_checks - Assert...
+FAILED tests/_core/test_plot.py::TestScaling::test_inference - KeyError: 'ori...
+FAILED tests/_core/test_plot.py::TestScaling::test_inference_from_layer_data
+FAILED tests/_core/test_plot.py::TestScaling::test_inference_joins - KeyError...
+FAILED tests/_core/test_plot.py::TestScaling::test_inferred_categorical_converter
+FAILED tests/_core/test_plot.py::TestScaling::test_explicit_categorical_converter
+FAILED tests/_core/test_plot.py::TestScaling::test_faceted_log_scale - KeyErr...
+FAILED tests/_core/test_plot.py::TestScaling::test_paired_single_log_scale - ...
+FAILED tests/_core/test_plot.py::TestScaling::test_paired_with_common_fallback
+FAILED tests/_core/test_plot.py::TestScaling::test_mark_data_log_transform_is_inverted
+FAILED tests/_core/test_plot.py::TestScaling::test_mark_data_log_transfrom_with_stat
+FAILED tests/_core/test_plot.py::TestScaling::test_mark_data_from_categorical
+FAILED tests/_core/test_plot.py::TestScaling::test_mark_data_from_datetime - ...
+FAILED tests/_core/test_plot.py::TestScaling::test_computed_var_ticks - KeyEr...
+FAILED tests/_core/test_plot.py::TestScaling::test_computed_var_transform - K...
+FAILED tests/_core/test_plot.py::TestScaling::test_explicit_range_with_axis_scaling
+FAILED tests/_core/test_plot.py::TestScaling::test_derived_range_with_axis_scaling
+FAILED tests/_core/test_plot.py::TestScaling::test_facet_categories - KeyErro...
+FAILED tests/_core/test_plot.py::TestScaling::test_facet_categories_unshared
+FAILED tests/_core/test_plot.py::TestScaling::test_facet_categories_single_dim_shared
+FAILED tests/_core/test_plot.py::TestScaling::test_pair_categories - KeyError...
+FAILED tests/_core/test_plot.py::TestScaling::test_pair_categories_shared - K...
+FAILED tests/_core/test_plot.py::TestScaling::test_identity_mapping_linewidth
+FAILED tests/_core/test_plot.py::TestScaling::test_pair_single_coordinate_stat_orient
+FAILED tests/_core/test_plot.py::TestScaling::test_inferred_nominal_passed_to_stat
+FAILED tests/_core/test_plot.py::TestScaling::test_identity_mapping_color_tuples
+FAILED tests/_core/test_plot.py::TestPlotting::test_empty - KeyError: 'orient'
+FAILED tests/_core/test_plot.py::TestPlotting::test_no_orient_variance - KeyE...
+FAILED tests/_core/test_plot.py::TestPlotting::test_single_split_single_layer
+FAILED tests/_core/test_plot.py::TestPlotting::test_single_split_multi_layer
+FAILED tests/_core/test_plot.py::TestPlotting::test_one_grouping_variable[color]
+FAILED tests/_core/test_plot.py::TestPlotting::test_one_grouping_variable[group]
+FAILED tests/_core/test_plot.py::TestPlotting::test_two_grouping_variables - ...
+FAILED tests/_core/test_plot.py::TestPlotting::test_specified_width - KeyErro...
+FAILED tests/_core/test_plot.py::TestPlotting::test_facets_no_subgroups - Key...
+FAILED tests/_core/test_plot.py::TestPlotting::test_facets_one_subgroup - Key...
+FAILED tests/_core/test_plot.py::TestPlotting::test_layer_specific_facet_disabling
+FAILED tests/_core/test_plot.py::TestPlotting::test_paired_variables - ValueE...
+FAILED tests/_core/test_plot.py::TestPlotting::test_paired_one_dimension - Va...
+FAILED tests/_core/test_plot.py::TestPlotting::test_paired_variables_one_subset
+FAILED tests/_core/test_plot.py::TestPlotting::test_paired_and_faceted - Valu...
+FAILED tests/_core/test_plot.py::TestPlotting::test_stat - KeyError: 'orient'
+FAILED tests/_core/test_plot.py::TestPlotting::test_move - KeyError: 'orient'
+FAILED tests/_core/test_plot.py::TestPlotting::test_stat_and_move - KeyError:...
+FAILED tests/_core/test_plot.py::TestPlotting::test_stat_log_scale - KeyError...
+FAILED tests/_core/test_plot.py::TestPlotting::test_move_log_scale - KeyError...
+FAILED tests/_core/test_plot.py::TestPlotting::test_multi_move - KeyError: 'o...
+FAILED tests/_core/test_plot.py::TestPlotting::test_multi_move_with_pairing
+FAILED tests/_core/test_plot.py::TestPlotting::test_move_with_range - KeyErro...
+FAILED tests/_core/test_plot.py::TestPlotting::test_layout_size - assert (np....
+FAILED tests/_core/test_plot.py::TestPlotting::test_on_axes - KeyError: 'orient'
+FAILED tests/_core/test_plot.py::TestPlotting::test_on_figure[True] - KeyErro...
+FAILED tests/_core/test_plot.py::TestPlotting::test_on_figure[False] - KeyErr...
+FAILED tests/_core/test_plot.py::TestPlotting::test_on_subfigure[True] - KeyE...
+FAILED tests/_core/test_plot.py::TestPlotting::test_on_subfigure[False] - Key...
+FAILED tests/_core/test_plot.py::TestPlotting::test_on_type_check - Assertion...
+FAILED tests/_core/test_plot.py::TestPlotting::test_on_axes_with_subplots_error
+FAILED tests/_core/test_plot.py::TestPlotting::test_axis_labels_from_layer - ...
+FAILED tests/_core/test_plot.py::TestPlotting::test_axis_labels_are_first_name
+FAILED tests/_core/test_plot.py::TestPlotting::test_labels_legend - KeyError:...
+FAILED tests/_core/test_plot.py::TestPlotting::test_labels_facets - KeyError:...
+FAILED tests/_core/test_plot.py::TestPlotting::test_title_facet_function - Ke...
+FAILED tests/_core/test_plot.py::TestExceptions::test_semantic_scaling - KeyE...
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_1d[row] - KeyError:...
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_1d_as_vector[row]
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_1d[col] - KeyError:...
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_1d_as_vector[col]
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_2d - KeyError: 'str...
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_layout_algo[tight]
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_layout_algo[constrained]
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_axis_sharing - KeyE...
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_unshared_spacing - ...
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_col_wrapping - KeyE...
+FAILED tests/_core/test_plot.py::TestFacetInterface::test_row_wrapping - KeyE...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_all_numeric[list] - ...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_all_numeric[Index]
+FAILED tests/_core/test_plot.py::TestPairInterface::test_single_variable_key_raises
+FAILED tests/_core/test_plot.py::TestPairInterface::test_single_dimension[x]
+FAILED tests/_core/test_plot.py::TestPairInterface::test_single_dimension[y]
+FAILED tests/_core/test_plot.py::TestPairInterface::test_non_cross - ValueErr...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_list_of_vectors - Va...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_with_facets - ValueE...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_error_on_facet_overlap[variables0]
+FAILED tests/_core/test_plot.py::TestPairInterface::test_error_on_facet_overlap[variables1]
+FAILED tests/_core/test_plot.py::TestPairInterface::test_error_on_wrap_overlap[variables0]
+FAILED tests/_core/test_plot.py::TestPairInterface::test_error_on_wrap_overlap[variables1]
+FAILED tests/_core/test_plot.py::TestPairInterface::test_axis_sharing - Value...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_axis_sharing_with_facets
+FAILED tests/_core/test_plot.py::TestPairInterface::test_x_wrapping - ValueEr...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_y_wrapping - ValueEr...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_non_cross_wrapping
+FAILED tests/_core/test_plot.py::TestPairInterface::test_cross_mismatched_lengths
+FAILED tests/_core/test_plot.py::TestPairInterface::test_orient_inference - V...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_computed_coordinate_orient_inference
+FAILED tests/_core/test_plot.py::TestPairInterface::test_two_variables_single_order_error
+FAILED tests/_core/test_plot.py::TestPairInterface::test_limits - ValueError:...
+FAILED tests/_core/test_plot.py::TestPairInterface::test_labels - ValueError:...
+FAILED tests/_core/test_plot.py::TestLabelVisibility::test_1d_column_wrapped
+FAILED tests/_core/test_plot.py::TestLabelVisibility::test_1d_row_wrapped - K...
+FAILED tests/_core/test_plot.py::TestLabelVisibility::test_1d_column_wrapped_non_cross
+FAILED tests/_core/test_plot.py::TestLabelVisibility::test_2d - KeyError: 'st...
+FAILED tests/_core/test_plot.py::TestLabelVisibility::test_2d_unshared - KeyE...
+FAILED tests/_core/test_plot.py::TestLegend::test_single_layer_single_variable
+FAILED tests/_core/test_plot.py::TestLegend::test_single_layer_common_variable
+FAILED tests/_core/test_plot.py::TestLegend::test_single_layer_common_unnamed_variable
+FAILED tests/_core/test_plot.py::TestLegend::test_single_layer_multi_variable
+FAILED tests/_core/test_plot.py::TestLegend::test_multi_layer_single_variable
+FAILED tests/_core/test_plot.py::TestLegend::test_multi_layer_multi_variable
+FAILED tests/_core/test_plot.py::TestLegend::test_multi_layer_different_artists
+FAILED tests/_core/test_plot.py::TestLegend::test_three_layers - KeyError: 'o...
+FAILED tests/_core/test_plot.py::TestLegend::test_identity_scale_ignored - Ke...
+FAILED tests/_core/test_plot.py::TestLegend::test_suppression_in_add_method
+FAILED tests/_core/test_plot.py::TestLegend::test_anonymous_title - KeyError:...
+FAILED tests/_core/test_plot.py::TestLegend::test_legendless_mark - KeyError:...
+FAILED tests/_core/test_plot.py::TestLegend::test_legend_has_no_offset - KeyE...
+FAILED tests/_core/test_plot.py::TestLegend::test_layer_legend - KeyError: 'o...
+FAILED tests/_core/test_plot.py::TestLegend::test_layer_legend_with_scale_legend
+FAILED tests/_core/test_plot.py::TestLegend::test_layer_legend_title - KeyErr...
+FAILED tests/_core/test_plot.py::TestThemeConfig::test_html_repr - assert '<t...
+================== 128 failed, 69 passed, 5 xfailed in 22.78s ==================

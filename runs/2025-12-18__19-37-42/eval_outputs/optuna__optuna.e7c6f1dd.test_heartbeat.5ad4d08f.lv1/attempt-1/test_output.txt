@@ -1,0 +1,294 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 28 items
+
+tests/storages_tests/test_heartbeat.py FFFF..FFFFFFFFFFFFFFFFFFFFFF      [100%]
+
+=================================== FAILURES ===================================
+_______________ test_repeatedly_called_record_heartbeat[sqlite] ________________
+tests/storages_tests/test_heartbeat.py:32: in test_repeatedly_called_record_heartbeat
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+____________ test_repeatedly_called_record_heartbeat[cached_sqlite] ____________
+tests/storages_tests/test_heartbeat.py:32: in test_repeatedly_called_record_heartbeat
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+_________________ test_fail_stale_trials_with_optimize[sqlite] _________________
+tests/storages_tests/test_heartbeat.py:51: in test_fail_stale_trials_with_optimize
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+_____________ test_fail_stale_trials_with_optimize[cached_sqlite] ______________
+tests/storages_tests/test_heartbeat.py:51: in test_fail_stale_trials_with_optimize
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+_________________ test_heartbeat_experimental_warnings[sqlite] _________________
+tests/storages_tests/test_heartbeat.py:92: in test_heartbeat_experimental_warnings
+    with StorageSupplier(storage_mode, heartbeat_interval=2) as storage:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+
+During handling of the above exception, another exception occurred:
+tests/storages_tests/test_heartbeat.py:91: in test_heartbeat_experimental_warnings
+    with pytest.warns(ExperimentalWarning, match="heartbeat_interval") as record:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT WARN. No warnings of type (<class 'optuna.exceptions.ExperimentalWarning'>,) were emitted.
+E    Emitted warnings: [].
+_____________ test_heartbeat_experimental_warnings[cached_sqlite] ______________
+tests/storages_tests/test_heartbeat.py:92: in test_heartbeat_experimental_warnings
+    with StorageSupplier(storage_mode, heartbeat_interval=2) as storage:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+
+During handling of the above exception, another exception occurred:
+tests/storages_tests/test_heartbeat.py:91: in test_heartbeat_experimental_warnings
+    with pytest.warns(ExperimentalWarning, match="heartbeat_interval") as record:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT WARN. No warnings of type (<class 'optuna.exceptions.ExperimentalWarning'>,) were emitted.
+E    Emitted warnings: [].
+______________________ test_failed_trial_callback[sqlite] ______________________
+tests/storages_tests/test_heartbeat.py:114: in test_failed_trial_callback
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+__________________ test_failed_trial_callback[cached_sqlite] ___________________
+tests/storages_tests/test_heartbeat.py:114: in test_failed_trial_callback
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+________________ test_retry_failed_trial_callback[sqlite-None] _________________
+tests/storages_tests/test_heartbeat.py:145: in test_retry_failed_trial_callback
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+__________________ test_retry_failed_trial_callback[sqlite-0] __________________
+tests/storages_tests/test_heartbeat.py:145: in test_retry_failed_trial_callback
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+__________________ test_retry_failed_trial_callback[sqlite-1] __________________
+tests/storages_tests/test_heartbeat.py:145: in test_retry_failed_trial_callback
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+_____________ test_retry_failed_trial_callback[cached_sqlite-None] _____________
+tests/storages_tests/test_heartbeat.py:145: in test_retry_failed_trial_callback
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+______________ test_retry_failed_trial_callback[cached_sqlite-0] _______________
+tests/storages_tests/test_heartbeat.py:145: in test_retry_failed_trial_callback
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+______________ test_retry_failed_trial_callback[cached_sqlite-1] _______________
+tests/storages_tests/test_heartbeat.py:145: in test_retry_failed_trial_callback
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+__________ test_retry_failed_trial_callback_intermediate[sqlite-None] __________
+tests/storages_tests/test_heartbeat.py:192: in test_retry_failed_trial_callback_intermediate
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+___________ test_retry_failed_trial_callback_intermediate[sqlite-0] ____________
+tests/storages_tests/test_heartbeat.py:192: in test_retry_failed_trial_callback_intermediate
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+___________ test_retry_failed_trial_callback_intermediate[sqlite-1] ____________
+tests/storages_tests/test_heartbeat.py:192: in test_retry_failed_trial_callback_intermediate
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+______ test_retry_failed_trial_callback_intermediate[cached_sqlite-None] _______
+tests/storages_tests/test_heartbeat.py:192: in test_retry_failed_trial_callback_intermediate
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+________ test_retry_failed_trial_callback_intermediate[cached_sqlite-0] ________
+tests/storages_tests/test_heartbeat.py:192: in test_retry_failed_trial_callback_intermediate
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+________ test_retry_failed_trial_callback_intermediate[cached_sqlite-1] ________
+tests/storages_tests/test_heartbeat.py:192: in test_retry_failed_trial_callback_intermediate
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+_________________________ test_fail_stale_trials[None] _________________________
+tests/storages_tests/test_heartbeat.py:265: in test_fail_stale_trials
+    check_keep_trial_state_in_running(study)
+tests/storages_tests/test_heartbeat.py:249: in check_keep_trial_state_in_running
+    optuna.storages.fail_stale_trials(study)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'optuna.storages' has no attribute 'fail_stale_trials'
+----------------------------- Captured stderr call -----------------------------
+[I 2025-12-19 06:22:40,675] A new study created in RDB with name: no-name-b297fb7a-80f5-42a4-a8b3-f1fccec5e457
+__________________________ test_fail_stale_trials[2] ___________________________
+tests/storages_tests/test_heartbeat.py:265: in test_fail_stale_trials
+    check_keep_trial_state_in_running(study)
+tests/storages_tests/test_heartbeat.py:249: in check_keep_trial_state_in_running
+    optuna.storages.fail_stale_trials(study)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'optuna.storages' has no attribute 'fail_stale_trials'
+----------------------------- Captured stderr call -----------------------------
+[I 2025-12-19 06:22:43,864] A new study created in RDB with name: no-name-f71be7d0-977c-4b02-85af-70ce456b3e15
+__________________ test_fail_stale_trials_with_race_condition __________________
+tests/storages_tests/test_heartbeat.py:306: in test_fail_stale_trials_with_race_condition
+    storage.record_heartbeat(trial._trial_id)
+optuna/storages/_rdb/storage.py:1027: in record_heartbeat
+    heartbeat = models.TrialHeartbeatModel.where_trial_id(trial_id, session)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'TrialHeartbeatModel' has no attribute 'where_trial_id'
+----------------------------- Captured stderr call -----------------------------
+[I 2025-12-19 06:22:47,073] A new study created in RDB with name: no-name-875d5891-5519-40eb-8f3a-6f514d96b481
+___________________________ test_get_stale_trial_ids ___________________________
+tests/storages_tests/test_heartbeat.py:332: in test_get_stale_trial_ids
+    storage.record_heartbeat(trial._trial_id)
+optuna/storages/_rdb/storage.py:1027: in record_heartbeat
+    heartbeat = models.TrialHeartbeatModel.where_trial_id(trial_id, session)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'TrialHeartbeatModel' has no attribute 'where_trial_id'
+----------------------------- Captured stderr call -----------------------------
+[I 2025-12-19 06:22:47,207] A new study created in RDB with name: no-name-cf0aa64e-d771-4bac-b4d9-56e077cb063b
+_________ test_retry_failed_trial_callback_repetitive_failure[sqlite] __________
+tests/storages_tests/test_heartbeat.py:345: in test_retry_failed_trial_callback_repetitive_failure
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+______ test_retry_failed_trial_callback_repetitive_failure[cached_sqlite] ______
+tests/storages_tests/test_heartbeat.py:345: in test_retry_failed_trial_callback_repetitive_failure
+    with StorageSupplier(
+optuna/testing/storages.py:108: in __enter__
+    rdb_storage = optuna.storages.RDBStorage(
+optuna/storages/_rdb/storage.py:220: in __init__
+    warn_experimental_argument("heartbeat_interval")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'warn_experimental_argument' is not defined
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/storages_tests/test_heartbeat.py::test_invalid_heartbeat_interval_and_grace_period[sqlite]
+PASSED tests/storages_tests/test_heartbeat.py::test_invalid_heartbeat_interval_and_grace_period[cached_sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_repeatedly_called_record_heartbeat[sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_repeatedly_called_record_heartbeat[cached_sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_fail_stale_trials_with_optimize[sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_fail_stale_trials_with_optimize[cached_sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_heartbeat_experimental_warnings[sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_heartbeat_experimental_warnings[cached_sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_failed_trial_callback[sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_failed_trial_callback[cached_sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback[sqlite-None]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback[sqlite-0]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback[sqlite-1]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback[cached_sqlite-None]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback[cached_sqlite-0]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback[cached_sqlite-1]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback_intermediate[sqlite-None]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback_intermediate[sqlite-0]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback_intermediate[sqlite-1]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback_intermediate[cached_sqlite-None]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback_intermediate[cached_sqlite-0]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback_intermediate[cached_sqlite-1]
+FAILED tests/storages_tests/test_heartbeat.py::test_fail_stale_trials[None]
+FAILED tests/storages_tests/test_heartbeat.py::test_fail_stale_trials[2] - At...
+FAILED tests/storages_tests/test_heartbeat.py::test_fail_stale_trials_with_race_condition
+FAILED tests/storages_tests/test_heartbeat.py::test_get_stale_trial_ids - Att...
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback_repetitive_failure[sqlite]
+FAILED tests/storages_tests/test_heartbeat.py::test_retry_failed_trial_callback_repetitive_failure[cached_sqlite]
+========================= 26 failed, 2 passed in 7.66s =========================

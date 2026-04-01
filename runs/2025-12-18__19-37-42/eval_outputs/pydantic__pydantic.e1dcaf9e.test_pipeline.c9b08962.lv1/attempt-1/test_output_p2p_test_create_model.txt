@@ -1,0 +1,310 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.12
+codspeed: 4.2.0 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=True warmup_iterations=100000)
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, run-parallel-0.7.1, examples-0.0.18, mock-3.15.1, Faker-38.0.0, codspeed-4.2.0, benchmark-5.2.3, pretty-1.3.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 28 items
+Collected 0 items to run in parallel
+
+tests/test_create_model.py::test_create_model PASSED                     [  3%]
+tests/test_create_model.py::test_create_model_invalid_tuple PASSED       [  7%]
+tests/test_create_model.py::test_create_model_usage PASSED               [ 10%]
+tests/test_create_model.py::test_create_model_private_attr PASSED        [ 14%]
+tests/test_create_model.py::test_create_model_pickle PASSED              [ 17%]
+tests/test_create_model.py::test_create_model_multi_inheritance PASSED   [ 21%]
+tests/test_create_model.py::test_create_model_must_not_reset_parent_namespace PASSED [ 25%]
+tests/test_create_model.py::test_config_and_base PASSED                  [ 28%]
+tests/test_create_model.py::test_inheritance PASSED                      [ 32%]
+tests/test_create_model.py::test_custom_config PASSED                    [ 35%]
+tests/test_create_model.py::test_custom_config_inherits PASSED           [ 39%]
+tests/test_create_model.py::test_custom_config_extras PASSED             [ 42%]
+tests/test_create_model.py::test_inheritance_validators PASSED           [ 46%]
+tests/test_create_model.py::test_inheritance_validators_always PASSED    [ 50%]
+tests/test_create_model.py::test_inheritance_validators_all PASSED       [ 53%]
+tests/test_create_model.py::test_field_invalid_identifier PASSED         [ 57%]
+tests/test_create_model.py::test_repeat_base_usage PASSED                [ 60%]
+tests/test_create_model.py::test_dynamic_and_static PASSED               [ 64%]
+tests/test_create_model.py::test_create_model_field_and_model_title FAILED [ 67%] [ 67%]
+tests/test_create_model.py:302 test_create_model_field_and_model_title
+tests/test_create_model.py::test_create_model_field_description FAILED   [ 71%] [ 71%]
+tests/test_create_model.py:312 test_create_model_field_description
+tests/test_create_model.py::test_create_model_with_doc PASSED            [ 75%]
+tests/test_create_model.py::test_create_model_protected_namespace_default PASSED [ 78%]
+tests/test_create_model.py::test_create_model_custom_protected_namespace PASSED [ 82%]
+tests/test_create_model.py::test_create_model_multiple_protected_namespace PASSED [ 85%]
+tests/test_create_model.py::test_json_schema_with_inner_models_with_duplicate_names FAILED [ 89%] [ 89%]
+tests/test_create_model.py:357 test_json_schema_with_inner_models_with_duplicate_names
+tests/test_create_model.py::test_resolving_forward_refs_across_modules PASSED [ 92%]
+tests/test_create_model.py::test_type_field_in_the_same_module PASSED    [ 96%]
+tests/test_create_model.py::test_create_model_qualname PASSED            [100%]
+
+=================================== FAILURES ===================================
+___________________ test_create_model_field_and_model_title ____________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7f67dfaef3b0>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'int_schema'. Did you mean: 'any_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_create_model_field_and_model_title():
+        m = create_model('M', __config__=ConfigDict(title='abc'), a=(str, Field(title='field-title')))
+>       assert m.model_json_schema() == {
+               ^^^^^^^^^^^^^^^^^^^^^
+            'properties': {'a': {'title': 'field-title', 'type': 'string'}},
+            'required': ['a'],
+            'title': 'abc',
+            'type': 'object',
+        }
+
+tests/test_create_model.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:576: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7f67dfaef3b0>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='int' (expected: GenerateJsonSchema.int_schema)
+
+pydantic/json_schema.py:344: TypeError
+_____________________ test_create_model_field_description ______________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7f67dfd06ea0>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'int_schema'. Did you mean: 'any_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_create_model_field_description():
+        m = create_model('M', a=(str, Field(description='descr')), __doc__='Some doc')
+>       assert m.model_json_schema() == {
+               ^^^^^^^^^^^^^^^^^^^^^
+            'properties': {'a': {'description': 'descr', 'title': 'A', 'type': 'string'}},
+            'required': ['a'],
+            'title': 'M',
+            'type': 'object',
+            'description': 'Some doc',
+        }
+
+tests/test_create_model.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:576: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7f67dfd06ea0>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='int' (expected: GenerateJsonSchema.int_schema)
+
+pydantic/json_schema.py:344: TypeError
+___________ test_json_schema_with_inner_models_with_duplicate_names ____________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7f67dfd06f30>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'int_schema'. Did you mean: 'any_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_json_schema_with_inner_models_with_duplicate_names():
+        model_a = create_model(
+            'a',
+            inner=(str, ...),
+        )
+        model_b = create_model(
+            'a',
+            outer=(model_a, ...),
+        )
+>       assert model_b.model_json_schema() == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            '$defs': {
+                'a': {
+                    'properties': {'inner': {'title': 'Inner', 'type': 'string'}},
+                    'required': ['inner'],
+                    'title': 'a',
+                    'type': 'object',
+                }
+            },
+            'properties': {'outer': {'$ref': '#/$defs/a'}},
+            'required': ['outer'],
+            'title': 'a',
+            'type': 'object',
+        }
+
+tests/test_create_model.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:576: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7f67dfd06f30>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='int' (expected: GenerateJsonSchema.int_schema)
+
+pydantic/json_schema.py:344: TypeError
+==================================== PASSES ====================================
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃                ┃               ┃  Function      ┃              ┃             ┃
+┃  File          ┃  Function     ┃  Line          ┃  Error Line  ┃  Error      ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│  tests/test_…  │  test_creat…  │  303           │  305         │  TypeError  │
+│  tests/test_…  │  test_creat…  │  313           │  315         │  TypeError  │
+│  tests/test_…  │  test_json_…  │  358           │  367         │  TypeError  │
+└────────────────┴───────────────┴────────────────┴──────────────┴─────────────┘
+Results (0.44s):
+         3 failed
+        25 passed

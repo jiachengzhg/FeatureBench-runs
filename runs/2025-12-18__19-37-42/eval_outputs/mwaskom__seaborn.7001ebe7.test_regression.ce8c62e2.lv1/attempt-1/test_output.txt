@@ -1,0 +1,388 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 61 items
+
+tests/test_regression.py FFFFFFFFFF.FFFFFssFFFFssFFFFFFFFFssss.FFFFF.FFF [ 77%]
+FFFFFFFFFsFFFF                                                           [100%]
+
+=================================== FAILURES ===================================
+____________ TestLinearPlotter.test_establish_variables_from_frame _____________
+tests/test_regression.py:38: in test_establish_variables_from_frame
+    p.establish_variables(self.df, x="x", y="y")
+E   AttributeError: '_LinearPlotter' object has no attribute 'establish_variables'
+____________ TestLinearPlotter.test_establish_variables_from_series ____________
+tests/test_regression.py:46: in test_establish_variables_from_series
+    p.establish_variables(None, x=self.df.x, y=self.df.y)
+E   AttributeError: '_LinearPlotter' object has no attribute 'establish_variables'
+____________ TestLinearPlotter.test_establish_variables_from_array _____________
+tests/test_regression.py:54: in test_establish_variables_from_array
+    p.establish_variables(None,
+E   AttributeError: '_LinearPlotter' object has no attribute 'establish_variables'
+____________ TestLinearPlotter.test_establish_variables_from_lists _____________
+tests/test_regression.py:64: in test_establish_variables_from_lists
+    p.establish_variables(None,
+E   AttributeError: '_LinearPlotter' object has no attribute 'establish_variables'
+_____________ TestLinearPlotter.test_establish_variables_from_mix ______________
+tests/test_regression.py:74: in test_establish_variables_from_mix
+    p.establish_variables(self.df, x="x", y=self.df.y)
+E   AttributeError: '_LinearPlotter' object has no attribute 'establish_variables'
+_____________ TestLinearPlotter.test_establish_variables_from_bad ______________
+tests/test_regression.py:83: in test_establish_variables_from_bad
+    p.establish_variables(None, x="x", y=self.df.y)
+E   AttributeError: '_LinearPlotter' object has no attribute 'establish_variables'
+________________________ TestLinearPlotter.test_dropna _________________________
+tests/test_regression.py:88: in test_dropna
+    p.establish_variables(self.df, x="x", y_na="y_na")
+E   AttributeError: '_LinearPlotter' object has no attribute 'establish_variables'
+_______________ TestRegressionPlotter.test_variables_from_frame ________________
+tests/test_regression.py:123: in test_variables_from_frame
+    p = lm._RegressionPlotter("x", "y", data=self.df, units="s")
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+_______________ TestRegressionPlotter.test_variables_from_series _______________
+tests/test_regression.py:132: in test_variables_from_series
+    p = lm._RegressionPlotter(self.df.x, self.df.y, units=self.df.s)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+________________ TestRegressionPlotter.test_variables_from_mix _________________
+tests/test_regression.py:141: in test_variables_from_mix
+    p = lm._RegressionPlotter("x", self.df.y + 1, data=self.df)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+______________________ TestRegressionPlotter.test_dropna _______________________
+tests/test_regression.py:158: in test_dropna
+    p = lm._RegressionPlotter("x", "y_na", data=self.df)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+_________________ TestRegressionPlotter.test_singleton[x0-y0] __________________
+tests/test_regression.py:169: in test_singleton
+    p = lm._RegressionPlotter(x, y)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+_________________ TestRegressionPlotter.test_singleton[x1-y1] __________________
+tests/test_regression.py:169: in test_singleton
+    p = lm._RegressionPlotter(x, y)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+_________________ TestRegressionPlotter.test_singleton[x2-y2] __________________
+tests/test_regression.py:169: in test_singleton
+    p = lm._RegressionPlotter(x, y)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+________________________ TestRegressionPlotter.test_ci _________________________
+tests/test_regression.py:174: in test_ci
+    p = lm._RegressionPlotter("x", "y", data=self.df, ci=95)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+_______ TestRegressionPlotter.test_statsmodels_missing_errors[logistic] ________
+tests/test_regression.py:218: in test_statsmodels_missing_errors
+    lm.regplot(long_df, x="x", y="y", **{option: True})
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+________ TestRegressionPlotter.test_statsmodels_missing_errors[robust] _________
+tests/test_regression.py:218: in test_statsmodels_missing_errors
+    lm.regplot(long_df, x="x", y="y", **{option: True})
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+________ TestRegressionPlotter.test_statsmodels_missing_errors[lowess] _________
+tests/test_regression.py:218: in test_statsmodels_missing_errors
+    lm.regplot(long_df, x="x", y="y", **{option: True})
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+___________________ TestRegressionPlotter.test_regress_logx ____________________
+tests/test_regression.py:225: in test_regress_logx
+    p = lm._RegressionPlotter(x, y, n_boot=self.n_boot)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+______________ TestRegressionPlotter.test_regress_bootstrap_seed _______________
+tests/test_regression.py:272: in test_regress_bootstrap_seed
+    p1 = lm._RegressionPlotter("x", "y", data=self.df,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+___________________ TestRegressionPlotter.test_numeric_bins ____________________
+tests/test_regression.py:283: in test_numeric_bins
+    p = lm._RegressionPlotter(self.df.x, self.df.y)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+___________________ TestRegressionPlotter.test_provided_bins ___________________
+tests/test_regression.py:290: in test_provided_bins
+    p = lm._RegressionPlotter(self.df.x, self.df.y)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+____________________ TestRegressionPlotter.test_bin_results ____________________
+tests/test_regression.py:296: in test_bin_results
+    p = lm._RegressionPlotter(self.df.x, self.df.y)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+___________________ TestRegressionPlotter.test_scatter_data ____________________
+tests/test_regression.py:303: in test_scatter_data
+    p = lm._RegressionPlotter(self.df.x, self.df.y)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+___________________ TestRegressionPlotter.test_estimate_data ___________________
+tests/test_regression.py:326: in test_estimate_data
+    p = lm._RegressionPlotter(self.df.d, self.df.y, x_estimator=np.mean)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+___________________ TestRegressionPlotter.test_estimate_cis ____________________
+tests/test_regression.py:339: in test_estimate_cis
+    p = lm._RegressionPlotter(self.df.d, self.df.y,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+__________________ TestRegressionPlotter.test_estimate_units ___________________
+tests/test_regression.py:358: in test_estimate_units
+    p = lm._RegressionPlotter("x", "y", data=self.df,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+______________________ TestRegressionPlotter.test_partial ______________________
+tests/test_regression.py:375: in test_partial
+    p = lm._RegressionPlotter(y, z)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+_________________ TestRegressionPlotter.test_regression_limits _________________
+tests/test_regression.py:448: in test_regression_limits
+    p = lm._RegressionPlotter("x", "y", data=self.df)
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+____________________ TestRegressionPlots.test_regplot_basic ____________________
+tests/test_regression.py:475: in test_regplot_basic
+    lm.regplot(x="x", y="y", data=self.df)
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+__________________ TestRegressionPlots.test_regplot_selective __________________
+tests/test_regression.py:486: in test_regplot_selective
+    ax = lm.regplot(x="x", y="y", data=self.df, scatter=False, ax=ax)
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+______________ TestRegressionPlots.test_regplot_scatter_kws_alpha ______________
+tests/test_regression.py:507: in test_regplot_scatter_kws_alpha
+    ax = lm.regplot(x="x", y="y", data=self.df,
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+___________________ TestRegressionPlots.test_regplot_binned ____________________
+tests/test_regression.py:540: in test_regplot_binned
+    ax = lm.regplot(x="x", y="y", data=self.df, x_bins=5)
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+____________________ TestRegressionPlots.test_lmplot_basic _____________________
+tests/test_regression.py:552: in test_lmplot_basic
+    g = lm.lmplot(x="x", y="y", data=self.df)
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+_____________________ TestRegressionPlots.test_lmplot_hue ______________________
+tests/test_regression.py:563: in test_lmplot_hue
+    g = lm.lmplot(x="x", y="y", data=self.df, hue="h")
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+___________________ TestRegressionPlots.test_lmplot_markers ____________________
+tests/test_regression.py:571: in test_lmplot_markers
+    g1 = lm.lmplot(x="x", y="y", data=self.df, hue="h", markers="s")
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+______________ TestRegressionPlots.test_lmplot_marker_linewidths _______________
+tests/test_regression.py:583: in test_lmplot_marker_linewidths
+    g = lm.lmplot(x="x", y="y", data=self.df, hue="h",
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+____________________ TestRegressionPlots.test_lmplot_facets ____________________
+tests/test_regression.py:590: in test_lmplot_facets
+    g = lm.lmplot(x="x", y="y", data=self.df, row="g", col="h")
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+_______________ TestRegressionPlots.test_lmplot_hue_col_nolegend _______________
+tests/test_regression.py:601: in test_lmplot_hue_col_nolegend
+    g = lm.lmplot(x="x", y="y", data=self.df, col="h", hue="h")
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+_________________ TestRegressionPlots.test_lmplot_scatter_kws __________________
+tests/test_regression.py:606: in test_lmplot_scatter_kws
+    g = lm.lmplot(x="x", y="y", hue="h", data=self.df, ci=None)
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+_____________ TestRegressionPlots.test_lmplot_facet_truncate[True] _____________
+tests/test_regression.py:616: in test_lmplot_facet_truncate
+    g = lm.lmplot(
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+____________ TestRegressionPlots.test_lmplot_facet_truncate[False] _____________
+tests/test_regression.py:616: in test_lmplot_facet_truncate
+    g = lm.lmplot(
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+____________________ TestRegressionPlots.test_lmplot_sharey ____________________
+tests/test_regression.py:635: in test_lmplot_sharey
+    g = lm.lmplot(data=df, x="x", y="y", col="z", sharey=False)
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+
+During handling of the above exception, another exception occurred:
+tests/test_regression.py:634: in test_lmplot_sharey
+    with pytest.warns(UserWarning):
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+__________________ TestRegressionPlots.test_lmplot_facet_kws ___________________
+tests/test_regression.py:643: in test_lmplot_facet_kws
+    g = lm.lmplot(
+seaborn/regression.py:1269: in lmplot
+    facet_kw_deprecation("sharex", sharex)
+E   NameError: name 'facet_kw_deprecation' is not defined
+______________________ TestRegressionPlots.test_residplot ______________________
+tests/test_regression.py:652: in test_residplot
+    ax = lm.residplot(x=x, y=y)
+seaborn/regression.py:1589: in residplot
+    plotter = _RegressionPlotter(x, y, data, ci=None,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+____ TestRegressionPlots.test_residplot_statsmodels_missing_errors[robust] _____
+tests/test_regression.py:673: in test_residplot_statsmodels_missing_errors
+    lm.residplot(long_df, x="x", y="y", **{option: True})
+seaborn/regression.py:1589: in residplot
+    plotter = _RegressionPlotter(x, y, data, ci=None,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+____ TestRegressionPlots.test_residplot_statsmodels_missing_errors[lowess] _____
+tests/test_regression.py:673: in test_residplot_statsmodels_missing_errors
+    lm.residplot(long_df, x="x", y="y", **{option: True})
+seaborn/regression.py:1589: in residplot
+    plotter = _RegressionPlotter(x, y, data, ci=None,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+_________________ TestRegressionPlots.test_three_point_colors __________________
+tests/test_regression.py:678: in test_three_point_colors
+    ax = lm.regplot(x=x, y=y, color=(1, 0, 0))
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+____________________ TestRegressionPlots.test_regplot_xlim _____________________
+tests/test_regression.py:687: in test_regplot_xlim
+    lm.regplot(x=x, y=y1, truncate=False)
+seaborn/regression.py:1436: in regplot
+    plotter = _RegressionPlotter(x, y, data, x_estimator, x_bins, x_ci,
+seaborn/regression.py:209: in __init__
+    self.dropna("x", "y")
+E   TypeError: 'bool' object is not callable
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_regression.py::TestRegressionPlotter::test_variables_must_be_1d
+PASSED tests/test_regression.py::TestRegressionPlotter::test_regression_options
+PASSED tests/test_regression.py::TestRegressionPlots::test_lmplot_no_data
+SKIPPED [1] tests/test_regression.py:186: no statsmodels
+SKIPPED [1] tests/test_regression.py:200: no statsmodels
+SKIPPED [1] tests/test_regression.py:234: no statsmodels
+SKIPPED [1] tests/test_regression.py:251: no statsmodels
+SKIPPED [1] tests/test_regression.py:392: no statsmodels
+SKIPPED [1] tests/test_regression.py:401: no statsmodels
+SKIPPED [1] tests/test_regression.py:412: no statsmodels
+SKIPPED [1] tests/test_regression.py:425: no statsmodels
+SKIPPED [1] tests/test_regression.py:660: no statsmodels
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_frame
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_series
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_array
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_lists
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_mix
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_bad
+FAILED tests/test_regression.py::TestLinearPlotter::test_dropna - AttributeEr...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_variables_from_frame
+FAILED tests/test_regression.py::TestRegressionPlotter::test_variables_from_series
+FAILED tests/test_regression.py::TestRegressionPlotter::test_variables_from_mix
+FAILED tests/test_regression.py::TestRegressionPlotter::test_dropna - TypeErr...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_singleton[x0-y0]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_singleton[x1-y1]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_singleton[x2-y2]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_ci - TypeError: ...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_statsmodels_missing_errors[logistic]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_statsmodels_missing_errors[robust]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_statsmodels_missing_errors[lowess]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_regress_logx - T...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_regress_bootstrap_seed
+FAILED tests/test_regression.py::TestRegressionPlotter::test_numeric_bins - T...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_provided_bins - ...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_bin_results - Ty...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_scatter_data - T...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_estimate_data - ...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_estimate_cis - T...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_estimate_units
+FAILED tests/test_regression.py::TestRegressionPlotter::test_partial - TypeEr...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_regression_limits
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_basic - Ty...
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_selective
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_scatter_kws_alpha
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_binned - T...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_basic - Nam...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_hue - NameE...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_markers - N...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_marker_linewidths
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_facets - Na...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_hue_col_nolegend
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_scatter_kws
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_truncate[True]
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_truncate[False]
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_sharey - Fa...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_kws
+FAILED tests/test_regression.py::TestRegressionPlots::test_residplot - TypeEr...
+FAILED tests/test_regression.py::TestRegressionPlots::test_residplot_statsmodels_missing_errors[robust]
+FAILED tests/test_regression.py::TestRegressionPlots::test_residplot_statsmodels_missing_errors[lowess]
+FAILED tests/test_regression.py::TestRegressionPlots::test_three_point_colors
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_xlim - Typ...
+=================== 49 failed, 3 passed, 9 skipped in 4.31s ====================

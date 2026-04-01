@@ -1,0 +1,159 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-8.4.2, pluggy-1.6.0
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, doctestplus-1.5.0, xdist-3.8.0, split-0.10.0, hypothesis-6.147.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 12 items
+
+sympy/polys/tests/test_puiseux.py FFFFFFFFFFFF                           [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_puiseux_ring _______________________________
+sympy/polys/tests/test_puiseux.py:19: in test_puiseux_ring
+    assert R == R2
+E   assert <agent_code.puiseux.PuiseuxRing object at 0x7f2ed33536f0> == <agent_code.puiseux.PuiseuxRing object at 0x7f2ed29b6cf0>
+_________________________ test_puiseux_ring_attributes _________________________
+sympy/polys/tests/test_puiseux.py:34: in test_puiseux_ring_attributes
+    assert R2.symbols == (x, y)
+E   AssertionError: assert 'x, y' == (x, y)
+E    +  where 'x, y' = <agent_code.puiseux.PuiseuxRing object at 0x7f2ed344a020>.symbols
+__________________________ test_puiseux_ring_methods ___________________________
+sympy/polys/tests/test_puiseux.py:47: in test_puiseux_ring_methods
+    assert R2(px1) == px2
+           ^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:1312: in __call__
+    return self.from_dict(arg)
+           ^^^^^^^^^^^^^^
+E   AttributeError: 'PuiseuxRing' object has no attribute 'from_dict'
+______________________________ test_puiseux_poly _______________________________
+sympy/polys/tests/test_puiseux.py:67: in test_puiseux_poly
+    assert agent_code.PuiseuxPoly(px1, R2) == px2
+E   AssertionError: assert x == None
+E    +  where x = <class 'agent_code.puiseux.PuiseuxPoly'>(x, <agent_code.puiseux.PuiseuxRing object at 0x7f2ed195f650>)
+E    +    where <class 'agent_code.puiseux.PuiseuxPoly'> = agent_code.PuiseuxPoly
+_______________________ test_puiseux_poly_normalization ________________________
+sympy/polys/tests/test_puiseux.py:79: in test_puiseux_poly_normalization
+    assert (x**2 + 1) / x == x + 1/x == R({(1,): 1, (-1,): 1})
+            ^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:461: in __pow__
+    result = result * self
+             ^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:266: in __mul__
+    return self._unify_and_multiply(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:283: in _unify_and_multiply
+    new_poly = self.poly * other.poly
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for *: 'NoneType' and 'NoneType'
+___________________________ test_puiseux_poly_monoms ___________________________
+sympy/polys/tests/test_puiseux.py:91: in test_puiseux_poly_monoms
+    assert x.monoms() == [(1,)]
+E   assert [(0,)] == [(1,)]
+E     
+E     At index 0 diff: (0,) != (1,)
+E     Use -v to get more diff
+____________________________ test_puiseux_poly_repr ____________________________
+sympy/polys/tests/test_puiseux.py:107: in test_puiseux_poly_repr
+    assert repr(x) == 'x'
+E   AssertionError: assert 'None' == 'x'
+E     
+E     - x
+E     + None
+___________________________ test_puiseux_poly_unify ____________________________
+sympy/polys/tests/test_puiseux.py:117: in test_puiseux_poly_unify
+    assert 1/x + x == x + 1/x == R({(1,): 1, (-1,): 1})
+           ^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:753: in __rtruediv__
+    return inv * self.ring.ground_new(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:266: in __mul__
+    return self._unify_and_multiply(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:283: in _unify_and_multiply
+    new_poly = self.poly * other.poly
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for *: 'NoneType' and 'NoneType'
+____________________________ test_puiseux_poly_arit ____________________________
+sympy/polys/tests/test_puiseux.py:136: in test_puiseux_poly_arit
+    p = x**2 + 1
+        ^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:461: in __pow__
+    result = result * self
+             ^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:266: in __mul__
+    return self._unify_and_multiply(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:283: in _unify_and_multiply
+    new_poly = self.poly * other.poly
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for *: 'NoneType' and 'NoneType'
+____________________________ test_puiseux_poly_div _____________________________
+sympy/polys/tests/test_puiseux.py:166: in test_puiseux_poly_div
+    p = x**2 - 1
+        ^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:461: in __pow__
+    result = result * self
+             ^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:266: in __mul__
+    return self._unify_and_multiply(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:283: in _unify_and_multiply
+    new_poly = self.poly * other.poly
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for *: 'NoneType' and 'NoneType'
+____________________________ test_puiseux_poly_pow _____________________________
+sympy/polys/tests/test_puiseux.py:183: in test_puiseux_poly_pow
+    assert x**0 == 1 == R({(0,): 1})
+                        ^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:1312: in __call__
+    return self.from_dict(arg)
+           ^^^^^^^^^^^^^^
+E   AttributeError: 'PuiseuxRing' object has no attribute 'from_dict'
+____________________________ test_puiseux_poly_diff ____________________________
+sympy/polys/tests/test_puiseux.py:201: in test_puiseux_poly_diff
+    assert (x**2 + 1).diff(x) == 2*x
+            ^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:461: in __pow__
+    result = result * self
+             ^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:266: in __mul__
+    return self._unify_and_multiply(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/puiseux.py:283: in _unify_and_multiply
+    new_poly = self.poly * other.poly
+               ^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for *: 'NoneType' and 'NoneType'
+=============================== warnings summary ===============================
+conftest.py:34
+  /testbed/conftest.py:34: UserWarning: conftest.py:22: Could not find /testbed/.ci/durations.json, --quickcheck and --veryquickcheck will have no effect.
+  
+    warnings.warn("conftest.py:22: Could not find %s, --quickcheck and --veryquickcheck will have no effect.\n" % durations_path)
+
+conftest.py:41
+  /testbed/conftest.py:41: UserWarning: conftest.py:28: Could not find /testbed/.ci/blacklisted.json, no tests will be skipped due to blacklisting
+  
+    warnings.warn("conftest.py:28: Could not find %s, no tests will be skipped due to blacklisting\n" % blacklist_path)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_ring - assert <agent_c...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_ring_attributes - Asse...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_ring_methods - Attribu...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly - AssertionError:...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_normalization - T...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_monoms - assert [...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_repr - AssertionE...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_unify - TypeError...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_arit - TypeError:...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_div - TypeError: ...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_pow - AttributeEr...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_diff - TypeError:...
+======================== 12 failed, 2 warnings in 0.37s ========================

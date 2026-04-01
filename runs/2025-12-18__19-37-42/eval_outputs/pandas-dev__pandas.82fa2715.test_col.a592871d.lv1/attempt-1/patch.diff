@@ -1,0 +1,51 @@
+diff --git a/pandas/core/col.py b/pandas/core/col.py
+index 2e738b1..d2d26d9 100644
+--- a/pandas/core/col.py
++++ b/pandas/core/col.py
+@@ -84,6 +84,46 @@ class Expression:
+         self._func = func
+         self._repr_str = repr_str
+ 
++    def __repr__(self) -> str:
++        """
++        Return the string representation of the Expression object.
++        
++        This method provides a human-readable string representation of the Expression,
++        which is useful for debugging and displaying the expression structure. The
++        representation shows the deferred operations that will be applied when the
++        expression is evaluated against a DataFrame.
++        
++        Returns
++        -------
++        str
++            A string representation of the expression. Returns the internal `_repr_str`
++            attribute if it exists and is not empty, otherwise returns the default
++            "Expr(...)" placeholder.
++        
++        Notes
++        -----
++        The returned string represents the symbolic form of the expression, showing
++        column references, operations, and method calls in a readable format. For
++        example, mathematical operations are displayed with their corresponding
++        symbols (e.g., "+", "-", "*"), and method calls are shown with their
++        arguments.
++        
++        The representation is built incrementally as operations are chained together,
++        creating a tree-like structure that reflects the order of operations.
++        
++        Examples
++        --------
++        For a simple column reference:
++        col('price') -> "col('price')"
++        
++        For a mathematical operation:
++        col('price') * 2 -> "(col('price') * 2)"
++        
++        For method chaining:
++        col('name').str.upper() -> "col('name').str.upper()"
++        """
++        return self._repr_str
++
+     def __call__(self, df: DataFrame) -> Any:
+         return self._func(df)
+ 

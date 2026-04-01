@@ -1,0 +1,102 @@
+2025-12-19 15:00:17,529 - INFO - ============================================================
+2025-12-19 15:00:17,529 - INFO - Starting evaluation for instance: sympy__sympy.c1097516.test_smtlib.69d52b90.lv1
+2025-12-19 15:00:17,529 - INFO - Level: 1
+2025-12-19 15:00:17,529 - INFO - Attempt: 1
+2025-12-19 15:00:17,529 - INFO - ============================================================
+2025-12-19 15:00:17,537 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 15:00:17,538 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_sympy-instance_3d889fef
+2025-12-19 15:00:17,539 - INFO - Image docker.io/libercoders/acebench-specs_sympy-instance_3d889fef found locally
+2025-12-19 15:00:17,539 - INFO - Creating container: ace-eval-sympy__sympy-c1097516-test_smtlib-69d52b90-lv1-attempt-1
+2025-12-19 15:00:17,542 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 15:00:17,542 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 15:00:18,001 - INFO - Container can access 4 GPU(s)
+2025-12-19 15:00:18,001 - INFO - Container ace-eval-sympy__sympy-c1097516-test_smtlib-69d52b90-lv1-attempt-1 created successfully
+2025-12-19 15:00:18,001 - INFO - Starting Level 1 evaluation for sympy__sympy.c1097516.test_smtlib.69d52b90.lv1
+2025-12-19 15:00:18,001 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 15:00:18,449 - INFO - Restore project exit code: 0
+2025-12-19 15:00:18,449 - INFO - Output: 
+2025-12-19 15:00:18,449 - INFO - Step 2: Applying patch to mask files
+2025-12-19 15:00:18,458 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 15:00:18,607 - INFO - Mask patch apply exit code: 0
+2025-12-19 15:00:18,607 - INFO - Mask patch output: /tmp/mask_patch.diff:567: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 15:00:18,607 - INFO - Successfully applied mask patch
+2025-12-19 15:00:18,607 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 15:00:18,615 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 15:00:18,615 - INFO - Deleting F2P test file: /testbed/sympy/printing/tests/test_smtlib.py
+2025-12-19 15:00:18,749 - INFO - Successfully deleted F2P test file: /testbed/sympy/printing/tests/test_smtlib.py
+2025-12-19 15:00:18,749 - INFO - Step 3: Reinitializing git repository
+2025-12-19 15:00:20,663 - INFO - Step 4: Applying agent patch
+2025-12-19 15:00:20,677 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 15:00:20,844 - INFO - Patch apply exit code: 0
+2025-12-19 15:00:20,844 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+    
+/tmp/agent_patch.diff:15: trailing whitespace.
+    
+/tmp/agent_patch.diff:20: trailing whitespace.
+    
+/tmp/agent_patch.diff:27: trailing whitespace.
+    
+/tmp/agent_patch.diff:32: trailing whitespace.
+    
+Checking patch sympy/core/numbers.py...
+Checking patch test_functions.py...
+Applied patch sympy/core/numbers.py cleanly.
+Applied patch test_functions.py cleanly.
+warning: squelched 23 whitespace errors
+warning: 28 lines applied after fixing whitespace errors.
+
+2025-12-19 15:00:20,844 - INFO - >>>>> Applied Patch
+2025-12-19 15:00:20,844 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 15:00:20,844 - INFO - F2P test path: /testbed/sympy/printing/tests/test_smtlib.py
+2025-12-19 15:00:20,995 - INFO - Delete F2P file exit code: 0
+2025-12-19 15:00:20,995 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 15:00:21,139 - INFO - Reverse apply exit code: 0
+2025-12-19 15:00:21,139 - INFO - Reverse apply output: 
+2025-12-19 15:00:21,139 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 15:00:21,139 - INFO - Step 6: Running tests
+2025-12-19 15:00:21,139 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 15:00:21,139 - INFO - Test timeout: 600s
+2025-12-19 15:00:21,139 - INFO - Running F2P test: /testbed/sympy/printing/tests/test_smtlib.py
+2025-12-19 15:00:24,777 - INFO - F2P test exit code: 1
+2025-12-19 15:00:24,778 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-8.4.2, pluggy-1.6.0
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, doctestplus-1.5.0, xdist-3.8.0, split-0.10.0, hypothesis-6.147.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 16 items
+
+sympy/printing/tests/test_smtlib.py FFFFFFFFFFFFFFFF                     [100%]
+2025-12-19 15:00:24,778 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/sympy__sympy.c1097516.test_smtlib.69d52b90.lv1/attempt-1/test_output.txt
+2025-12-19 15:00:24,778 - INFO - Running 5 P2P tests
+2025-12-19 15:00:24,778 - INFO - Running P2P test: /testbed/sympy/combinatorics/tests/test_partitions.py
+2025-12-19 15:00:26,212 - INFO - P2P test /testbed/sympy/combinatorics/tests/test_partitions.py exit code: 0
+2025-12-19 15:00:26,212 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sympy__sympy.c1097516.test_smtlib.69d52b90.lv1/attempt-1/test_output_p2p_test_partitions.txt
+2025-12-19 15:00:26,212 - INFO - Running P2P test: /testbed/sympy/ntheory/tests/test_digits.py
+2025-12-19 15:00:27,618 - INFO - P2P test /testbed/sympy/ntheory/tests/test_digits.py exit code: 0
+2025-12-19 15:00:27,618 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sympy__sympy.c1097516.test_smtlib.69d52b90.lv1/attempt-1/test_output_p2p_test_digits.txt
+2025-12-19 15:00:27,618 - INFO - Running P2P test: /testbed/sympy/matrices/expressions/tests/test_matmul.py
+2025-12-19 15:00:29,208 - INFO - P2P test /testbed/sympy/matrices/expressions/tests/test_matmul.py exit code: 0
+2025-12-19 15:00:29,209 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sympy__sympy.c1097516.test_smtlib.69d52b90.lv1/attempt-1/test_output_p2p_test_matmul.txt
+2025-12-19 15:00:29,209 - INFO - Running P2P test: /testbed/sympy/physics/quantum/tests/test_operator.py
+2025-12-19 15:00:30,892 - INFO - P2P test /testbed/sympy/physics/quantum/tests/test_operator.py exit code: 0
+2025-12-19 15:00:30,892 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sympy__sympy.c1097516.test_smtlib.69d52b90.lv1/attempt-1/test_output_p2p_test_operator.txt
+2025-12-19 15:00:30,892 - INFO - Running P2P test: /testbed/sympy/core/tests/test_traversal.py
+2025-12-19 15:00:32,276 - INFO - P2P test /testbed/sympy/core/tests/test_traversal.py exit code: 0
+2025-12-19 15:00:32,277 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/sympy__sympy.c1097516.test_smtlib.69d52b90.lv1/attempt-1/test_output_p2p_test_traversal.txt
+2025-12-19 15:00:32,278 - INFO - ============================================================
+2025-12-19 15:00:32,278 - INFO - Evaluation completed for sympy__sympy.c1097516.test_smtlib.69d52b90.lv1
+2025-12-19 15:00:32,278 - INFO - Resolved: False
+2025-12-19 15:00:32,278 - INFO - F2P Pass rate: 0.0
+2025-12-19 15:00:32,278 - INFO - ============================================================
+2025-12-19 15:00:32,278 - INFO - Stopping and removing container
+2025-12-19 15:00:42,703 - INFO - Container removed successfully

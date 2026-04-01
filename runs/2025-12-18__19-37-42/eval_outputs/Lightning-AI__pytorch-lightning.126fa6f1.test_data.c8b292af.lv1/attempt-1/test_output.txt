@@ -1,0 +1,167 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 16 items
+
+tests/tests_pytorch/utilities/test_data.py FFFFFFFFFFF....F              [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_extract_batch_size ____________________________
+tests/tests_pytorch/utilities/test_data.py:67: in test_extract_batch_size
+    _check_warning_raised(batch, 1)
+tests/tests_pytorch/utilities/test_data.py:36: in _check_warning_raised
+    with pytest.warns(UserWarning, match=f"Trying to infer the `batch_size` .* we found is {expected}."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) matching the regex were emitted.
+E    Regex: Trying to infer the `batch_size` .* we found is 1.
+E    Emitted warnings: [ UserWarning('Multiple batch sizes detected in the batch. Using the first encountered batch size.')].
+____________________________ test_has_len_all_rank _____________________________
+tests/tests_pytorch/utilities/test_data.py:100: in test_has_len_all_rank
+    assert has_len_all_ranks(DataLoader(RandomDataset(0, 0)), trainer.strategy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/data.py:413: in has_len_all_ranks
+    total_length = strategy.reduce(torch.tensor(local_length, dtype=torch.long), "sum")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/strategies/ddp.py:367: in reduce
+    return _sync_ddp_if_available(tensor, group, reduce_op=reduce_op)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_sync_ddp_if_available' is not defined
+
+During handling of the above exception, another exception occurred:
+tests/tests_pytorch/utilities/test_data.py:99: in test_has_len_all_rank
+    with pytest.warns(UserWarning, match="Total length of `DataLoader` across ranks is zero."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+----------------------------- Captured stderr call -----------------------------
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+Running in `fast_dev_run` mode: will run the requested loop using 1 batch(es). Logging and checkpointing is suppressed.
+_______________ test_update_dataloader_typerror_custom_exception _______________
+tests/tests_pytorch/utilities/test_data.py:114: in test_update_dataloader_typerror_custom_exception
+    _update_dataloader(dataloader, dataloader.sampler)
+src/lightning/pytorch/utilities/data.py:296: in _update_dataloader
+    from lightning.fabric.utilities.data import _reinstantiate_wrapped_cls
+E   ImportError: cannot import name '_reinstantiate_wrapped_cls' from 'lightning.fabric.utilities.data' (/testbed/src/lightning/fabric/utilities/data.py)
+____________________ test_custom_torch_batch_sampler[True] _____________________
+tests/tests_pytorch/utilities/test_data.py:161: in test_custom_torch_batch_sampler
+    batch_sampler = MyBatchSampler(sampler, "random_str")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/utilities/data.py:101: in wrapper
+    result = original_init(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tests_pytorch/utilities/test_data.py:155: in __init__
+    self.extra_arg = extra_arg
+    ^^^^^^^^^^^^^^
+src/lightning/fabric/utilities/data.py:143: in wrapper
+    self.__pl_attrs_record.append((_WrapAttrTag.SET, name, value))
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'MyBatchSampler' object has no attribute '__pl_attrs_record'
+____________________ test_custom_torch_batch_sampler[False] ____________________
+tests/tests_pytorch/utilities/test_data.py:161: in test_custom_torch_batch_sampler
+    batch_sampler = MyBatchSampler(sampler, "random_str")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/utilities/data.py:101: in wrapper
+    result = original_init(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tests_pytorch/utilities/test_data.py:155: in __init__
+    self.extra_arg = extra_arg
+    ^^^^^^^^^^^^^^
+src/lightning/fabric/utilities/data.py:143: in wrapper
+    self.__pl_attrs_record.append((_WrapAttrTag.SET, name, value))
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'MyBatchSampler' object has no attribute '__pl_attrs_record'
+______________ test_custom_torch_batch_sampler_doppelganger[True] ______________
+tests/tests_pytorch/utilities/test_data.py:221: in test_custom_torch_batch_sampler_doppelganger
+    dataloader = _update_dataloader(
+src/lightning/pytorch/utilities/data.py:296: in _update_dataloader
+    from lightning.fabric.utilities.data import _reinstantiate_wrapped_cls
+E   ImportError: cannot import name '_reinstantiate_wrapped_cls' from 'lightning.fabric.utilities.data' (/testbed/src/lightning/fabric/utilities/data.py)
+_____________ test_custom_torch_batch_sampler_doppelganger[False] ______________
+tests/tests_pytorch/utilities/test_data.py:221: in test_custom_torch_batch_sampler_doppelganger
+    dataloader = _update_dataloader(
+src/lightning/pytorch/utilities/data.py:296: in _update_dataloader
+    from lightning.fabric.utilities.data import _reinstantiate_wrapped_cls
+E   ImportError: cannot import name '_reinstantiate_wrapped_cls' from 'lightning.fabric.utilities.data' (/testbed/src/lightning/fabric/utilities/data.py)
+_______________________ test_custom_batch_sampler[True] ________________________
+tests/tests_pytorch/utilities/test_data.py:250: in test_custom_batch_sampler
+    _ = _update_dataloader(dataloader, sampler=Mock(), mode=RunningStage.PREDICTING)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/data.py:296: in _update_dataloader
+    from lightning.fabric.utilities.data import _reinstantiate_wrapped_cls
+E   ImportError: cannot import name '_reinstantiate_wrapped_cls' from 'lightning.fabric.utilities.data' (/testbed/src/lightning/fabric/utilities/data.py)
+
+During handling of the above exception, another exception occurred:
+tests/tests_pytorch/utilities/test_data.py:249: in test_custom_batch_sampler
+    with pytest.warns(PossibleUserWarning, match=r"Make sure your sampler is configured correctly to return all"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT WARN. No warnings of type (<class 'lightning.fabric.utilities.warnings.PossibleUserWarning'>,) were emitted.
+E    Emitted warnings: [].
+_______________________ test_custom_batch_sampler[False] _______________________
+tests/tests_pytorch/utilities/test_data.py:253: in test_custom_batch_sampler
+    _ = _update_dataloader(dataloader, sampler=Mock(), mode=None)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/data.py:296: in _update_dataloader
+    from lightning.fabric.utilities.data import _reinstantiate_wrapped_cls
+E   ImportError: cannot import name '_reinstantiate_wrapped_cls' from 'lightning.fabric.utilities.data' (/testbed/src/lightning/fabric/utilities/data.py)
+____________________ test_custom_batch_sampler_no_drop_last ____________________
+tests/tests_pytorch/utilities/test_data.py:269: in test_custom_batch_sampler_no_drop_last
+    batch_sampler = MyBatchSampler(sampler, "random_str")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/utilities/data.py:101: in wrapper
+    result = original_init(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tests_pytorch/utilities/test_data.py:263: in __init__
+    self.extra_arg = extra_arg
+    ^^^^^^^^^^^^^^
+src/lightning/fabric/utilities/data.py:143: in wrapper
+    self.__pl_attrs_record.append((_WrapAttrTag.SET, name, value))
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'MyBatchSampler' object has no attribute '__pl_attrs_record'
+_____________________ test_custom_batch_sampler_no_sampler _____________________
+tests/tests_pytorch/utilities/test_data.py:295: in test_custom_batch_sampler_no_sampler
+    batch_sampler = MyBatchSampler("random_str")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/utilities/data.py:101: in wrapper
+    result = original_init(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/tests_pytorch/utilities/test_data.py:290: in __init__
+    self.extra_arg = extra_arg
+    ^^^^^^^^^^^^^^
+src/lightning/fabric/utilities/data.py:143: in wrapper
+    self.__pl_attrs_record.append((_WrapAttrTag.SET, name, value))
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'MyBatchSampler' object has no attribute '__pl_attrs_record'
+_______ test_dataloader_kwargs_replacement_with_array_default_comparison _______
+tests/tests_pytorch/utilities/test_data.py:361: in test_dataloader_kwargs_replacement_with_array_default_comparison
+    _, dl_kwargs = _get_dataloader_init_args_and_kwargs(dataloader, dataloader.sampler)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/data.py:154: in _get_dataloader_init_args_and_kwargs
+    dl_kwargs.update(_dataloader_init_kwargs_resolve_sampler(dataloader, sampler))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dataloader_init_kwargs_resolve_sampler' is not defined
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/tests_pytorch/utilities/test_data.py::test_batch_sampler_shuffle_setting
+PASSED tests/tests_pytorch/utilities/test_data.py::test_dataloader_kwargs_replacement_with_iterable_dataset[train]
+PASSED tests/tests_pytorch/utilities/test_data.py::test_dataloader_kwargs_replacement_with_iterable_dataset[predict]
+PASSED tests/tests_pytorch/utilities/test_data.py::test_dataloader_kwargs_replacement_with_iterable_dataset[test]
+FAILED tests/tests_pytorch/utilities/test_data.py::test_extract_batch_size - ...
+FAILED tests/tests_pytorch/utilities/test_data.py::test_has_len_all_rank - Fa...
+FAILED tests/tests_pytorch/utilities/test_data.py::test_update_dataloader_typerror_custom_exception
+FAILED tests/tests_pytorch/utilities/test_data.py::test_custom_torch_batch_sampler[True]
+FAILED tests/tests_pytorch/utilities/test_data.py::test_custom_torch_batch_sampler[False]
+FAILED tests/tests_pytorch/utilities/test_data.py::test_custom_torch_batch_sampler_doppelganger[True]
+FAILED tests/tests_pytorch/utilities/test_data.py::test_custom_torch_batch_sampler_doppelganger[False]
+FAILED tests/tests_pytorch/utilities/test_data.py::test_custom_batch_sampler[True]
+FAILED tests/tests_pytorch/utilities/test_data.py::test_custom_batch_sampler[False]
+FAILED tests/tests_pytorch/utilities/test_data.py::test_custom_batch_sampler_no_drop_last
+FAILED tests/tests_pytorch/utilities/test_data.py::test_custom_batch_sampler_no_sampler
+FAILED tests/tests_pytorch/utilities/test_data.py::test_dataloader_kwargs_replacement_with_array_default_comparison
+=================== 12 failed, 4 passed, 1 warning in 0.64s ====================

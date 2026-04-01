@@ -1,0 +1,149 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+libraries: Sphinx-8.3.0+/8fc036b, docutils-0.22.3
+test roots directory: /testbed/tests/roots
+base tmp_path: /tmp/pytest-of-root/pytest-0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 10 items
+
+tests/test_command_line.py FFFxFFFFxF                                    [100%]
+
+=================================== FAILURES ===================================
+__________________ test_build_main_parse_arguments_pos_first ___________________
+tests/test_command_line.py:104: in test_build_main_parse_arguments_pos_first
+    assert parse_arguments(args) == EXPECTED_BUILD_MAIN
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_line.py:94: in parse_arguments
+    parsed = vars(get_parser().parse_args(args))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:1877: in parse_args
+    self.error(msg % ' '.join(argv))
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:2640: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:2627: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+usage: sphinx-build [-b BUILDER] [-a] [-E] [-d DOCTREEDIR] [-j N] [-c CONFDIR]
+                    [-C] [-D setting=value] [-A name=value] [-t TAG] [-n] [-W]
+                    [-T] [-P] [--keep-going] [--exception-on-warning] [-q]
+                    [-Q] [-w WARNFILE] [--color {yes,no,auto}] [-v]
+                    [--version] [-h] [--no-warnings]
+                    sourcedir outputdir [filenames ...]
+sphinx-build: error: unrecognized arguments: --isolated
+___________________ test_build_main_parse_arguments_pos_last ___________________
+tests/test_command_line.py:113: in test_build_main_parse_arguments_pos_last
+    assert parse_arguments(args) == EXPECTED_BUILD_MAIN
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_line.py:94: in parse_arguments
+    parsed = vars(get_parser().parse_args(args))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:1877: in parse_args
+    self.error(msg % ' '.join(argv))
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:2640: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:2627: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+usage: sphinx-build [-b BUILDER] [-a] [-E] [-d DOCTREEDIR] [-j N] [-c CONFDIR]
+                    [-C] [-D setting=value] [-A name=value] [-t TAG] [-n] [-W]
+                    [-T] [-P] [--keep-going] [--exception-on-warning] [-q]
+                    [-Q] [-w WARNFILE] [--color {yes,no,auto}] [-v]
+                    [--version] [-h] [--no-warnings]
+                    sourcedir outputdir [filenames ...]
+sphinx-build: error: unrecognized arguments: --isolated
+__________________ test_build_main_parse_arguments_pos_middle __________________
+tests/test_command_line.py:124: in test_build_main_parse_arguments_pos_middle
+    assert parse_arguments(args) == EXPECTED_BUILD_MAIN
+           ^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_line.py:94: in parse_arguments
+    parsed = vars(get_parser().parse_args(args))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:1877: in parse_args
+    self.error(msg % ' '.join(argv))
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:2640: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:2627: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+usage: sphinx-build [-b BUILDER] [-a] [-E] [-d DOCTREEDIR] [-j N] [-c CONFDIR]
+                    [-C] [-D setting=value] [-A name=value] [-t TAG] [-n] [-W]
+                    [-T] [-P] [--keep-going] [--exception-on-warning] [-q]
+                    [-Q] [-w WARNFILE] [--color {yes,no,auto}] [-v]
+                    [--version] [-h] [--no-warnings]
+                    sourcedir outputdir [filenames ...]
+sphinx-build: error: unrecognized arguments: --isolated
+________________ test_build_main_parse_arguments_pos_intermixed ________________
+tests/test_command_line.py:154: in test_build_main_parse_arguments_pos_intermixed
+    assert stderr[-1].endswith('error: unrecognized arguments: filename1 filename2')
+E   AssertionError: assert False
+E    +  where False = <built-in method endswith of str object at 0x7faba1265530>('error: unrecognized arguments: filename1 filename2')
+E    +    where <built-in method endswith of str object at 0x7faba1265530> = 'sphinx-build: error: unrecognized arguments: --isolated filename1 filename2'.endswith
+___________________ test_make_mode_parse_arguments_pos_first ___________________
+tests/test_command_line.py:166: in test_make_mode_parse_arguments_pos_first
+    assert run_make_mode(args) == EXPECTED_MAKE_MODE
+           ^^^^^^^^^^^^^^^^^^^
+sphinx/cmd/make_mode.py:300: in run_make_mode
+    return make.build()
+           ^^^^^^^^^^^^
+sphinx/cmd/make_mode.py:70: in build
+    return self.run_generic_build('html')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/cmd/make_mode.py:136: in run_generic_build
+    return build_main(args[1:])  # Skip the first element (sphinx-build)
+           ^^^^^^^^^^^^^^^^^^^^
+tests/test_command_line.py:94: in parse_arguments
+    parsed = vars(get_parser().parse_args(args))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:1877: in parse_args
+    self.error(msg % ' '.join(argv))
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:2640: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+/opt/miniconda3/envs/testbed/lib/python3.11/argparse.py:2627: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+usage: sphinx-build [-b BUILDER] [-a] [-E] [-d DOCTREEDIR] [-j N] [-c CONFDIR]
+                    [-C] [-D setting=value] [-A name=value] [-t TAG] [-n] [-W]
+                    [-T] [-P] [--keep-going] [--exception-on-warning] [-q]
+                    [-Q] [-w WARNFILE] [--color {yes,no,auto}] [-v]
+                    [--version] [-h] [--no-warnings]
+                    sourcedir outputdir [filenames ...]
+sphinx-build: error: unrecognized arguments: --isolated
+___________________ test_make_mode_parse_arguments_pos_last ____________________
+tests/test_command_line.py:179: in test_make_mode_parse_arguments_pos_last
+    with pytest.raises(SystemExit):
+E   Failed: DID NOT RAISE <class 'SystemExit'>
+----------------------------- Captured stdout call -----------------------------
+Unknown builder: --quiet
+__________________ test_make_mode_parse_arguments_pos_middle ___________________
+tests/test_command_line.py:196: in test_make_mode_parse_arguments_pos_middle
+    with pytest.raises(SystemExit):
+E   Failed: DID NOT RAISE <class 'SystemExit'>
+----------------------------- Captured stdout call -----------------------------
+Unknown builder: --quiet
+________________ test_make_mode_parse_arguments_pos_intermixed _________________
+tests/test_command_line.py:233: in test_make_mode_parse_arguments_pos_intermixed
+    with pytest.raises(SystemExit):
+E   Failed: DID NOT RAISE <class 'SystemExit'>
+----------------------------- Captured stdout call -----------------------------
+Unknown builder: --quiet
+=========================== short test summary info ============================
+XFAIL tests/test_command_line.py::test_build_main_parse_arguments_filenames_last - sphinx-build does not yet support filenames after options
+XFAIL tests/test_command_line.py::test_make_mode_parse_arguments_filenames_last - sphinx-build does not yet support filenames after options
+FAILED tests/test_command_line.py::test_build_main_parse_arguments_pos_first
+FAILED tests/test_command_line.py::test_build_main_parse_arguments_pos_last
+FAILED tests/test_command_line.py::test_build_main_parse_arguments_pos_middle
+FAILED tests/test_command_line.py::test_build_main_parse_arguments_pos_intermixed
+FAILED tests/test_command_line.py::test_make_mode_parse_arguments_pos_first
+FAILED tests/test_command_line.py::test_make_mode_parse_arguments_pos_last - ...
+FAILED tests/test_command_line.py::test_make_mode_parse_arguments_pos_middle
+FAILED tests/test_command_line.py::test_make_mode_parse_arguments_pos_intermixed
+========================= 8 failed, 2 xfailed in 0.36s =========================

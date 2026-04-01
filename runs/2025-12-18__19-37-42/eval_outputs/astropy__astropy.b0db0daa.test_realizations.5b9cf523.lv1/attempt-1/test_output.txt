@@ -1,0 +1,498 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+
+Running tests with Astropy version 8.0.0.dev49+gb0db0daac.
+Running tests in /testbed/astropy/cosmology/_src/tests/test_realizations.py.
+
+Date: 2025-12-19T07:02:58
+
+Platform: Linux-5.15.0-163-generic-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python3.11
+
+Full Python Version: 
+3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]
+
+encodings: sys: utf-8, locale: utf-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 2.3.3
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.1.5
+Cython: not available
+Scikit-image: not available
+asdf-astropy: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, remotedata-0.4.1, doctestplus-1.5.0, filter-subpackage-0.2.0, astropy-header-0.2.2, astropy-0.11.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, hypothesis-6.147.0, arraydiff-0.6.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 54 items
+
+astropy/cosmology/_src/tests/test_realizations.py ..FFFFFFFFFFFFFFFFFFF. [ 40%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                         [100%]
+
+=================================== FAILURES ===================================
+___________________ Test_default_cosmology.test_get_current ____________________
+astropy/cosmology/_src/tests/test_realizations.py:40: in test_get_current
+    cosmo = default_cosmology.get()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+astropy/utils/state.py:57: in get
+    return cls.validate(cls._value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+__________________ Test_default_cosmology.test_validate_fail ___________________
+astropy/cosmology/_src/tests/test_realizations.py:50: in test_validate_fail
+    default_cosmology.validate(TypeError)
+astropy/cosmology/_src/default.py:101: in validate
+    raise TypeError(f"Expected None, str, or Cosmology instance, got {type(value)}")
+E   TypeError: Expected None, str, or Cosmology instance, got <class 'type'>
+
+During handling of the above exception, another exception occurred:
+astropy/cosmology/_src/tests/test_realizations.py:49: in test_validate_fail
+    with pytest.raises(TypeError, match="must be a string or Cosmology"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'must be a string or Cosmology'
+E     Actual message: "Expected None, str, or Cosmology instance, got <class 'type'>"
+_________________ Test_default_cosmology.test_validate_default _________________
+astropy/cosmology/_src/tests/test_realizations.py:62: in test_validate_default
+    value = default_cosmology.validate(None)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+_______________ Test_default_cosmology.test_validate_str[WMAP1] ________________
+astropy/cosmology/_src/tests/test_realizations.py:68: in test_validate_str
+    value = default_cosmology.validate(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+_______________ Test_default_cosmology.test_validate_str[WMAP3] ________________
+astropy/cosmology/_src/tests/test_realizations.py:68: in test_validate_str
+    value = default_cosmology.validate(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+_______________ Test_default_cosmology.test_validate_str[WMAP5] ________________
+astropy/cosmology/_src/tests/test_realizations.py:68: in test_validate_str
+    value = default_cosmology.validate(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+_______________ Test_default_cosmology.test_validate_str[WMAP7] ________________
+astropy/cosmology/_src/tests/test_realizations.py:68: in test_validate_str
+    value = default_cosmology.validate(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+_______________ Test_default_cosmology.test_validate_str[WMAP9] ________________
+astropy/cosmology/_src/tests/test_realizations.py:68: in test_validate_str
+    value = default_cosmology.validate(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+______________ Test_default_cosmology.test_validate_str[Planck13] ______________
+astropy/cosmology/_src/tests/test_realizations.py:68: in test_validate_str
+    value = default_cosmology.validate(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+______________ Test_default_cosmology.test_validate_str[Planck15] ______________
+astropy/cosmology/_src/tests/test_realizations.py:68: in test_validate_str
+    value = default_cosmology.validate(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+______________ Test_default_cosmology.test_validate_str[Planck18] ______________
+astropy/cosmology/_src/tests/test_realizations.py:68: in test_validate_str
+    value = default_cosmology.validate(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/_src/default.py:94: in validate
+    cosmology_class = COSMOLOGY_CLASSES[value]
+                      ^^^^^^^^^^^^^^^^^
+E   NameError: name 'COSMOLOGY_CLASSES' is not defined
+______________ Test_default_cosmology.test_validate_cosmo[WMAP1] _______________
+astropy/cosmology/_src/tests/test_realizations.py:74: in test_validate_cosmo
+    cosmo = getattr(realizations, name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP1'
+______________ Test_default_cosmology.test_validate_cosmo[WMAP3] _______________
+astropy/cosmology/_src/tests/test_realizations.py:74: in test_validate_cosmo
+    cosmo = getattr(realizations, name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP3'
+______________ Test_default_cosmology.test_validate_cosmo[WMAP5] _______________
+astropy/cosmology/_src/tests/test_realizations.py:74: in test_validate_cosmo
+    cosmo = getattr(realizations, name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP5'
+______________ Test_default_cosmology.test_validate_cosmo[WMAP7] _______________
+astropy/cosmology/_src/tests/test_realizations.py:74: in test_validate_cosmo
+    cosmo = getattr(realizations, name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP7'
+______________ Test_default_cosmology.test_validate_cosmo[WMAP9] _______________
+astropy/cosmology/_src/tests/test_realizations.py:74: in test_validate_cosmo
+    cosmo = getattr(realizations, name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP9'
+_____________ Test_default_cosmology.test_validate_cosmo[Planck13] _____________
+astropy/cosmology/_src/tests/test_realizations.py:74: in test_validate_cosmo
+    cosmo = getattr(realizations, name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck13'
+_____________ Test_default_cosmology.test_validate_cosmo[Planck15] _____________
+astropy/cosmology/_src/tests/test_realizations.py:74: in test_validate_cosmo
+    cosmo = getattr(realizations, name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck15'
+_____________ Test_default_cosmology.test_validate_cosmo[Planck18] _____________
+astropy/cosmology/_src/tests/test_realizations.py:74: in test_validate_cosmo
+    cosmo = getattr(realizations, name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck18'
+__________________ test_pickle_builtin_realizations[0-WMAP1] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP1'
+__________________ test_pickle_builtin_realizations[0-WMAP3] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP3'
+__________________ test_pickle_builtin_realizations[0-WMAP5] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP5'
+__________________ test_pickle_builtin_realizations[0-WMAP7] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP7'
+__________________ test_pickle_builtin_realizations[0-WMAP9] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP9'
+_________________ test_pickle_builtin_realizations[0-Planck13] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck13'
+_________________ test_pickle_builtin_realizations[0-Planck15] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck15'
+_________________ test_pickle_builtin_realizations[0-Planck18] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck18'
+__________________ test_pickle_builtin_realizations[1-WMAP1] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP1'
+__________________ test_pickle_builtin_realizations[1-WMAP3] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP3'
+__________________ test_pickle_builtin_realizations[1-WMAP5] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP5'
+__________________ test_pickle_builtin_realizations[1-WMAP7] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP7'
+__________________ test_pickle_builtin_realizations[1-WMAP9] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP9'
+_________________ test_pickle_builtin_realizations[1-Planck13] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck13'
+_________________ test_pickle_builtin_realizations[1-Planck15] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck15'
+_________________ test_pickle_builtin_realizations[1-Planck18] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck18'
+__________________ test_pickle_builtin_realizations[4-WMAP1] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP1'
+__________________ test_pickle_builtin_realizations[4-WMAP3] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP3'
+__________________ test_pickle_builtin_realizations[4-WMAP5] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP5'
+__________________ test_pickle_builtin_realizations[4-WMAP7] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP7'
+__________________ test_pickle_builtin_realizations[4-WMAP9] ___________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP9'
+_________________ test_pickle_builtin_realizations[4-Planck13] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck13'
+_________________ test_pickle_builtin_realizations[4-Planck15] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck15'
+_________________ test_pickle_builtin_realizations[4-Planck18] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck18'
+__________________ test_pickle_builtin_realizations[-1-WMAP1] __________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP1'
+__________________ test_pickle_builtin_realizations[-1-WMAP3] __________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP3'
+__________________ test_pickle_builtin_realizations[-1-WMAP5] __________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP5'
+__________________ test_pickle_builtin_realizations[-1-WMAP7] __________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP7'
+__________________ test_pickle_builtin_realizations[-1-WMAP9] __________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'WMAP9'
+________________ test_pickle_builtin_realizations[-1-Planck13] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck13'
+________________ test_pickle_builtin_realizations[-1-Planck15] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck15'
+________________ test_pickle_builtin_realizations[-1-Planck18] _________________
+astropy/cosmology/_src/tests/test_realizations.py:91: in test_pickle_builtin_realizations
+    original = getattr(cosmology, name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/cosmology/__init__.py:83: in __getattr__
+    return getattr(realizations, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.cosmology.realizations' has no attribute 'Planck18'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/cosmology/_src/tests/test_realizations.py::test_realizations_in_toplevel_dir
+PASSED astropy/cosmology/_src/tests/test_realizations.py::test_realizations_in_realizations_dir
+PASSED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_no_default
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_get_current
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_fail
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_default
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_str[WMAP1]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_str[WMAP3]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_str[WMAP5]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_str[WMAP7]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_str[WMAP9]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_str[Planck13]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_str[Planck15]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_str[Planck18]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_cosmo[WMAP1]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_cosmo[WMAP3]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_cosmo[WMAP5]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_cosmo[WMAP7]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_cosmo[WMAP9]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_cosmo[Planck13]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_cosmo[Planck15]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::Test_default_cosmology::test_validate_cosmo[Planck18]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[0-WMAP1]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[0-WMAP3]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[0-WMAP5]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[0-WMAP7]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[0-WMAP9]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[0-Planck13]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[0-Planck15]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[0-Planck18]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[1-WMAP1]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[1-WMAP3]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[1-WMAP5]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[1-WMAP7]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[1-WMAP9]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[1-Planck13]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[1-Planck15]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[1-Planck18]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[4-WMAP1]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[4-WMAP3]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[4-WMAP5]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[4-WMAP7]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[4-WMAP9]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[4-Planck13]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[4-Planck15]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[4-Planck18]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[-1-WMAP1]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[-1-WMAP3]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[-1-WMAP5]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[-1-WMAP7]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[-1-WMAP9]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[-1-Planck13]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[-1-Planck15]
+FAILED astropy/cosmology/_src/tests/test_realizations.py::test_pickle_builtin_realizations[-1-Planck18]
+========================= 51 failed, 3 passed in 0.23s =========================

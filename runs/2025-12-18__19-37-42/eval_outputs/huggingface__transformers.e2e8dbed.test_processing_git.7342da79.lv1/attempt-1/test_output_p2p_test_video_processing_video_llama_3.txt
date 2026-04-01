@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 17 items
+
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_numpy PASSED [  5%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_numpy_4_channels SKIPPED [ 11%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_pil PASSED [ 17%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_pytorch PASSED [ 23%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_sample_frames PASSED [ 29%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_can_compile_fast_video_processor SKIPPED [ 35%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_cast_dtype_device PASSED [ 41%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_init_without_params PASSED [ 47%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_nested_input PASSED [ 52%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_override_instance_attributes_does_not_affect_other_instances PASSED [ 58%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_from_and_save_pretrained PASSED [ 64%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_from_dict_with_kwargs PASSED [ 70%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_preprocess_arguments SKIPPED [ 76%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_properties PASSED [ 82%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_save_load_with_autovideoprocessor PASSED [ 88%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_to_json_file PASSED [ 94%]
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_to_json_string PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_pytorch
+  /testbed/tests/test_video_processing_common.py:59: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+    video = torch.tensor(video).permute(0, 3, 1, 2)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_numpy
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_pil
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_pytorch
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_call_sample_frames
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_cast_dtype_device
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_init_without_params
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_nested_input
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_override_instance_attributes_does_not_affect_other_instances
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_from_and_save_pretrained
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_from_dict_with_kwargs
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_properties
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_save_load_with_autovideoprocessor
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_to_json_file
+PASSED tests/models/video_llama_3/test_video_processing_video_llama_3.py::VideoLlama3VideoProcessingTest::test_video_processor_to_json_string
+SKIPPED [1] tests/models/video_llama_3/test_video_processing_video_llama_3.py:258: Skip for now, the test needs adjustment fo Qwen2VL
+SKIPPED [1] tests/test_video_processing_common.py:170: test is slow
+SKIPPED [1] tests/test_video_processing_common.py:426: No validation found for `preprocess` method
+=================== 14 passed, 3 skipped, 1 warning in 0.88s ===================

@@ -1,0 +1,101 @@
+2025-12-19 14:18:09,726 - INFO - ============================================================
+2025-12-19 14:18:09,726 - INFO - Starting evaluation for instance: pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1
+2025-12-19 14:18:09,726 - INFO - Level: 1
+2025-12-19 14:18:09,726 - INFO - Attempt: 1
+2025-12-19 14:18:09,726 - INFO - ============================================================
+2025-12-19 14:18:09,734 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:18:09,735 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_pandas-instance_15f634a6
+2025-12-19 14:18:09,738 - INFO - Image docker.io/libercoders/acebench-specs_pandas-instance_15f634a6 found locally
+2025-12-19 14:18:09,738 - INFO - Creating container: ace-eval-pandas-dev__pandas-82fa2715-test_http_headers-aafb551e-lv1-attempt-1
+2025-12-19 14:18:09,739 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:18:09,739 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:18:10,245 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:18:10,245 - INFO - Container ace-eval-pandas-dev__pandas-82fa2715-test_http_headers-aafb551e-lv1-attempt-1 created successfully
+2025-12-19 14:18:10,245 - INFO - Starting Level 1 evaluation for pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1
+2025-12-19 14:18:10,245 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:18:10,963 - INFO - Restore project exit code: 0
+2025-12-19 14:18:10,963 - INFO - Output: 
+2025-12-19 14:18:10,963 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:18:10,981 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:18:11,163 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:18:11,163 - INFO - Mask patch output: /tmp/mask_patch.diff:2392: new blank line at EOF.
++
+/tmp/mask_patch.diff:2933: new blank line at EOF.
++
+/tmp/mask_patch.diff:5015: new blank line at EOF.
++
+warning: 3 lines add whitespace errors.
+
+2025-12-19 14:18:11,163 - INFO - Successfully applied mask patch
+2025-12-19 14:18:11,163 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:18:11,172 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:18:11,172 - INFO - Deleting F2P test file: /testbed/pandas/tests/io/test_http_headers.py
+2025-12-19 14:18:11,310 - INFO - Successfully deleted F2P test file: /testbed/pandas/tests/io/test_http_headers.py
+2025-12-19 14:18:11,310 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:18:14,150 - INFO - Step 4: Applying agent patch
+2025-12-19 14:18:14,158 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:18:14,311 - INFO - Patch apply exit code: 0
+2025-12-19 14:18:14,311 - INFO - Patch output: /tmp/agent_patch.diff:21: trailing whitespace.
+        
+/tmp/agent_patch.diff:25: trailing whitespace.
+        
+/tmp/agent_patch.diff:54: trailing whitespace.
+        
+/tmp/agent_patch.diff:60: trailing whitespace.
+        
+/tmp/agent_patch.diff:66: trailing whitespace.
+        
+Checking patch pandas/io/formats/format.py...
+Checking patch pandas/io/html.py...
+Checking patch pandas/io/json/_json.py...
+Applied patch pandas/io/formats/format.py cleanly.
+Applied patch pandas/io/html.py cleanly.
+Applied patch pandas/io/json/_json.py cleanly.
+warning: squelched 78 whitespace errors
+warning: 83 lines applied after fixing whitespace errors.
+
+2025-12-19 14:18:14,311 - INFO - >>>>> Applied Patch
+2025-12-19 14:18:14,311 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:18:14,311 - INFO - F2P test path: /testbed/pandas/tests/io/test_http_headers.py
+2025-12-19 14:18:14,532 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:18:14,532 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:18:14,671 - INFO - Reverse apply exit code: 0
+2025-12-19 14:18:14,671 - INFO - Reverse apply output: 
+2025-12-19 14:18:14,671 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:18:14,671 - INFO - Step 6: Running tests
+2025-12-19 14:18:14,671 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:18:14,671 - INFO - Test timeout: 600s
+2025-12-19 14:18:14,671 - INFO - Running F2P test: /testbed/pandas/tests/io/test_http_headers.py
+2025-12-19 14:19:22,584 - INFO - F2P test exit code: 1
+2025-12-19 14:19:22,584 - INFO - F2P output (truncated): /opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pytest_cython/__init__.py:2: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+[0/1] Regenerating build files.
+Cleaning... 0 files.
+The Meson build system
+Version: 1.2.1
+Source dir: /testbed
+Build dir: /te
+2025-12-19 14:19:22,585 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1/attempt-1/test_output.txt
+2025-12-19 14:19:22,585 - INFO - Running 5 P2P tests
+2025-12-19 14:19:22,585 - INFO - Running P2P test: /testbed/pandas/tests/frame/methods/test_reset_index.py
+2025-12-19 14:19:25,463 - INFO - P2P test /testbed/pandas/tests/frame/methods/test_reset_index.py exit code: 0
+2025-12-19 14:19:25,463 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1/attempt-1/test_output_p2p_test_reset_index.txt
+2025-12-19 14:19:25,463 - INFO - Running P2P test: /testbed/pandas/tests/io/formats/test_to_excel.py
+2025-12-19 14:19:28,344 - INFO - P2P test /testbed/pandas/tests/io/formats/test_to_excel.py exit code: 0
+2025-12-19 14:19:28,344 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1/attempt-1/test_output_p2p_test_to_excel.txt
+2025-12-19 14:19:28,344 - INFO - Running P2P test: /testbed/pandas/tests/arrays/floating/test_function.py
+2025-12-19 14:19:30,996 - INFO - P2P test /testbed/pandas/tests/arrays/floating/test_function.py exit code: 0
+2025-12-19 14:19:30,997 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1/attempt-1/test_output_p2p_test_function.txt
+2025-12-19 14:19:30,997 - INFO - Running P2P test: /testbed/pandas/tests/indexing/multiindex/test_sorted.py
+2025-12-19 14:19:33,300 - INFO - P2P test /testbed/pandas/tests/indexing/multiindex/test_sorted.py exit code: 0
+2025-12-19 14:19:33,301 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1/attempt-1/test_output_p2p_test_sorted.txt
+2025-12-19 14:19:33,301 - INFO - Running P2P test: /testbed/pandas/tests/arrays/categorical/test_map.py
+2025-12-19 14:19:36,067 - INFO - P2P test /testbed/pandas/tests/arrays/categorical/test_map.py exit code: 0
+2025-12-19 14:19:36,067 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1/attempt-1/test_output_p2p_test_map.txt
+2025-12-19 14:19:36,072 - INFO - ============================================================
+2025-12-19 14:19:36,072 - INFO - Evaluation completed for pandas-dev__pandas.82fa2715.test_http_headers.aafb551e.lv1
+2025-12-19 14:19:36,072 - INFO - Resolved: False
+2025-12-19 14:19:36,072 - INFO - F2P Pass rate: 0.1034
+2025-12-19 14:19:36,072 - INFO - ============================================================
+2025-12-19 14:19:36,072 - INFO - Stopping and removing container
+2025-12-19 14:19:46,890 - INFO - Container removed successfully

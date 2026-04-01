@@ -1,0 +1,92 @@
+2025-12-19 14:36:38,411 - INFO - ============================================================
+2025-12-19 14:36:38,411 - INFO - Starting evaluation for instance: huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1
+2025-12-19 14:36:38,411 - INFO - Level: 1
+2025-12-19 14:36:38,411 - INFO - Attempt: 1
+2025-12-19 14:36:38,411 - INFO - ============================================================
+2025-12-19 14:36:38,419 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:36:38,419 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e
+2025-12-19 14:36:38,421 - INFO - Image docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e found locally
+2025-12-19 14:36:38,421 - INFO - Creating container: ace-eval-huggingface__transformers-e2e8dbed-test_modeling_pixtral-a620bb0b-lv1-attempt-1
+2025-12-19 14:36:38,422 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:36:38,422 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:36:38,877 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:36:38,877 - INFO - Container ace-eval-huggingface__transformers-e2e8dbed-test_modeling_pixtral-a620bb0b-lv1-attempt-1 created successfully
+2025-12-19 14:36:38,877 - INFO - Starting Level 1 evaluation for huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1
+2025-12-19 14:36:38,877 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:36:40,020 - INFO - Restore project exit code: 0
+2025-12-19 14:36:40,020 - INFO - Output: 
+2025-12-19 14:36:40,020 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:36:40,030 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:36:40,201 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:36:40,201 - INFO - Mask patch output: 
+2025-12-19 14:36:40,201 - INFO - Successfully applied mask patch
+2025-12-19 14:36:40,201 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:36:40,211 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:36:40,211 - INFO - Deleting F2P test file: /testbed/tests/models/pixtral/test_modeling_pixtral.py
+2025-12-19 14:36:40,368 - INFO - Successfully deleted F2P test file: /testbed/tests/models/pixtral/test_modeling_pixtral.py
+2025-12-19 14:36:40,368 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:36:44,558 - INFO - Step 4: Applying agent patch
+2025-12-19 14:36:44,570 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:36:44,731 - INFO - Patch apply exit code: 0
+2025-12-19 14:36:44,731 - INFO - Patch output: /tmp/agent_patch.diff:35: trailing whitespace.
+        
+/tmp/agent_patch.diff:40: trailing whitespace.
+        
+/tmp/agent_patch.diff:43: trailing whitespace.
+            intermediate_size (int, optional): Dimension of the MLP (feed-forward) representations. 
+/tmp/agent_patch.diff:45: trailing whitespace.
+            num_hidden_layers (int, optional): Number of hidden layers in the Transformer encoder. 
+/tmp/agent_patch.diff:47: trailing whitespace.
+            num_attention_heads (int, optional): Number of attention heads in each Transformer layer. 
+Checking patch src/transformers/models/pixtral/configuration_pixtral.py...
+Applied patch src/transformers/models/pixtral/configuration_pixtral.py cleanly.
+warning: squelched 14 whitespace errors
+warning: 19 lines applied after fixing whitespace errors.
+
+2025-12-19 14:36:44,731 - INFO - >>>>> Applied Patch
+2025-12-19 14:36:44,731 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:36:44,731 - INFO - F2P test path: /testbed/tests/models/pixtral/test_modeling_pixtral.py
+2025-12-19 14:36:44,888 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:36:44,888 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:36:45,028 - INFO - Reverse apply exit code: 0
+2025-12-19 14:36:45,028 - INFO - Reverse apply output: 
+2025-12-19 14:36:45,028 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:36:45,028 - INFO - Step 6: Running tests
+2025-12-19 14:36:45,028 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:36:45,029 - INFO - Test timeout: 600s
+2025-12-19 14:36:45,029 - INFO - Running F2P test: /testbed/tests/models/pixtral/test_modeling_pixtral.py
+2025-12-19 14:36:53,335 - INFO - F2P test exit code: 2
+2025-12-19 14:36:53,335 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 0 it
+2025-12-19 14:36:53,335 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1/attempt-1/test_output.txt
+2025-12-19 14:36:53,335 - INFO - Running 5 P2P tests
+2025-12-19 14:36:53,335 - INFO - Running P2P test: /testbed/tests/models/layoutlmv3/test_modeling_layoutlmv3.py
+2025-12-19 14:37:24,743 - INFO - P2P test /testbed/tests/models/layoutlmv3/test_modeling_layoutlmv3.py exit code: 0
+2025-12-19 14:37:24,743 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1/attempt-1/test_output_p2p_test_modeling_layoutlmv3.txt
+2025-12-19 14:37:24,743 - INFO - Running P2P test: /testbed/tests/utils/test_dynamic_module_utils.py
+2025-12-19 14:37:31,748 - INFO - P2P test /testbed/tests/utils/test_dynamic_module_utils.py exit code: 0
+2025-12-19 14:37:31,749 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1/attempt-1/test_output_p2p_test_dynamic_module_utils.txt
+2025-12-19 14:37:31,749 - INFO - Running P2P test: /testbed/tests/models/superglue/test_image_processing_superglue.py
+2025-12-19 14:37:39,767 - INFO - P2P test /testbed/tests/models/superglue/test_image_processing_superglue.py exit code: 0
+2025-12-19 14:37:39,768 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1/attempt-1/test_output_p2p_test_image_processing_superglue.txt
+2025-12-19 14:37:39,768 - INFO - Running P2P test: /testbed/tests/models/gpt_neox_japanese/test_tokenization_gpt_neox_japanese.py
+2025-12-19 14:37:47,304 - INFO - P2P test /testbed/tests/models/gpt_neox_japanese/test_tokenization_gpt_neox_japanese.py exit code: 0
+2025-12-19 14:37:47,305 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1/attempt-1/test_output_p2p_test_tokenization_gpt_neox_japanese.txt
+2025-12-19 14:37:47,305 - INFO - Running P2P test: /testbed/tests/models/esm/test_tokenization_esm.py
+2025-12-19 14:37:55,275 - INFO - P2P test /testbed/tests/models/esm/test_tokenization_esm.py exit code: 0
+2025-12-19 14:37:55,275 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1/attempt-1/test_output_p2p_test_tokenization_esm.txt
+2025-12-19 14:37:55,278 - INFO - ============================================================
+2025-12-19 14:37:55,278 - INFO - Evaluation completed for huggingface__transformers.e2e8dbed.test_modeling_pixtral.a620bb0b.lv1
+2025-12-19 14:37:55,278 - INFO - Resolved: False
+2025-12-19 14:37:55,278 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:37:55,278 - INFO - ============================================================
+2025-12-19 14:37:55,278 - INFO - Stopping and removing container
+2025-12-19 14:38:06,209 - INFO - Container removed successfully

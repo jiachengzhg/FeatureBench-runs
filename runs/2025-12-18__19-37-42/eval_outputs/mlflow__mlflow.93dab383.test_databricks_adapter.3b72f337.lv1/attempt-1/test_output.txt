@@ -1,0 +1,695 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 26 items
+
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_valid_response PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [  3%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_reasoning_response PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [  7%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_invalid_reasoning_response[invalid_content0] PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [ 11%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_invalid_reasoning_response[invalid_content1] PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [ 15%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_invalid_reasoning_response[invalid_content2] PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [ 19%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json0-missing 'choices' field] PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [ 23%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json1-missing 'choices' field] PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [ 26%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json2-missing 'message' field] PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [ 30%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json3-missing 'content' field] PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [ 34%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json4-missing 'content' field] PASSED | MEM 114.6/944.8 GB | DISK 12487.8/19842.4 GB [ 38%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_successful_invocation FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 42%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[400] FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 46%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[401] FAILED | MEM 114.8/944.8 GB | DISK 12487.8/19842.4 GB [ 50%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[403] FAILED | MEM 114.9/944.8 GB | DISK 12487.8/19842.4 GB [ 53%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[404] FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 57%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_retry_logic_with_transient_errors FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 61%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_json_decode_error FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 65%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_connection_error_with_retries FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 69%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_with_response_schema FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 73%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_record_success_telemetry_with_databricks_agents FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 76%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_record_success_telemetry_without_databricks_agents PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 80%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_record_failure_telemetry_with_databricks_agents FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 84%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_call_chat_completions_success[test user prompt-test system prompt] PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 88%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_call_chat_completions_success[user prompt only-None] PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 92%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_call_chat_completions_with_custom_session_name PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [ 96%]
+tests/genai/judges/adapters/test_databricks_adapter.py::test_call_chat_completions_client_error PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+________ test_invoke_databricks_serving_endpoint_successful_invocation _________
+tests/genai/judges/adapters/test_databricks_adapter.py:132: in test_invoke_databricks_serving_endpoint_successful_invocation
+    result = _invoke_databricks_serving_endpoint(
+        mock_creds = <Mock id='140618004514192'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618004515920'>
+        mock_post  = <MagicMock name='post' id='140618004521872'>
+        mock_response = <Mock id='140618004514320'>
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'test-model'
+        num_retries = 3
+        prompt     = 'test prompt'
+        response_format = None
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e34ec10>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe42e34d1d0>, None, <...ead0>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e34ec10>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+___ test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[400] ____
+tests/genai/judges/adapters/test_databricks_adapter.py:170: in test_invoke_databricks_serving_endpoint_bad_request_error_no_retry
+    _invoke_databricks_serving_endpoint(
+        mock_creds = <Mock id='140618003478160'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003479056'>
+        mock_post  = <MagicMock name='post' id='140618003459280'>
+        mock_response = <Mock id='140618003475984'>
+        status_code = 400
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'test-model'
+        num_retries = 3
+        prompt     = 'test prompt'
+        response_format = None
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e25e690>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe42e259fd0>, None, <...e6d0>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e25e690>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+
+During handling of the above exception, another exception occurred:
+tests/genai/judges/adapters/test_databricks_adapter.py:169: in test_invoke_databricks_serving_endpoint_bad_request_error_no_retry
+    with pytest.raises(MlflowException, match=f"failed with status {status_code}"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'failed with status 400'
+E     Actual message: "Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. \nFor details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'."
+        mock_creds = <Mock id='140618003478160'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003479056'>
+        mock_post  = <MagicMock name='post' id='140618003459280'>
+        mock_response = <Mock id='140618003475984'>
+        status_code = 400
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+___ test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[401] ____
+tests/genai/judges/adapters/test_databricks_adapter.py:170: in test_invoke_databricks_serving_endpoint_bad_request_error_no_retry
+    _invoke_databricks_serving_endpoint(
+        mock_creds = <Mock id='140618003488016'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003486672'>
+        mock_post  = <MagicMock name='post' id='140618004537168'>
+        mock_response = <Mock id='140618003485584'>
+        status_code = 401
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'test-model'
+        num_retries = 3
+        prompt     = 'test prompt'
+        response_format = None
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e35bed0>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe42e359890>, None, <...8950>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e35bed0>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+
+During handling of the above exception, another exception occurred:
+tests/genai/judges/adapters/test_databricks_adapter.py:169: in test_invoke_databricks_serving_endpoint_bad_request_error_no_retry
+    with pytest.raises(MlflowException, match=f"failed with status {status_code}"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'failed with status 401'
+E     Actual message: "Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. \nFor details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'."
+        mock_creds = <Mock id='140618003488016'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003486672'>
+        mock_post  = <MagicMock name='post' id='140618004537168'>
+        mock_response = <Mock id='140618003485584'>
+        status_code = 401
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+___ test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[403] ____
+tests/genai/judges/adapters/test_databricks_adapter.py:170: in test_invoke_databricks_serving_endpoint_bad_request_error_no_retry
+    _invoke_databricks_serving_endpoint(
+        mock_creds = <Mock id='140618001712656'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618001711696'>
+        mock_post  = <MagicMock name='post' id='140618001727248'>
+        mock_response = <Mock id='140618004444048'>
+        status_code = 403
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'test-model'
+        num_retries = 3
+        prompt     = 'test prompt'
+        response_format = None
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e32bf50>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe4303fcfd0>, None, <...cf50>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e32bf50>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+
+During handling of the above exception, another exception occurred:
+tests/genai/judges/adapters/test_databricks_adapter.py:169: in test_invoke_databricks_serving_endpoint_bad_request_error_no_retry
+    with pytest.raises(MlflowException, match=f"failed with status {status_code}"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'failed with status 403'
+E     Actual message: "Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. \nFor details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'."
+        mock_creds = <Mock id='140618001712656'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618001711696'>
+        mock_post  = <MagicMock name='post' id='140618001727248'>
+        mock_response = <Mock id='140618004444048'>
+        status_code = 403
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+___ test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[404] ____
+tests/genai/judges/adapters/test_databricks_adapter.py:170: in test_invoke_databricks_serving_endpoint_bad_request_error_no_retry
+    _invoke_databricks_serving_endpoint(
+        mock_creds = <Mock id='140618002452368'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618002452560'>
+        mock_post  = <MagicMock name='post' id='140618002462608'>
+        mock_response = <Mock id='140618004445712'>
+        status_code = 404
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'test-model'
+        num_retries = 3
+        prompt     = 'test prompt'
+        response_format = None
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e249d50>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe42e249bd0>, None, <...b090>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e249d50>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+
+During handling of the above exception, another exception occurred:
+tests/genai/judges/adapters/test_databricks_adapter.py:169: in test_invoke_databricks_serving_endpoint_bad_request_error_no_retry
+    with pytest.raises(MlflowException, match=f"failed with status {status_code}"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'failed with status 404'
+E     Actual message: "Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. \nFor details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'."
+        mock_creds = <Mock id='140618002452368'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618002452560'>
+        mock_post  = <MagicMock name='post' id='140618002462608'>
+        mock_response = <Mock id='140618004445712'>
+        status_code = 404
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+__ test_invoke_databricks_serving_endpoint_retry_logic_with_transient_errors ___
+tests/genai/judges/adapters/test_databricks_adapter.py:206: in test_invoke_databricks_serving_endpoint_retry_logic_with_transient_errors
+    result = _invoke_databricks_serving_endpoint(
+        error_response = <Mock id='140618003489552'>
+        mock_creds = <Mock id='140618003488848'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003491600'>
+        mock_post  = <MagicMock name='post' id='140618003480848'>
+        mock_sleep = <MagicMock name='sleep' id='140618003496848'>
+        success_response = <Mock id='140618003488400'>
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'test-model'
+        num_retries = 3
+        prompt     = 'test prompt'
+        response_format = None
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e343610>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe42e342d90>, None, <...2bd0>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e343610>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+__________ test_invoke_databricks_serving_endpoint_json_decode_error ___________
+tests/genai/judges/adapters/test_databricks_adapter.py:237: in test_invoke_databricks_serving_endpoint_json_decode_error
+    _invoke_databricks_serving_endpoint(
+        mock_creds = <Mock id='140618003254288'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003266128'>
+        mock_post  = <MagicMock name='post' id='140618003265040'>
+        mock_response = <Mock id='140618003258320'>
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'test-model'
+        num_retries = 0
+        prompt     = 'test prompt'
+        response_format = None
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e1ae110>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe42e220750>, None, <...cb90>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e1ae110>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+
+During handling of the above exception, another exception occurred:
+tests/genai/judges/adapters/test_databricks_adapter.py:236: in test_invoke_databricks_serving_endpoint_json_decode_error
+    with pytest.raises(MlflowException, match="Failed to parse JSON response"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'Failed to parse JSON response'
+E     Actual message: "Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. \nFor details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'."
+        mock_creds = <Mock id='140618003254288'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003266128'>
+        mock_post  = <MagicMock name='post' id='140618003265040'>
+        mock_response = <Mock id='140618003258320'>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+____ test_invoke_databricks_serving_endpoint_connection_error_with_retries _____
+tests/genai/judges/adapters/test_databricks_adapter.py:264: in test_invoke_databricks_serving_endpoint_connection_error_with_retries
+    _invoke_databricks_serving_endpoint(
+        mock_creds = <Mock id='140618003480464'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003466896'>
+        mock_post  = <MagicMock name='post' id='140618003472336'>
+        mock_sleep = <MagicMock name='sleep' id='140618004491280'>
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'test-model'
+        num_retries = 2
+        prompt     = 'test prompt'
+        response_format = None
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e24ee90>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe42e24fc10>, None, <...efd0>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e24ee90>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+
+During handling of the above exception, another exception occurred:
+tests/genai/judges/adapters/test_databricks_adapter.py:261: in test_invoke_databricks_serving_endpoint_connection_error_with_retries
+    with pytest.raises(
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'Failed to invoke Databricks model after 3 attempts'
+E     Actual message: "Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. \nFor details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'."
+        mock_creds = <Mock id='140618003480464'>
+        mock_get_creds = <MagicMock name='get_databricks_host_creds' id='140618003466896'>
+        mock_post  = <MagicMock name='post' id='140618003472336'>
+        mock_sleep = <MagicMock name='sleep' id='140618004491280'>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+_________ test_invoke_databricks_serving_endpoint_with_response_schema _________
+tests/genai/judges/adapters/test_databricks_adapter.py:308: in test_invoke_databricks_serving_endpoint_with_response_schema
+    output = _invoke_databricks_serving_endpoint(
+        ResponseFormat = <class 'tests.genai.judges.adapters.test_databricks_adapter.test_invoke_databricks_serving_endpoint_with_response_schema.<locals>.ResponseFormat'>
+        captured_payload = None
+        mock_creds = <Mock id='140618003475728'>
+        mock_post  = <function test_invoke_databricks_serving_endpoint_with_response_schema.<locals>.mock_post at 0x7fe42e34a480>
+mlflow/genai/judges/adapters/databricks_serving_endpoint_adapter.py:75: in _invoke_databricks_serving_endpoint
+    host_creds = get_databricks_host_creds()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model_name = 'my-endpoint'
+        num_retries = 1
+        prompt     = 'Rate this'
+        response_format = <class 'tests.genai.judges.adapters.test_databricks_adapter.test_invoke_databricks_serving_endpoint_with_response_schema.<locals>.ResponseFormat'>
+mlflow/utils/databricks_utils.py:819: in get_databricks_host_creds
+    config = _get_databricks_creds_config(server_uri)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WorkspaceClient = <class 'databricks.sdk.WorkspaceClient'>
+        databricks_auth_profile = None
+        key_prefix = None
+        profile    = None
+        server_uri = None
+        use_databricks_sdk = True
+mlflow/utils/databricks_utils.py:1179: in _get_databricks_creds_config
+    _fail_malformed_databricks_auth(tracking_uri)
+        _config    = None
+        config     = None
+        key_prefix = None
+        profile    = None
+        provider   = <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e0ca2d0>
+        providers  = [<mlflow.legacy_databricks_cli.configure.provider.EnvironmentVariableConfigProvider object at 0x7fe42e0cbe90>, None, <...b190>, <mlflow.legacy_databricks_cli.configure.provider.DatabricksModelServingConfigProvider object at 0x7fe42e0ca2d0>]
+        tracking_uri = None
+mlflow/utils/databricks_utils.py:679: in _fail_malformed_databricks_auth
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Reading Databricks credential configuration failed with MLflow tracking URI 'None'. Please ensure that the 'databricks-sdk' PyPI library is installed, the tracking URI is set correctly, and Databricks authentication is properly configured. The tracking URI can be either 'databricks' (using profile name specified by 'DATABRICKS_CONFIG_PROFILE' environment variable or using 'DEFAULT' authentication profile if 'DATABRICKS_CONFIG_PROFILE' environment variable does not exist) or 'databricks://{profile}'. You can configure Databricks authentication in several ways, for example by specifying environment variables (e.g. DATABRICKS_HOST + DATABRICKS_TOKEN) or logging in using 'databricks auth login'. 
+E   For details on configuring Databricks authentication, please refer to 'https://docs.databricks.com/en/dev-tools/auth/index.html#unified-auth'.
+        uri        = None
+        uri_name   = 'tracking URI'
+        uri_scheme = 'databricks'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+_____________ test_record_success_telemetry_with_databricks_agents _____________
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:939: in assert_called_with
+    raise AssertionError(_error_message()) from cause
+E   AssertionError: expected call not found.
+E   Expected: record_judge_model_usage_success(request_id='req-123', experiment_id='exp-123', job_id='job-789', job_run_id='run-101', workspace_id='ws-456', model_provider='databricks', endpoint_name='test-endpoint', num_prompt_tokens=10, num_completion_tokens=5)
+E     Actual: record_judge_model_usage_success(request_id='req-123', model_provider='databricks', endpoint_name='test-endpoint', num_prompt_tokens=10, num_completion_tokens=5, experiment_id=None, run_id=None, workspace_id=None, job_id=None, job_run_id=None)
+        _error_message = <function NonCallableMock.assert_called_with.<locals>._error_message at 0x7fe42e49c540>
+        actual     = call(request_id='req-123', model_provider='databricks', endpoint_name='test-endpoint', num_prompt_tokens=10, num_completion_tokens=5, experiment_id=None, run_id=None, workspace_id=None, job_id=None, job_run_id=None)
+        args       = ()
+        cause      = None
+        expected   = call(request_id='req-123', experiment_id='exp-123', job_id='job-789', job_run_id='run-101', workspace_id='ws-456', model_provider='databricks', endpoint_name='test-endpoint', num_prompt_tokens=10, num_completion_tokens=5)
+        kwargs     = {'endpoint_name': 'test-endpoint', 'experiment_id': 'exp-123', 'job_id': 'job-789', 'job_run_id': 'run-101', ...}
+        self       = <MagicMock name='mock.record_judge_model_usage_success' id='140618004522384'>
+
+During handling of the above exception, another exception occurred:
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:951: in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: expected call not found.
+E   Expected: record_judge_model_usage_success(request_id='req-123', experiment_id='exp-123', job_id='job-789', job_run_id='run-101', workspace_id='ws-456', model_provider='databricks', endpoint_name='test-endpoint', num_prompt_tokens=10, num_completion_tokens=5)
+E     Actual: record_judge_model_usage_success(request_id='req-123', model_provider='databricks', endpoint_name='test-endpoint', num_prompt_tokens=10, num_completion_tokens=5, experiment_id=None, run_id=None, workspace_id=None, job_id=None, job_run_id=None)
+E   
+E   pytest introspection follows:
+E   
+E   Kwargs:
+E   assert {'endpoint_na...d': None, ...} == {'endpoint_na...run-101', ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Differing items:
+E     {'experiment_id': None} != {'experiment_id': 'exp-123'}
+E     {'job_run_id': None} != {'job_run_id': 'run-101'}
+E     {'job_id': None} != {'job_id': 'job-789'}
+E     {'workspace_id': None} != {'workspace_id': 'ws-456'}...
+E     
+E     ...Full output truncated (26 lines hidden), use '-vv' to show
+        args       = ()
+        kwargs     = {'endpoint_name': 'test-endpoint', 'experiment_id': 'exp-123', 'job_id': 'job-789', 'job_run_id': 'run-101', ...}
+        self       = <MagicMock name='mock.record_judge_model_usage_success' id='140618004522384'>
+
+During handling of the above exception, another exception occurred:
+tests/genai/judges/adapters/test_databricks_adapter.py:360: in test_record_success_telemetry_with_databricks_agents
+    mock_record.assert_called_once_with(
+E   AssertionError: expected call not found.
+E   Expected: record_judge_model_usage_success(request_id='req-123', experiment_id='exp-123', job_id='job-789', job_run_id='run-101', workspace_id='ws-456', model_provider='databricks', endpoint_name='test-endpoint', num_prompt_tokens=10, num_completion_tokens=5)
+E     Actual: record_judge_model_usage_success(request_id='req-123', model_provider='databricks', endpoint_name='test-endpoint', num_prompt_tokens=10, num_completion_tokens=5, experiment_id=None, run_id=None, workspace_id=None, job_id=None, job_run_id=None)
+E   
+E   pytest introspection follows:
+E   
+E   Kwargs:
+E   assert {'endpoint_na...d': None, ...} == {'endpoint_na...run-101', ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Differing items:
+E     {'experiment_id': None} != {'experiment_id': 'exp-123'}
+E     {'job_run_id': None} != {'job_run_id': 'run-101'}
+E     {'job_id': None} != {'job_id': 'job-789'}
+E     {'workspace_id': None} != {'workspace_id': 'ws-456'}...
+E     
+E     ...Full output truncated (26 lines hidden), use '-vv' to show
+        mock_experiment_id = <MagicMock name='_get_experiment_id' id='140618002022480'>
+        mock_job_id = <MagicMock name='get_job_id' id='140618004535888'>
+        mock_job_run_id = <MagicMock name='get_job_run_id' id='140618003359824'>
+        mock_record = <MagicMock name='mock.record_judge_model_usage_success' id='140618004522384'>
+        mock_telemetry_module = <MagicMock id='140618004526736'>
+        mock_workspace_id = <MagicMock name='get_workspace_id' id='140618002030864'>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+_____________ test_record_failure_telemetry_with_databricks_agents _____________
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:939: in assert_called_with
+    raise AssertionError(_error_message()) from cause
+E   AssertionError: expected call not found.
+E   Expected: record_judge_model_usage_failure(experiment_id='exp-123', job_id='job-789', job_run_id='run-101', workspace_id='ws-456', model_provider='databricks', endpoint_name='test-endpoint', error_code='TIMEOUT', error_message='Request timed out')
+E     Actual: record_judge_model_usage_failure(model_provider='databricks', endpoint_name='test-endpoint', error_code='TIMEOUT', error_message='Request timed out', experiment_id=None, run_id=None, workspace_id=None, job_id=None, job_run_id=None)
+        _error_message = <function NonCallableMock.assert_called_with.<locals>._error_message at 0x7fe42e49d080>
+        actual     = call(model_provider='databricks', endpoint_name='test-endpoint', error_code='TIMEOUT', error_message='Request timed out', experiment_id=None, run_id=None, workspace_id=None, job_id=None, job_run_id=None)
+        args       = ()
+        cause      = None
+        expected   = call(experiment_id='exp-123', job_id='job-789', job_run_id='run-101', workspace_id='ws-456', model_provider='databricks', endpoint_name='test-endpoint', error_code='TIMEOUT', error_message='Request timed out')
+        kwargs     = {'endpoint_name': 'test-endpoint', 'error_code': 'TIMEOUT', 'error_message': 'Request timed out', 'experiment_id': 'exp-123', ...}
+        self       = <MagicMock name='mock.record_judge_model_usage_failure' id='140618004544656'>
+
+During handling of the above exception, another exception occurred:
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:951: in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: expected call not found.
+E   Expected: record_judge_model_usage_failure(experiment_id='exp-123', job_id='job-789', job_run_id='run-101', workspace_id='ws-456', model_provider='databricks', endpoint_name='test-endpoint', error_code='TIMEOUT', error_message='Request timed out')
+E     Actual: record_judge_model_usage_failure(model_provider='databricks', endpoint_name='test-endpoint', error_code='TIMEOUT', error_message='Request timed out', experiment_id=None, run_id=None, workspace_id=None, job_id=None, job_run_id=None)
+E   
+E   pytest introspection follows:
+E   
+E   Kwargs:
+E   assert {'endpoint_na...d': None, ...} == {'endpoint_na...exp-123', ...}
+E     
+E     Omitting 4 identical items, use -vv to show
+E     Differing items:
+E     {'experiment_id': None} != {'experiment_id': 'exp-123'}
+E     {'job_run_id': None} != {'job_run_id': 'run-101'}
+E     {'job_id': None} != {'job_id': 'job-789'}
+E     {'workspace_id': None} != {'workspace_id': 'ws-456'}...
+E     
+E     ...Full output truncated (25 lines hidden), use '-vv' to show
+        args       = ()
+        kwargs     = {'endpoint_name': 'test-endpoint', 'error_code': 'TIMEOUT', 'error_message': 'Request timed out', 'experiment_id': 'exp-123', ...}
+        self       = <MagicMock name='mock.record_judge_model_usage_failure' id='140618004544656'>
+
+During handling of the above exception, another exception occurred:
+tests/genai/judges/adapters/test_databricks_adapter.py:424: in test_record_failure_telemetry_with_databricks_agents
+    mock_record.assert_called_once_with(
+E   AssertionError: expected call not found.
+E   Expected: record_judge_model_usage_failure(experiment_id='exp-123', job_id='job-789', job_run_id='run-101', workspace_id='ws-456', model_provider='databricks', endpoint_name='test-endpoint', error_code='TIMEOUT', error_message='Request timed out')
+E     Actual: record_judge_model_usage_failure(model_provider='databricks', endpoint_name='test-endpoint', error_code='TIMEOUT', error_message='Request timed out', experiment_id=None, run_id=None, workspace_id=None, job_id=None, job_run_id=None)
+E   
+E   pytest introspection follows:
+E   
+E   Kwargs:
+E   assert {'endpoint_na...d': None, ...} == {'endpoint_na...exp-123', ...}
+E     
+E     Omitting 4 identical items, use -vv to show
+E     Differing items:
+E     {'experiment_id': None} != {'experiment_id': 'exp-123'}
+E     {'job_run_id': None} != {'job_run_id': 'run-101'}
+E     {'job_id': None} != {'job_id': 'job-789'}
+E     {'workspace_id': None} != {'workspace_id': 'ws-456'}...
+E     
+E     ...Full output truncated (25 lines hidden), use '-vv' to show
+        mock_experiment_id = <MagicMock name='_get_experiment_id' id='140618003416528'>
+        mock_job_id = <MagicMock name='get_job_id' id='140618001713168'>
+        mock_job_run_id = <MagicMock name='get_job_run_id' id='140618004444048'>
+        mock_record = <MagicMock name='mock.record_judge_model_usage_failure' id='140618004544656'>
+        mock_telemetry_module = <MagicMock id='140618002453392'>
+        mock_workspace_id = <MagicMock name='get_workspace_id' id='140618037766544'>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:38 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+0.74s setup    tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_valid_response
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+
+========================= per-file durations (sorted) ==========================
+::group::per-file durations (sorted)
+
+| Rank | File                                                     | Duration | Tests | Min    | Max    | Avg    |
+| ---- | -------------------------------------------------------- | -------- | ----- | ------ | ------ | ------ |
+| 1    | `tests/genai/judges/adapters/test_databricks_adapter.py` | 1.54s    | 26    | 0.002s | 0.746s | 0.059s |
+
+::endgroup::
+
+========================= command to run failed tests ==========================
+pytest 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_successful_invocation' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[400]' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[401]' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[403]' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[404]' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_retry_logic_with_transient_errors' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_json_decode_error' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_connection_error_with_retries' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_with_response_schema' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_record_success_telemetry_with_databricks_agents' 'tests/genai/judges/adapters/test_databricks_adapter.py::test_record_failure_telemetry_with_databricks_agents'
+
+=========================== short test summary info ============================
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_valid_response
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_reasoning_response
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_invalid_reasoning_response[invalid_content0]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_invalid_reasoning_response[invalid_content1]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_invalid_reasoning_response[invalid_content2]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json0-missing 'choices' field]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json1-missing 'choices' field]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json2-missing 'message' field]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json3-missing 'content' field]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_parse_databricks_model_response_errors[res_json4-missing 'content' field]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_record_success_telemetry_without_databricks_agents
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_call_chat_completions_success[test user prompt-test system prompt]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_call_chat_completions_success[user prompt only-None]
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_call_chat_completions_with_custom_session_name
+PASSED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_call_chat_completions_client_error
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_successful_invocation
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[400]
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[401]
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[403]
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_bad_request_error_no_retry[404]
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_retry_logic_with_transient_errors
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_json_decode_error
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_connection_error_with_retries
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_invoke_databricks_serving_endpoint_with_response_schema
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_record_success_telemetry_with_databricks_agents
+FAILED | MEM 114.7/944.8 GB | DISK 12487.8/19842.4 GB tests/genai/judges/adapters/test_databricks_adapter.py::test_record_failure_telemetry_with_databricks_agents
+======================== 11 failed, 15 passed in 1.60s =========================

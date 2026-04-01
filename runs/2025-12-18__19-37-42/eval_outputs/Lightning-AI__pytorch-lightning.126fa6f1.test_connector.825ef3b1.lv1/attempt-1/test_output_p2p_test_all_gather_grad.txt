@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 3 items
+
+tests/tests_pytorch/utilities/test_all_gather_grad.py .ss                [100%]
+
+==================================== PASSES ====================================
+__________________________ test_all_gather_ddp_spawn ___________________________
+----------------------------- Captured stdout call -----------------------------
+[Gloo] Rank 0 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+[Gloo] Rank 1 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+[Gloo] Rank 2 is connected to 2 peer ranks. Expected number of connected peer ranks is : 2
+----------------------------- Captured stderr call -----------------------------
+Initializing distributed: GLOBAL_RANK: 2, MEMBER: 3/3
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/3
+Initializing distributed: GLOBAL_RANK: 1, MEMBER: 2/3
+----------------------------------------------------------------------------------------------------
+distributed_backend=gloo
+All distributed processes registered. Starting with 3 processes
+----------------------------------------------------------------------------------------------------
+
+=========================== short test summary info ============================
+PASSED tests/tests_pytorch/utilities/test_all_gather_grad.py::test_all_gather_ddp_spawn
+SKIPPED [1] tests/tests_pytorch/utilities/test_all_gather_grad.py:54: Requires: [Standalone execution]
+SKIPPED [1] tests/tests_pytorch/utilities/test_all_gather_grad.py:107: Requires: [Standalone execution]
+=================== 1 passed, 2 skipped, 2 warnings in 5.52s ===================

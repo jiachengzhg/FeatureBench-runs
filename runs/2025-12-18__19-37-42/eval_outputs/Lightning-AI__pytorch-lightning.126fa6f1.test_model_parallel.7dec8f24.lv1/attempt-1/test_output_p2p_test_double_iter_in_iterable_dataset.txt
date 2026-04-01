@@ -1,0 +1,117 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 1 item
+
+tests/tests_pytorch/loops/test_double_iter_in_iterable_dataset.py .+++++++++++++++++++++++++++++++++++ Timeout ++++++++++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~ Stack of QueueFeederThread (139701542155840) ~~~~~~~~~~~~~~~~~
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/multiprocessing/queues.py", line 251, in _feed
+    nwait()
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
++++++++++++++++++++++++++++++++++++ Timeout ++++++++++++++++++++++++++++++++++++
+E                                                                        [100%]
+
+==================================== ERRORS ====================================
+________________ ERROR at teardown of test_resume_training_with ________________
+tests/tests_pytorch/conftest.py:166: in thread_police_duuu_daaa_duuu_daaa
+    thread.join(timeout=20)
+/opt/miniconda3/envs/testbed/lib/python3.12/threading.py:1153: in join
+    self._wait_for_tstate_lock(timeout=max(timeout, 0))
+/opt/miniconda3/envs/testbed/lib/python3.12/threading.py:1169: in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: Timeout (>10.0s) from pytest-timeout.
+----------------------------- Captured stdout call -----------------------------
+┏━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name  ┃ Type   ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ layer │ Linear │     66 │ train │     0 │
+└───┴───────┴────────┴────────┴───────┴───────┘
+Trainable params: 66                                                            
+Non-trainable params: 0                                                         
+Total params: 66                                                                
+Total estimated model params size (MB): 0                                       
+Modules in train mode: 1                                                        
+Modules in eval mode: 0                                                         
+Total FLOPs: 0                                                                  
+┏━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name  ┃ Type   ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ layer │ Linear │     66 │ train │     0 │
+└───┴───────┴────────┴────────┴───────┴───────┘
+Trainable params: 66                                                            
+Non-trainable params: 0                                                         
+Total params: 66                                                                
+Total estimated model params size (MB): 0                                       
+Modules in train mode: 1                                                        
+Modules in eval mode: 0                                                         
+Total FLOPs: 0                                                                  
+----------------------------- Captured stderr call -----------------------------
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+You are using a CUDA device ('NVIDIA L20') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3]
+`Trainer.fit` stopped: `max_epochs=2` reached.
+`weights_only` was not set, defaulting to `False`.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+Restoring states from the checkpoint path at /tmp/pytest-of-root/pytest-0/test_resume_training_with0/model.ckpt
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3]
+Restored all states from the checkpoint at /tmp/pytest-of-root/pytest-0/test_resume_training_with0/model.ckpt
+`Trainer.fit` stopped: `max_epochs=4` reached.
+==================================== PASSES ====================================
+__________________________ test_resume_training_with ___________________________
+----------------------------- Captured stdout call -----------------------------
+┏━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name  ┃ Type   ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ layer │ Linear │     66 │ train │     0 │
+└───┴───────┴────────┴────────┴───────┴───────┘
+Trainable params: 66                                                            
+Non-trainable params: 0                                                         
+Total params: 66                                                                
+Total estimated model params size (MB): 0                                       
+Modules in train mode: 1                                                        
+Modules in eval mode: 0                                                         
+Total FLOPs: 0                                                                  
+┏━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name  ┃ Type   ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ layer │ Linear │     66 │ train │     0 │
+└───┴───────┴────────┴────────┴───────┴───────┘
+Trainable params: 66                                                            
+Non-trainable params: 0                                                         
+Total params: 66                                                                
+Total estimated model params size (MB): 0                                       
+Modules in train mode: 1                                                        
+Modules in eval mode: 0                                                         
+Total FLOPs: 0                                                                  
+----------------------------- Captured stderr call -----------------------------
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+You are using a CUDA device ('NVIDIA L20') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3]
+`Trainer.fit` stopped: `max_epochs=2` reached.
+`weights_only` was not set, defaulting to `False`.
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+Restoring states from the checkpoint path at /tmp/pytest-of-root/pytest-0/test_resume_training_with0/model.ckpt
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3]
+Restored all states from the checkpoint at /tmp/pytest-of-root/pytest-0/test_resume_training_with0/model.ckpt
+`Trainer.fit` stopped: `max_epochs=4` reached.
+=========================== short test summary info ============================
+PASSED tests/tests_pytorch/loops/test_double_iter_in_iterable_dataset.py::test_resume_training_with
+ERROR tests/tests_pytorch/loops/test_double_iter_in_iterable_dataset.py::test_resume_training_with
+=================== 1 passed, 6 warnings, 1 error in 10.06s ====================

@@ -1,0 +1,92 @@
+2025-12-19 14:39:54,541 - INFO - ============================================================
+2025-12-19 14:39:54,541 - INFO - Starting evaluation for instance: huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1
+2025-12-19 14:39:54,541 - INFO - Level: 1
+2025-12-19 14:39:54,541 - INFO - Attempt: 1
+2025-12-19 14:39:54,541 - INFO - ============================================================
+2025-12-19 14:39:54,551 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:39:54,551 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e
+2025-12-19 14:39:54,555 - INFO - Image docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e found locally
+2025-12-19 14:39:54,555 - INFO - Creating container: ace-eval-huggingface__transformers-e2e8dbed-test_processing_samhq-7732c356-lv1-attempt-1
+2025-12-19 14:39:54,556 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:39:54,556 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:39:55,012 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:39:55,012 - INFO - Container ace-eval-huggingface__transformers-e2e8dbed-test_processing_samhq-7732c356-lv1-attempt-1 created successfully
+2025-12-19 14:39:55,012 - INFO - Starting Level 1 evaluation for huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1
+2025-12-19 14:39:55,012 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:39:56,168 - INFO - Restore project exit code: 0
+2025-12-19 14:39:56,168 - INFO - Output: 
+2025-12-19 14:39:56,168 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:39:56,177 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:39:56,317 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:39:56,317 - INFO - Mask patch output: 
+2025-12-19 14:39:56,317 - INFO - Successfully applied mask patch
+2025-12-19 14:39:56,317 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:39:56,325 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:39:56,325 - INFO - Deleting F2P test file: /testbed/tests/models/sam_hq/test_processing_samhq.py
+2025-12-19 14:39:56,460 - INFO - Successfully deleted F2P test file: /testbed/tests/models/sam_hq/test_processing_samhq.py
+2025-12-19 14:39:56,461 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:40:00,431 - INFO - Step 4: Applying agent patch
+2025-12-19 14:40:00,439 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:40:00,611 - INFO - Patch apply exit code: 0
+2025-12-19 14:40:00,611 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+        
+/tmp/agent_patch.diff:14: trailing whitespace.
+        
+/tmp/agent_patch.diff:16: trailing whitespace.
+            images (ImageInput): 
+/tmp/agent_patch.diff:18: trailing whitespace.
+            segmentation_maps (ImageInput, optional): 
+/tmp/agent_patch.diff:20: trailing whitespace.
+            **kwargs: 
+Checking patch src/transformers/models/sam/image_processing_sam.py...
+Applied patch src/transformers/models/sam/image_processing_sam.py cleanly.
+warning: squelched 18 whitespace errors
+warning: 23 lines applied after fixing whitespace errors.
+
+2025-12-19 14:40:00,612 - INFO - >>>>> Applied Patch
+2025-12-19 14:40:00,612 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:40:00,612 - INFO - F2P test path: /testbed/tests/models/sam_hq/test_processing_samhq.py
+2025-12-19 14:40:00,774 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:40:00,774 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:40:00,915 - INFO - Reverse apply exit code: 0
+2025-12-19 14:40:00,915 - INFO - Reverse apply output: 
+2025-12-19 14:40:00,915 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:40:00,915 - INFO - Step 6: Running tests
+2025-12-19 14:40:00,915 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:40:00,915 - INFO - Test timeout: 600s
+2025-12-19 14:40:00,915 - INFO - Running F2P test: /testbed/tests/models/sam_hq/test_processing_samhq.py
+2025-12-19 14:40:09,571 - INFO - F2P test exit code: 1
+2025-12-19 14:40:09,571 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 53 i
+2025-12-19 14:40:09,572 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1/attempt-1/test_output.txt
+2025-12-19 14:40:09,572 - INFO - Running 5 P2P tests
+2025-12-19 14:40:09,572 - INFO - Running P2P test: /testbed/tests/models/superglue/test_modeling_superglue.py
+2025-12-19 14:40:28,970 - INFO - P2P test /testbed/tests/models/superglue/test_modeling_superglue.py exit code: 0
+2025-12-19 14:40:28,970 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1/attempt-1/test_output_p2p_test_modeling_superglue.txt
+2025-12-19 14:40:28,970 - INFO - Running P2P test: /testbed/tests/models/clip/test_image_processing_clip.py
+2025-12-19 14:40:37,287 - INFO - P2P test /testbed/tests/models/clip/test_image_processing_clip.py exit code: 0
+2025-12-19 14:40:37,287 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1/attempt-1/test_output_p2p_test_image_processing_clip.txt
+2025-12-19 14:40:37,288 - INFO - Running P2P test: /testbed/tests/models/instructblip/test_processing_instructblip.py
+2025-12-19 14:40:51,358 - INFO - P2P test /testbed/tests/models/instructblip/test_processing_instructblip.py exit code: 0
+2025-12-19 14:40:51,358 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1/attempt-1/test_output_p2p_test_processing_instructblip.txt
+2025-12-19 14:40:51,358 - INFO - Running P2P test: /testbed/tests/models/smolvlm/test_video_processing_smolvlm.py
+2025-12-19 14:40:58,803 - INFO - P2P test /testbed/tests/models/smolvlm/test_video_processing_smolvlm.py exit code: 0
+2025-12-19 14:40:58,804 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1/attempt-1/test_output_p2p_test_video_processing_smolvlm.txt
+2025-12-19 14:40:58,804 - INFO - Running P2P test: /testbed/tests/models/rag/test_tokenization_rag.py
+2025-12-19 14:41:06,233 - INFO - P2P test /testbed/tests/models/rag/test_tokenization_rag.py exit code: 0
+2025-12-19 14:41:06,233 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1/attempt-1/test_output_p2p_test_tokenization_rag.txt
+2025-12-19 14:41:06,235 - INFO - ============================================================
+2025-12-19 14:41:06,235 - INFO - Evaluation completed for huggingface__transformers.e2e8dbed.test_processing_samhq.7732c356.lv1
+2025-12-19 14:41:06,235 - INFO - Resolved: False
+2025-12-19 14:41:06,235 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:41:06,235 - INFO - ============================================================
+2025-12-19 14:41:06,235 - INFO - Stopping and removing container
+2025-12-19 14:41:17,028 - INFO - Container removed successfully

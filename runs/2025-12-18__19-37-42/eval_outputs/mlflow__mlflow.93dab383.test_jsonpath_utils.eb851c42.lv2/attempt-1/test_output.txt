@@ -1,0 +1,169 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 25 items
+
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_simple PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [  4%]
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_nested PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [  8%]
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_wildcard_array PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 12%]
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_wildcard_dict PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 16%]
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_missing_field PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 20%]
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_partial_path_missing PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 24%]
+tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[info.trace_id-expected0] PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 28%]
+tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[info.tags.`mlflow.traceName`-expected1] PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 32%]
+tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[`field.one`.middle.`field.two`-expected2] PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 36%]
+tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[`mlflow.traceName`.value-expected3] PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 40%]
+tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[info.`mlflow.traceName`-expected4] PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 44%]
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_with_backticks PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 48%]
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_empty_array PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 52%]
+tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_mixed_types PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 56%]
+tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_single_field PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 60%]
+tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_multiple_fields PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 64%]
+tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_wildcards FAILED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 68%]
+tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_nested_arrays FAILED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 72%]
+tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_missing_paths PASSED | MEM 103.6/944.8 GB | DISK 12483.0/19842.4 GB [ 76%]
+tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_partial_matches PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB [ 80%]
+tests/utils/test_jsonpath_utils.py::test_validate_field_paths_valid PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB [ 84%]
+tests/utils/test_jsonpath_utils.py::test_validate_field_paths_invalid PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB [ 88%]
+tests/utils/test_jsonpath_utils.py::test_validate_field_paths_multiple_invalid PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB [ 92%]
+tests/utils/test_jsonpath_utils.py::test_validate_field_paths_suggestions FAILED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB [ 96%]
+tests/utils/test_jsonpath_utils.py::test_complex_trace_structure FAILED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_filter_json_by_fields_wildcards _____________________
+tests/utils/test_jsonpath_utils.py:139: in test_filter_json_by_fields_wildcards
+    assert filtered == expected
+E   AssertionError: assert {'info': {'as...lue': 0.9}}}}} == {'info': {'as...lue': 0.9}}]}}
+E     
+E     Differing items:
+E     {'info': {'assessments': {'0': {'feedback': {'value': 0.8}}, '1': {'feedback': {'value': 0.9}}}}} != {'info': {'assessments': [{'feedback': {'value': 0.8}}, {'feedback': {'value': 0.9}}]}}
+E     
+E     Full diff:
+E       {
+E           'info': {...
+E     
+E     ...Full output truncated (24 lines hidden), use '-vv' to show
+        data       = {'info': {'assessments': [{'feedback': {'value': 0.8}, 'unused': 'data'}, {'feedback': {'value': 0.9}, 'unused': 'data'}]}}
+        expected   = {'info': {'assessments': [{'feedback': {'value': 0.8}}, {'feedback': {'value': 0.9}}]}}
+        filtered   = {'info': {'assessments': {'0': {'feedback': {'value': 0.8}}, '1': {'feedback': {'value': 0.9}}}}}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_filter_json_by_fields_nested_arrays ___________________
+tests/utils/test_jsonpath_utils.py:160: in test_filter_json_by_fields_nested_arrays
+    assert filtered == expected
+E   AssertionError: assert {'data': {'sp...'event2'}}}}}} == {'data': {'sp...'event2'}]}]}}
+E     
+E     Differing items:
+E     {'data': {'spans': {'0': {'events': {'0': {'name': 'event1'}, '1': {'name': 'event2'}}}}}} != {'data': {'spans': [{'events': [{'name': 'event1'}, {'name': 'event2'}]}]}}
+E     
+E     Full diff:
+E       {
+E           'data': {...
+E     
+E     ...Full output truncated (32 lines hidden), use '-vv' to show
+        data       = {'data': {'spans': [{'events': [{'data': 'd1', 'name': 'event1'}, {'data': 'd2', 'name': 'event2'}], 'name': 'span1', 'unused': 'value'}]}}
+        expected   = {'data': {'spans': [{'events': [{'name': 'event1'}, {'name': 'event2'}]}]}}
+        filtered   = {'data': {'spans': {'0': {'events': {'0': {'name': 'event1'}, '1': {'name': 'event2'}}}}}}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_validate_field_paths_suggestions _____________________
+tests/utils/test_jsonpath_utils.py:217: in test_validate_field_paths_suggestions
+    assert "Available fields" in error_msg
+E   assert 'Available fields' in "❌ Invalid field paths detected:\n  • 'info.traces'\n\n📝 Usage examples:\n  • 'info.trace_id'\n  • 'data.spans.*.name'\n  • 'info.tags.`mlflow.traceName`'\n\n💡 Use --verbose flag to see all 4 available fields\n\n💡 Tips:\n  • Use backticks for field names with dots: `field.with.dots`\n  • Use '*' for wildcard matching\n  • Ensure paths match your data structure\n"
+        data       = {'info': {'assessments': [], 'metadata': {}, 'trace_id': 'tr-123'}}
+        error_msg  = "❌ Invalid field paths detected:\n  • 'info.traces'\n\n📝 Usage examples:\n  • 'info.trace_id'\n  • 'data.spans.*.name'...ld names with dots: `field.with.dots`\n  • Use '*' for wildcard matching\n  • Ensure paths match your data structure\n"
+        exc_info   = <ExceptionInfo ValueError("❌ Invalid field paths detected:\n  • 'info.traces'\n\n📝 Usage examples:\n  • 'info.trace_id...ith dots: `field.with.dots`\n  • Use '*' for wildcard matching\n  • Ensure paths match your data structure\n") tblen=2>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_complex_trace_structure _________________________
+tests/utils/test_jsonpath_utils.py:263: in test_complex_trace_structure
+    assert filtered["info"]["assessments"][0]["feedback"]["value"] == 0.85
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 0
+        filtered   = {'data': {'spans': {'0': {'name': 'root_span'}}}, 'info': {'assessments': {'0': {'feedback': {'value': 0.85}}}, 'trace_id': 'tr-abc123def'}}
+        trace_data = {'data': {'spans': [{'attributes': {'mlflow.spanType': 'AGENT'}, 'events': [{'attributes': {...}, 'name': 'start'}], '...xecution_duration': 1500, 'state': 'OK', 'tags': {'environment': 'production', 'mlflow.traceName': 'test_trace'}, ...}}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_wildcards' 'tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_nested_arrays' 'tests/utils/test_jsonpath_utils.py::test_validate_field_paths_suggestions' 'tests/utils/test_jsonpath_utils.py::test_complex_trace_structure'
+
+=========================== short test summary info ============================
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_simple
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_nested
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_wildcard_array
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_wildcard_dict
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_missing_field
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_partial_path_missing
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[info.trace_id-expected0]
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[info.tags.`mlflow.traceName`-expected1]
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[`field.one`.middle.`field.two`-expected2]
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[`mlflow.traceName`.value-expected3]
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_split_path_respecting_backticks[info.`mlflow.traceName`-expected4]
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_with_backticks
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_empty_array
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_jsonpath_extract_values_mixed_types
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_single_field
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_multiple_fields
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_missing_paths
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_partial_matches
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_validate_field_paths_valid
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_validate_field_paths_invalid
+PASSED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_validate_field_paths_multiple_invalid
+FAILED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_wildcards
+FAILED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_filter_json_by_fields_nested_arrays
+FAILED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_validate_field_paths_suggestions
+FAILED | MEM 103.7/944.8 GB | DISK 12483.0/19842.4 GB tests/utils/test_jsonpath_utils.py::test_complex_trace_structure
+========================= 4 failed, 21 passed in 0.23s =========================

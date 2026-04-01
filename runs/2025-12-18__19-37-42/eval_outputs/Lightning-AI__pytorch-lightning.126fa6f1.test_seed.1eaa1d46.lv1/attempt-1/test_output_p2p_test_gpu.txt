@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 5 items
+
+tests/tests_pytorch/accelerators/test_gpu.py .....                       [100%]
+
+==================================== PASSES ====================================
+_____________________________ test_set_cuda_device _____________________________
+----------------------------- Captured stderr call -----------------------------
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+Running in `fast_dev_run` mode: will run the requested loop using 1 batch(es). Logging and checkpointing is suppressed.
+You are using a CUDA device ('NVIDIA L20') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3]
+`Trainer.fit` stopped: `max_steps=1` reached.
+________________________ test_warning_if_gpus_not_used _________________________
+----------------------------- Captured stderr call -----------------------------
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+GPU available: True (cuda), used: False
+TPU available: False, using: 0 TPU cores
+=========================== short test summary info ============================
+PASSED tests/tests_pytorch/accelerators/test_gpu.py::test_get_torch_gpu_stats
+PASSED tests/tests_pytorch/accelerators/test_gpu.py::test_get_nvidia_gpu_stats
+PASSED tests/tests_pytorch/accelerators/test_gpu.py::test_set_cuda_device
+PASSED tests/tests_pytorch/accelerators/test_gpu.py::test_gpu_availability
+PASSED tests/tests_pytorch/accelerators/test_gpu.py::test_warning_if_gpus_not_used
+======================== 5 passed, 2 warnings in 0.51s =========================

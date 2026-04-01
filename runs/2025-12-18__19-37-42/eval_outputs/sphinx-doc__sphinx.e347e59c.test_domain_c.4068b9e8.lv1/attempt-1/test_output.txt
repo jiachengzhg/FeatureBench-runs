@@ -1,0 +1,1690 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+libraries: Sphinx-8.3.0+/1100f81, docutils-0.22.3
+test roots directory: /testbed/tests/roots
+base tmp_path: /tmp/pytest-of-root/pytest-0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 35 items
+
+tests/test_domains/test_domain_c.py .FFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFF  [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_domain_c_ast_fundamental_types ______________________
+tests/test_domains/test_domain_c.py:396: in test_domain_c_ast_fundamental_types
+    check('type', input, {1: 'foo'}, key='typedef', output=output)
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:77: in _check
+    symbol = root_symbol.add_declaration(ast, docname='TestDoc', line=42)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+______________________ test_domain_c_ast_type_definitions ______________________
+tests/test_domains/test_domain_c.py:407: in test_domain_c_ast_type_definitions
+    check('type', '{key}T', {1: 'T'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:77: in _check
+    symbol = root_symbol.add_declaration(ast, docname='TestDoc', line=42)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+_____________________ test_domain_c_ast_macro_definitions ______________________
+tests/test_domains/test_domain_c.py:433: in test_domain_c_ast_macro_definitions
+    check('macro', 'M', {1: 'M'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:77: in _check
+    symbol = root_symbol.add_declaration(ast, docname='TestDoc', line=42)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+_____________________ test_domain_c_ast_member_definitions _____________________
+tests/test_domains/test_domain_c.py:449: in test_domain_c_ast_member_definitions
+    check('member', 'void a', {1: 'a'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:77: in _check
+    symbol = root_symbol.add_declaration(ast, docname='TestDoc', line=42)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+____________________ test_domain_c_ast_function_definitions ____________________
+tests/test_domains/test_domain_c.py:505: in test_domain_c_ast_function_definitions
+    check('function', 'void f()', {1: 'f'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:77: in _check
+    symbol = root_symbol.add_declaration(ast, docname='TestDoc', line=42)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+________________________ test_domain_c_ast_nested_name _________________________
+tests/test_domains/test_domain_c.py:574: in test_domain_c_ast_nested_name
+    check('struct', '{key}.A', {1: 'A'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:68: in _check
+    ast = parse(name, input_actual)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_domains/test_domain_c.py:47: in parse
+    ast = parser.parse_declaration(name, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1144: in parse_declaration
+    declaration = self._parse_struct_union_enum(objectType)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1226: in _parse_struct_union_enum
+    return self._parse_struct()
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute '_parse_struct'
+_____________________ test_domain_c_ast_struct_definitions _____________________
+tests/test_domains/test_domain_c.py:581: in test_domain_c_ast_struct_definitions
+    check('struct', '{key}A', {1: 'A'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:68: in _check
+    ast = parse(name, input_actual)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_domains/test_domain_c.py:47: in parse
+    ast = parser.parse_declaration(name, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1144: in parse_declaration
+    declaration = self._parse_struct_union_enum(objectType)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1226: in _parse_struct_union_enum
+    return self._parse_struct()
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute '_parse_struct'
+_____________________ test_domain_c_ast_union_definitions ______________________
+tests/test_domains/test_domain_c.py:585: in test_domain_c_ast_union_definitions
+    check('union', '{key}A', {1: 'A'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:68: in _check
+    ast = parse(name, input_actual)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_domains/test_domain_c.py:47: in parse
+    ast = parser.parse_declaration(name, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1144: in parse_declaration
+    declaration = self._parse_struct_union_enum(objectType)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1228: in _parse_struct_union_enum
+    return self._parse_union()
+           ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute '_parse_union'
+______________________ test_domain_c_ast_enum_definitions ______________________
+tests/test_domains/test_domain_c.py:589: in test_domain_c_ast_enum_definitions
+    check('enum', '{key}A', {1: 'A'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:68: in _check
+    ast = parse(name, input_actual)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_domains/test_domain_c.py:47: in parse
+    ast = parser.parse_declaration(name, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1144: in parse_declaration
+    declaration = self._parse_struct_union_enum(objectType)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1230: in _parse_struct_union_enum
+    return self._parse_enum()
+           ^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute '_parse_enum'
+______________________ test_domain_c_ast_anon_definitions ______________________
+tests/test_domains/test_domain_c.py:596: in test_domain_c_ast_anon_definitions
+    check('struct', '@a', {1: '@a'}, as_text_output='struct [anonymous]')
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:68: in _check
+    ast = parse(name, input_actual)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_domains/test_domain_c.py:47: in parse
+    ast = parser.parse_declaration(name, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1144: in parse_declaration
+    declaration = self._parse_struct_union_enum(objectType)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_parser.py:1226: in _parse_struct_union_enum
+    return self._parse_struct()
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute '_parse_struct'
+________________________ test_domain_c_ast_initializers ________________________
+tests/test_domains/test_domain_c.py:607: in test_domain_c_ast_initializers
+    check('member', 'T v', ids_member)
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:77: in _check
+    symbol = root_symbol.add_declaration(ast, docname='TestDoc', line=42)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+_________________________ test_domain_c_ast_attributes _________________________
+tests/test_domains/test_domain_c.py:624: in test_domain_c_ast_attributes
+    check('member', '[[]] int f', {1: 'f'})
+tests/test_domains/test_domain_c.py:125: in check
+    _check(name, input, id_dict, output, key, as_text_output)
+tests/test_domains/test_domain_c.py:77: in _check
+    symbol = root_symbol.add_declaration(ast, docname='TestDoc', line=42)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+_____________________________ test_domain_c_build ______________________________
+tests/test_domains/test_domain_c.py:746: in test_domain_c_build
+    app.build(force_all=True)
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:432: in build
+    self.builder.build_all()
+sphinx/builders/__init__.py:325: in build_all
+    self.build(None, summary=__('all source files'), method='all')
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:433: in run
+    name = parser.parse_namespace_object()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute 'parse_namespace_object'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35manon-dup-decl[39;49;00m
+
+# warning: 
+
+________________________ test_domain_c_build_namespace _________________________
+tests/test_domains/test_domain_c.py:753: in test_domain_c_build_namespace
+    app.build(force_all=True)
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:432: in build
+    self.builder.build_all()
+sphinx/builders/__init__.py:325: in build_all
+    self.build(None, summary=__('all source files'), method='all')
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:433: in run
+    name = parser.parse_namespace_object()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute 'parse_namespace_object'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35manon-dup-decl[39;49;00m
+
+# warning: 
+
+______________________ test_domain_c_build_anon_dup_decl _______________________
+tests/test_domains/test_domain_c.py:763: in test_domain_c_build_anon_dup_decl
+    app.build(force_all=True)
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:432: in build
+    self.builder.build_all()
+sphinx/builders/__init__.py:325: in build_all
+    self.build(None, summary=__('all source files'), method='all')
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:433: in run
+    name = parser.parse_namespace_object()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute 'parse_namespace_object'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35manon-dup-decl[39;49;00m
+
+# warning: 
+
+________________________ test_domain_c_build_semicolon _________________________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:784: in test_domain_c_build_semicolon
+    restructuredtext.parse(app, text)
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+__________________ test_domain_c_build_function_param_target ___________________
+tests/test_domains/test_domain_c.py:792: in test_domain_c_build_function_param_target
+    app.build(force_all=True)
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:432: in build
+    self.builder.build_all()
+sphinx/builders/__init__.py:325: in build_all
+    self.build(None, summary=__('all source files'), method='all')
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:433: in run
+    name = parser.parse_namespace_object()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute 'parse_namespace_object'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35manon-dup-decl[39;49;00m
+
+# warning: 
+
+________________________ test_domain_c_build_ns_lookup _________________________
+tests/test_domains/test_domain_c.py:804: in test_domain_c_build_ns_lookup
+    app.build(force_all=True)
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:432: in build
+    self.builder.build_all()
+sphinx/builders/__init__.py:325: in build_all
+    self.build(None, summary=__('all source files'), method='all')
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:433: in run
+    name = parser.parse_namespace_object()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute 'parse_namespace_object'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35manon-dup-decl[39;49;00m
+
+# warning: 
+
+________________________ test_domain_c_build_field_role ________________________
+tests/test_domains/test_domain_c.py:811: in test_domain_c_build_field_role
+    app.build(force_all=True)
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:432: in build
+    self.builder.build_all()
+sphinx/builders/__init__.py:325: in build_all
+    self.build(None, summary=__('all source files'), method='all')
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:433: in run
+    name = parser.parse_namespace_object()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DefinitionParser' object has no attribute 'parse_namespace_object'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 6 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 17%] [35manon-dup-decl[39;49;00m
+
+# warning: 
+
+_______________________ test_domain_c_build_intersphinx ________________________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:875: in test_domain_c_build_intersphinx
+    app.build(force_all=True)
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:432: in build
+    self.builder.build_all()
+sphinx/builders/__init__.py:325: in build_all
+    self.build(None, summary=__('all source files'), method='all')
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c-intersphinx
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c-intersphinx/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+loading intersphinx inventory 'local' from /tmp/pytest-of-root/pytest-0/test_domain_c_build_intersphin0/inventory ...
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+
+# warning: 
+
+________________________ test_domain_c_parse_cfunction _________________________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:886: in test_domain_c_parse_cfunction
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+_________________________ test_domain_c_parse_cmember __________________________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:903: in test_domain_c_parse_cmember
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+___________________________ test_domain_c_parse_cvar ___________________________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:920: in test_domain_c_parse_cvar
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+______________________ test_domain_c_parse_no_index_entry ______________________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:937: in test_domain_c_parse_no_index_entry
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+_____ test_cfunction_signature_with_c_maximum_signature_line_length_equal ______
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:956: in test_cfunction_signature_with_c_maximum_signature_line_length_equal
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+__ test_cfunction_signature_with_c_maximum_signature_line_length_force_single __
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:1017: in test_cfunction_signature_with_c_maximum_signature_line_length_force_single
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+_____ test_cfunction_signature_with_c_maximum_signature_line_length_break ______
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:1078: in test_cfunction_signature_with_c_maximum_signature_line_length_break
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+______ test_cfunction_signature_with_maximum_signature_line_length_equal _______
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:1137: in test_cfunction_signature_with_maximum_signature_line_length_equal
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+___ test_cfunction_signature_with_maximum_signature_line_length_force_single ___
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:1198: in test_cfunction_signature_with_maximum_signature_line_length_force_single
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+______ test_cfunction_signature_with_maximum_signature_line_length_break _______
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:1259: in test_cfunction_signature_with_maximum_signature_line_length_break
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+____________ test_c_maximum_signature_line_length_overrides_global _____________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:1319: in test_c_maximum_signature_line_length_overrides_global
+    doctree = restructuredtext.parse(app, text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/testing/restructuredtext.py:37: in parse
+    return _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/_blank
+# outdir: /tmp/pytest-of-root/pytest-0/_blank/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+
+# warning: 
+
+____________ test_domain_c_c_maximum_signature_line_length_in_html _____________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:1371: in test_domain_c_c_maximum_signature_line_length_in_html
+    app.build()
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:436: in build
+    self.builder.build_update()
+sphinx/builders/__init__.py:381: in build_update
+    self.build(
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c-c_maximum_signature_line_length
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c-c_maximum_signature_line_length/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mtargets for 1 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+
+# warning: 
+
+____________ test_domain_c_c_maximum_signature_line_length_in_text _____________
+sphinx/directives/__init__.py:261: in run
+    name = self.handle_signature(sig, signode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:261: in handle_signature
+    symbol = parent_symbol.add_declaration(
+sphinx/domains/c/_symbol.py:663: in add_declaration
+    lookup_result = self._add_symbols(
+sphinx/domains/c/_symbol.py:699: in _add_symbols
+    symbol = Symbol(
+sphinx/domains/c/_symbol.py:131: in __init__
+    self.parent._add_child(self)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Symbol' object has no attribute '_add_child'
+
+During handling of the above exception, another exception occurred:
+tests/test_domains/test_domain_c.py:1396: in test_domain_c_c_maximum_signature_line_length_in_text
+    app.build()
+sphinx/testing/util.py:237: in build
+    super().build(force_all, filenames)
+sphinx/application.py:436: in build
+    self.builder.build_update()
+sphinx/builders/__init__.py:381: in build_update
+    self.build(
+sphinx/builders/__init__.py:409: in build
+    updated_docnames = set(self.read())
+                           ^^^^^^^^^^^
+sphinx/builders/__init__.py:525: in read
+    self._read_serial(docnames)
+sphinx/builders/__init__.py:590: in _read_serial
+    self.read_doc(docname)
+sphinx/builders/__init__.py:660: in read_doc
+    doctree = _parse_str_to_doctree(
+sphinx/util/docutils.py:890: in _parse_str_to_doctree
+    parser.parse(content, document)
+sphinx/parsers.py:99: in parse
+    self.statemachine.run(inputlines, document, inliner=self.inliner)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:182: in run
+    results = StateMachineWS.run(self, input_lines, input_offset,
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:234: in run
+    context, next_state, result = self.check_line(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/statemachine.py:446: in check_line
+    return method(match, context, next_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2487: in explicit_markup
+    nodelist, blank_finish = self.explicit_construct(match)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2499: in explicit_construct
+    return method(self, expmatch)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2236: in directive
+    return self.run_directive(
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/docutils/parsers/rst/states.py:2286: in run_directive
+    result = directive_instance.run()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/__init__.py:197: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:232: in run
+    return super().run()
+           ^^^^^^^^^^^^^
+sphinx/directives/__init__.py:271: in run
+    signode['_toc_parts'] = self._object_hierarchy_parts(signode)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sphinx/domains/c/__init__.py:316: in _object_hierarchy_parts
+    return tuple(map(str, last_symbol.get_full_nested_name().names))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'get_full_nested_name'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: text
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-c-c_maximum_signature_line_length
+# outdir: /tmp/pytest-of-root/pytest-0/domain-c-c_maximum_signature_line_length/_build/text
+# status: 
+[01mRunning Sphinx v8.3.0+/1100f81[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [text]: [39;49;00mtargets for 1 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+
+# warning: 
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_domains/test_domain_c.py::test_domain_c_ast_expressions
+PASSED tests/test_domains/test_domain_c.py::test_extra_keywords
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_fundamental_types
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_type_definitions
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_macro_definitions
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_member_definitions
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_function_definitions
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_nested_name - A...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_struct_definitions
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_union_definitions
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_enum_definitions
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_anon_definitions
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_initializers - ...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_ast_attributes - At...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_build - AttributeEr...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_build_namespace - A...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_build_anon_dup_decl
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_build_semicolon - A...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_build_function_param_target
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_build_ns_lookup - A...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_build_field_role - ...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_build_intersphinx
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_parse_cfunction - A...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_parse_cmember - Att...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_parse_cvar - Attrib...
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_parse_no_index_entry
+FAILED tests/test_domains/test_domain_c.py::test_cfunction_signature_with_c_maximum_signature_line_length_equal
+FAILED tests/test_domains/test_domain_c.py::test_cfunction_signature_with_c_maximum_signature_line_length_force_single
+FAILED tests/test_domains/test_domain_c.py::test_cfunction_signature_with_c_maximum_signature_line_length_break
+FAILED tests/test_domains/test_domain_c.py::test_cfunction_signature_with_maximum_signature_line_length_equal
+FAILED tests/test_domains/test_domain_c.py::test_cfunction_signature_with_maximum_signature_line_length_force_single
+FAILED tests/test_domains/test_domain_c.py::test_cfunction_signature_with_maximum_signature_line_length_break
+FAILED tests/test_domains/test_domain_c.py::test_c_maximum_signature_line_length_overrides_global
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_c_maximum_signature_line_length_in_html
+FAILED tests/test_domains/test_domain_c.py::test_domain_c_c_maximum_signature_line_length_in_text
+========================= 33 failed, 2 passed in 5.97s =========================

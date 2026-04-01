@@ -1,0 +1,361 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 29 items
+
+tests/_marks/test_line.py FFFFFFFFFFFF.FF..F.F.FFFF.FFF                  [100%]
+
+=================================== FAILURES ===================================
+____________________________ TestPath.test_xy_data _____________________________
+tests/_marks/test_line.py:20: in test_xy_data
+    p = Plot(x=x, y=y, group=g).add(Path()).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:50: in _plot
+    for keys, data, ax in split_gen(keep_na=not self._sort):
+seaborn/_core/plot.py:1642: in split_generator
+    key[0] if len(key) == 1 and _version_predates(pd, "2.2.0")
+E   NameError: name '_version_predates' is not defined
+______________________ TestPath.test_shared_colors_direct ______________________
+tests/_marks/test_line.py:33: in test_shared_colors_direct
+    p = Plot(x=x, y=y).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:61: in _plot
+    self._handle_capstyle(artist_kws, vals)
+E   AttributeError: 'Path' object has no attribute '_handle_capstyle'
+_____________________ TestPath.test_separate_colors_direct _____________________
+tests/_marks/test_line.py:44: in test_separate_colors_direct
+    p = Plot(x=x, y=y).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:61: in _plot
+    self._handle_capstyle(artist_kws, vals)
+E   AttributeError: 'Path' object has no attribute '_handle_capstyle'
+______________________ TestPath.test_shared_colors_mapped ______________________
+tests/_marks/test_line.py:55: in test_shared_colors_mapped
+    p = Plot(x=x, y=y, color=c).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:50: in _plot
+    for keys, data, ax in split_gen(keep_na=not self._sort):
+seaborn/_core/plot.py:1642: in split_generator
+    key[0] if len(key) == 1 and _version_predates(pd, "2.2.0")
+E   NameError: name '_version_predates' is not defined
+_____________________ TestPath.test_separate_colors_mapped _____________________
+tests/_marks/test_line.py:69: in test_separate_colors_mapped
+    p = Plot(x=x, y=y, color=c, fillcolor=d).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:61: in _plot
+    self._handle_capstyle(artist_kws, vals)
+E   AttributeError: 'Path' object has no attribute '_handle_capstyle'
+________________________ TestPath.test_color_with_alpha ________________________
+tests/_marks/test_line.py:81: in test_color_with_alpha
+    p = Plot(x=x, y=y).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:61: in _plot
+    self._handle_capstyle(artist_kws, vals)
+E   AttributeError: 'Path' object has no attribute '_handle_capstyle'
+________________________ TestPath.test_color_and_alpha _________________________
+tests/_marks/test_line.py:91: in test_color_and_alpha
+    p = Plot(x=x, y=y).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:61: in _plot
+    self._handle_capstyle(artist_kws, vals)
+E   AttributeError: 'Path' object has no attribute '_handle_capstyle'
+_______________________ TestPath.test_other_props_direct _______________________
+tests/_marks/test_line.py:101: in test_other_props_direct
+    p = Plot(x=x, y=y).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:61: in _plot
+    self._handle_capstyle(artist_kws, vals)
+E   AttributeError: 'Path' object has no attribute '_handle_capstyle'
+_______________________ TestPath.test_other_props_mapped _______________________
+tests/_marks/test_line.py:114: in test_other_props_mapped
+    p = Plot(x=x, y=y, marker=g, linestyle=g, pointsize=g).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:61: in _plot
+    self._handle_capstyle(artist_kws, vals)
+E   AttributeError: 'Path' object has no attribute '_handle_capstyle'
+____________________________ TestPath.test_capstyle ____________________________
+tests/_marks/test_line.py:126: in test_capstyle
+    p = Plot(x, y).add(Path()).theme(rc).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:61: in _plot
+    self._handle_capstyle(artist_kws, vals)
+E   AttributeError: 'Path' object has no attribute '_handle_capstyle'
+____________________________ TestLine.test_xy_data _____________________________
+tests/_marks/test_line.py:148: in test_xy_data
+    p = Plot(x=x, y=y, group=g).add(Line()).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:50: in _plot
+    for keys, data, ax in split_gen(keep_na=not self._sort):
+seaborn/_core/plot.py:1642: in split_generator
+    key[0] if len(key) == 1 and _version_predates(pd, "2.2.0")
+E   NameError: name '_version_predates' is not defined
+____________________________ TestPaths.test_xy_data ____________________________
+tests/_marks/test_line.py:164: in test_xy_data
+    p = Plot(x=x, y=y, group=g).add(Paths()).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:256: in _plot
+    for keys, data, ax in split_gen(keep_na=not self._sort):
+seaborn/_core/plot.py:1642: in split_generator
+    key[0] if len(key) == 1 and _version_predates(pd, "2.2.0")
+E   NameError: name '_version_predates' is not defined
+_______________________ TestPaths.test_mapped_properties _______________________
+tests/_marks/test_line.py:191: in test_mapped_properties
+    lines, = p._figure.axes[0].collections
+E   ValueError: too many values to unpack (expected 1)
+_______________________ TestPaths.test_color_with_alpha ________________________
+tests/_marks/test_line.py:203: in test_color_with_alpha
+    assert same_color(lines.get_colors().squeeze(), m.color)
+E   AssertionError: assert np.False_
+E    +  where np.False_ = same_color(array([0.2, 0.6, 0.9, 1. ]), (0.2, 0.6, 0.9, 0.5))
+E    +    where array([0.2, 0.6, 0.9, 1. ]) = <built-in method squeeze of numpy.ndarray object at 0x7f99c8721d10>()
+E    +      where <built-in method squeeze of numpy.ndarray object at 0x7f99c8721d10> = array([[0.2, 0.6, 0.9, 1. ]]).squeeze
+E    +        where array([[0.2, 0.6, 0.9, 1. ]]) = get_color()
+E    +          where get_color = <matplotlib.collections.LineCollection object at 0x7f99c89654b0>.get_colors
+E    +    and   (0.2, 0.6, 0.9, 0.5) = Paths(artist_kws={'capstyle': <CapStyle.projecting: 'projecting'>}, color=(0.2, 0.6, 0.9, 0.5), alpha=<1>, linewidth=<rc:lines.linewidth>, linestyle=<rc:lines.linestyle>).color
+____________________________ TestLines.test_xy_data ____________________________
+tests/_marks/test_line.py:239: in test_xy_data
+    p = Plot(x=x, y=y, group=g).add(Lines()).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:256: in _plot
+    for keys, data, ax in split_gen(keep_na=not self._sort):
+seaborn/_core/plot.py:1642: in split_generator
+    key[0] if len(key) == 1 and _version_predates(pd, "2.2.0")
+E   NameError: name '_version_predates' is not defined
+____________________________ TestRange.test_xy_data ____________________________
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/indexes/base.py:3812: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:167: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:196: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:7088: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:7096: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 'y'
+
+The above exception was the direct cause of the following exception:
+tests/_marks/test_line.py:269: in test_xy_data
+    p = Plot(x=x, ymin=ymin, ymax=ymax).add(Range()).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:285: in _plot
+    np.column_stack([data["x"], data["y"]]),
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/frame.py:4113: in __getitem__
+    indexer = self.columns.get_loc(key)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/indexes/base.py:3819: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 'y'
+_________________________ TestRange.test_mapped_color __________________________
+tests/_marks/test_line.py:295: in test_mapped_color
+    p = Plot(x=x, ymin=ymin, ymax=ymax, color=group).add(Range()).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:256: in _plot
+    for keys, data, ax in split_gen(keep_na=not self._sort):
+seaborn/_core/plot.py:1642: in split_generator
+    key[0] if len(key) == 1 and _version_predates(pd, "2.2.0")
+E   NameError: name '_version_predates' is not defined
+_______________________ TestRange.test_direct_properties _______________________
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/indexes/base.py:3812: in get_loc
+    return self._engine.get_loc(casted_key)
+pandas/_libs/index.pyx:167: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/index.pyx:196: in pandas._libs.index.IndexEngine.get_loc
+    ???
+pandas/_libs/hashtable_class_helper.pxi:7088: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+pandas/_libs/hashtable_class_helper.pxi:7096: in pandas._libs.hashtable.PyObjectHashTable.get_item
+    ???
+E   KeyError: 'y'
+
+The above exception was the direct cause of the following exception:
+tests/_marks/test_line.py:312: in test_direct_properties
+    p = Plot(x=x, ymin=ymin, ymax=ymax).add(m).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:285: in _plot
+    np.column_stack([data["x"], data["y"]]),
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/frame.py:4113: in __getitem__
+    indexer = self.columns.get_loc(key)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/core/indexes/base.py:3819: in get_loc
+    raise KeyError(key) from err
+E   KeyError: 'y'
+____________________________ TestDash.test_xy_data _____________________________
+tests/_marks/test_line.py:332: in test_xy_data
+    assert_array_almost_equal(verts[0], [x[i] - .4, x[i] + .4])
+/opt/miniconda3/envs/testbed/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not almost equal to 6 decimals
+E   
+E   (shapes (4,), (2,) mismatch)
+E    ACTUAL: array([0., 0., 1., 2.])
+E    DESIRED: array([-0.4,  0.4])
+________________________ TestDash.test_xy_data_grouped _________________________
+tests/_marks/test_line.py:341: in test_xy_data_grouped
+    p = Plot(x=x, y=y, color=color).add(Dash()).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1488: in _plot_layer
+    mark._plot(split_generator, scales, orient)
+seaborn/_marks/line.py:256: in _plot
+    for keys, data, ax in split_gen(keep_na=not self._sort):
+seaborn/_core/plot.py:1642: in split_generator
+    key[0] if len(key) == 1 and _version_predates(pd, "2.2.0")
+E   NameError: name '_version_predates' is not defined
+_______________________ TestDash.test_mapped_properties ________________________
+tests/_marks/test_line.py:372: in test_mapped_properties
+    lines, = p._figure.axes[0].collections
+E   ValueError: too many values to unpack (expected 1)
+_____________________________ TestDash.test_width ______________________________
+tests/_marks/test_line.py:391: in test_width
+    assert_array_almost_equal(verts[0], [x[i] - .2, x[i] + .2])
+/opt/miniconda3/envs/testbed/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/numpy/_utils/__init__.py:85: in wrapper
+    return fun(*args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not almost equal to 6 decimals
+E   
+E   (shapes (4,), (2,) mismatch)
+E    ACTUAL: array([0., 0., 1., 2.])
+E    DESIRED: array([-0.2,  0.2])
+_____________________________ TestDash.test_dodge ______________________________
+tests/_marks/test_line.py:400: in test_dodge
+    p = Plot(x=x, y=y, group=group).add(Dash(), Dodge()).plot()
+seaborn/_core/plot.py:932: in plot
+    return self._plot(pyplot)
+seaborn/_core/plot.py:962: in _plot
+    plotter._plot_layer(self, layer)
+seaborn/_core/plot.py:1481: in _plot_layer
+    df = move_step(df, groupby, orient, scales)
+seaborn/_core/moves.py:155: in __call__
+    new_widths = groupby_pos(groups["width"]).transform(scale_widths)
+seaborn/_core/moves.py:117: in groupby_pos
+    return GroupBy(grouper_cols).apply(data, lambda x: x, sort=False, observed=True)
+seaborn/_core/groupby.py:43: in __init__
+    raise ValueError("GroupBy requires at least one grouping variable")
+E   ValueError: GroupBy requires at least one grouping variable
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/_marks/test_line.py::TestPaths::test_set_properties
+PASSED tests/_marks/test_line.py::TestPaths::test_color_and_alpha
+PASSED tests/_marks/test_line.py::TestPaths::test_capstyle
+PASSED tests/_marks/test_line.py::TestLines::test_single_orient_value
+PASSED tests/_marks/test_line.py::TestRange::test_auto_range
+PASSED tests/_marks/test_line.py::TestDash::test_set_properties
+FAILED tests/_marks/test_line.py::TestPath::test_xy_data - NameError: name '_...
+FAILED tests/_marks/test_line.py::TestPath::test_shared_colors_direct - Attri...
+FAILED tests/_marks/test_line.py::TestPath::test_separate_colors_direct - Att...
+FAILED tests/_marks/test_line.py::TestPath::test_shared_colors_mapped - NameE...
+FAILED tests/_marks/test_line.py::TestPath::test_separate_colors_mapped - Att...
+FAILED tests/_marks/test_line.py::TestPath::test_color_with_alpha - Attribute...
+FAILED tests/_marks/test_line.py::TestPath::test_color_and_alpha - AttributeE...
+FAILED tests/_marks/test_line.py::TestPath::test_other_props_direct - Attribu...
+FAILED tests/_marks/test_line.py::TestPath::test_other_props_mapped - Attribu...
+FAILED tests/_marks/test_line.py::TestPath::test_capstyle - AttributeError: '...
+FAILED tests/_marks/test_line.py::TestLine::test_xy_data - NameError: name '_...
+FAILED tests/_marks/test_line.py::TestPaths::test_xy_data - NameError: name '...
+FAILED tests/_marks/test_line.py::TestPaths::test_mapped_properties - ValueEr...
+FAILED tests/_marks/test_line.py::TestPaths::test_color_with_alpha - Assertio...
+FAILED tests/_marks/test_line.py::TestLines::test_xy_data - NameError: name '...
+FAILED tests/_marks/test_line.py::TestRange::test_xy_data - KeyError: 'y'
+FAILED tests/_marks/test_line.py::TestRange::test_mapped_color - NameError: n...
+FAILED tests/_marks/test_line.py::TestRange::test_direct_properties - KeyErro...
+FAILED tests/_marks/test_line.py::TestDash::test_xy_data - AssertionError: 
+FAILED tests/_marks/test_line.py::TestDash::test_xy_data_grouped - NameError:...
+FAILED tests/_marks/test_line.py::TestDash::test_mapped_properties - ValueErr...
+FAILED tests/_marks/test_line.py::TestDash::test_width - AssertionError: 
+FAILED tests/_marks/test_line.py::TestDash::test_dodge - ValueError: GroupBy ...
+========================= 23 failed, 6 passed in 5.84s =========================

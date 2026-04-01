@@ -1,0 +1,107 @@
+2025-12-19 14:05:22,626 - INFO - ============================================================
+2025-12-19 14:05:22,626 - INFO - Starting evaluation for instance: mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1
+2025-12-19 14:05:22,626 - INFO - Level: 1
+2025-12-19 14:05:22,626 - INFO - Attempt: 1
+2025-12-19 14:05:22,626 - INFO - ============================================================
+2025-12-19 14:05:22,637 - INFO - Docker runtime config: shm_size=4g, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:05:22,637 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e
+2025-12-19 14:05:22,639 - INFO - Image docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e found locally
+2025-12-19 14:05:22,639 - INFO - Creating container: ace-eval-mlflow__mlflow-93dab383-test_mlflow-d1847ff9-lv1-attempt-1
+2025-12-19 14:05:22,640 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:05:22,640 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:05:22,640 - INFO - Using shared memory size: 4g
+2025-12-19 14:05:23,061 - INFO - Container ace-eval-mlflow__mlflow-93dab383-test_mlflow-d1847ff9-lv1-attempt-1 created successfully
+2025-12-19 14:05:23,061 - INFO - Starting Level 1 evaluation for mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1
+2025-12-19 14:05:23,061 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:05:25,353 - INFO - Restore project exit code: 0
+2025-12-19 14:05:25,353 - INFO - Output: 
+2025-12-19 14:05:25,353 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:05:25,365 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:05:25,532 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:05:25,532 - INFO - Mask patch output: /tmp/mask_patch.diff:258: new blank line at EOF.
++
+/tmp/mask_patch.diff:544: new blank line at EOF.
++
+/tmp/mask_patch.diff:588: new blank line at EOF.
++
+/tmp/mask_patch.diff:1436: new blank line at EOF.
++
+warning: 4 lines add whitespace errors.
+
+2025-12-19 14:05:25,532 - INFO - Successfully applied mask patch
+2025-12-19 14:05:25,532 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:05:25,540 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:05:25,540 - INFO - Deleting F2P test file: /testbed/tests/deployments/mlflow/test_mlflow.py
+2025-12-19 14:05:25,674 - INFO - Successfully deleted F2P test file: /testbed/tests/deployments/mlflow/test_mlflow.py
+2025-12-19 14:05:25,674 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:05:57,796 - INFO - Step 4: Applying agent patch
+2025-12-19 14:05:57,805 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:05:57,970 - INFO - Patch apply exit code: 0
+2025-12-19 14:05:57,970 - INFO - Patch output: /tmp/agent_patch.diff:17: trailing whitespace.
+    
+/tmp/agent_patch.diff:22: trailing whitespace.
+    
+/tmp/agent_patch.diff:24: trailing whitespace.
+        BaseDeploymentClient or None: A deployment client instance for the specified target that 
+/tmp/agent_patch.diff:25: trailing whitespace.
+            provides methods for creating, updating, deleting, and managing model deployments. 
+/tmp/agent_patch.diff:27: trailing whitespace.
+    
+Checking patch mlflow/deployments/interface.py...
+Checking patch mlflow/deployments/server/config.py...
+Checking patch mlflow/gateway/config.py...
+Checking patch mlflow/utils/rest_utils.py...
+Applied patch mlflow/deployments/interface.py cleanly.
+Applied patch mlflow/deployments/server/config.py cleanly.
+Applied patch mlflow/gateway/config.py cleanly.
+Applied patch mlflow/utils/rest_utils.py cleanly.
+warning: squelched 30 whitespace errors
+warning: 35 lines applied after fixing whitespace errors.
+
+2025-12-19 14:05:57,970 - INFO - >>>>> Applied Patch
+2025-12-19 14:05:57,970 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:05:57,970 - INFO - F2P test path: /testbed/tests/deployments/mlflow/test_mlflow.py
+2025-12-19 14:05:58,134 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:05:58,134 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:05:58,284 - INFO - Reverse apply exit code: 0
+2025-12-19 14:05:58,284 - INFO - Reverse apply output: 
+2025-12-19 14:05:58,284 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:05:58,284 - INFO - Step 6: Running tests
+2025-12-19 14:05:58,285 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:05:58,285 - INFO - Test timeout: 1200s
+2025-12-19 14:05:58,285 - INFO - Running F2P test: /testbed/tests/deployments/mlflow/test_mlflow.py
+2025-12-19 14:06:01,028 - INFO - F2P test exit code: 2
+2025-12-19 14:06:01,029 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_d
+2025-12-19 14:06:01,029 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1/attempt-1/test_output.txt
+2025-12-19 14:06:01,029 - INFO - Running 5 P2P tests
+2025-12-19 14:06:01,029 - INFO - Running P2P test: /testbed/tests/models/test_dependencies_schema.py
+2025-12-19 14:06:03,035 - INFO - P2P test /testbed/tests/models/test_dependencies_schema.py exit code: 0
+2025-12-19 14:06:03,035 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1/attempt-1/test_output_p2p_test_dependencies_schema.txt
+2025-12-19 14:06:03,035 - INFO - Running P2P test: /testbed/tests/pyfunc/test_pyfunc_input_converter.py
+2025-12-19 14:06:05,305 - INFO - P2P test /testbed/tests/pyfunc/test_pyfunc_input_converter.py exit code: 0
+2025-12-19 14:06:05,305 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1/attempt-1/test_output_p2p_test_pyfunc_input_converter.txt
+2025-12-19 14:06:05,305 - INFO - Running P2P test: /testbed/tests/genai/scorers/test_scorer.py
+2025-12-19 14:06:25,209 - INFO - P2P test /testbed/tests/genai/scorers/test_scorer.py exit code: 0
+2025-12-19 14:06:25,210 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1/attempt-1/test_output_p2p_test_scorer.txt
+2025-12-19 14:06:25,210 - INFO - Running P2P test: /testbed/tests/tracing/utils/test_search.py
+2025-12-19 14:06:27,311 - INFO - P2P test /testbed/tests/tracing/utils/test_search.py exit code: 0
+2025-12-19 14:06:27,316 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1/attempt-1/test_output_p2p_test_search.txt
+2025-12-19 14:06:27,316 - INFO - Running P2P test: /testbed/tests/entities/test_trace_state.py
+2025-12-19 14:06:29,330 - INFO - P2P test /testbed/tests/entities/test_trace_state.py exit code: 0
+2025-12-19 14:06:29,330 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1/attempt-1/test_output_p2p_test_trace_state.txt
+2025-12-19 14:06:29,332 - INFO - ============================================================
+2025-12-19 14:06:29,332 - INFO - Evaluation completed for mlflow__mlflow.93dab383.test_mlflow.d1847ff9.lv1
+2025-12-19 14:06:29,332 - INFO - Resolved: False
+2025-12-19 14:06:29,332 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:06:29,332 - INFO - ============================================================
+2025-12-19 14:06:29,332 - INFO - Stopping and removing container
+2025-12-19 14:06:40,762 - INFO - Container removed successfully

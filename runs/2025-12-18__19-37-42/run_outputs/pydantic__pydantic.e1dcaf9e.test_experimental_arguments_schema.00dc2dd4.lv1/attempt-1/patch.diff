@@ -1,0 +1,145 @@
+diff --git a/pydantic/experimental/arguments_schema.py b/pydantic/experimental/arguments_schema.py
+index 7320ec7..b5da0ec 100644
+--- a/pydantic/experimental/arguments_schema.py
++++ b/pydantic/experimental/arguments_schema.py
+@@ -2,12 +2,139 @@
+ 
+ from __future__ import annotations
+ 
++import inspect
+ from collections.abc import Callable
+ from typing import Any, Literal
+ 
+-from pydantic_core import CoreSchema
++from pydantic_core import CoreSchema, core_schema
+ 
+ from pydantic import ConfigDict
+ from pydantic._internal import _config, _generate_schema, _namespace_utils
+ 
+ 
++def generate_arguments_schema(
++    func: Callable[..., Any],
++    schema_type: Literal['arguments', 'arguments-v3'] = 'arguments-v3',
++    parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
++    config: ConfigDict | None = None,
++) -> CoreSchema:
++    """
++    Generate the schema for the arguments of a function.
++    
++    This function creates a Pydantic core schema that can be used to validate the arguments
++    passed to a given callable. It supports two schema types and allows for parameter filtering
++    through a callback mechanism.
++    
++    Args:
++        func: The function to generate the schema for. Can be any callable object.
++        schema_type: The type of schema to generate. Defaults to 'arguments-v3'.
++            - 'arguments': Uses the legacy arguments schema generation
++            - 'arguments-v3': Uses the newer v3 arguments schema generation
++        parameters_callback: Optional callback function that will be invoked for each parameter
++            of the target function. The callback receives three arguments:
++            - index (int): The zero-based index of the parameter
++            - name (str): The name of the parameter
++            - annotation (Any): The type annotation of the parameter, or Parameter.empty if not annotated
++            The callback can return 'skip' to exclude the parameter from the resulting schema,
++            or None to include it.
++        config: Optional Pydantic configuration dictionary to customize schema generation behavior.
++            If None, default configuration will be used.
++    
++    Returns:
++        CoreSchema: A Pydantic core schema object that can be used to validate function arguments.
++            The schema structure depends on the chosen schema_type.
++    
++    Notes:
++        - This is an experimental function and its API may change in future versions
++        - The function uses internal Pydantic modules that may not be stable across versions
++        - The generated schema will respect the function's signature including parameter types,
++          defaults, and argument kinds (positional, keyword, etc.)
++        - Type annotations are resolved using the function's namespace context
++    """
++    # Get function signature
++    sig = inspect.signature(func)
++    
++    # Prepare config
++    if config is None:
++        config = {}
++    
++    # Get the namespace for resolving annotations
++    namespace = _namespace_utils.ns_for_function(func)
++    
++    # Create schema generator
++    config_wrapper = _config.ConfigWrapper(config)
++    gen = _generate_schema.GenerateSchema(config_wrapper)
++    
++    # Process parameters
++    processed_params = []
++    
++    for index, (param_name, param) in enumerate(sig.parameters.items()):
++        # Apply parameters_callback if provided
++        if parameters_callback is not None:
++            callback_result = parameters_callback(index, param_name, param.annotation)
++            if callback_result == 'skip':
++                continue
++        
++        # Handle parameter kind
++        param_kind = param.kind
++        
++        # Get the schema for the parameter
++        try:
++            # Resolve the annotation in the function's namespace
++            annotation = param.annotation
++            if annotation is not inspect.Parameter.empty:
++                # Resolve forward references
++                annotation = _namespace_utils.resolve_annotation(annotation, namespace)
++            else:
++                annotation = Any
++                
++            # Generate schema for the parameter
++            param_schema = gen.generate_schema(annotation)
++            
++            # Handle default values
++            if param.default is not inspect.Parameter.empty:
++                param_schema = core_schema.with_default_schema(
++                    schema=param_schema,
++                    default=param.default
++                )
++                
++            # Create parameter definition based on schema type
++            if schema_type == 'arguments':
++                # Legacy arguments schema
++                param_def = core_schema.arguments_parameter(
++                    name=param_name,
++                    schema=param_schema,
++                    mode='positional_only' if param_kind == inspect.Parameter.POSITIONAL_ONLY else 'keyword_only' if param_kind == inspect.Parameter.KEYWORD_ONLY else 'positional_or_keyword'
++                )
++            else:  # arguments-v3
++                # New v3 arguments schema
++                param_def = core_schema.arguments_v3_parameter(
++                    name=param_name,
++                    schema=param_schema,
++                    mode='positional_only' if param_kind == inspect.Parameter.POSITIONAL_ONLY else 'keyword_only' if param_kind == inspect.Parameter.KEYWORD_ONLY else 'positional_or_keyword'
++                )
++                
++            processed_params.append(param_def)
++        except Exception:
++            # If we can't generate a schema for a parameter, fall back to any schema
++            fallback_schema = core_schema.any_schema()
++            if schema_type == 'arguments':
++                param_def = core_schema.arguments_parameter(
++                    name=param_name,
++                    schema=fallback_schema,
++                    mode='positional_only' if param_kind == inspect.Parameter.POSITIONAL_ONLY else 'keyword_only' if param_kind == inspect.Parameter.KEYWORD_ONLY else 'positional_or_keyword'
++                )
++            else:
++                param_def = core_schema.arguments_v3_parameter(
++                    name=param_name,
++                    schema=fallback_schema,
++                    mode='positional_only' if param_kind == inspect.Parameter.POSITIONAL_ONLY else 'keyword_only' if param_kind == inspect.Parameter.KEYWORD_ONLY else 'positional_or_keyword'
++                )
++            processed_params.append(param_def)
++    
++    # Generate the final arguments schema
++    if schema_type == 'arguments':
++        return core_schema.arguments_schema(processed_params)
++    else:
++        return core_schema.arguments_v3_schema(processed_params)
++

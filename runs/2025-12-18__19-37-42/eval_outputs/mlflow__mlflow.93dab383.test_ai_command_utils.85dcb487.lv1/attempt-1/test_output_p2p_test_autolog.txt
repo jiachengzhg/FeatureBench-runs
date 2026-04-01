@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items
+
+tests/claude_code/test_autolog.py::test_anthropic_autolog_without_claude_sdk PASSED | MEM 101.7/944.8 GB | DISK 12488.9/19842.4 GB [ 33%]
+tests/claude_code/test_autolog.py::test_patched_claude_sdk_init_with_options PASSED | MEM 101.7/944.8 GB | DISK 12488.9/19842.4 GB [ 66%]
+tests/claude_code/test_autolog.py::test_sdk_hook_handler_when_disabled PASSED | MEM 101.7/944.8 GB | DISK 12488.9/19842.4 GB [100%]
+
+==================================== PASSES ====================================
+__________________ test_anthropic_autolog_without_claude_sdk ___________________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:11:04 WARNING mlflow.utils.autologging_utils: MLflow anthropic autologging is known to be compatible with 0.38.0 <= anthropic, but the installed version is 0.35.0. If you encounter errors during autologging, try upgrading / downgrading anthropic to a compatible version, or try upgrading MLflow.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:04 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:04 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:04 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+0.01s call     tests/claude_code/test_autolog.py::test_patched_claude_sdk_init_with_options
+
+(8 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED | MEM 101.7/944.8 GB | DISK 12488.9/19842.4 GB tests/claude_code/test_autolog.py::test_anthropic_autolog_without_claude_sdk
+PASSED | MEM 101.7/944.8 GB | DISK 12488.9/19842.4 GB tests/claude_code/test_autolog.py::test_patched_claude_sdk_init_with_options
+PASSED | MEM 101.7/944.8 GB | DISK 12488.9/19842.4 GB tests/claude_code/test_autolog.py::test_sdk_hook_handler_when_disabled
+============================== 3 passed in 0.07s ===============================

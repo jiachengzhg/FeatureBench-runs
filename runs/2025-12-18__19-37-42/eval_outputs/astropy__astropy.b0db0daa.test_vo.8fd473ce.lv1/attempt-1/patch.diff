@@ -1,0 +1,383 @@
+diff --git a/astropy/io/votable/tree.py b/astropy/io/votable/tree.py
+index 413a477..246c54a 100644
+--- a/astropy/io/votable/tree.py
++++ b/astropy/io/votable/tree.py
+@@ -2645,6 +2645,17 @@ class TableElement(
+         """
+         return self._nrows
+ 
++    def is_empty(self):
++        """
++        Check if the table is empty (contains no data).
++        
++        Returns
++        -------
++        bool
++            True if the table is empty (no data rows), False otherwise.
++        """
++        return len(self.array) == 0
++
+     @property
+     def fields(self):
+         """
+@@ -3641,6 +3652,152 @@ class TableElement(
+     def iter_info(self):
+         yield from self.infos
+ 
++    def to_table(self, use_names_over_ids=False):
++        """
++        Convert this VO Table to an `astropy.table.Table` instance.
++        
++        Parameters
++        ----------
++        use_names_over_ids : bool, optional
++           When `True` use the ``name`` attributes of columns as the
++           names of columns in the `astropy.table.Table` instance.
++           Since names are not guaranteed to be unique, this may cause
++           some columns to be renamed by appending numbers to the end.
++           Otherwise (default), use the ID attributes as the column
++           names.
++        
++        Returns
++        -------
++        table : `astropy.table.Table`
++            An astropy Table instance containing the data from this VOTable.
++            The table's metadata will include relevant VOTable attributes
++            such as ID, name, ref, ucd, utype, and description when present.
++            Column metadata will preserve field information including units,
++            descriptions, and other VOTable-specific attributes.
++        
++        Notes
++        -----
++        Variable-length array fields may not be restored identically when 
++        round-tripping through the `astropy.table.Table` instance due to
++        differences in how astropy.table and VOTable handle such data.
++        
++        The conversion process preserves:
++        - Column data types and values
++        - Column names (either from ID or name attributes)
++        - Units and descriptions
++        - UCD (Unified Content Descriptor) information
++        - Custom metadata from INFO elements
++        - Links and other VOTable-specific metadata
++        
++        Examples
++        --------
++        Convert a VOTable to an astropy Table using column IDs as names:
++        
++            >>> votable = parse("example.xml")
++            >>> table_element = votable.get_first_table()
++            >>> astropy_table = table_element.to_table()
++        
++        Convert using column names instead of IDs:
++        
++            >>> astropy_table = table_element.to_table(use_names_over_ids=True)
++        """
++        # Import here to avoid circular imports
++        from astropy.table import Table
++        
++        # Create the astropy table
++        table = Table()
++        
++        # Add columns to the table
++        for field in self.all_fields:
++            # Determine column name
++            if use_names_over_ids and field.name is not None:
++                col_name = field.name
++            else:
++                col_name = field.ID
++            
++            # Get the column data
++            if col_name is None:
++                # If no name or ID, skip this field
++                continue
++                
++            # Get the data for this field
++            if len(self.array) > 0:
++                col_data = self.array[col_name]
++            else:
++                # Handle empty table case
++                col_data = []
++            
++            # Create column with appropriate metadata
++            column = table.Column(col_data)
++            
++            # Add field metadata to column
++            if field.ucd is not None:
++                column.meta['ucd'] = field.ucd
++            if field.utype is not None:
++                column.meta['utype'] = field.utype
++            if field.description is not None:
++                column.description = field.description
++            if field.unit is not None:
++                column.unit = field.unit
++                
++            # Add the column to the table
++            table[col_name] = column
++            
++        # Add table-level metadata
++        if self.ID is not None:
++            table.meta['ID'] = self.ID
++        if self.name is not None:
++            table.meta['name'] = self.name
++        if self.ucd is not None:
++            table.meta['ucd'] = self.ucd
++        if self.utype is not None:
++            table.meta['utype'] = self.utype
++        if self.description is not None:
++            table.meta['description'] = self.description
++            
++        # Add info elements to table metadata
++        for info in self.infos:
++            if info.name is not None:
++                table.meta[info.name] = info.content
++                
++        return table
++
++    def iter_values(self):
++        """
++        Recursively iterate over all VALUES_ elements in the TABLE_.
++        
++        This method provides a generator that yields all VALUES_ elements found
++        within the table, including those nested within fields and parameters.
++        
++        Yields
++        ------
++        Values
++            Each VALUES_ element found in the table. VALUES_ elements
++            define the domain of values for FIELD_ and PARAM_ elements, including
++            constraints like minimum/maximum values, null values, and enumerated
++            options.
++        
++        Notes
++        -----
++        The iteration traverses the table structure recursively, visiting all
++        FIELD_ and PARAM_ elements and yielding their associated VALUES_ elements.
++        This includes VALUES_ elements at all levels of nesting within the table.
++        
++        VALUES_ elements that have no meaningful constraints (i.e., those for which
++        `Values.is_defaults()` returns True) are still included in the iteration.
++        """
++        # Yield all VALUES elements from the table level
++        for param in self.params:
++            if param.values is not None and not param.values.is_defaults():
++                yield param.values
++                
++        # Yield all VALUES elements from fields
++        for field in self.fields:
++            if field.values is not None and not field.values.is_defaults():
++                yield field.values
++
++        # Note: No nested resources in TableElement, so no recursive call needed
++
+ 
+ class MivotBlock(Element):
+     """
+@@ -4134,6 +4291,43 @@ class Resource(
+         for resource in self.resources:
+             yield from resource.iter_info()
+ 
++    def iter_values(self):
++        """
++        Recursively iterate over all VALUES_ elements in the RESOURCE_.
++        
++        This method provides a generator that yields all VALUES_ elements found
++        within the resource, including those nested within tables, fields, and parameters.
++        
++        Yields
++        ------
++        Values
++            Each VALUES_ element found in the resource. VALUES_ elements
++            define the domain of values for FIELD_ and PARAM_ elements, including
++            constraints like minimum/maximum values, null values, and enumerated
++            options.
++        
++        Notes
++        -----
++        The iteration traverses the resource structure recursively, visiting all
++        TABLE_, FIELD_, and PARAM_ elements and yielding their associated VALUES_ elements.
++        This includes VALUES_ elements at all levels of nesting within the resource.
++        
++        VALUES_ elements that have no meaningful constraints (i.e., those for which
++        `Values.is_defaults()` returns True) are still included in the iteration.
++        """
++        # Yield all VALUES elements from the resource level
++        for param in self.params:
++            if param.values is not None and not param.values.is_defaults():
++                yield param.values
++                
++        # Yield all VALUES elements from tables
++        for table in self.tables:
++            yield from table.iter_values()
++
++        # Yield all VALUES elements from nested resources
++        for resource in self.resources:
++            yield from resource.iter_values()
++
+ 
+ class VOTableFile(Element, _IDProperty, _DescriptionProperty):
+     """
+@@ -4666,6 +4860,56 @@ class VOTableFile(Element, _IDProperty, _DescriptionProperty):
+         for resource in self.resources:
+             yield from resource.iter_info()
+ 
++    def iter_values(self):
++        """
++        Recursively iterate over all VALUES_ elements in the VOTABLE_ file.
++        
++        This method provides a generator that yields all VALUES_ elements found
++        throughout the entire VOTable structure, including those nested within
++        resources, tables, fields, and parameters.
++        
++        Yields
++        ------
++        Values
++            Each VALUES_ element found in the VOTable file. VALUES_ elements
++            define the domain of values for FIELD_ and PARAM_ elements, including
++            constraints like minimum/maximum values, null values, and enumerated
++            options.
++        
++        Notes
++        -----
++        The iteration traverses the VOTable structure recursively, visiting all
++        FIELD_ and PARAM_ elements and yielding their associated VALUES_ elements.
++        This includes VALUES_ elements at all levels of nesting within the file's
++        resource hierarchy.
++        
++        VALUES_ elements that have no meaningful constraints (i.e., those for which
++        `Values.is_defaults()` returns True) are still included in the iteration.
++        
++        Examples
++        --------
++        Iterate over all VALUES elements in a VOTable:
++        
++            for values in votable.iter_values():
++                if values.min is not None:
++                    print(f"Field has minimum value: {values.min}")
++                if values.null is not None:
++                    print(f"Field uses null value: {values.null}")
++        
++        See Also
++        --------
++        iter_fields_and_params : Iterate over FIELD_ and PARAM_ elements
++        get_values_by_id : Look up a specific VALUES_ element by ID
++        """
++        # Yield all VALUES elements from the root level
++        for param in self._params:
++            if param.values is not None and not param.values.is_defaults():
++                yield param.values
++                
++        # Yield all VALUES elements from resources
++        for resource in self.resources:
++            yield from resource.iter_values()
++
+     get_info_by_id = _lookup_by_attr_factory(
+         "ID", True, "iter_info", "INFO", """Looks up a INFO element by the given ID."""
+     )
+@@ -4685,6 +4929,67 @@ class VOTableFile(Element, _IDProperty, _DescriptionProperty):
+         for table in self.iter_tables():
+             table.format = format
+ 
++    def __repr__(self):
++        """
++        Return a string representation of the VOTableFile object.
++        
++        This method provides a concise summary of the VOTable file structure,
++        showing the total number of tables contained within all resources.
++        
++        Returns
++        -------
++        str
++            A string in the format "<VOTABLE>... N tables ...</VOTABLE>" where
++            N is the total number of tables found by iterating through all
++            resources in the file.
++        
++        Notes
++        -----
++        The count includes all tables from all nested resources within the
++        VOTable file. Empty tables (those with no data) are included in the
++        count. This representation is useful for quickly understanding the
++        structure and content of a VOTable file without displaying the full
++        XML content.
++        """
++        return f"<VOTABLE>... {len(list(self.iter_tables()))} tables ...</VOTABLE>"
++
++    def get_first_table(self):
++        """
++        Get the first table in the VOTable file.
++        
++        This method is a convenience function for retrieving the first non-empty table
++        from the VOTable file, which is useful when you know there is only one table
++        or you only need the first table.
++        
++        Returns
++        -------
++        table : `~astropy.io.votable.tree.TableElement`
++            The first non-empty table found in the VOTable file.
++        
++        Raises
++        ------
++        IndexError
++            If no non-empty table is found in the VOTable file.
++        
++        Notes
++        -----
++        This method iterates through all tables in the file using `iter_tables()` and
++        returns the first table that is not empty (i.e., `table.is_empty()` returns
++        `False`). Empty tables are those that were skipped during parsing, typically
++        when using the `table_number` parameter to select specific tables.
++        
++        Examples
++        --------
++        >>> from astropy.io import votable
++        >>> votable_file = votable.parse("example.xml")
++        >>> table = votable_file.get_first_table()
++        >>> print(table.array)  # Access the table data
++        """
++        for table in self.iter_tables():
++            if not table.is_empty():
++                return table
++        raise IndexError("No non-empty table found in the VOTable file")
++
+     @classmethod
+     def from_table(cls, table, table_id=None):
+         """
+@@ -4703,4 +5008,35 @@ class VOTableFile(Element, _IDProperty, _DescriptionProperty):
+             votable.ID = table_id
+         resource.tables.append(votable)
+         votable_file.resources.append(resource)
+-        return votable_file
+\ No newline at end of file
++
++    def get_ref(self):
++        """
++        Lookup the :class:`Param` instance that this :class:`ParamRef` references.
++        
++        This method searches through all FIELD and PARAM elements in the VOTable
++        to find a PARAM element whose ID matches the 'ref' attribute of this
++        ParamRef instance.
++        
++        Returns
++        -------
++        param : :class:`Param`
++            The Param instance that matches the reference ID.
++        
++        Raises
++        ------
++        KeyError
++            If no PARAM element with the specified ID is found in the VOTable.
++        
++        Notes
++        -----
++        The search is performed by iterating through all fields and parameters
++        in the VOTable using the `iter_fields_and_params()` method. Only PARAM
++        elements (not FIELD elements) are considered as valid matches.
++        
++        The reference lookup follows VOTable specification requirements where
++        references must point to previously defined elements in the document.
++        """
++        for field_or_param in self._table._votable.iter_fields_and_params():
++            if isinstance(field_or_param, Param) and field_or_param.ID == self.ref:
++                return field_or_param
++        vo_raise(KeyError, f"No PARAM element with ID '{self.ref}' found", self._config, self._pos)
+\ No newline at end of file

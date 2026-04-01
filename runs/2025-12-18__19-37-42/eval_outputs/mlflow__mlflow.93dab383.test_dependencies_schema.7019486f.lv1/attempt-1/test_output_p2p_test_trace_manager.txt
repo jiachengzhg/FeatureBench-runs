@@ -1,0 +1,78 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+tests/tracing/test_trace_manager.py::test_aggregator_singleton PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [ 10%]
+tests/tracing/test_trace_manager.py::test_add_spans PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [ 20%]
+tests/tracing/test_trace_manager.py::test_add_and_pop_span_thread_safety PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [ 30%]
+tests/tracing/test_trace_manager.py::test_traces_buffer_expires_after_ttl PASSED | MEM 113.7/944.8 GB | DISK 12488.1/19842.4 GB [ 40%]
+tests/tracing/test_trace_manager.py::test_traces_buffer_expires_and_log_when_timeout_is_set PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [ 50%]
+tests/tracing/test_trace_manager.py::test_traces_buffer_max_size_limit PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [ 60%]
+tests/tracing/test_trace_manager.py::test_get_span_from_id PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [ 70%]
+tests/tracing/test_trace_manager.py::test_get_root_span_id PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [ 80%]
+tests/tracing/test_trace_manager.py::test_register_prompt PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [ 90%]
+tests/tracing/test_trace_manager.py::test_register_prompt_thread_safety PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB [100%]
+
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:48 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:48 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:48 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:49 INFO mlflow.tracking.fluent: Active model is cleared
+____________ test_traces_buffer_expires_and_log_when_timeout_is_set ____________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:00:50 WARNING mlflow.entities.span: Failed to end span 000000000000007b: create_mock_otel_span.<locals>._MockOTelSpan.end() got an unexpected keyword argument 'end_time'. For full traceback, set logging level to debug.
+2025/12/19 06:00:50 INFO mlflow.tracing.utils.timeout: Trace tr-1 is timed out after 1 seconds. The operation may be stuck or taking too long to complete. To increase the timeout, set the environment variable MLFLOW_TRACE_TIMEOUT_SECONDS to a larger value. You can find the aborted trace in the MLflow UI.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:00:53 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+3.00s call     tests/tracing/test_trace_manager.py::test_traces_buffer_expires_and_log_when_timeout_is_set
+1.00s call     tests/tracing/test_trace_manager.py::test_traces_buffer_expires_after_ttl
+1.00s teardown tests/tracing/test_trace_manager.py::test_traces_buffer_expires_and_log_when_timeout_is_set
+0.02s call     tests/tracing/test_trace_manager.py::test_add_and_pop_span_thread_safety
+0.01s call     tests/tracing/test_trace_manager.py::test_register_prompt
+
+(5 durations < 0.005s hidden.  Use -vv to show these durations.)
+
+========================= per-file durations (sorted) ==========================
+::group::per-file durations (sorted)
+
+| Rank | File                                  | Duration | Tests | Min    | Max    | Avg    |
+| ---- | ------------------------------------- | -------- | ----- | ------ | ------ | ------ |
+| 1    | `tests/tracing/test_trace_manager.py` | 5.07s    | 10    | 0.003s | 4.007s | 0.507s |
+
+::endgroup::
+
+=========================== short test summary info ============================
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_aggregator_singleton
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_add_spans
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_add_and_pop_span_thread_safety
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_traces_buffer_expires_after_ttl
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_traces_buffer_expires_and_log_when_timeout_is_set
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_traces_buffer_max_size_limit
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_get_span_from_id
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_get_root_span_id
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_register_prompt
+PASSED | MEM 113.6/944.8 GB | DISK 12488.1/19842.4 GB tests/tracing/test_trace_manager.py::test_register_prompt_thread_safety
+============================== 10 passed in 5.12s ==============================

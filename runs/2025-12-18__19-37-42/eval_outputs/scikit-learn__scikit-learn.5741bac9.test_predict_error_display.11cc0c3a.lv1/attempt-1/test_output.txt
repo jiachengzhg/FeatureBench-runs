@@ -1,0 +1,127 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 39 items
+
+sklearn/metrics/_plot/tests/test_predict_error_display.py ...F...F.FFFF. [ 35%]
+.........................                                                [100%]
+
+=================================== FAILURES ===================================
+_ test_prediction_error_display_raise_error[from_estimator-regressor3-params3-ValueError-`kind` must be one of] _
+sklearn/metrics/_plot/tests/test_predict_error_display.py:54: in test_prediction_error_display_raise_error
+    PredictionErrorDisplay.from_estimator(regressor, X, y, **params)
+sklearn/metrics/_plot/regression.py:366: in from_estimator
+    return cls.from_predictions(
+sklearn/metrics/_plot/regression.py:516: in from_predictions
+    return display.plot(
+sklearn/metrics/_plot/regression.py:204: in plot
+    raise ValueError(
+E   ValueError: kind must be one of ['actual_vs_predicted', 'residual_vs_predicted'], got xxx.
+
+During handling of the above exception, another exception occurred:
+sklearn/metrics/_plot/tests/test_predict_error_display.py:52: in test_prediction_error_display_raise_error
+    with pytest.raises(err_type, match=err_msg):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: '`kind` must be one of'
+E     Actual message: "kind must be one of ['actual_vs_predicted', 'residual_vs_predicted'], got xxx."
+_ test_prediction_error_display_raise_error[from_predictions-regressor3-params3-ValueError-`kind` must be one of] _
+sklearn/metrics/_plot/tests/test_predict_error_display.py:57: in test_prediction_error_display_raise_error
+    PredictionErrorDisplay.from_predictions(y_true=y, y_pred=y_pred, **params)
+sklearn/metrics/_plot/regression.py:516: in from_predictions
+    return display.plot(
+sklearn/metrics/_plot/regression.py:204: in plot
+    raise ValueError(
+E   ValueError: kind must be one of ['actual_vs_predicted', 'residual_vs_predicted'], got xxx.
+
+During handling of the above exception, another exception occurred:
+sklearn/metrics/_plot/tests/test_predict_error_display.py:52: in test_prediction_error_display_raise_error
+    with pytest.raises(err_type, match=err_msg):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: '`kind` must be one of'
+E     Actual message: "kind must be one of ['actual_vs_predicted', 'residual_vs_predicted'], got xxx."
+______ test_prediction_error_display[actual_vs_predicted-from_estimator] _______
+sklearn/metrics/_plot/tests/test_predict_error_display.py:84: in test_prediction_error_display
+    assert display.ax_.get_xlabel() == "Predicted values"
+E   AssertionError: assert 'Predicted Values' == 'Predicted values'
+E     
+E     - Predicted values
+E     ?           ^
+E     + Predicted Values
+E     ?           ^
+_____ test_prediction_error_display[actual_vs_predicted-from_predictions] ______
+sklearn/metrics/_plot/tests/test_predict_error_display.py:84: in test_prediction_error_display
+    assert display.ax_.get_xlabel() == "Predicted values"
+E   AssertionError: assert 'Predicted Values' == 'Predicted values'
+E     
+E     - Predicted values
+E     ?           ^
+E     + Predicted Values
+E     ?           ^
+_____ test_prediction_error_display[residual_vs_predicted-from_estimator] ______
+sklearn/metrics/_plot/tests/test_predict_error_display.py:88: in test_prediction_error_display
+    assert display.ax_.get_xlabel() == "Predicted values"
+E   AssertionError: assert 'Predicted Values' == 'Predicted values'
+E     
+E     - Predicted values
+E     ?           ^
+E     + Predicted Values
+E     ?           ^
+____ test_prediction_error_display[residual_vs_predicted-from_predictions] _____
+sklearn/metrics/_plot/tests/test_predict_error_display.py:88: in test_prediction_error_display
+    assert display.ax_.get_xlabel() == "Predicted values"
+E   AssertionError: assert 'Predicted Values' == 'Predicted values'
+E     
+E     - Predicted values
+E     ?           ^
+E     + Predicted Values
+E     ?           ^
+==================================== PASSES ====================================
+_ test_prediction_error_display_raise_error[from_estimator-regressor0-params0-ValueError-When an integer, subsample=-1 should be] _
+---------------------------- Captured stdout setup -----------------------------
+I: Seeding RNGs with 1874952048
+=========================== short test summary info ============================
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display_raise_error[from_estimator-regressor0-params0-ValueError-When an integer, subsample=-1 should be]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display_raise_error[from_estimator-regressor1-params1-ValueError-When a floating-point, subsample=20.0 should be]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display_raise_error[from_estimator-regressor2-params2-ValueError-When a floating-point, subsample=-20.0 should be]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display_raise_error[from_predictions-regressor0-params0-ValueError-When an integer, subsample=-1 should be]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display_raise_error[from_predictions-regressor1-params1-ValueError-When a floating-point, subsample=20.0 should be]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display_raise_error[from_predictions-regressor2-params2-ValueError-When a floating-point, subsample=-20.0 should be]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_from_estimator_not_fitted
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_plot_prediction_error_subsample[5-5-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_plot_prediction_error_subsample[5-5-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_plot_prediction_error_subsample[0.1-44-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_plot_prediction_error_subsample[0.1-44-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_plot_prediction_error_subsample[None-442-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_plot_prediction_error_subsample[None-442-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_plot_prediction_error_ax[from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_plot_prediction_error_ax[from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[None-None-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[None-None-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[None-scatter_kwargs1-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[None-scatter_kwargs1-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[None-scatter_kwargs2-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[None-scatter_kwargs2-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs1-None-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs1-None-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs1-scatter_kwargs1-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs1-scatter_kwargs1-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs1-scatter_kwargs2-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs1-scatter_kwargs2-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs2-None-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs2-None-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs2-scatter_kwargs1-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs2-scatter_kwargs1-from_predictions]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs2-scatter_kwargs2-from_estimator]
+PASSED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_custom_artist[line_kwargs2-scatter_kwargs2-from_predictions]
+FAILED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display_raise_error[from_estimator-regressor3-params3-ValueError-`kind` must be one of]
+FAILED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display_raise_error[from_predictions-regressor3-params3-ValueError-`kind` must be one of]
+FAILED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display[actual_vs_predicted-from_estimator]
+FAILED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display[actual_vs_predicted-from_predictions]
+FAILED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display[residual_vs_predicted-from_estimator]
+FAILED sklearn/metrics/_plot/tests/test_predict_error_display.py::test_prediction_error_display[residual_vs_predicted-from_predictions]
+========================= 6 failed, 33 passed in 3.09s =========================

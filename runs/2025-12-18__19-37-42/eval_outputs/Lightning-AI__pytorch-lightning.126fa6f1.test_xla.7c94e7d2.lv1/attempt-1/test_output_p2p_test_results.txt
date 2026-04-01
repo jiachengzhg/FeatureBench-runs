@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 1 item
+
+tests/tests_pytorch/core/test_results.py .                               [100%]
+
+==================================== PASSES ====================================
+____________________________ test_result_reduce_ddp ____________________________
+----------------------------- Captured stdout call -----------------------------
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+----------------------------- Captured stderr call -----------------------------
+Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/2
+Initializing distributed: GLOBAL_RANK: 1, MEMBER: 2/2
+----------------------------------------------------------------------------------------------------
+distributed_backend=gloo
+All distributed processes registered. Starting with 2 processes
+----------------------------------------------------------------------------------------------------
+
+=========================== short test summary info ============================
+PASSED tests/tests_pytorch/core/test_results.py::test_result_reduce_ddp
+========================= 1 passed, 1 warning in 4.74s =========================

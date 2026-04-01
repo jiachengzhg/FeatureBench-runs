@@ -1,0 +1,104 @@
+2025-12-19 14:39:39,542 - INFO - ============================================================
+2025-12-19 14:39:39,542 - INFO - Starting evaluation for instance: huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1
+2025-12-19 14:39:39,543 - INFO - Level: 1
+2025-12-19 14:39:39,543 - INFO - Attempt: 1
+2025-12-19 14:39:39,543 - INFO - ============================================================
+2025-12-19 14:39:39,550 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:39:39,550 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e
+2025-12-19 14:39:39,553 - INFO - Image docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e found locally
+2025-12-19 14:39:39,553 - INFO - Creating container: ace-eval-huggingface__transformers-e2e8dbed-test_chat_template_utils-8c88f8ec-lv1-attempt-1
+2025-12-19 14:39:39,554 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:39:39,554 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:39:40,056 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:39:40,058 - INFO - Container ace-eval-huggingface__transformers-e2e8dbed-test_chat_template_utils-8c88f8ec-lv1-attempt-1 created successfully
+2025-12-19 14:39:40,058 - INFO - Starting Level 1 evaluation for huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1
+2025-12-19 14:39:40,058 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:39:41,219 - INFO - Restore project exit code: 0
+2025-12-19 14:39:41,219 - INFO - Output: 
+2025-12-19 14:39:41,219 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:39:41,229 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:39:41,450 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:39:41,450 - INFO - Mask patch output: 
+2025-12-19 14:39:41,450 - INFO - Successfully applied mask patch
+2025-12-19 14:39:41,451 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:39:41,466 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:39:41,466 - INFO - Deleting F2P test file: /testbed/tests/utils/test_chat_template_utils.py
+2025-12-19 14:39:41,627 - INFO - Successfully deleted F2P test file: /testbed/tests/utils/test_chat_template_utils.py
+2025-12-19 14:39:41,627 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:39:45,760 - INFO - Step 4: Applying agent patch
+2025-12-19 14:39:45,770 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:39:45,929 - INFO - Patch apply exit code: 0
+2025-12-19 14:39:45,929 - INFO - Patch output: /tmp/agent_patch.diff:31: trailing whitespace.
+    age (int): The person's age. 
+/tmp/agent_patch.diff:62: trailing whitespace.
+    
+/tmp/agent_patch.diff:67: trailing whitespace.
+    
+/tmp/agent_patch.diff:71: trailing whitespace.
+    
+/tmp/agent_patch.diff:123: trailing whitespace.
+    age (int): The person's age. 
+Checking patch debug_exact.py...
+Checking patch debug_regex.py...
+Checking patch simple_test.py...
+Checking patch src/transformers/utils/chat_template_utils.py...
+Checking patch test_functionality.py...
+Checking patch test_get_json_schema.py...
+Checking patch test_working.py...
+Applied patch debug_exact.py cleanly.
+Applied patch debug_regex.py cleanly.
+Applied patch simple_test.py cleanly.
+Applied patch src/transformers/utils/chat_template_utils.py cleanly.
+Applied patch test_functionality.py cleanly.
+Applied patch test_get_json_schema.py cleanly.
+Applied patch test_working.py cleanly.
+warning: squelched 58 whitespace errors
+warning: 63 lines applied after fixing whitespace errors.
+
+2025-12-19 14:39:45,929 - INFO - >>>>> Applied Patch
+2025-12-19 14:39:45,929 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:39:45,930 - INFO - F2P test path: /testbed/tests/utils/test_chat_template_utils.py
+2025-12-19 14:39:46,077 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:39:46,077 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:39:46,237 - INFO - Reverse apply exit code: 0
+2025-12-19 14:39:46,237 - INFO - Reverse apply output: 
+2025-12-19 14:39:46,237 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:39:46,237 - INFO - Step 6: Running tests
+2025-12-19 14:39:46,237 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:39:46,237 - INFO - Test timeout: 600s
+2025-12-19 14:39:46,237 - INFO - Running F2P test: /testbed/tests/utils/test_chat_template_utils.py
+2025-12-19 14:39:54,974 - INFO - F2P test exit code: 2
+2025-12-19 14:39:54,974 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 0 it
+2025-12-19 14:39:54,974 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1/attempt-1/test_output.txt
+2025-12-19 14:39:54,974 - INFO - Running 5 P2P tests
+2025-12-19 14:39:54,974 - INFO - Running P2P test: /testbed/tests/models/got_ocr2/test_processing_got_ocr2.py
+2025-12-19 14:40:45,744 - INFO - P2P test /testbed/tests/models/got_ocr2/test_processing_got_ocr2.py exit code: 0
+2025-12-19 14:40:45,744 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1/attempt-1/test_output_p2p_test_processing_got_ocr2.txt
+2025-12-19 14:40:45,744 - INFO - Running P2P test: /testbed/tests/quantization/spqr_integration/test_spqr.py
+2025-12-19 14:40:52,974 - INFO - P2P test /testbed/tests/quantization/spqr_integration/test_spqr.py exit code: 0
+2025-12-19 14:40:52,974 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1/attempt-1/test_output_p2p_test_spqr.txt
+2025-12-19 14:40:52,974 - INFO - Running P2P test: /testbed/tests/models/pvt_v2/test_modeling_pvt_v2.py
+2025-12-19 14:41:31,312 - INFO - P2P test /testbed/tests/models/pvt_v2/test_modeling_pvt_v2.py exit code: 1
+2025-12-19 14:41:31,312 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1/attempt-1/test_output_p2p_test_modeling_pvt_v2.txt
+2025-12-19 14:41:31,312 - INFO - Running P2P test: /testbed/tests/utils/test_video_utils.py
+2025-12-19 14:41:38,070 - INFO - P2P test /testbed/tests/utils/test_video_utils.py exit code: 0
+2025-12-19 14:41:38,071 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1/attempt-1/test_output_p2p_test_video_utils.txt
+2025-12-19 14:41:38,071 - INFO - Running P2P test: /testbed/tests/models/tvp/test_image_processing_tvp.py
+2025-12-19 14:41:45,394 - INFO - P2P test /testbed/tests/models/tvp/test_image_processing_tvp.py exit code: 0
+2025-12-19 14:41:45,395 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1/attempt-1/test_output_p2p_test_image_processing_tvp.txt
+2025-12-19 14:41:45,397 - INFO - ============================================================
+2025-12-19 14:41:45,397 - INFO - Evaluation completed for huggingface__transformers.e2e8dbed.test_chat_template_utils.8c88f8ec.lv1
+2025-12-19 14:41:45,397 - INFO - Resolved: False
+2025-12-19 14:41:45,397 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:41:45,397 - INFO - ============================================================
+2025-12-19 14:41:45,397 - INFO - Stopping and removing container
+2025-12-19 14:41:56,199 - INFO - Container removed successfully

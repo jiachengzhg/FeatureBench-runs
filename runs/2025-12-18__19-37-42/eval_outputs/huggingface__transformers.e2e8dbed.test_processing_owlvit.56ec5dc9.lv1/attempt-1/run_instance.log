@@ -1,0 +1,95 @@
+2025-12-19 14:38:31,780 - INFO - ============================================================
+2025-12-19 14:38:31,780 - INFO - Starting evaluation for instance: huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1
+2025-12-19 14:38:31,780 - INFO - Level: 1
+2025-12-19 14:38:31,780 - INFO - Attempt: 1
+2025-12-19 14:38:31,780 - INFO - ============================================================
+2025-12-19 14:38:31,791 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:38:31,791 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e
+2025-12-19 14:38:31,794 - INFO - Image docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e found locally
+2025-12-19 14:38:31,794 - INFO - Creating container: ace-eval-huggingface__transformers-e2e8dbed-test_processing_owlvit-56ec5dc9-lv1-attempt-1
+2025-12-19 14:38:31,796 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:38:31,796 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:38:32,301 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:38:32,301 - INFO - Container ace-eval-huggingface__transformers-e2e8dbed-test_processing_owlvit-56ec5dc9-lv1-attempt-1 created successfully
+2025-12-19 14:38:32,301 - INFO - Starting Level 1 evaluation for huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1
+2025-12-19 14:38:32,301 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:38:33,524 - INFO - Restore project exit code: 0
+2025-12-19 14:38:33,524 - INFO - Output: 
+2025-12-19 14:38:33,524 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:38:33,535 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:38:33,684 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:38:33,684 - INFO - Mask patch output: /tmp/mask_patch.diff:172: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 14:38:33,684 - INFO - Successfully applied mask patch
+2025-12-19 14:38:33,684 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:38:33,692 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:38:33,692 - INFO - Deleting F2P test file: /testbed/tests/models/owlvit/test_processing_owlvit.py
+2025-12-19 14:38:33,829 - INFO - Successfully deleted F2P test file: /testbed/tests/models/owlvit/test_processing_owlvit.py
+2025-12-19 14:38:33,829 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:38:37,790 - INFO - Step 4: Applying agent patch
+2025-12-19 14:38:37,802 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:38:37,974 - INFO - Patch apply exit code: 0
+2025-12-19 14:38:37,974 - INFO - Patch output: /tmp/agent_patch.diff:93: trailing whitespace.
+        
+/tmp/agent_patch.diff:94: trailing whitespace.
+        This method processes input images through a configurable pipeline that can include resizing, center cropping, 
+/tmp/agent_patch.diff:95: trailing whitespace.
+        rescaling pixel values, and normalization. The preprocessing steps are applied in a specific order to prepare 
+/tmp/agent_patch.diff:97: trailing whitespace.
+        
+/tmp/agent_patch.diff:99: trailing whitespace.
+            images (ImageInput): 
+Checking patch src/transformers/models/owlvit/image_processing_owlvit.py...
+Applied patch src/transformers/models/owlvit/image_processing_owlvit.py cleanly.
+warning: squelched 21 whitespace errors
+warning: 26 lines applied after fixing whitespace errors.
+
+2025-12-19 14:38:37,974 - INFO - >>>>> Applied Patch
+2025-12-19 14:38:37,974 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:38:37,974 - INFO - F2P test path: /testbed/tests/models/owlvit/test_processing_owlvit.py
+2025-12-19 14:38:38,109 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:38:38,109 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:38:38,272 - INFO - Reverse apply exit code: 0
+2025-12-19 14:38:38,272 - INFO - Reverse apply output: 
+2025-12-19 14:38:38,272 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:38:38,272 - INFO - Step 6: Running tests
+2025-12-19 14:38:38,272 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:38:38,272 - INFO - Test timeout: 600s
+2025-12-19 14:38:38,272 - INFO - Running F2P test: /testbed/tests/models/owlvit/test_processing_owlvit.py
+2025-12-19 14:38:49,644 - INFO - F2P test exit code: 1
+2025-12-19 14:38:49,644 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 59 i
+2025-12-19 14:38:49,645 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1/attempt-1/test_output.txt
+2025-12-19 14:38:49,645 - INFO - Running 5 P2P tests
+2025-12-19 14:38:49,645 - INFO - Running P2P test: /testbed/tests/models/bartpho/test_tokenization_bartpho.py
+2025-12-19 14:39:03,282 - INFO - P2P test /testbed/tests/models/bartpho/test_tokenization_bartpho.py exit code: 0
+2025-12-19 14:39:03,282 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1/attempt-1/test_output_p2p_test_tokenization_bartpho.txt
+2025-12-19 14:39:03,282 - INFO - Running P2P test: /testbed/tests/models/yolos/test_image_processing_yolos.py
+2025-12-19 14:39:13,331 - INFO - P2P test /testbed/tests/models/yolos/test_image_processing_yolos.py exit code: 0
+2025-12-19 14:39:13,331 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1/attempt-1/test_output_p2p_test_image_processing_yolos.txt
+2025-12-19 14:39:13,331 - INFO - Running P2P test: /testbed/tests/quantization/vptq_integration/test_vptq.py
+2025-12-19 14:39:20,258 - INFO - P2P test /testbed/tests/quantization/vptq_integration/test_vptq.py exit code: 0
+2025-12-19 14:39:20,258 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1/attempt-1/test_output_p2p_test_vptq.txt
+2025-12-19 14:39:20,258 - INFO - Running P2P test: /testbed/tests/models/pvt_v2/test_modeling_pvt_v2.py
+2025-12-19 14:40:00,295 - INFO - P2P test /testbed/tests/models/pvt_v2/test_modeling_pvt_v2.py exit code: 1
+2025-12-19 14:40:00,296 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1/attempt-1/test_output_p2p_test_modeling_pvt_v2.txt
+2025-12-19 14:40:00,297 - INFO - Running P2P test: /testbed/tests/models/dinov3_vit/test_modeling_dinov3_vit.py
+2025-12-19 14:40:33,678 - INFO - P2P test /testbed/tests/models/dinov3_vit/test_modeling_dinov3_vit.py exit code: 1
+2025-12-19 14:40:33,679 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1/attempt-1/test_output_p2p_test_modeling_dinov3_vit.txt
+2025-12-19 14:40:33,683 - INFO - ============================================================
+2025-12-19 14:40:33,683 - INFO - Evaluation completed for huggingface__transformers.e2e8dbed.test_processing_owlvit.56ec5dc9.lv1
+2025-12-19 14:40:33,683 - INFO - Resolved: False
+2025-12-19 14:40:33,683 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:40:33,683 - INFO - ============================================================
+2025-12-19 14:40:33,683 - INFO - Stopping and removing container
+2025-12-19 14:40:44,494 - INFO - Container removed successfully

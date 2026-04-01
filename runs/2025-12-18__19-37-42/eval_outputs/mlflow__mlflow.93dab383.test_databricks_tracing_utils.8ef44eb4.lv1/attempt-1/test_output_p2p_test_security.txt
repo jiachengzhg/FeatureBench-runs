@@ -1,0 +1,145 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 30 items
+
+tests/server/test_security.py::test_default_allowed_hosts PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [  3%]
+tests/server/test_security.py::test_custom_allowed_hosts PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [  6%]
+tests/server/test_security.py::test_dns_rebinding_protection[localhost-200-None] PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 10%]
+tests/server/test_security.py::test_dns_rebinding_protection[127.0.0.1-200-None] PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 13%]
+tests/server/test_security.py::test_dns_rebinding_protection[evil.attacker.com-403-Invalid Host header] PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 16%]
+tests/server/test_security.py::test_cors_protection[POST-http://localhost:3000-http://localhost:3000] PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 20%]
+tests/server/test_security.py::test_cors_protection[POST-http://evil.com-None] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 23%]
+tests/server/test_security.py::test_cors_protection[POST-None-None] PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 26%]
+tests/server/test_security.py::test_cors_protection[GET-http://evil.com-None] PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 30%]
+tests/server/test_security.py::test_insecure_cors_mode PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 33%]
+tests/server/test_security.py::test_preflight_options_request[http://localhost:3000-http://localhost:3000] PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 36%]
+tests/server/test_security.py::test_preflight_options_request[http://evil.com-None] PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 40%]
+tests/server/test_security.py::test_security_headers PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 43%]
+tests/server/test_security.py::test_disable_security_middleware PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 46%]
+tests/server/test_security.py::test_x_frame_options_configuration PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 50%]
+tests/server/test_security.py::test_notebook_trace_renderer_skips_x_frame_options PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 53%]
+tests/server/test_security.py::test_wildcard_hosts PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 56%]
+tests/server/test_security.py::test_endpoint_security_bypass[/health-evil.com-200] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 60%]
+tests/server/test_security.py::test_endpoint_security_bypass[/test-evil.com-403] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 63%]
+tests/server/test_security.py::test_host_validation[192.168.1.1-True] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 66%]
+tests/server/test_security.py::test_host_validation[10.0.0.1-True] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 70%]
+tests/server/test_security.py::test_host_validation[172.16.0.1-True] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 73%]
+tests/server/test_security.py::test_host_validation[127.0.0.1-True] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 76%]
+tests/server/test_security.py::test_host_validation[localhost-True] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 80%]
+tests/server/test_security.py::test_host_validation[[::1]-True] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 83%]
+tests/server/test_security.py::test_host_validation[192.168.1.1:8080-True] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 86%]
+tests/server/test_security.py::test_host_validation[[::1]:8080-True] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 90%]
+tests/server/test_security.py::test_host_validation[evil.com-False] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 93%]
+tests/server/test_security.py::test_environment_variable_configuration[MLFLOW_SERVER_CORS_ALLOWED_ORIGINS-http://app1.com,http://app2.com-expected_result0] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [ 96%]
+tests/server/test_security.py::test_environment_variable_configuration[MLFLOW_SERVER_ALLOWED_HOSTS-app1.com,app2.com:8080-expected_result1] PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB [100%]
+
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+___ test_dns_rebinding_protection[evil.attacker.com-403-Invalid Host header] ___
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:09:28 WARNING mlflow.server.security: Rejected request with invalid Host header: evil.attacker.com
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+______________ test_endpoint_security_bypass[/test-evil.com-403] _______________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:09:28 WARNING mlflow.server.security: Rejected request with invalid Host header: evil.com
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:28 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_default_allowed_hosts
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_custom_allowed_hosts
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_dns_rebinding_protection[localhost-200-None]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_dns_rebinding_protection[127.0.0.1-200-None]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_dns_rebinding_protection[evil.attacker.com-403-Invalid Host header]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_cors_protection[POST-http://localhost:3000-http://localhost:3000]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_cors_protection[POST-http://evil.com-None]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_cors_protection[POST-None-None]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_cors_protection[GET-http://evil.com-None]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_insecure_cors_mode
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_preflight_options_request[http://localhost:3000-http://localhost:3000]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_preflight_options_request[http://evil.com-None]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_security_headers
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_disable_security_middleware
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_x_frame_options_configuration
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_notebook_trace_renderer_skips_x_frame_options
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_wildcard_hosts
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_endpoint_security_bypass[/health-evil.com-200]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_endpoint_security_bypass[/test-evil.com-403]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[192.168.1.1-True]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[10.0.0.1-True]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[172.16.0.1-True]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[127.0.0.1-True]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[localhost-True]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[[::1]-True]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[192.168.1.1:8080-True]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[[::1]:8080-True]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_host_validation[evil.com-False]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_environment_variable_configuration[MLFLOW_SERVER_CORS_ALLOWED_ORIGINS-http://app1.com,http://app2.com-expected_result0]
+PASSED | MEM 100.6/944.8 GB | DISK 12489.3/19842.4 GB tests/server/test_security.py::test_environment_variable_configuration[MLFLOW_SERVER_ALLOWED_HOSTS-app1.com,app2.com:8080-expected_result1]
+============================== 30 passed in 0.31s ==============================

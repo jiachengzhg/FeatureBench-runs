@@ -1,0 +1,218 @@
+diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py
+index ad0db86..fd543c1 100644
+--- a/sympy/core/numbers.py
++++ b/sympy/core/numbers.py
+@@ -4484,6 +4484,164 @@ def sympify_complex(a):
+ Add.identity = Zero()
+ 
+ 
++def _decimal_to_Rational_prec(dec):
++    """
++    Convert an ordinary decimal instance to a Rational.
++    
++    This function takes a decimal.Decimal instance and converts it to a SymPy Rational
++    number while preserving the precision information from the original decimal.
++    
++    Parameters
++    ----------
++    dec : decimal.Decimal
++        A finite decimal number to be converted. Must be a finite decimal (not NaN or infinity).
++    
++    Returns
++    -------
++    tuple[Rational, int]
++        A tuple containing:
++        - Rational: The converted rational number equivalent to the input decimal
++        - int: The precision (number of decimal digits) from the original decimal
++    
++    Raises
++    ------
++    TypeError
++        If the input decimal is not finite (i.e., if it's NaN or infinity).
++    
++    Notes
++    -----
++    The function extracts the sign, digits, and exponent from the decimal's internal
++    representation using the as_tuple() method. For non-negative exponents (integers),
++    it returns an Integer. For negative exponents (fractional numbers), it constructs
++    a Rational with appropriate numerator and denominator.
++    
++    The precision returned is the number of significant digits in the decimal
++    representation, which corresponds to the length of the digit tuple.
++    
++    Examples
++    --------
++    For a decimal like 3.14:
++    - Returns (Rational(314, 100), 3) since there are 3 significant digits
++    
++    For a decimal like 42 (integer):
++    - Returns (Integer(42), 2) since there are 2 significant digits
++    """
++    if not isinstance(dec, decimal.Decimal):
++        raise TypeError("Input must be a decimal.Decimal instance")
++    
++    # Check if the decimal is finite
++    if not dec.is_finite():
++        raise TypeError("Input decimal must be finite (not NaN or infinity)")
++    
++    # Extract components from the decimal
++    sign, digits, exponent = dec.as_tuple()
++    
++    # Calculate precision (number of significant digits)
++    precision = len(digits)
++    
++    # Convert to integer representation
++    if exponent >= 0:
++        # Positive exponent means integer
++        numerator = int(''.join(map(str, digits))) * (10 ** exponent)
++        denominator = 1
++        # Return Integer for integer values
++        from . import Integer
++        return (Integer(numerator), precision)
++    else:
++        # Negative exponent means fractional number
++        numerator = int(''.join(map(str, digits)))
++        denominator = 10 ** (-exponent)
++        from . import Rational
++        return (Rational(numerator, denominator), precision)
++
++
++def int_valued(x):
++    """
++    Check if a value has an integer representation.
++    
++    This function determines whether the given value represents an integer,
++    meaning it has no fractional part. It checks the internal representation
++    of various numeric types to make this determination efficiently.
++    
++    Parameters
++    ----------
++    x : int, float, Integer, Float, or other numeric type
++        The value to check for integer representation.
++    
++    Returns
++    -------
++    bool
++        True if the value represents an integer (has no fractional part),
++        False otherwise.
++    
++    Notes
++    -----
++    This function performs type-specific checks for efficiency:
++    
++    - For Python int and SymPy SYMPY_INTS: Always returns True
++    - For Python float: Uses the is_integer() method
++    - For SymPy Integer: Always returns True  
++    - For SymPy Float: Checks if the exponent in the internal mpf representation
++      is non-negative, indicating no fractional part
++    - For all other types: Returns False
++    
++    The function only checks if the value literally represents an integer,
++    not whether it could be simplified to one. For example, it checks the
++    internal binary representation rather than performing mathematical
++    evaluation.
++    
++    Examples
++    --------
++    Basic integer types return True:
++    >>> int_valued(5)
++    True
++    >>> int_valued(Integer(10))
++    True
++    
++    Floats with no fractional part return True:
++    >>> int_valued(3.0)
++    True
++    >>> int_valued(Float(7))
++    True
++    
++    Values with fractional parts return False:
++    >>> int_valued(3.14)
++    False
++    >>> int_valued(Float(2.5))
++    False
++    
++    Non-numeric types return False:
++    >>> int_valued('5')
++    False
++    >>> int_valued(Symbol('x'))
++    False
++    """
++    from . import Integer, Float
++    from .singleton import S
++    
++    # Check for Python int and SymPy SYMPY_INTS
++    if isinstance(x, (int, *SYMPY_INTS)):
++        return True
++    
++    # Check for Python float
++    if isinstance(x, float):
++        return x.is_integer()
++    
++    # Check for SymPy Integer
++    if isinstance(x, Integer):
++        return True
++    
++    # Check for SymPy Float
++    if isinstance(x, Float):
++        # Get the internal mpf representation
++        _, man, expt, _ = x._mpf_
++        # If exponent is non-negative, it's an integer
++        return expt >= 0
++    
++    # For all other types, return False
++    return False
++
++
+ def _register_classes():
+     numbers.Number.register(Number)
+     numbers.Real.register(Float)
+diff --git a/test_functions.py b/test_functions.py
+new file mode 100644
+index 0000000..1742561
+--- /dev/null
++++ b/test_functions.py
+@@ -0,0 +1,42 @@
++#!/usr/bin/env python3
++
++import decimal
++from sympy.core.numbers import _decimal_to_Rational_prec, int_valued
++from sympy import Integer, Rational, Float
++
++print("Testing _decimal_to_Rational_prec function:")
++
++# Test with integer decimal
++dec1 = decimal.Decimal('42')
++result1 = _decimal_to_Rational_prec(dec1)
++print(f"_decimal_to_Rational_prec({dec1}) = {result1}")
++
++# Test with fractional decimal
++dec2 = decimal.Decimal('3.14')
++result2 = _decimal_to_Rational_prec(dec2)
++print(f"_decimal_to_Rational_prec({dec2}) = {result2}")
++
++# Test with another fractional decimal
++dec3 = decimal.Decimal('0.5')
++result3 = _decimal_to_Rational_prec(dec3)
++print(f"_decimal_to_Rational_prec({dec3}) = {result3}")
++
++print("\nTesting int_valued function:")
++
++# Test with integer types
++print(f"int_valued(5) = {int_valued(5)}")
++print(f"int_valued(Integer(10)) = {int_valued(Integer(10))}")
++
++# Test with floats with no fractional part
++print(f"int_valued(3.0) = {int_valued(3.0)}")
++print(f"int_valued(Float(7)) = {int_valued(Float(7))}")
++
++# Test with floats with fractional part
++print(f"int_valued(3.14) = {int_valued(3.14)}")
++print(f"int_valued(Float(2.5)) = {int_valued(Float(2.5))}")
++
++# Test with non-numeric types
++print(f"int_valued('5') = {int_valued('5')}")
++print(f"int_valued('hello') = {int_valued('hello')}")
++
++print("\nAll tests completed!")
+\ No newline at end of file

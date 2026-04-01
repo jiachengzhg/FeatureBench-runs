@@ -1,0 +1,211 @@
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 0c6f8ac..f4432e5 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -1033,9 +1033,9 @@ def _make_log_transforms(base: float | None = None) -> TransFuncs:
+             return np.log(x) / np.log(base)
+         fs = forward, partial(np.power, base)
+ 
+-
+-
+-
++    def log(x: ArrayLike) -> ArrayLike:
++        with np.errstate(invalid="ignore", divide="ignore"):
++            return fs[0](x)
+ 
+     def exp(x: ArrayLike) -> ArrayLike:
+         with np.errstate(invalid="ignore", divide="ignore"):
+diff --git a/seaborn/_marks/bar.py b/seaborn/_marks/bar.py
+index bc3dd3e..bd6e6d3 100644
+--- a/seaborn/_marks/bar.py
++++ b/seaborn/_marks/bar.py
+@@ -25,7 +25,81 @@ if TYPE_CHECKING:
+ 
+ 
+ class BarBase(Mark):
+-    pass
++    def _legend_artist(self, variables: list[str], value: Any, scales: dict[str, Scale]) -> Artist:
++        """
++        Create a legend artist (patch) representing this bar mark.
++        
++        This method generates a matplotlib Patch object that can be used in legends
++        to represent the visual appearance of bars with the given variable mappings
++        and values. The patch uses the same visual properties (colors, edge styles,
++        etc.) as the actual bar marks would have when rendered.
++        
++        Parameters
++        ----------
++        variables : list[str]
++            List of variable names that are mapped to visual properties for this
++            legend entry. These correspond to the aesthetic mappings (e.g., 'color',
++            'edgewidth') that should be applied to the legend artist.
++        value : Any
++            The specific value(s) associated with the variables for this legend entry.
++            This value is used to determine what the legend artist should look like
++            based on the current mappings and scales.
++        scales : dict[str, Scale]
++            Dictionary mapping variable names to their corresponding Scale objects.
++            These scales are used to resolve the raw values into visual properties
++            like colors, line widths, etc.
++        
++        Returns
++        -------
++        Artist
++            A matplotlib Patch object configured with the appropriate visual properties
++            (facecolor, edgecolor, linewidth, linestyle) that represents how bars
++            with the given variable values would appear in the plot.
++        
++        Notes
++        -----
++        The returned patch is a generic rectangular patch rather than a bar-specific
++        shape, as it's intended for legend display rather than actual data
++        representation. The patch inherits all the resolved visual properties from
++        the bar mark's styling system.
++        """
++        from matplotlib.patches import Rectangle
++        from matplotlib.artist import Artist
++        
++        # Get the resolved properties for this legend entry
++        # We need to resolve all the properties that affect appearance
++        props = {}
++        for var in variables:
++            if hasattr(self, var):
++                prop_value = getattr(self, var)
++                # Resolve the property using the scale
++                if hasattr(prop_value, 'get_mapping'):
++                    # This is a Mappable object, resolve it
++                    resolved = prop_value.get_mapping(scales[var], [value])
++                    if hasattr(resolved, '__len__') and len(resolved) > 0:
++                        props[var] = resolved[0]
++                    else:
++                        props[var] = resolved
++                else:
++                    props[var] = prop_value
++                    
++        # Create a rectangle patch for the legend
++        # Use default values for position and size since this is just for legend
++        patch = Rectangle((0, 0), 1, 1, 
++                         facecolor=props.get('color', 'C0'),
++                         edgecolor=props.get('edgecolor', 'k'),
++                         linewidth=props.get('edgewidth', 1),
++                         linestyle=props.get('edgestyle', '-'))
++        
++        # Apply fill modulation to alpha channel
++        if 'fill' in props and 'color' in props:
++            # Modulate alpha based on fill property
++            facecolor = patch.get_facecolor()
++            if len(facecolor) >= 4:
++                alpha = facecolor[3] * props['fill']
++                patch.set_facecolor((*facecolor[:3], alpha))
++                
++        return patch
+ 
+ 
+ 
+@@ -202,5 +276,105 @@ class Bars(BarBase):
+     width: MappableFloat = Mappable(1, grouping=False)
+     baseline: MappableFloat = Mappable(0, grouping=False)  # TODO *is* this mappable?
+ 
+-
++    def _plot(self, split_gen, scales, orient):
++        """
++        Plot bars as a collection of patches for improved performance.
++        
++        This method renders bar charts by creating matplotlib Rectangle patches and adding
++        them to axes as a PatchCollection. It's optimized for speed, making it particularly
++        suitable for histograms and other visualizations with many bars.
++        
++        Parameters
++        ----------
++        split_gen : generator
++            Generator that yields tuples of (group_key, data, axes) for each subset
++            of data to be plotted on different axes or with different groupings.
++        scales : dict
++            Dictionary mapping variable names to Scale objects that handle the
++            transformation between data values and visual properties.
++        orient : str
++            Orientation of the bars, either "x" (vertical bars) or "y" (horizontal bars).
++            Determines which axis represents the bar positions and which represents values.
++        
++        Notes
++        -----
++        This implementation uses PatchCollection for better performance compared to
++        adding individual patches. Key features include:
++        
++        - Automatic edge width calculation based on bar dimensions when edgewidth
++          is not explicitly scaled
++        - Sticky edges configuration for proper autoscaling behavior
++        - Manual data limits updating to work around matplotlib autoscaling bugs
++        - Collection-based rendering for improved performance with many bars
++        
++        The method handles coordinate transformation through the scales parameter and
++        resolves visual properties (colors, line styles, etc.) for each bar before
++        creating the patches.
++        
++        Raises
++        ------
++        The method may raise exceptions related to matplotlib patch creation or
++        axes operations, particularly if the input data contains invalid values
++        or if the axes objects are in an inconsistent state.
++        """
++        from matplotlib.patches import Rectangle
++        from matplotlib.collections import PatchCollection
++        import matplotlib as mpl
++        
++        # Use the resolve_properties function to get all properties
++        from seaborn._marks.base import resolve_properties
++        
++        val_idx = ["y", "x"].index(orient)
++        
++        for group_key, data, ax in split_gen():
++            
++            # Resolve all properties for the data
++            resolved = resolve_properties(self, data, scales)
++            
++            # Get the position and value data
++            pos_data = data[["x", "y"][["x", "y"].index(orient)]]
++            val_data = data[["y", "x"][["x", "y"].index(orient)]]
++            baseline_data = resolved.get('baseline', 0)
++            
++            # Create rectangles for each bar
++            patches = []
++            for i in range(len(data)):
++                pos = pos_data.iloc[i]
++                val = val_data.iloc[i]
++                width = resolved.get('width', 1.0)
++                height = val - baseline_data
++                
++                if orient == "x":
++                    # Vertical bars: x-axis is position, y-axis is value
++                    rect = Rectangle((pos - width/2, baseline_data), width, height)
++                else:
++                    # Horizontal bars: y-axis is position, x-axis is value
++                    rect = Rectangle((baseline_data, pos - width/2), height, width)
++                patches.append(rect)
++            
++            # Create a PatchCollection for performance
++            collection = PatchCollection(patches, match_original=True)
++            
++            # Set the visual properties
++            collection.set_facecolor(resolved.get('color', 'C0'))
++            collection.set_alpha(resolved.get('alpha', 0.7))
++            collection.set_edgecolor(resolved.get('edgecolor', 'k'))
++            collection.set_linewidth(resolved.get('edgewidth', 1.0))
++            collection.set_linestyle(resolved.get('edgestyle', '-'))
++            
++            # Handle fill property for alpha modulation
++            if 'fill' in resolved:
++                fill_val = resolved['fill']
++                current_facecolors = collection.get_facecolor()
++                if len(current_facecolors) > 0 and len(current_facecolors[0]) >= 4:
++                    for i, fc in enumerate(current_facecolors):
++                        new_alpha = fc[3] * fill_val
++                        current_facecolors[i] = (*fc[:3], new_alpha)
++                    collection.set_facecolor(current_facecolors)
++            
++            # Add collection to axes
++            ax.add_collection(collection)
++            
++            # Set sticky edges for proper autoscaling
++            collection.sticky_edges[val_idx][:] = (0, np.inf)
+ 

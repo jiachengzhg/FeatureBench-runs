@@ -1,0 +1,1502 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..4c19871
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,11 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/configuration_swin2sr.py
++agent_code/configuration_utils.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
++agent_code/utils/__init__.py
++agent_code/utils/logging.py
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..3971d21
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,3 @@
++from .configuration_swin2sr import Swin2SRConfig
++
++__all__ = ['Swin2SRConfig']
+\ No newline at end of file
+diff --git a/agent_code/configuration_swin2sr.py b/agent_code/configuration_swin2sr.py
+new file mode 100644
+index 0000000..d70d6cd
+--- /dev/null
++++ b/agent_code/configuration_swin2sr.py
+@@ -0,0 +1,219 @@
++# coding=utf-8
++# Copyright 2022 The HuggingFace Inc. team.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++""" Swin2SR model configuration"""
++
++from typing import Dict, List, Optional, Union
++
++from .configuration_utils import PreTrainedConfig
++
++
++class Swin2SRConfig(PreTrainedConfig):
++    r"""
++    This is the configuration class to store the configuration of a [`Swin2SRModel`]. It is used to instantiate a Swin
++    Transformer v2 model according to the specified arguments, defining the model architecture. Instantiating a
++    configuration with the defaults will yield a similar configuration to that of the Swin Transformer v2
++    [caidas/swin2sr-classicalsr-x2-64](https://huggingface.co/caidas/swin2sr-classicalsr-x2-64) architecture.
++
++    Configuration objects inherit from [`PreTrainedConfig`] and can be used to control the model outputs. Read the
++    documentation from [`PreTrainedConfig`] for more information.
++
++    Args:
++        image_size (`int`, *optional*, defaults to 64):
++            The size (resolution) of each image.
++        patch_size (`int`, *optional*, defaults to 1):
++            The size (resolution) of each patch.
++        num_channels (`int`, *optional*, defaults to 3):
++            The number of input channels.
++        num_channels_out (`int`, *optional*, defaults to `num_channels`):
++            The number of output channels. If not set, it will be set to `num_channels`.
++        embed_dim (`int`, *optional*, defaults to 180):
++            Dimensionality of patch embedding.
++        depths (`list(int)`, *optional*, defaults to `[6, 6, 6, 6, 6, 6]`):
++            Depth of each layer in the Transformer encoder.
++        num_heads (`list(int)`, *optional*, defaults to `[6, 6, 6, 6, 6, 6]`):
++            Number of attention heads in each layer of the Transformer encoder.
++        window_size (`int`, *optional*, defaults to 8):
++            Size of windows.
++        mlp_ratio (`float`, *optional*, defaults to 2.0):
++            Ratio of MLP hidden dimensionality to embedding dimensionality.
++        qkv_bias (`bool`, *optional*, defaults to `True`):
++            Whether or not a learnable bias should be added to the queries, keys and values.
++        hidden_dropout_prob (`float`, *optional*, defaults to 0.0):
++            The dropout probability for all fully connected layers in the embeddings and encoder.
++        attention_probs_dropout_prob (`float`, *optional*, defaults to 0.0):
++            The dropout ratio for the attention probabilities.
++        drop_path_rate (`float`, *optional*, defaults to 0.1):
++            Stochastic depth rate.
++        hidden_act (`str` or `function`, *optional*, defaults to `"gelu"`):
++            The non-linear activation function (function or string) in the encoder. If string, `"gelu"`, `"relu"`,
++            `"selu"` and `"gelu_new"` are supported.
++        use_absolute_embeddings (`bool`, *optional*, defaults to `False`):
++            Whether or not to add absolute position embeddings to the patch embeddings.
++        initializer_range (`float`, *optional*, defaults to 0.02):
++            The standard deviation of the truncated_normal_initializer for initializing all weight matrices.
++        layer_norm_eps (`float`, *optional*, defaults to 1e-05):
++            The epsilon used by the layer normalization layers.
++        upscale (`int`, *optional*, defaults to 2):
++            The upscale factor for the image. 2/3/4/8 for image super resolution, 1 for denoising and compress artifact
++            reduction
++        img_range (`float`, *optional*, defaults to 1.0):
++            The range of the values of the input image.
++        resi_connection (`str`, *optional*, defaults to `"1conv"`):
++            The convolutional block to use before the residual connection in each stage.
++        upsampler (`str`, *optional*, defaults to `"pixelshuffle"`):
++            The reconstruction reconstruction module. Can be 'pixelshuffle'/'pixelshuffledirect'/'nearest+conv'/None.
++
++    Example:
++
++    ```python
++    >>> from transformers import Swin2SRConfig, Swin2SRModel
++
++    >>> # Initializing a Swin2SR caidas/swin2sr-classicalsr-x2-64 style configuration
++    >>> configuration = Swin2SRConfig()
++
++    >>> # Initializing a model (with random weights) from the caidas/swin2sr-classicalsr-x2-64 style configuration
++    >>> model = Swin2SRModel(configuration)
++
++    >>> # Accessing the model configuration
++    >>> configuration = model.config
++    ```
++    """
++    model_type = "swin2sr"
++    attribute_map = {
++        "hidden_size": "embed_dim",
++        "num_attention_heads": "num_heads",
++        "num_hidden_layers": "num_layers",
++    }
++
++    def __init__(
++        self,
++        image_size: int = 64,
++        patch_size: int = 1,
++        num_channels: int = 3,
++        num_channels_out: Optional[int] = None,
++        embed_dim: int = 180,
++        depths: List[int] = None,
++        num_heads: List[int] = None,
++        window_size: int = 8,
++        mlp_ratio: float = 2.0,
++        qkv_bias: bool = True,
++        hidden_dropout_prob: float = 0.0,
++        attention_probs_dropout_prob: float = 0.0,
++        drop_path_rate: float = 0.1,
++        hidden_act: Union[str, callable] = "gelu",
++        use_absolute_embeddings: bool = False,
++        initializer_range: float = 0.02,
++        layer_norm_eps: float = 1e-5,
++        upscale: int = 2,
++        img_range: float = 1.0,
++        resi_connection: str = "1conv",
++        upsampler: str = "pixelshuffle",
++        **kwargs
++    ):
++        """
++        Initialize a Swin2SR configuration object.
++        
++        This constructor creates a configuration instance for the Swin2SR (Swin Transformer v2 for Super Resolution) model,
++        setting up all the architectural parameters needed to define the model structure. The configuration can be used
++        to instantiate a Swin2SRModel with the specified architecture parameters.
++        
++        Args:
++            image_size (int, optional): The size (resolution) of each input image. Defaults to 64.
++            patch_size (int, optional): The size (resolution) of each patch for patch embedding. Defaults to 1.
++            num_channels (int, optional): The number of input image channels (e.g., 3 for RGB). Defaults to 3.
++            num_channels_out (int, optional): The number of output image channels. If None, defaults to `num_channels`.
++            embed_dim (int, optional): Dimensionality of the patch embedding vectors. Defaults to 180.
++            depths (list of int, optional): Number of transformer blocks in each stage/layer. Defaults to [6, 6, 6, 6, 6, 6].
++            num_heads (list of int, optional): Number of attention heads in each transformer layer. Defaults to [6, 6, 6, 6, 6, 6].
++            window_size (int, optional): Size of the attention window for window-based self-attention. Defaults to 8.
++            mlp_ratio (float, optional): Ratio of MLP hidden dimension to embedding dimension. Defaults to 2.0.
++            qkv_bias (bool, optional): Whether to add learnable bias to query, key, and value projections. Defaults to True.
++            hidden_dropout_prob (float, optional): Dropout probability for fully connected layers in embeddings and encoder. Defaults to 0.0.
++            attention_probs_dropout_prob (float, optional): Dropout probability for attention weights. Defaults to 0.0.
++            drop_path_rate (float, optional): Stochastic depth rate for regularization. Defaults to 0.1.
++            hidden_act (str or function, optional): Activation function for the encoder. Supports "gelu", "relu", "selu", "gelu_new". Defaults to "gelu".
++            use_absolute_embeddings (bool, optional): Whether to use absolute position embeddings in addition to relative ones. Defaults to False.
++            initializer_range (float, optional): Standard deviation for weight initialization using truncated normal distribution. Defaults to 0.02.
++            layer_norm_eps (float, optional): Epsilon value for layer normalization to avoid division by zero. Defaults to 1e-5.
++            upscale (int, optional): Upscaling factor for super resolution (2/3/4/8 for SR, 1 for denoising/artifact reduction). Defaults to 2.
++            img_range (float, optional): Range of input image pixel values (typically 1.0 for normalized images). Defaults to 1.0.
++            resi_connection (str, optional): Type of convolutional block before residual connections. Defaults to "1conv".
++            upsampler (str, optional): Reconstruction module type. Options: "pixelshuffle", "pixelshuffledirect", "nearest+conv", or None. Defaults to "pixelshuffle".
++            **kwargs: Additional keyword arguments passed to the parent PreTrainedConfig class.
++        
++        Notes:
++            - The lengths of `depths` and `num_heads` lists should match as they define corresponding properties for each stage.
++            - The `num_layers` attribute is automatically computed as the length of the `depths` list.
++            - If `num_channels_out` is not specified, it defaults to the same value as `num_channels`.
++            - The configuration inherits from PreTrainedConfig, enabling integration with HuggingFace's model hub and utilities.
++        """
++        # Set default values for depths and num_heads if not provided
++        if depths is None:
++            depths = [6, 6, 6, 6, 6, 6]
++        if num_heads is None:
++            num_heads = [6, 6, 6, 6, 6, 6]
++
++        # Validate that depths and num_heads have the same length
++        if len(depths) != len(num_heads):
++            raise ValueError("depths and num_heads must have the same length")
++
++        # Set num_channels_out to num_channels if not specified
++        if num_channels_out is None:
++            num_channels_out = num_channels
++
++        # Validate upscale factor
++        if upscale not in [1, 2, 3, 4, 8]:
++            raise ValueError("upscale must be 1, 2, 3, 4, or 8")
++
++        # Validate upsampler
++        if upsampler is not None and upsampler not in ["pixelshuffle", "pixelshuffledirect", "nearest+conv"]:
++            raise ValueError("upsampler must be None or one of 'pixelshuffle', 'pixelshuffledirect', 'nearest+conv'")
++
++        # Validate resi_connection
++        if resi_connection not in ["1conv", "3conv"]:
++            raise ValueError("resi_connection must be '1conv' or '3conv'")
++
++        # Validate hidden_act
++        if isinstance(hidden_act, str):
++            if hidden_act not in ["gelu", "relu", "selu", "gelu_new"]:
++                raise ValueError("hidden_act must be one of 'gelu', 'relu', 'selu', 'gelu_new'")
++
++        self.image_size = image_size
++        self.patch_size = patch_size
++        self.num_channels = num_channels
++        self.num_channels_out = num_channels_out
++        self.embed_dim = embed_dim
++        self.depths = depths
++        self.num_heads = num_heads
++        self.window_size = window_size
++        self.mlp_ratio = mlp_ratio
++        self.qkv_bias = qkv_bias
++        self.hidden_dropout_prob = hidden_dropout_prob
++        self.attention_probs_dropout_prob = attention_probs_dropout_prob
++        self.drop_path_rate = drop_path_rate
++        self.hidden_act = hidden_act
++        self.use_absolute_embeddings = use_absolute_embeddings
++        self.initializer_range = initializer_range
++        self.layer_norm_eps = layer_norm_eps
++        self.upscale = upscale
++        self.img_range = img_range
++        self.resi_connection = resi_connection
++        self.upsampler = upsampler
++        
++        # Set num_layers based on depths
++        self.num_layers = len(self.depths)
++        
++        # Call parent constructor
++        super().__init__(**kwargs)
+\ No newline at end of file
+diff --git a/agent_code/configuration_utils.py b/agent_code/configuration_utils.py
+new file mode 100644
+index 0000000..8886d7d
+--- /dev/null
++++ b/agent_code/configuration_utils.py
+@@ -0,0 +1,327 @@
++# coding=utf-8
++# Copyright 2022 The HuggingFace Inc. team.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++""" Configuration base class and utilities."""
++
++import copy
++import json
++import os
++from typing import Any, Dict, Tuple, Union
++
++import logging
++
++logger = logging.getLogger(__name__)
++
++
++class PreTrainedConfig:
++    r"""
++    Base class for all configuration classes. Handles a few parameters common to all models' configurations as well as
++    methods for downloading and saving configurations.
++
++    Class attributes (overridden by derived classes):
++        - **model_type** (:obj:`str`) -- An identifier for the model type, serialized into the JSON file, and used to
++          recreate the correct object in :meth:`~transformers.models.auto.configuration_auto.AutoConfig.from_pretrained`.
++        - **is_composition** (:obj:`bool`) -- Whether the config class is composed of multiple sub-configs.
++        - **attribute_map** (:obj:`Dict[str, str]`) -- A dict that maps model config attributes to the config attributes
++          of the sub-configs.
++
++    Args:
++        **kwargs (:obj:`Dict[str, Any]`):
++            All remaining keyword arguments are passed to the parent class.
++    """
++
++    model_type: str = ""
++    is_composition: bool = False
++    attribute_map: Dict[str, str] = {}
++
++    def __init__(self, **kwargs):
++        # Attributes with defaults
++        self._name_or_path = kwargs.pop("name_or_path", "")
++        self._commit_hash = kwargs.pop("_commit_hash", None)
++
++        # For backward compatibility we fallback to set model_type from the class
++        if hasattr(self, "model_type") and self.model_type == "":
++            self.model_type = self.__class__.__name__.replace("Config", "")
++
++        # Tokenizer arguments
++        self.tokenizer_class = kwargs.pop("tokenizer_class", None)
++        self.prefix = kwargs.pop("prefix", None)
++        self.bos_token_id = kwargs.pop("bos_token_id", None)
++        self.eos_token_id = kwargs.pop("eos_token_id", None)
++        self.sep_token_id = kwargs.pop("sep_token_id", None)
++        self.pad_token_id = kwargs.pop("pad_token_id", None)
++        self.cls_token_id = kwargs.pop("cls_token_id", None)
++        self.mask_token_id = kwargs.pop("mask_token_id", None)
++        self.clean_up_tokenization_spaces = kwargs.pop("clean_up_tokenization_spaces", True)
++
++        # Model architectures
++        self.architectures = kwargs.pop("architectures", None)
++        self.torchscript = kwargs.pop("torchscript", False)
++        self.torch_dtype = kwargs.pop("torch_dtype", None)
++        self.use_bfloat16 = kwargs.pop("use_bfloat16", False)
++        self.pruned_heads = kwargs.pop("pruned_heads", {})
++        self.tie_word_embeddings = kwargs.pop("tie_word_embeddings", True)
++        self.is_encoder_decoder = kwargs.pop("is_encoder_decoder", False)
++        self.is_decoder = kwargs.pop("is_decoder", False)
++        self.cross_attention_hidden_size = kwargs.pop("cross_attention_hidden_size", None)
++        self.add_cross_attention = kwargs.pop("add_cross_attention", False)
++        self.tie_encoder_decoder = kwargs.pop("tie_encoder_decoder", False)
++        self.max_length = kwargs.pop("max_length", None)
++        self.min_length = kwargs.pop("min_length", None)
++        self.early_stopping = kwargs.pop("early_stopping", False)
++        self.length_penalty = kwargs.pop("length_penalty", 1.0)
++        self.no_repeat_ngram_size = kwargs.pop("no_repeat_ngram_size", 0)
++        self.num_beams = kwargs.pop("num_beams", 1)
++        self.num_beam_groups = kwargs.pop("num_beam_groups", 1)
++        self.diversity_penalty = kwargs.pop("diversity_penalty", 0.0)
++        self.temperature = kwargs.pop("temperature", 1.0)
++        self.top_k = kwargs.pop("top_k", 50)
++        self.top_p = kwargs.pop("top_p", 1.0)
++        self.typical_p = kwargs.pop("typical_p", 1.0)
++        self.repetition_penalty = kwargs.pop("repetition_penalty", 1.0)
++        self.length_penalty = kwargs.pop("length_penalty", 1.0)
++        self.forced_bos_token_id = kwargs.pop("forced_bos_token_id", None)
++        self.forced_eos_token_id = kwargs.pop("forced_eos_token_id", None)
++        self.suppress_tokens = kwargs.pop("suppress_tokens", None)
++        self.begin_suppress_tokens = kwargs.pop("begin_suppress_tokens", None)
++        self.ctc_loss_reduction = kwargs.pop("ctc_loss_reduction", "mean")
++        self.apply_ckpt = kwargs.pop("apply_ckpt", False)
++        self.output_attentions = kwargs.pop("output_attentions", False)
++        self.output_hidden_states = kwargs.pop("output_hidden_states", False)
++        self.return_dict = kwargs.pop("return_dict", True)
++        self.use_cache = kwargs.pop("use_cache", True)
++        self.problem_type = kwargs.pop("problem_type", None)
++
++        # Hub related
++        self._from_model_config = kwargs.pop("_from_model_config", False)
++        self.transformers_version = kwargs.pop("transformers_version", None)
++
++        # Handle unknown arguments
++        if len(kwargs) > 0:
++            logger.warning(
++                f"The following configuration arguments were not recognized: {list(kwargs.keys())}"
++            )
++
++    @property
++    def name_or_path(self) -> str:
++        return self._name_or_path
++
++    @name_or_path.setter
++    def name_or_path(self, value):
++        self._name_or_path = value
++
++    @property
++    def commit_hash(self) -> str:
++        return self._commit_hash
++
++    @commit_hash.setter
++    def commit_hash(self, value):
++        self._commit_hash = value
++
++    def to_dict(self) -> Dict[str, Any]:
++        """
++        Serializes this instance to a Python dictionary.
++
++        Returns:
++            :obj:`Dict[str, Any]`: Dictionary of all the attributes that make up this configuration instance.
++        """
++        output = copy.deepcopy(self.__dict__)
++        if hasattr(self, "model_type"):
++            output["model_type"] = self.model_type
++        return output
++
++    def to_json_string(self) -> str:
++        """
++        Serializes this instance to a JSON string.
++
++        Returns:
++            :obj:`str`: String containing all the attributes that make up this configuration instance in JSON format.
++        """
++        return json.dumps(self.to_dict(), indent=2, sort_keys=True) + "\n"
++
++    def to_json_file(self, json_file_path: str, use_diff: bool = True):
++        """
++        Save this instance to a JSON file.
++
++        Args:
++            json_file_path (:obj:`str`):
++                Path to the JSON file in which this configuration instance will be saved.
++            use_diff (:obj:`bool`, `optional`, defaults to :obj:`True`):
++                If set to ``True``, only the difference between the config instance and the default
++                ``PreTrainedConfig()`` is serialized to JSON file.
++        """
++        with open(json_file_path, "w", encoding="utf-8") as f:
++            f.write(self.to_json_string())
++
++    @classmethod
++    def from_dict(cls, config_dict: Dict[str, Any]) -> "PreTrainedConfig":
++        """
++        Instantiates a :class:`~transformers.PreTrainedConfig` from a Python dictionary of parameters.
++
++        Args:
++            config_dict (:obj:`Dict[str, Any]`):
++                Dictionary that will be used to instantiate the configuration object. Such a dictionary can be retrieved
++                from a saved checkpoint by loading the :obj:`"config.json"` file.
++
++        Returns:
++            :class:`PreTrainedConfig`: The configuration object instantiated from those parameters.
++        """
++        return cls(**config_dict)
++
++    @classmethod
++    def from_json_file(cls, json_file_path: str) -> "PreTrainedConfig":
++        """
++        Instantiates a :class:`~transformers.PreTrainedConfig` from the path to a JSON file of parameters.
++
++        Args:
++            json_file_path (:obj:`str`):
++                Path to the JSON file containing the parameters.
++
++        Returns:
++            :class:`PreTrainedConfig`: The configuration object instantiated from those parameters.
++        """
++        with open(json_file_path, "r", encoding="utf-8") as f:
++            config_dict = json.load(f)
++        return cls(**config_dict)
++
++    def update(self, config_dict: Dict[str, Any]):
++        """
++        Updates a configuration with a dictionary of parameters.
++
++        Args:
++            config_dict (:obj:`Dict[str, Any]`):
++                Dictionary of parameters which will be used to update the configuration instance.
++        """
++        for key, value in config_dict.items():
++            setattr(self, key, value)
++
++    def save_pretrained(self, save_directory: Union[str, os.PathLike], push_to_hub: bool = False):
++        """
++        Save a configuration object to the directory ``save_directory``, so that it can be re-loaded using the
++        :meth:`~transformers.PreTrainedConfig.from_pretrained` class method.
++
++        Args:
++            save_directory (:obj:`str` or :obj:`os.PathLike`):
++                Directory where the configuration JSON file will be saved (will be created if it doesn't exist).
++            push_to_hub (:obj:`bool`, `optional`, defaults to :obj:`False`):
++                Whether or not to push your model to the Hugging Face model hub after saving it.
++
++                .. warning::
++
++                    Using :obj:`push_to_hub=True` is deprecated and will be removed in version 5 of Transformers.
++        """
++        if os.path.isfile(save_directory):
++            logger.error(f"Provided path ({save_directory}) should be a directory, not a file")
++            return
++        os.makedirs(save_directory, exist_ok=True)
++        # If we save using the predefined names, we can load using `from_pretrained`
++        output_config_file = os.path.join(save_directory, "config.json")
++        self.to_json_file(output_config_file)
++        logger.info(f"Configuration saved in {output_config_file}")
++
++    @classmethod
++    def from_pretrained(cls, pretrained_model_name_or_path: Union[str, os.PathLike], **kwargs) -> "PreTrainedConfig":
++        """
++        Instantiate a :class:`~transformers.PreTrainedConfig` (or a derived class) from a pretrained model
++        configuration.
++
++        Args:
++            pretrained_model_name_or_path (:obj:`str` or :obj:`os.PathLike`):
++                This can be either:
++
++                - a string, the `model id` of a pretrained model configuration hosted inside a model repo on
++                  huggingface.co. Valid model ids can be located at the root-level, like ``bert-base-uncased``, or
++                  namespaced under a user or organization name, like ``dbmdz/bert-base-german-cased``.
++                - a path to a `directory` containing a configuration file saved using the
++                  :meth:`~transformers.PreTrainedConfig.save_pretrained` method, e.g., ``./my_model_directory/``.
++                - a path to a `json` file containing the configuration parameters, e.g., ``./my_model_directory/config.json``.
++            cache_dir (:obj:`str` or :obj:`os.PathLike`, `optional`):
++                Path to a directory in which a downloaded pretrained model configuration should be cached if the
++                standard cache should not be used.
++            force_download (:obj:`bool`, `optional`, defaults to :obj:`False`):
++                Whether or not to force the (re-)download of the model weights and configuration files, overriding the
++                cached versions if they exist.
++            resume_download (:obj:`bool`, `optional`, defaults to :obj:`False`):
++                Whether or not to delete incompletely received files. Will attempt to resume the download if such a
++                file exists.
++            proxies (:obj:`Dict[str, str]`, `optional`):
++                A dictionary of proxy servers to use by protocol or endpoint, e.g., :obj:`{'http': 'foo.bar:3128',
++                'http://hostname': 'foo.bar:4012'}`. The proxies are used on each request.
++            use_auth_token (:obj:`str` or `bool`, `optional`):
++                The token to use as HTTP bearer authorization for remote files. If :obj:`True`, will use the token
++                generated when running :obj:`huggingface-cli login` (stored in :obj:`~/.huggingface`).
++            revision(:obj:`str`, `optional`, defaults to :obj:`"main"`):
++                The specific model version to use. It can be a branch name, a tag name, or a commit id, since we use a
++                git-based system for storing models and other artifacts on huggingface.co, so ``revision`` can be any
++                identifier allowed by git.
++            return_unused_kwargs (:obj:`bool`, `optional`, defaults to :obj:`False`):
++                If :obj:`False`, then this function returns just the final configuration object.
++
++                If :obj:`True`, then this functions returns a tuple ``(config, unused_kwargs)`` where ``unused_kwargs``
++                is a dictionary consisting of the key-value pairs whose keys are not configuration attributes: i.e.,
++                the part of ``kwargs`` which has not been used to update ``PreTrainedConfig`` and is otherwise ignored.
++            subfolder (:obj:`str`, `optional`, defaults to :obj:`""`):
++                In case the relevant files are located inside a subfolder of the model repo on huggingface.co, you can
++                specify the folder name here.
++
++        Returns:
++            :class:`PreTrainedConfig`: The configuration object instantiated from this pretrained model.
++
++        Examples::
++
++            >>> from transformers import BertConfig
++
++            >>> # Download configuration from huggingface.co and cache it locally
++            >>> config = BertConfig.from_pretrained('bert-base-uncased')
++
++            >>> # Download configuration from huggingface.co and cache it locally
++            >>> config = BertConfig.from_pretrained('./test/saved_model/')
++
++            >>> # Download configuration from huggingface.co and cache it locally
++            >>> config = BertConfig.from_pretrained('./test/saved_model/config.json')
++        """
++        config_dict = {}
++        # Load config dict
++        if os.path.isdir(pretrained_model_name_or_path):
++            # Load from a directory
++            config_file = os.path.join(pretrained_model_name_or_path, "config.json")
++            if not os.path.exists(config_file):
++                raise ValueError(f"Config file not found in {pretrained_model_name_or_path}")
++            config_dict = cls._dict_from_json_file(config_file)
++        elif os.path.isfile(pretrained_model_name_or_path):
++            # Load from a json file
++            config_dict = cls._dict_from_json_file(pretrained_model_name_or_path)
++        else:
++            raise ValueError(f"Cannot load config from {pretrained_model_name_or_path}")
++
++        # Update config with kwargs if needed
++        for key, value in kwargs.items():
++            if key in config_dict:
++                config_dict[key] = value
++
++        return cls.from_dict(config_dict)
++
++    @staticmethod
++    def _dict_from_json_file(json_file: str) -> Dict[str, Any]:
++        with open(json_file, "r", encoding="utf-8") as reader:
++            text = reader.read()
++        return json.loads(text)
++
++    def __eq__(self, other):
++        if not isinstance(other, PreTrainedConfig):
++            return False
++        return self.to_dict() == other.to_dict()
++
++    def __repr__(self):
++        return f"{self.__class__.__name__} {self.to_json_string()}"
+\ No newline at end of file
+diff --git a/agent_code/utils/__init__.py b/agent_code/utils/__init__.py
+new file mode 100644
+index 0000000..eab8326
+--- /dev/null
++++ b/agent_code/utils/__init__.py
+@@ -0,0 +1,22 @@
++# Copyright 2022 The HuggingFace Team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++""" Logging utilities."""
++
++import logging
++import os
++import threading
++from typing import Optional
++
++from .logging import *  # noqa: F403,F401
+\ No newline at end of file
+diff --git a/agent_code/utils/logging.py b/agent_code/utils/logging.py
+new file mode 100644
+index 0000000..138705b
+--- /dev/null
++++ b/agent_code/utils/logging.py
+@@ -0,0 +1,118 @@
++# Copyright 2022 The HuggingFace Team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++""" Logging utilities."""
++
++import logging
++import os
++import threading
++from typing import Optional
++
++_loggers = {}
++
++
++def get_logger(name: str) -> logging.Logger:
++    """
++    Return a logger with the specified name.
++
++    This function is a wrapper around `logging.getLogger` to ensure that we always get the same logger instance for a
++    given name.
++
++    Args:
++        name (:obj:`str`): The name of the logger to get.
++
++    Returns:
++        :obj:`logging.Logger`: The logger with the specified name.
++    """
++    if name not in _loggers:
++        _loggers[name] = logging.getLogger(name)
++    return _loggers[name]
++
++
++def get_verbosity() -> int:
++    """
++    Return the current verbosity level.
++
++    Returns:
++        :obj:`int`: The current verbosity level.
++    """
++    return logging.getLogger().level
++
++
++def set_verbosity(verbosity: int) -> None:
++    """
++    Set the current verbosity level.
++
++    Args:
++        verbosity (:obj:`int`): The verbosity level to set.
++    """
++    logging.getLogger().setLevel(verbosity)
++
++
++def set_verbosity_info() -> None:
++    """
++    Set the current verbosity level to info.
++    """
++    set_verbosity(logging.INFO)
++
++
++def set_verbosity_debug() -> None:
++    """
++    Set the current verbosity level to debug.
++    """
++    set_verbosity(logging.DEBUG)
++
++
++def set_verbosity_warning() -> None:
++    """
++    Set the current verbosity level to warning.
++    """
++    set_verbosity(logging.WARNING)
++
++
++def disable_default_handler() -> None:
++    """
++    Disable the default handler of the HuggingFace logger.
++    """
++    logger = logging.getLogger()
++    if len(logger.handlers) > 0:
++        logger.removeHandler(logger.handlers[0])
++
++
++def enable_default_handler() -> None:
++    """
++    Enable the default handler of the HuggingFace logger.
++    """
++    logger = logging.getLogger()
++    if len(logger.handlers) == 0:
++        logger.addHandler(logging.StreamHandler())
++
++
++def enable_explicit_format() -> None:
++    """
++    Enable explicit format for the HuggingFace logger.
++    """
++    logging.basicConfig(
++        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
++        datefmt="%m/%d/%Y %H:%M:%S",
++        level=logging.INFO,
++    )
++
++
++def reset_format() -> None:
++    """
++    Reset the format of the HuggingFace logger to the default.
++    """
++    logging.getLogger().handlers.clear()
++    logging.getLogger().setLevel(logging.NOTSET)
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..3971d21
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,3 @@
++from .configuration_swin2sr import Swin2SRConfig
++
++__all__ = ['Swin2SRConfig']
+\ No newline at end of file
+diff --git a/build/lib/agent_code/configuration_swin2sr.py b/build/lib/agent_code/configuration_swin2sr.py
+new file mode 100644
+index 0000000..d70d6cd
+--- /dev/null
++++ b/build/lib/agent_code/configuration_swin2sr.py
+@@ -0,0 +1,219 @@
++# coding=utf-8
++# Copyright 2022 The HuggingFace Inc. team.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++""" Swin2SR model configuration"""
++
++from typing import Dict, List, Optional, Union
++
++from .configuration_utils import PreTrainedConfig
++
++
++class Swin2SRConfig(PreTrainedConfig):
++    r"""
++    This is the configuration class to store the configuration of a [`Swin2SRModel`]. It is used to instantiate a Swin
++    Transformer v2 model according to the specified arguments, defining the model architecture. Instantiating a
++    configuration with the defaults will yield a similar configuration to that of the Swin Transformer v2
++    [caidas/swin2sr-classicalsr-x2-64](https://huggingface.co/caidas/swin2sr-classicalsr-x2-64) architecture.
++
++    Configuration objects inherit from [`PreTrainedConfig`] and can be used to control the model outputs. Read the
++    documentation from [`PreTrainedConfig`] for more information.
++
++    Args:
++        image_size (`int`, *optional*, defaults to 64):
++            The size (resolution) of each image.
++        patch_size (`int`, *optional*, defaults to 1):
++            The size (resolution) of each patch.
++        num_channels (`int`, *optional*, defaults to 3):
++            The number of input channels.
++        num_channels_out (`int`, *optional*, defaults to `num_channels`):
++            The number of output channels. If not set, it will be set to `num_channels`.
++        embed_dim (`int`, *optional*, defaults to 180):
++            Dimensionality of patch embedding.
++        depths (`list(int)`, *optional*, defaults to `[6, 6, 6, 6, 6, 6]`):
++            Depth of each layer in the Transformer encoder.
++        num_heads (`list(int)`, *optional*, defaults to `[6, 6, 6, 6, 6, 6]`):
++            Number of attention heads in each layer of the Transformer encoder.
++        window_size (`int`, *optional*, defaults to 8):
++            Size of windows.
++        mlp_ratio (`float`, *optional*, defaults to 2.0):
++            Ratio of MLP hidden dimensionality to embedding dimensionality.
++        qkv_bias (`bool`, *optional*, defaults to `True`):
++            Whether or not a learnable bias should be added to the queries, keys and values.
++        hidden_dropout_prob (`float`, *optional*, defaults to 0.0):
++            The dropout probability for all fully connected layers in the embeddings and encoder.
++        attention_probs_dropout_prob (`float`, *optional*, defaults to 0.0):
++            The dropout ratio for the attention probabilities.
++        drop_path_rate (`float`, *optional*, defaults to 0.1):
++            Stochastic depth rate.
++        hidden_act (`str` or `function`, *optional*, defaults to `"gelu"`):
++            The non-linear activation function (function or string) in the encoder. If string, `"gelu"`, `"relu"`,
++            `"selu"` and `"gelu_new"` are supported.
++        use_absolute_embeddings (`bool`, *optional*, defaults to `False`):
++            Whether or not to add absolute position embeddings to the patch embeddings.
++        initializer_range (`float`, *optional*, defaults to 0.02):
++            The standard deviation of the truncated_normal_initializer for initializing all weight matrices.
++        layer_norm_eps (`float`, *optional*, defaults to 1e-05):
++            The epsilon used by the layer normalization layers.
++        upscale (`int`, *optional*, defaults to 2):
++            The upscale factor for the image. 2/3/4/8 for image super resolution, 1 for denoising and compress artifact
++            reduction
++        img_range (`float`, *optional*, defaults to 1.0):
++            The range of the values of the input image.
++        resi_connection (`str`, *optional*, defaults to `"1conv"`):
++            The convolutional block to use before the residual connection in each stage.
++        upsampler (`str`, *optional*, defaults to `"pixelshuffle"`):
++            The reconstruction reconstruction module. Can be 'pixelshuffle'/'pixelshuffledirect'/'nearest+conv'/None.
++
++    Example:
++
++    ```python
++    >>> from transformers import Swin2SRConfig, Swin2SRModel
++
++    >>> # Initializing a Swin2SR caidas/swin2sr-classicalsr-x2-64 style configuration
++    >>> configuration = Swin2SRConfig()
++
++    >>> # Initializing a model (with random weights) from the caidas/swin2sr-classicalsr-x2-64 style configuration
++    >>> model = Swin2SRModel(configuration)
++
++    >>> # Accessing the model configuration
++    >>> configuration = model.config
++    ```
++    """
++    model_type = "swin2sr"
++    attribute_map = {
++        "hidden_size": "embed_dim",
++        "num_attention_heads": "num_heads",
++        "num_hidden_layers": "num_layers",
++    }
++
++    def __init__(
++        self,
++        image_size: int = 64,
++        patch_size: int = 1,
++        num_channels: int = 3,
++        num_channels_out: Optional[int] = None,
++        embed_dim: int = 180,
++        depths: List[int] = None,
++        num_heads: List[int] = None,
++        window_size: int = 8,
++        mlp_ratio: float = 2.0,
++        qkv_bias: bool = True,
++        hidden_dropout_prob: float = 0.0,
++        attention_probs_dropout_prob: float = 0.0,
++        drop_path_rate: float = 0.1,
++        hidden_act: Union[str, callable] = "gelu",
++        use_absolute_embeddings: bool = False,
++        initializer_range: float = 0.02,
++        layer_norm_eps: float = 1e-5,
++        upscale: int = 2,
++        img_range: float = 1.0,
++        resi_connection: str = "1conv",
++        upsampler: str = "pixelshuffle",
++        **kwargs
++    ):
++        """
++        Initialize a Swin2SR configuration object.
++        
++        This constructor creates a configuration instance for the Swin2SR (Swin Transformer v2 for Super Resolution) model,
++        setting up all the architectural parameters needed to define the model structure. The configuration can be used
++        to instantiate a Swin2SRModel with the specified architecture parameters.
++        
++        Args:
++            image_size (int, optional): The size (resolution) of each input image. Defaults to 64.
++            patch_size (int, optional): The size (resolution) of each patch for patch embedding. Defaults to 1.
++            num_channels (int, optional): The number of input image channels (e.g., 3 for RGB). Defaults to 3.
++            num_channels_out (int, optional): The number of output image channels. If None, defaults to `num_channels`.
++            embed_dim (int, optional): Dimensionality of the patch embedding vectors. Defaults to 180.
++            depths (list of int, optional): Number of transformer blocks in each stage/layer. Defaults to [6, 6, 6, 6, 6, 6].
++            num_heads (list of int, optional): Number of attention heads in each transformer layer. Defaults to [6, 6, 6, 6, 6, 6].
++            window_size (int, optional): Size of the attention window for window-based self-attention. Defaults to 8.
++            mlp_ratio (float, optional): Ratio of MLP hidden dimension to embedding dimension. Defaults to 2.0.
++            qkv_bias (bool, optional): Whether to add learnable bias to query, key, and value projections. Defaults to True.
++            hidden_dropout_prob (float, optional): Dropout probability for fully connected layers in embeddings and encoder. Defaults to 0.0.
++            attention_probs_dropout_prob (float, optional): Dropout probability for attention weights. Defaults to 0.0.
++            drop_path_rate (float, optional): Stochastic depth rate for regularization. Defaults to 0.1.
++            hidden_act (str or function, optional): Activation function for the encoder. Supports "gelu", "relu", "selu", "gelu_new". Defaults to "gelu".
++            use_absolute_embeddings (bool, optional): Whether to use absolute position embeddings in addition to relative ones. Defaults to False.
++            initializer_range (float, optional): Standard deviation for weight initialization using truncated normal distribution. Defaults to 0.02.
++            layer_norm_eps (float, optional): Epsilon value for layer normalization to avoid division by zero. Defaults to 1e-5.
++            upscale (int, optional): Upscaling factor for super resolution (2/3/4/8 for SR, 1 for denoising/artifact reduction). Defaults to 2.
++            img_range (float, optional): Range of input image pixel values (typically 1.0 for normalized images). Defaults to 1.0.
++            resi_connection (str, optional): Type of convolutional block before residual connections. Defaults to "1conv".
++            upsampler (str, optional): Reconstruction module type. Options: "pixelshuffle", "pixelshuffledirect", "nearest+conv", or None. Defaults to "pixelshuffle".
++            **kwargs: Additional keyword arguments passed to the parent PreTrainedConfig class.
++        
++        Notes:
++            - The lengths of `depths` and `num_heads` lists should match as they define corresponding properties for each stage.
++            - The `num_layers` attribute is automatically computed as the length of the `depths` list.
++            - If `num_channels_out` is not specified, it defaults to the same value as `num_channels`.
++            - The configuration inherits from PreTrainedConfig, enabling integration with HuggingFace's model hub and utilities.
++        """
++        # Set default values for depths and num_heads if not provided
++        if depths is None:
++            depths = [6, 6, 6, 6, 6, 6]
++        if num_heads is None:
++            num_heads = [6, 6, 6, 6, 6, 6]
++
++        # Validate that depths and num_heads have the same length
++        if len(depths) != len(num_heads):
++            raise ValueError("depths and num_heads must have the same length")
++
++        # Set num_channels_out to num_channels if not specified
++        if num_channels_out is None:
++            num_channels_out = num_channels
++
++        # Validate upscale factor
++        if upscale not in [1, 2, 3, 4, 8]:
++            raise ValueError("upscale must be 1, 2, 3, 4, or 8")
++
++        # Validate upsampler
++        if upsampler is not None and upsampler not in ["pixelshuffle", "pixelshuffledirect", "nearest+conv"]:
++            raise ValueError("upsampler must be None or one of 'pixelshuffle', 'pixelshuffledirect', 'nearest+conv'")
++
++        # Validate resi_connection
++        if resi_connection not in ["1conv", "3conv"]:
++            raise ValueError("resi_connection must be '1conv' or '3conv'")
++
++        # Validate hidden_act
++        if isinstance(hidden_act, str):
++            if hidden_act not in ["gelu", "relu", "selu", "gelu_new"]:
++                raise ValueError("hidden_act must be one of 'gelu', 'relu', 'selu', 'gelu_new'")
++
++        self.image_size = image_size
++        self.patch_size = patch_size
++        self.num_channels = num_channels
++        self.num_channels_out = num_channels_out
++        self.embed_dim = embed_dim
++        self.depths = depths
++        self.num_heads = num_heads
++        self.window_size = window_size
++        self.mlp_ratio = mlp_ratio
++        self.qkv_bias = qkv_bias
++        self.hidden_dropout_prob = hidden_dropout_prob
++        self.attention_probs_dropout_prob = attention_probs_dropout_prob
++        self.drop_path_rate = drop_path_rate
++        self.hidden_act = hidden_act
++        self.use_absolute_embeddings = use_absolute_embeddings
++        self.initializer_range = initializer_range
++        self.layer_norm_eps = layer_norm_eps
++        self.upscale = upscale
++        self.img_range = img_range
++        self.resi_connection = resi_connection
++        self.upsampler = upsampler
++        
++        # Set num_layers based on depths
++        self.num_layers = len(self.depths)
++        
++        # Call parent constructor
++        super().__init__(**kwargs)
+\ No newline at end of file
+diff --git a/build/lib/agent_code/configuration_utils.py b/build/lib/agent_code/configuration_utils.py
+new file mode 100644
+index 0000000..1564a75
+--- /dev/null
++++ b/build/lib/agent_code/configuration_utils.py
+@@ -0,0 +1,327 @@
++# coding=utf-8
++# Copyright 2022 The HuggingFace Inc. team.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++""" Configuration base class and utilities."""
++
++import copy
++import json
++import os
++from typing import Any, Dict, Tuple, Union
++
++from .utils import logging
++
++logger = logging.get_logger(__name__)
++
++
++class PreTrainedConfig:
++    r"""
++    Base class for all configuration classes. Handles a few parameters common to all models' configurations as well as
++    methods for downloading and saving configurations.
++
++    Class attributes (overridden by derived classes):
++        - **model_type** (:obj:`str`) -- An identifier for the model type, serialized into the JSON file, and used to
++          recreate the correct object in :meth:`~transformers.models.auto.configuration_auto.AutoConfig.from_pretrained`.
++        - **is_composition** (:obj:`bool`) -- Whether the config class is composed of multiple sub-configs.
++        - **attribute_map** (:obj:`Dict[str, str]`) -- A dict that maps model config attributes to the config attributes
++          of the sub-configs.
++
++    Args:
++        **kwargs (:obj:`Dict[str, Any]`):
++            All remaining keyword arguments are passed to the parent class.
++    """
++
++    model_type: str = ""
++    is_composition: bool = False
++    attribute_map: Dict[str, str] = {}
++
++    def __init__(self, **kwargs):
++        # Attributes with defaults
++        self._name_or_path = kwargs.pop("name_or_path", "")
++        self._commit_hash = kwargs.pop("_commit_hash", None)
++
++        # For backward compatibility we fallback to set model_type from the class
++        if hasattr(self, "model_type") and self.model_type == "":
++            self.model_type = self.__class__.__name__.replace("Config", "")
++
++        # Tokenizer arguments
++        self.tokenizer_class = kwargs.pop("tokenizer_class", None)
++        self.prefix = kwargs.pop("prefix", None)
++        self.bos_token_id = kwargs.pop("bos_token_id", None)
++        self.eos_token_id = kwargs.pop("eos_token_id", None)
++        self.sep_token_id = kwargs.pop("sep_token_id", None)
++        self.pad_token_id = kwargs.pop("pad_token_id", None)
++        self.cls_token_id = kwargs.pop("cls_token_id", None)
++        self.mask_token_id = kwargs.pop("mask_token_id", None)
++        self.clean_up_tokenization_spaces = kwargs.pop("clean_up_tokenization_spaces", True)
++
++        # Model architectures
++        self.architectures = kwargs.pop("architectures", None)
++        self.torchscript = kwargs.pop("torchscript", False)
++        self.torch_dtype = kwargs.pop("torch_dtype", None)
++        self.use_bfloat16 = kwargs.pop("use_bfloat16", False)
++        self.pruned_heads = kwargs.pop("pruned_heads", {})
++        self.tie_word_embeddings = kwargs.pop("tie_word_embeddings", True)
++        self.is_encoder_decoder = kwargs.pop("is_encoder_decoder", False)
++        self.is_decoder = kwargs.pop("is_decoder", False)
++        self.cross_attention_hidden_size = kwargs.pop("cross_attention_hidden_size", None)
++        self.add_cross_attention = kwargs.pop("add_cross_attention", False)
++        self.tie_encoder_decoder = kwargs.pop("tie_encoder_decoder", False)
++        self.max_length = kwargs.pop("max_length", None)
++        self.min_length = kwargs.pop("min_length", None)
++        self.early_stopping = kwargs.pop("early_stopping", False)
++        self.length_penalty = kwargs.pop("length_penalty", 1.0)
++        self.no_repeat_ngram_size = kwargs.pop("no_repeat_ngram_size", 0)
++        self.num_beams = kwargs.pop("num_beams", 1)
++        self.num_beam_groups = kwargs.pop("num_beam_groups", 1)
++        self.diversity_penalty = kwargs.pop("diversity_penalty", 0.0)
++        self.temperature = kwargs.pop("temperature", 1.0)
++        self.top_k = kwargs.pop("top_k", 50)
++        self.top_p = kwargs.pop("top_p", 1.0)
++        self.typical_p = kwargs.pop("typical_p", 1.0)
++        self.repetition_penalty = kwargs.pop("repetition_penalty", 1.0)
++        self.length_penalty = kwargs.pop("length_penalty", 1.0)
++        self.forced_bos_token_id = kwargs.pop("forced_bos_token_id", None)
++        self.forced_eos_token_id = kwargs.pop("forced_eos_token_id", None)
++        self.suppress_tokens = kwargs.pop("suppress_tokens", None)
++        self.begin_suppress_tokens = kwargs.pop("begin_suppress_tokens", None)
++        self.ctc_loss_reduction = kwargs.pop("ctc_loss_reduction", "mean")
++        self.apply_ckpt = kwargs.pop("apply_ckpt", False)
++        self.output_attentions = kwargs.pop("output_attentions", False)
++        self.output_hidden_states = kwargs.pop("output_hidden_states", False)
++        self.return_dict = kwargs.pop("return_dict", True)
++        self.use_cache = kwargs.pop("use_cache", True)
++        self.problem_type = kwargs.pop("problem_type", None)
++
++        # Hub related
++        self._from_model_config = kwargs.pop("_from_model_config", False)
++        self.transformers_version = kwargs.pop("transformers_version", None)
++
++        # Handle unknown arguments
++        if len(kwargs) > 0:
++            logger.warning(
++                f"The following configuration arguments were not recognized: {list(kwargs.keys())}"
++            )
++
++    @property
++    def name_or_path(self) -> str:
++        return self._name_or_path
++
++    @name_or_path.setter
++    def name_or_path(self, value):
++        self._name_or_path = value
++
++    @property
++    def commit_hash(self) -> str:
++        return self._commit_hash
++
++    @commit_hash.setter
++    def commit_hash(self, value):
++        self._commit_hash = value
++
++    def to_dict(self) -> Dict[str, Any]:
++        """
++        Serializes this instance to a Python dictionary.
++
++        Returns:
++            :obj:`Dict[str, Any]`: Dictionary of all the attributes that make up this configuration instance.
++        """
++        output = copy.deepcopy(self.__dict__)
++        if hasattr(self, "model_type"):
++            output["model_type"] = self.model_type
++        return output
++
++    def to_json_string(self) -> str:
++        """
++        Serializes this instance to a JSON string.
++
++        Returns:
++            :obj:`str`: String containing all the attributes that make up this configuration instance in JSON format.
++        """
++        return json.dumps(self.to_dict(), indent=2, sort_keys=True) + "\n"
++
++    def to_json_file(self, json_file_path: str, use_diff: bool = True):
++        """
++        Save this instance to a JSON file.
++
++        Args:
++            json_file_path (:obj:`str`):
++                Path to the JSON file in which this configuration instance will be saved.
++            use_diff (:obj:`bool`, `optional`, defaults to :obj:`True`):
++                If set to ``True``, only the difference between the config instance and the default
++                ``PreTrainedConfig()`` is serialized to JSON file.
++        """
++        with open(json_file_path, "w", encoding="utf-8") as f:
++            f.write(self.to_json_string())
++
++    @classmethod
++    def from_dict(cls, config_dict: Dict[str, Any]) -> "PreTrainedConfig":
++        """
++        Instantiates a :class:`~transformers.PreTrainedConfig` from a Python dictionary of parameters.
++
++        Args:
++            config_dict (:obj:`Dict[str, Any]`):
++                Dictionary that will be used to instantiate the configuration object. Such a dictionary can be retrieved
++                from a saved checkpoint by loading the :obj:`"config.json"` file.
++
++        Returns:
++            :class:`PreTrainedConfig`: The configuration object instantiated from those parameters.
++        """
++        return cls(**config_dict)
++
++    @classmethod
++    def from_json_file(cls, json_file_path: str) -> "PreTrainedConfig":
++        """
++        Instantiates a :class:`~transformers.PreTrainedConfig` from the path to a JSON file of parameters.
++
++        Args:
++            json_file_path (:obj:`str`):
++                Path to the JSON file containing the parameters.
++
++        Returns:
++            :class:`PreTrainedConfig`: The configuration object instantiated from those parameters.
++        """
++        with open(json_file_path, "r", encoding="utf-8") as f:
++            config_dict = json.load(f)
++        return cls(**config_dict)
++
++    def update(self, config_dict: Dict[str, Any]):
++        """
++        Updates a configuration with a dictionary of parameters.
++
++        Args:
++            config_dict (:obj:`Dict[str, Any]`):
++                Dictionary of parameters which will be used to update the configuration instance.
++        """
++        for key, value in config_dict.items():
++            setattr(self, key, value)
++
++    def save_pretrained(self, save_directory: Union[str, os.PathLike], push_to_hub: bool = False):
++        """
++        Save a configuration object to the directory ``save_directory``, so that it can be re-loaded using the
++        :meth:`~transformers.PreTrainedConfig.from_pretrained` class method.
++
++        Args:
++            save_directory (:obj:`str` or :obj:`os.PathLike`):
++                Directory where the configuration JSON file will be saved (will be created if it doesn't exist).
++            push_to_hub (:obj:`bool`, `optional`, defaults to :obj:`False`):
++                Whether or not to push your model to the Hugging Face model hub after saving it.
++
++                .. warning::
++
++                    Using :obj:`push_to_hub=True` is deprecated and will be removed in version 5 of Transformers.
++        """
++        if os.path.isfile(save_directory):
++            logger.error(f"Provided path ({save_directory}) should be a directory, not a file")
++            return
++        os.makedirs(save_directory, exist_ok=True)
++        # If we save using the predefined names, we can load using `from_pretrained`
++        output_config_file = os.path.join(save_directory, "config.json")
++        self.to_json_file(output_config_file)
++        logger.info(f"Configuration saved in {output_config_file}")
++
++    @classmethod
++    def from_pretrained(cls, pretrained_model_name_or_path: Union[str, os.PathLike], **kwargs) -> "PreTrainedConfig":
++        """
++        Instantiate a :class:`~transformers.PreTrainedConfig` (or a derived class) from a pretrained model
++        configuration.
++
++        Args:
++            pretrained_model_name_or_path (:obj:`str` or :obj:`os.PathLike`):
++                This can be either:
++
++                - a string, the `model id` of a pretrained model configuration hosted inside a model repo on
++                  huggingface.co. Valid model ids can be located at the root-level, like ``bert-base-uncased``, or
++                  namespaced under a user or organization name, like ``dbmdz/bert-base-german-cased``.
++                - a path to a `directory` containing a configuration file saved using the
++                  :meth:`~transformers.PreTrainedConfig.save_pretrained` method, e.g., ``./my_model_directory/``.
++                - a path to a `json` file containing the configuration parameters, e.g., ``./my_model_directory/config.json``.
++            cache_dir (:obj:`str` or :obj:`os.PathLike`, `optional`):
++                Path to a directory in which a downloaded pretrained model configuration should be cached if the
++                standard cache should not be used.
++            force_download (:obj:`bool`, `optional`, defaults to :obj:`False`):
++                Whether or not to force the (re-)download of the model weights and configuration files, overriding the
++                cached versions if they exist.
++            resume_download (:obj:`bool`, `optional`, defaults to :obj:`False`):
++                Whether or not to delete incompletely received files. Will attempt to resume the download if such a
++                file exists.
++            proxies (:obj:`Dict[str, str]`, `optional`):
++                A dictionary of proxy servers to use by protocol or endpoint, e.g., :obj:`{'http': 'foo.bar:3128',
++                'http://hostname': 'foo.bar:4012'}`. The proxies are used on each request.
++            use_auth_token (:obj:`str` or `bool`, `optional`):
++                The token to use as HTTP bearer authorization for remote files. If :obj:`True`, will use the token
++                generated when running :obj:`huggingface-cli login` (stored in :obj:`~/.huggingface`).
++            revision(:obj:`str`, `optional`, defaults to :obj:`"main"`):
++                The specific model version to use. It can be a branch name, a tag name, or a commit id, since we use a
++                git-based system for storing models and other artifacts on huggingface.co, so ``revision`` can be any
++                identifier allowed by git.
++            return_unused_kwargs (:obj:`bool`, `optional`, defaults to :obj:`False`):
++                If :obj:`False`, then this function returns just the final configuration object.
++
++                If :obj:`True`, then this functions returns a tuple ``(config, unused_kwargs)`` where ``unused_kwargs``
++                is a dictionary consisting of the key-value pairs whose keys are not configuration attributes: i.e.,
++                the part of ``kwargs`` which has not been used to update ``PreTrainedConfig`` and is otherwise ignored.
++            subfolder (:obj:`str`, `optional`, defaults to :obj:`""`):
++                In case the relevant files are located inside a subfolder of the model repo on huggingface.co, you can
++                specify the folder name here.
++
++        Returns:
++            :class:`PreTrainedConfig`: The configuration object instantiated from this pretrained model.
++
++        Examples::
++
++            >>> from transformers import BertConfig
++
++            >>> # Download configuration from huggingface.co and cache it locally
++            >>> config = BertConfig.from_pretrained('bert-base-uncased')
++
++            >>> # Download configuration from huggingface.co and cache it locally
++            >>> config = BertConfig.from_pretrained('./test/saved_model/')
++
++            >>> # Download configuration from huggingface.co and cache it locally
++            >>> config = BertConfig.from_pretrained('./test/saved_model/config.json')
++        """
++        config_dict = {}
++        # Load config dict
++        if os.path.isdir(pretrained_model_name_or_path):
++            # Load from a directory
++            config_file = os.path.join(pretrained_model_name_or_path, "config.json")
++            if not os.path.exists(config_file):
++                raise ValueError(f"Config file not found in {pretrained_model_name_or_path}")
++            config_dict = cls._dict_from_json_file(config_file)
++        elif os.path.isfile(pretrained_model_name_or_path):
++            # Load from a json file
++            config_dict = cls._dict_from_json_file(pretrained_model_name_or_path)
++        else:
++            raise ValueError(f"Cannot load config from {pretrained_model_name_or_path}")
++
++        # Update config with kwargs if needed
++        for key, value in kwargs.items():
++            if key in config_dict:
++                config_dict[key] = value
++
++        return cls.from_dict(config_dict)
++
++    @staticmethod
++    def _dict_from_json_file(json_file: str) -> Dict[str, Any]:
++        with open(json_file, "r", encoding="utf-8") as reader:
++            text = reader.read()
++        return json.loads(text)
++
++    def __eq__(self, other):
++        if not isinstance(other, PreTrainedConfig):
++            return False
++        return self.to_dict() == other.to_dict()
++
++    def __repr__(self):
++        return f"{self.__class__.__name__} {self.to_json_string()}"
+\ No newline at end of file
+diff --git a/build/lib/agent_code/utils/__init__.py b/build/lib/agent_code/utils/__init__.py
+new file mode 100644
+index 0000000..eab8326
+--- /dev/null
++++ b/build/lib/agent_code/utils/__init__.py
+@@ -0,0 +1,22 @@
++# Copyright 2022 The HuggingFace Team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++""" Logging utilities."""
++
++import logging
++import os
++import threading
++from typing import Optional
++
++from .logging import *  # noqa: F403,F401
+\ No newline at end of file
+diff --git a/build/lib/agent_code/utils/logging.py b/build/lib/agent_code/utils/logging.py
+new file mode 100644
+index 0000000..138705b
+--- /dev/null
++++ b/build/lib/agent_code/utils/logging.py
+@@ -0,0 +1,118 @@
++# Copyright 2022 The HuggingFace Team. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++""" Logging utilities."""
++
++import logging
++import os
++import threading
++from typing import Optional
++
++_loggers = {}
++
++
++def get_logger(name: str) -> logging.Logger:
++    """
++    Return a logger with the specified name.
++
++    This function is a wrapper around `logging.getLogger` to ensure that we always get the same logger instance for a
++    given name.
++
++    Args:
++        name (:obj:`str`): The name of the logger to get.
++
++    Returns:
++        :obj:`logging.Logger`: The logger with the specified name.
++    """
++    if name not in _loggers:
++        _loggers[name] = logging.getLogger(name)
++    return _loggers[name]
++
++
++def get_verbosity() -> int:
++    """
++    Return the current verbosity level.
++
++    Returns:
++        :obj:`int`: The current verbosity level.
++    """
++    return logging.getLogger().level
++
++
++def set_verbosity(verbosity: int) -> None:
++    """
++    Set the current verbosity level.
++
++    Args:
++        verbosity (:obj:`int`): The verbosity level to set.
++    """
++    logging.getLogger().setLevel(verbosity)
++
++
++def set_verbosity_info() -> None:
++    """
++    Set the current verbosity level to info.
++    """
++    set_verbosity(logging.INFO)
++
++
++def set_verbosity_debug() -> None:
++    """
++    Set the current verbosity level to debug.
++    """
++    set_verbosity(logging.DEBUG)
++
++
++def set_verbosity_warning() -> None:
++    """
++    Set the current verbosity level to warning.
++    """
++    set_verbosity(logging.WARNING)
++
++
++def disable_default_handler() -> None:
++    """
++    Disable the default handler of the HuggingFace logger.
++    """
++    logger = logging.getLogger()
++    if len(logger.handlers) > 0:
++        logger.removeHandler(logger.handlers[0])
++
++
++def enable_default_handler() -> None:
++    """
++    Enable the default handler of the HuggingFace logger.
++    """
++    logger = logging.getLogger()
++    if len(logger.handlers) == 0:
++        logger.addHandler(logging.StreamHandler())
++
++
++def enable_explicit_format() -> None:
++    """
++    Enable explicit format for the HuggingFace logger.
++    """
++    logging.basicConfig(
++        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
++        datefmt="%m/%d/%Y %H:%M:%S",
++        level=logging.INFO,
++    )
++
++
++def reset_format() -> None:
++    """
++    Reset the format of the HuggingFace logger to the default.
++    """
++    logging.getLogger().handlers.clear()
++    logging.getLogger().setLevel(logging.NOTSET)
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..b2ab9e9
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,6 @@
++from setuptools import setup, find_packages
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file

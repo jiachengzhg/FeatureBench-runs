@@ -1,0 +1,109 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 26 items
+
+tests/cli/test_serve.py::test_help PASSED                                [  3%]
+tests/cli/test_serve.py::test_host_port_blocking FAILED                  [  7%]
+tests/cli/test_serve.py::test_host_port_non_blocking FAILED              [ 11%]
+tests/cli/test_serve.py::test_build_chat_completion_chunk FAILED         [ 15%]
+tests/cli/test_serve.py::test_build_response_event FAILED                [ 19%]
+tests/cli/test_serve.py::ServeCompletionsGenerateMockTests::test_processor_inputs_from_inbound_messages_llm PASSED [ 23%]
+tests/cli/test_serve.py::ServeCompletionsGenerateMockTests::test_processor_inputs_from_inbound_messages_vlm_text_and_image_in_base_64 FAILED [ 26%]
+tests/cli/test_serve.py::ServeCompletionsGenerateMockTests::test_processor_inputs_from_inbound_messages_vlm_text_only PASSED [ 30%]
+tests/cli/test_serve.py::ServeCompletionsGenerateIntegrationTest::test_generation_config_in_request SKIPPED [ 34%]
+tests/cli/test_serve.py::ServeCompletionsGenerateIntegrationTest::test_requests_0_default_request SKIPPED [ 38%]
+tests/cli/test_serve.py::ServeCompletionsGenerateIntegrationTest::test_requests_1_one_token SKIPPED [ 42%]
+tests/cli/test_serve.py::ServeCompletionsGenerateIntegrationTest::test_requests_2_different_model SKIPPED [ 46%]
+tests/cli/test_serve.py::ServeCompletionsGenerateIntegrationTest::test_requests_3_tool_call SKIPPED [ 50%]
+tests/cli/test_serve.py::ServeCompletionsGenerateIntegrationTest::test_tool_call SKIPPED [ 53%]
+tests/cli/test_serve.py::ServeCompletionsContinuousBatchingIntegrationTest::test_full_request SKIPPED [ 57%]
+tests/cli/test_serve.py::ServeCompletionsContinuousBatchingIntegrationTest::test_generation_config_in_request SKIPPED [ 61%]
+tests/cli/test_serve.py::ServeCompletionsContinuousBatchingIntegrationTest::test_max_tokens_not_set_in_req SKIPPED [ 65%]
+tests/cli/test_serve.py::ServeCompletionsContinuousBatchingIntegrationTest::test_request_cancellation SKIPPED [ 69%]
+tests/cli/test_serve.py::ServeCompletionsContinuousBatchingIntegrationTest::test_requests_0_default_request SKIPPED [ 73%]
+tests/cli/test_serve.py::ServeCompletionsContinuousBatchingIntegrationTest::test_requests_1_one_token SKIPPED [ 76%]
+tests/cli/test_serve.py::ServeCompletionsContinuousBatchingIntegrationTest::test_requests_2_different_model SKIPPED [ 80%]
+tests/cli/test_serve.py::ServeCompletionsContinuousBatchingIntegrationTest::test_requests_3_tool_call SKIPPED [ 84%]
+tests/cli/test_serve.py::ServeResponsesIntegrationTest::test_full_request SKIPPED [ 88%]
+tests/cli/test_serve.py::ServeResponsesIntegrationTest::test_non_streaming_request SKIPPED [ 92%]
+tests/cli/test_serve.py::ServeResponsesIntegrationTest::test_request SKIPPED [ 96%]
+tests/cli/test_serve.py::ServeInfrastructureTest::test_healthcheck FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_host_port_blocking ____________________________
+tests/cli/test_serve.py:67: in test_host_port_blocking
+    _, kwargs = ConfigMock.call_args
+    ^^^^^^^^^
+E   TypeError: cannot unpack non-iterable NoneType object
+_________________________ test_host_port_non_blocking __________________________
+tests/cli/test_serve.py:93: in test_host_port_non_blocking
+    assert out.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+_______________________ test_build_chat_completion_chunk _______________________
+tests/cli/test_serve.py:117: in test_build_chat_completion_chunk
+    chunk = dummy.build_chat_completion_chunk(
+src/transformers/cli/serve.py:432: in build_chat_completion_chunk
+    chunk = ChatCompletionChunk(
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for ChatCompletionChunk
+E   object
+E     Field required [type=missing, input_value={'id': 'req0', 'choices':...el': 'dummy_model@main'}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.12/v/missing
+__________________________ test_build_response_event ___________________________
+tests/cli/test_serve.py:187: in test_build_response_event
+    assert '"model":"dummy_model@main"' in event  # Sanity check: set field
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert '"model":"dummy_model@main"' in 'data: {"response": {"id": "resp_0", "created_at": 1766126300.973386, "model": "dummy_model@main", "object": "response", "output": [], "parallel_tool_calls": false, "tool_choice": "auto", "tools": [], "status": "queued", "text": {"format": {"type": "text"}}}, "sequence_number": 0, "type": "response.created"}\n\n'
+_ ServeCompletionsGenerateMockTests.test_processor_inputs_from_inbound_messages_vlm_text_and_image_in_base_64 _
+tests/cli/test_serve.py:431: in test_processor_inputs_from_inbound_messages_vlm_text_and_image_in_base_64
+    self.assertTrue(os.path.exists(output_content_item["url"]))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'url'
+___________________ ServeInfrastructureTest.test_healthcheck ___________________
+tests/cli/test_serve.py:807: in test_healthcheck
+    self.assertIsNotNone(response, "Failed to connect to the server health endpoint.")
+E   AssertionError: unexpectedly None : Failed to connect to the server health endpoint.
+=============================== warnings summary ===============================
+tests/cli/test_serve.py::ServeInfrastructureTest::test_healthcheck
+  /opt/miniconda3/envs/testbed/lib/python3.12/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-2 (Serve)
+  
+  Traceback (most recent call last):
+    File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+      self.run()
+    File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1012, in run
+      self._target(*self._args, **self._kwargs)
+  TypeError: Serve() takes no arguments
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/cli/test_serve.py::test_help
+PASSED tests/cli/test_serve.py::ServeCompletionsGenerateMockTests::test_processor_inputs_from_inbound_messages_llm
+PASSED tests/cli/test_serve.py::ServeCompletionsGenerateMockTests::test_processor_inputs_from_inbound_messages_vlm_text_only
+SKIPPED [2] tests/cli/test_serve.py:284: test is slow
+SKIPPED [8] tests/cli/test_serve.py:228: test is slow
+SKIPPED [1] tests/cli/test_serve.py:451: test is slow
+SKIPPED [1] tests/cli/test_serve.py:591: test is slow
+SKIPPED [1] tests/cli/test_serve.py:618: test is slow
+SKIPPED [1] tests/cli/test_serve.py:642: test is slow
+SKIPPED [1] tests/cli/test_serve.py:742: test is slow
+SKIPPED [1] tests/cli/test_serve.py:768: test is slow
+SKIPPED [1] tests/cli/test_serve.py:693: test is slow
+FAILED tests/cli/test_serve.py::test_host_port_blocking - TypeError: cannot u...
+FAILED tests/cli/test_serve.py::test_host_port_non_blocking - assert 2 == 0
+FAILED tests/cli/test_serve.py::test_build_chat_completion_chunk - pydantic_c...
+FAILED tests/cli/test_serve.py::test_build_response_event - assert '"model":"...
+FAILED tests/cli/test_serve.py::ServeCompletionsGenerateMockTests::test_processor_inputs_from_inbound_messages_vlm_text_and_image_in_base_64
+FAILED tests/cli/test_serve.py::ServeInfrastructureTest::test_healthcheck - A...
+============== 6 failed, 3 passed, 17 skipped, 1 warning in 1.56s ==============

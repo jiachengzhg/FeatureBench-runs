@@ -1,0 +1,101 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 18 items
+
+tests/tests_fabric/utilities/test_seed.py ...FFF.....FF.....             [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_invalid_seed _______________________________
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/agent_code/seed_manager.py:98: in seed_everything
+    seed = int(seed_str)
+           ^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: 'invalid'
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/utilities/test_seed.py:53: in test_invalid_seed
+    agent_code.seed_everything()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/agent_code/seed_manager.py:100: in seed_everything
+    raise ValueError(f"Invalid seed value in PL_GLOBAL_SEED environment variable: {seed_str}")
+E   ValueError: Invalid seed value in PL_GLOBAL_SEED environment variable: invalid
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/utilities/test_seed.py:52: in test_invalid_seed
+    with pytest.raises(ValueError, match="Invalid seed specified"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'Invalid seed specified'
+E     Actual message: 'Invalid seed value in PL_GLOBAL_SEED environment variable: invalid'
+____________________ test_out_of_bounds_seed[10000000000.0] ____________________
+tests/tests_fabric/utilities/test_seed.py:61: in test_out_of_bounds_seed
+    agent_code.seed_everything(seed)
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/agent_code/seed_manager.py:107: in seed_everything
+    seed = _validate_seed(seed)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/agent_code/seed_manager.py:52: in _validate_seed
+    raise ValueError(f"Seed must be an integer, got {type(seed)}")
+E   ValueError: Seed must be an integer, got <class 'float'>
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/utilities/test_seed.py:60: in test_out_of_bounds_seed
+    with pytest.raises(ValueError, match="is not in bounds"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'is not in bounds'
+E     Actual message: "Seed must be an integer, got <class 'float'>"
+___________________ test_out_of_bounds_seed[-10000000000.0] ____________________
+tests/tests_fabric/utilities/test_seed.py:61: in test_out_of_bounds_seed
+    agent_code.seed_everything(seed)
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/agent_code/seed_manager.py:107: in seed_everything
+    seed = _validate_seed(seed)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/agent_code/seed_manager.py:52: in _validate_seed
+    raise ValueError(f"Seed must be an integer, got {type(seed)}")
+E   ValueError: Seed must be an integer, got <class 'float'>
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/utilities/test_seed.py:60: in test_out_of_bounds_seed
+    with pytest.raises(ValueError, match="is not in bounds"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'is not in bounds'
+E     Actual message: "Seed must be an integer, got <class 'float'>"
+______________________ test_reset_seed_everything[False] _______________________
+tests/tests_fabric/utilities/test_seed.py:102: in test_reset_seed_everything
+    assert os.environ["PL_SEED_WORKERS"] == str(int(workers))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:714: in __getitem__
+    ???
+E   KeyError: 'PL_SEED_WORKERS'
+_________________________ test_reset_seed_non_verbose __________________________
+tests/tests_fabric/utilities/test_seed.py:113: in test_reset_seed_non_verbose
+    assert len(caplog.records) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <_pytest.logging.LogCaptureFixture object at 0x7f52a5238410>.records
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/tests_fabric/utilities/test_seed.py::test_default_seed
+PASSED tests/tests_fabric/utilities/test_seed.py::test_seed_stays_same_with_multiple_seed_everything_calls
+PASSED tests/tests_fabric/utilities/test_seed.py::test_correct_seed_with_environment_variable
+PASSED tests/tests_fabric/utilities/test_seed.py::test_seed_everything_accepts_valid_seed_argument
+PASSED tests/tests_fabric/utilities/test_seed.py::test_seed_everything_accepts_valid_seed_from_env
+PASSED tests/tests_fabric/utilities/test_seed.py::test_seed_everything_non_verbose_no_warning
+PASSED tests/tests_fabric/utilities/test_seed.py::test_reset_seed_no_op
+PASSED tests/tests_fabric/utilities/test_seed.py::test_reset_seed_everything[True]
+PASSED tests/tests_fabric/utilities/test_seed.py::test_backward_compatibility_rng_states_dict
+PASSED tests/tests_fabric/utilities/test_seed.py::test_collect_rng_states_if_cuda_init_fails
+PASSED tests/tests_fabric/utilities/test_seed.py::test_pl_worker_init_function[100-64-64]
+PASSED tests/tests_fabric/utilities/test_seed.py::test_pl_worker_init_function[1024-64-64]
+PASSED tests/tests_fabric/utilities/test_seed.py::test_pl_worker_init_function[4294967295-64-64]
+FAILED tests/tests_fabric/utilities/test_seed.py::test_invalid_seed - Asserti...
+FAILED tests/tests_fabric/utilities/test_seed.py::test_out_of_bounds_seed[10000000000.0]
+FAILED tests/tests_fabric/utilities/test_seed.py::test_out_of_bounds_seed[-10000000000.0]
+FAILED tests/tests_fabric/utilities/test_seed.py::test_reset_seed_everything[False]
+FAILED tests/tests_fabric/utilities/test_seed.py::test_reset_seed_non_verbose
+=================== 5 failed, 13 passed, 1 warning in 6.31s ====================

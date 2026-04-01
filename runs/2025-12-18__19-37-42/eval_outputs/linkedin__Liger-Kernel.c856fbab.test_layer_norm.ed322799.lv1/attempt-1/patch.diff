@@ -1,0 +1,44 @@
+diff --git a/src/liger_kernel/transformers/functional.py b/src/liger_kernel/transformers/functional.py
+index 5f803c2..022bb12 100644
+--- a/src/liger_kernel/transformers/functional.py
++++ b/src/liger_kernel/transformers/functional.py
+@@ -280,4 +280,36 @@ def liger_softmax(x):
+ 
+ 
+ def liger_dyt(x, alpha, gamma, beta):
+-    return LigerDyTFunction.apply(x, alpha, gamma, beta)
+\ No newline at end of file
++    return LigerDyTFunction.apply(x, alpha, gamma, beta)
++
++
++def liger_layer_norm(X, W, B, eps):
++    """
++    Applies Liger's optimized layer normalization to the input tensor.
++    
++    This function performs layer normalization using Liger's efficient kernel implementation,
++    which provides memory and computational optimizations compared to standard PyTorch
++    layer normalization. Layer normalization normalizes the input across the feature
++    dimension and applies learnable affine transformation.
++    
++    Args:
++        X: Input tensor to be normalized. Can be of any shape, but normalization
++           is applied across the last dimension.
++        W: Weight tensor for the affine transformation. Must have the same size
++           as the last dimension of X. Used for scaling the normalized output.
++        B: Bias tensor for the affine transformation. Must have the same size
++           as the last dimension of X. Used for shifting the normalized output.
++        eps: Small epsilon value added to the variance for numerical stability
++             to avoid division by zero. Typically a small float like 1e-5.
++    
++    Returns:
++        Tensor with the same shape as input X after applying layer normalization
++        and affine transformation. The output is computed as:
++        (X - mean) / sqrt(variance + eps) * W + B
++    
++    Note:
++        This function uses Liger's optimized kernel implementation which may provide
++        better performance compared to torch.nn.functional.layer_norm, especially
++        for large tensors or when used frequently in deep networks.
++    """
++    return LigerLayerNormFunction.apply(X, W, B, eps)
+\ No newline at end of file

@@ -1,0 +1,194 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 18 items
+
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_checkout_commit PASSED [  5%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_clean_code FAILED [ 11%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_create_reverse_dependency_map FAILED [ 16%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_create_reverse_dependency_tree FAILED [ 22%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_diff_is_docstring_only PASSED [ 27%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_extract_imports_absolute FAILED [ 33%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_extract_imports_relative FAILED [ 38%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_all_tests PASSED [ 44%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_all_tests_on_full_repo PASSED [ 50%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_diff PASSED [ 55%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_module_dependencies FAILED [ 61%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_tree_starting_at FAILED [ 66%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_infer_tests_to_run SKIPPED [ 72%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_infer_tests_to_run_with_examples_modifs SKIPPED [ 77%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_infer_tests_to_run_with_test_modifs SKIPPED [ 83%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_init_test_examples_dependencies FAILED [ 88%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_parse_commit_message FAILED [ 94%]
+tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_print_tree_deps_of FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ TestFetcherTester.test_clean_code _______________________
+tests/repo_utils/test_tests_fetcher.py:228: in test_clean_code
+    assert clean_code('"""\nDocstring\n"""\ncode\n"""Long string"""\ncode\n') == "code\ncode"
+E   AssertionError: assert '' == 'code\ncode'
+E     
+E     - code
+E     - code
+_____________ TestFetcherTester.test_create_reverse_dependency_map _____________
+tests/repo_utils/test_tests_fetcher.py:558: in test_create_reverse_dependency_map
+    assert set(reverse_map["src/transformers/models/bert/modeling_bert.py"]) == expected_bert_deps
+E   AssertionError: assert set() == {'examples/py...ling_bert.py'}
+E     
+E     Extra items in the right set:
+E     'src/transformers/__init__.py'
+E     'examples/pytorch/test_pytorch_examples.py'
+E     'examples/pytorch/text-classification/run_glue.py'
+E     'src/transformers/models/bert/__init__.py'
+E     'tests/models/bert/test_modeling_bert.py'...
+E     
+E     ...Full output truncated (10 lines hidden), use '-vv' to show
+____________ TestFetcherTester.test_create_reverse_dependency_tree _____________
+tests/repo_utils/test_tests_fetcher.py:449: in test_create_reverse_dependency_tree
+    assert {f for f, g in tree if g == "src/transformers/__init__.py"} == set(init_edges)
+E   AssertionError: assert {'BertConfig....ers/utils.py'} == {'src/transfo...s/imports.py'}
+E     
+E     Extra items in the left set:
+E     'BertConfig.py'
+E     'src/transformers/utils.py'
+E     'BertModel.py'
+E     Extra items in the right set:
+E     'src/transformers/utils/hub.py'...
+E     
+E     ...Full output truncated (15 lines hidden), use '-vv' to show
+_______________ TestFetcherTester.test_extract_imports_absolute ________________
+tests/repo_utils/test_tests_fetcher.py:346: in test_extract_imports_absolute
+    assert extract_imports(BERT_MODELING_FILE) == expected_bert_imports
+E   AssertionError: assert [('src/transf...nfig.py', [])] == [('src/transf...BertConfig'])]
+E     
+E     At index 0 diff: ('src/transformers/utils.py', ['cached_file']) != ('src/transformers/utils/__init__.py', ['cached_file', 'is_torch_available'])
+E     
+E     Full diff:
+E       [
+E           (
+E     -         'src/transformers/utils/__init__.py',...
+E     
+E     ...Full output truncated (19 lines hidden), use '-vv' to show
+_______________ TestFetcherTester.test_extract_imports_relative ________________
+tests/repo_utils/test_tests_fetcher.py:306: in test_extract_imports_relative
+    assert extract_imports(BERT_MODELING_FILE) == expected_bert_imports
+E   AssertionError: assert [('src/transf...bert.py', [])] == [('src/transf...BertConfig'])]
+E     
+E     At index 0 diff: ('src/transformers/modeling_utils.py', []) != ('src/transformers/modeling_utils.py', ['PreTrainedModel'])
+E     
+E     Full diff:
+E       [
+E           (
+E               'src/transformers/modeling_utils.py',...
+E     
+E     ...Full output truncated (26 lines hidden), use '-vv' to show
+________________ TestFetcherTester.test_get_module_dependencies ________________
+tests/repo_utils/test_tests_fetcher.py:383: in test_get_module_dependencies
+    assert get_module_dependencies(BERT_MODELING_FILE) == expected_bert_dependencies
+E   AssertionError: assert ['src/transfo...available.py'] == ['src/transfo...s/imports.py']
+E     
+E     At index 2 diff: 'is_torch_available.py' != 'src/transformers/utils/imports.py'
+E     
+E     Full diff:
+E       [
+E           'src/transformers/modeling_utils.py',
+E           'src/transformers/models/bert/configuration_bert.py',...
+E     
+E     ...Full output truncated (3 lines hidden), use '-vv' to show
+_________________ TestFetcherTester.test_get_tree_starting_at __________________
+tests/repo_utils/test_tests_fetcher.py:479: in test_get_tree_starting_at
+    assert bert_tree == expected_bert_tree
+E   AssertionError: assert ['src/transfo...ling_bert.py'] == ['src/transfo...ng_bert.py')]]
+E     
+E     Right contains one more item: [('src/transformers/models/bert/modeling_bert.py', 'tests/models/bert/test_modeling_bert.py')]
+E     
+E     Full diff:
+E       [
+E           'src/transformers/models/bert/modeling_bert.py',
+E     -     [...
+E     
+E     ...Full output truncated (6 lines hidden), use '-vv' to show
+____________ TestFetcherTester.test_init_test_examples_dependencies ____________
+tests/repo_utils/test_tests_fetcher.py:540: in test_init_test_examples_dependencies
+    assert example_deps == expected_example_deps
+E   AssertionError: assert {'examples/py...run_glue.py']} == {'examples/py...examples.py']}
+E     
+E     Left contains 1 more item:
+E     {'examples/pytorch/text-classification/run_glue.py': ['examples/pytorch/text-classification/run_glue.py']}
+E     Right contains 1 more item:
+E     {'examples/pytorch/test_pytorch_examples.py': ['examples/pytorch/text-classification/run_glue.py',
+E                                                    'examples/pytorch/test_pytorch_examples.py']}
+E     ...
+E     
+E     ...Full output truncated (8 lines hidden), use '-vv' to show
+_________________ TestFetcherTester.test_parse_commit_message __________________
+tests/repo_utils/test_tests_fetcher.py:752: in test_parse_commit_message
+    assert parse_commit_message("[filter-no] commit") == {"skip": False, "no_filter": True, "test_all": False}
+E   AssertionError: assert {'no_filter':...t_all': False} == {'no_filter':...t_all': False}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'no_filter': False} != {'no_filter': True}
+E     
+E     Full diff:
+E       {...
+E     
+E     ...Full output truncated (7 lines hidden), use '-vv' to show
+__________________ TestFetcherTester.test_print_tree_deps_of ___________________
+tests/repo_utils/test_tests_fetcher.py:519: in test_print_tree_deps_of
+    assert cs.out.strip() in [expected_std_out, expected_std_out_2]
+E   AssertionError: assert 'src/transformers/models/bert/modeling_bert.py\nsrc/transformers/configuration_utils.py\n  src/transformers/models/bert/configuration_bert.py\n    src/transformers/models/bert/modeling_bert.py' in ['src/transformers/models/bert/modeling_bert.py\n  tests/models/bert/test_modeling_bert.py\nsrc/transformers/configuration_utils.py\n  src/transformers/models/bert/configuration_bert.py\n    src/transformers/models/bert/modeling_bert.py\n    tests/models/bert/test_modeling_bert.py', 'src/transformers/models/bert/modeling_bert.py\n  tests/models/bert/test_modeling_bert.py\nsrc/transformers/configuration_utils.py\n  src/transformers/models/bert/configuration_bert.py\n    tests/models/bert/test_modeling_bert.py\n    src/transformers/models/bert/modeling_bert.py']
+E    +  where 'src/transformers/models/bert/modeling_bert.py\nsrc/transformers/configuration_utils.py\n  src/transformers/models/bert/configuration_bert.py\n    src/transformers/models/bert/modeling_bert.py' = <built-in method strip of str object at 0x7f2b417b5110>()
+E    +    where <built-in method strip of str object at 0x7f2b417b5110> = 'src/transformers/models/bert/modeling_bert.py\nsrc/transformers/configuration_utils.py\n  src/transformers/models/bert/configuration_bert.py\n    src/transformers/models/bert/modeling_bert.py\n'.strip
+E    +      where 'src/transformers/models/bert/modeling_bert.py\nsrc/transformers/configuration_utils.py\n  src/transformers/models/bert/configuration_bert.py\n    src/transformers/models/bert/modeling_bert.py\n' = stdout: src/transformers/models/bert/modeling_bert.py\nsrc/transformers/configuration_utils.py\n  src/transformers/models/bert/configuration_bert.py\n    src/transformers/models/bert/modeling_bert.py\n\n.out
+----------------------------- Captured stdout call -----------------------------
+src/transformers/models/bert/modeling_bert.py
+src/transformers/configuration_utils.py
+  src/transformers/models/bert/configuration_bert.py
+    src/transformers/models/bert/modeling_bert.py
+==================================== PASSES ====================================
+_______________________ TestFetcherTester.test_get_diff ________________________
+----------------------------- Captured stdout call -----------------------------
+
+### DIFF ###
+
+Ignoring diff in src/transformers/models/bert/modeling_bert.py as it only contains docstring/comment changes.
+
+### DIFF ###
+
+Ignoring diff in src/transformers/models/bert/modeling_bert.py as it only contains docstring/comment changes.
+
+### DIFF ###
+
+
+### DIFF ###
+
+
+### DIFF ###
+
+=========================== short test summary info ============================
+PASSED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_checkout_commit
+PASSED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_diff_is_docstring_only
+PASSED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_all_tests
+PASSED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_all_tests_on_full_repo
+PASSED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_diff
+SKIPPED [1] tests/repo_utils/test_tests_fetcher.py:603: Broken for now TODO @ArthurZucker
+SKIPPED [1] tests/repo_utils/test_tests_fetcher.py:705: Broken for now TODO @ArthurZucker
+SKIPPED [1] tests/repo_utils/test_tests_fetcher.py:685: Broken for now TODO @ArthurZucker
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_clean_code
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_create_reverse_dependency_map
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_create_reverse_dependency_tree
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_extract_imports_absolute
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_extract_imports_relative
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_module_dependencies
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_get_tree_starting_at
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_init_test_examples_dependencies
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_parse_commit_message
+FAILED tests/repo_utils/test_tests_fetcher.py::TestFetcherTester::test_print_tree_deps_of
+=================== 10 failed, 5 passed, 3 skipped in 0.84s ====================

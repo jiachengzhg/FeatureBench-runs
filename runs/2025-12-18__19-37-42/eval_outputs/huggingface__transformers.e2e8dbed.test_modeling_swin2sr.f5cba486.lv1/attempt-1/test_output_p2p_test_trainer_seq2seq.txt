@@ -1,0 +1,130 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 3 items
+
+tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_bad_generation_config_fail_early +++++++++++++++++++++++++++++++++++ Timeout ++++++++++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~ Stack of Thread-2 (140607776949824) ~~~~~~~~~~~~~~~~~~~~~~
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/tqdm/_monitor.py", line 60, in run
+    self.was_killed.wait(self.sleep_interval)
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 655, in wait
+    signaled = self._cond.wait(timeout)
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+~~~~~~~~~~~~~~~ Stack of Thread-1 (run_server) (140607788398144) ~~~~~~~~~~~~~~~
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/pytest_rerunfailures.py", line 438, in run_server
+    conn, _ = self.sock.accept()
+  File "/opt/miniconda3/envs/testbed/lib/python3.12/socket.py", line 295, in accept
+    fd, addr = self._accept()
++++++++++++++++++++++++++++++++++++ Timeout ++++++++++++++++++++++++++++++++++++
+FAILED                                                                   [ 33%]
+tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_finetune_bert2bert SKIPPED [ 66%]
+tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_return_sequences SKIPPED [100%]
+
+=================================== FAILURES ===================================
+__________ Seq2seqTrainerTester.test_bad_generation_config_fail_early __________
+tests/trainer/test_trainer_seq2seq.py:190: in test_bad_generation_config_fail_early
+    tokenizer = T5Tokenizer.from_pretrained("google-t5/t5-small")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/tokenization_utils_base.py:2093: in from_pretrained
+    resolved_vocab_files[file_id] = cached_file(
+src/transformers/utils/hub.py:326: in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/utils/hub.py:469: in cached_files
+    hf_hub_download(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/file_download.py:1038: in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/file_download.py:1111: in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/file_download.py:1649: in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:89: in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/file_download.py:1575: in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects(method="HEAD", url=url, headers=hf_headers, timeout=timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/file_download.py:283: in _httpx_follow_relative_redirects
+    response = http_backoff(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:388: in http_backoff
+    return next(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/huggingface_hub/utils/_http.py:298: in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpx/_transports/default.py:250: in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py:256: in handle_request
+    raise exc from None
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py:236: in handle_request
+    response = connection.handle_request(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpcore/_sync/http_proxy.py:343: in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpcore/_sync/http11.py:136: in handle_request
+    raise exc
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpcore/_sync/http11.py:106: in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpcore/_sync/http11.py:177: in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpcore/_sync/http11.py:217: in _receive_event
+    data = self._network_stream.read(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/httpcore/_backends/sync.py:128: in read
+    return self._sock.recv(max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/ssl.py:1232: in recv
+    return self.read(buflen)
+           ^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/ssl.py:1105: in read
+    return self._sslobj.read(len)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: Timeout (>20.0s) from pytest-timeout.
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/trainer/test_trainer_seq2seq.py:34: test is slow
+SKIPPED [1] tests/trainer/test_trainer_seq2seq.py:137: test is slow
+FAILED tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_bad_generation_config_fail_early
+================== 1 failed, 2 skipped, 2 warnings in 20.52s ===================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

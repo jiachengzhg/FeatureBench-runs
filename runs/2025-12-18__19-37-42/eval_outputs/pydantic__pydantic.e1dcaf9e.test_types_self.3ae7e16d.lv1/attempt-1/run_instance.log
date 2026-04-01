@@ -1,0 +1,81 @@
+2025-12-19 14:22:50,807 - INFO - ============================================================
+2025-12-19 14:22:50,808 - INFO - Starting evaluation for instance: pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1
+2025-12-19 14:22:50,808 - INFO - Level: 1
+2025-12-19 14:22:50,808 - INFO - Attempt: 1
+2025-12-19 14:22:50,808 - INFO - ============================================================
+2025-12-19 14:22:50,814 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:22:50,814 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_pydantic-instance_78693714
+2025-12-19 14:22:50,815 - INFO - Image docker.io/libercoders/acebench-specs_pydantic-instance_78693714 found locally
+2025-12-19 14:22:50,815 - INFO - Creating container: ace-eval-pydantic__pydantic-e1dcaf9e-test_types_self-3ae7e16d-lv1-attempt-1
+2025-12-19 14:22:50,816 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:22:50,816 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:22:51,322 - INFO - Container ace-eval-pydantic__pydantic-e1dcaf9e-test_types_self-3ae7e16d-lv1-attempt-1 created successfully
+2025-12-19 14:22:51,323 - INFO - Starting Level 1 evaluation for pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1
+2025-12-19 14:22:51,323 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:22:51,647 - INFO - Restore project exit code: 0
+2025-12-19 14:22:51,647 - INFO - Output: 
+2025-12-19 14:22:51,647 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:22:51,662 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:22:51,836 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:22:51,836 - INFO - Mask patch output: /tmp/mask_patch.diff:461: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 14:22:51,836 - INFO - Successfully applied mask patch
+2025-12-19 14:22:51,836 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:22:51,844 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:22:51,845 - INFO - Deleting F2P test file: /testbed/tests/test_types_self.py
+2025-12-19 14:22:51,982 - INFO - Successfully deleted F2P test file: /testbed/tests/test_types_self.py
+2025-12-19 14:22:51,982 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:22:53,187 - INFO - Step 4: Applying agent patch
+2025-12-19 14:22:53,200 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:22:53,346 - INFO - Patch apply exit code: 0
+2025-12-19 14:22:53,346 - INFO - Patch output: Checking patch pydantic/main.py...
+Checking patch pydantic/type_adapter.py...
+Applied patch pydantic/main.py cleanly.
+Applied patch pydantic/type_adapter.py cleanly.
+
+2025-12-19 14:22:53,346 - INFO - >>>>> Applied Patch
+2025-12-19 14:22:53,346 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:22:53,346 - INFO - F2P test path: /testbed/tests/test_types_self.py
+2025-12-19 14:22:53,490 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:22:53,490 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:22:53,639 - INFO - Reverse apply exit code: 0
+2025-12-19 14:22:53,639 - INFO - Reverse apply output: 
+2025-12-19 14:22:53,639 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:22:53,639 - INFO - Step 6: Running tests
+2025-12-19 14:22:53,640 - INFO - Test command: pytest -rA -v --color=no --timeout=10
+2025-12-19 14:22:53,640 - INFO - Test timeout: 600s
+2025-12-19 14:22:53,640 - INFO - Running F2P test: /testbed/tests/test_types_self.py
+2025-12-19 14:22:59,125 - INFO - F2P test exit code: 1
+2025-12-19 14:22:59,126 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.12
+codspeed: 4.2.0 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=True warmup_iterations=100000)
+rootdir: /testbed
+confi
+2025-12-19 14:22:59,126 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1/attempt-1/test_output.txt
+2025-12-19 14:22:59,126 - INFO - Running 5 P2P tests
+2025-12-19 14:22:59,126 - INFO - Running P2P test: /testbed/tests/test_deprecated_fields.py
+2025-12-19 14:23:00,739 - INFO - P2P test /testbed/tests/test_deprecated_fields.py exit code: 1
+2025-12-19 14:23:00,740 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1/attempt-1/test_output_p2p_test_deprecated_fields.txt
+2025-12-19 14:23:00,740 - INFO - Running P2P test: /testbed/tests/test_experimental_arguments_schema.py
+2025-12-19 14:23:01,962 - INFO - P2P test /testbed/tests/test_experimental_arguments_schema.py exit code: 0
+2025-12-19 14:23:01,965 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1/attempt-1/test_output_p2p_test_experimental_arguments_schema.txt
+2025-12-19 14:23:01,965 - INFO - Running P2P test: /testbed/tests/benchmarks/test_isinstance.py
+2025-12-19 14:23:03,110 - INFO - P2P test /testbed/tests/benchmarks/test_isinstance.py exit code: 0
+2025-12-19 14:23:03,111 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1/attempt-1/test_output_p2p_test_isinstance.txt
+2025-12-19 14:23:03,111 - INFO - Running P2P test: /testbed/tests/test_titles.py
+2025-12-19 14:23:10,890 - INFO - P2P test /testbed/tests/test_titles.py exit code: 1
+2025-12-19 14:23:10,891 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1/attempt-1/test_output_p2p_test_titles.txt
+2025-12-19 14:23:10,891 - INFO - Running P2P test: /testbed/tests/benchmarks/test_attribute_access.py
+2025-12-19 14:23:12,028 - INFO - P2P test /testbed/tests/benchmarks/test_attribute_access.py exit code: 0
+2025-12-19 14:23:12,028 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1/attempt-1/test_output_p2p_test_attribute_access.txt
+2025-12-19 14:23:12,032 - INFO - ============================================================
+2025-12-19 14:23:12,032 - INFO - Evaluation completed for pydantic__pydantic.e1dcaf9e.test_types_self.3ae7e16d.lv1
+2025-12-19 14:23:12,032 - INFO - Resolved: False
+2025-12-19 14:23:12,032 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:23:12,032 - INFO - ============================================================
+2025-12-19 14:23:12,032 - INFO - Stopping and removing container
+2025-12-19 14:23:22,463 - INFO - Container removed successfully

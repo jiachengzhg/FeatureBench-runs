@@ -1,0 +1,209 @@
+diff --git a/src/transformers/models/swin2sr/configuration_swin2sr.py b/src/transformers/models/swin2sr/configuration_swin2sr.py
+index ad3df8a..1a12cb9 100644
+--- a/src/transformers/models/swin2sr/configuration_swin2sr.py
++++ b/src/transformers/models/swin2sr/configuration_swin2sr.py
+@@ -100,6 +100,82 @@ class Swin2SRConfig(PreTrainedConfig):
+         "num_hidden_layers": "num_layers",
+     }
+ 
++    def __init__(self, image_size=64, patch_size=1, num_channels=3, num_channels_out=None, embed_dim=180, depths=[6, 6, 6, 6, 6, 6], num_heads=[6, 6, 6, 6, 6, 6], window_size=8, mlp_ratio=2.0, qkv_bias=True, hidden_dropout_prob=0.0, attention_probs_dropout_prob=0.0, drop_path_rate=0.1, hidden_act='gelu', use_absolute_embeddings=False, initializer_range=0.02, layer_norm_eps=1e-05, upscale=2, img_range=1.0, resi_connection='1conv', upsampler='pixelshuffle', **kwargs):
++        """
++        Initialize a Swin2SR configuration object.
++        
++        This constructor creates a configuration instance for the Swin2SR (Swin Transformer v2 for Super Resolution) model,
++        setting up all the architectural parameters needed to define the model structure. The configuration can be used
++        to instantiate a Swin2SRModel with the specified architecture parameters.
++        
++        Args:
++            image_size (int, optional): The size (resolution) of each input image. Defaults to 64.
++            patch_size (int, optional): The size (resolution) of each patch for patch embedding. Defaults to 1.
++            num_channels (int, optional): The number of input image channels (e.g., 3 for RGB). Defaults to 3.
++            num_channels_out (int, optional): The number of output image channels. If None, defaults to `num_channels`.
++            embed_dim (int, optional): Dimensionality of the patch embedding vectors. Defaults to 180.
++            depths (list of int, optional): Number of transformer blocks in each stage/layer. Defaults to [6, 6, 6, 6, 6, 6].
++            num_heads (list of int, optional): Number of attention heads in each transformer layer. Defaults to [6, 6, 6, 6, 6, 6].
++            window_size (int, optional): Size of the attention window for window-based self-attention. Defaults to 8.
++            mlp_ratio (float, optional): Ratio of MLP hidden dimension to embedding dimension. Defaults to 2.0.
++            qkv_bias (bool, optional): Whether to add learnable bias to query, key, and value projections. Defaults to True.
++            hidden_dropout_prob (float, optional): Dropout probability for fully connected layers in embeddings and encoder. Defaults to 0.0.
++            attention_probs_dropout_prob (float, optional): Dropout probability for attention weights. Defaults to 0.0.
++            drop_path_rate (float, optional): Stochastic depth rate for regularization. Defaults to 0.1.
++            hidden_act (str or function, optional): Activation function for the encoder. Supports "gelu", "relu", "selu", "gelu_new". Defaults to "gelu".
++            use_absolute_embeddings (bool, optional): Whether to use absolute position embeddings in addition to relative ones. Defaults to False.
++            initializer_range (float, optional): Standard deviation for weight initialization using truncated normal distribution. Defaults to 0.02.
++            layer_norm_eps (float, optional): Epsilon value for layer normalization to avoid division by zero. Defaults to 1e-5.
++            upscale (int, optional): Upscaling factor for super resolution (2/3/4/8 for SR, 1 for denoising/artifact reduction). Defaults to 2.
++            img_range (float, optional): Range of input image pixel values (typically 1.0 for normalized images). Defaults to 1.0.
++            resi_connection (str, optional): Type of convolutional block before residual connections. Defaults to "1conv".
++            upsampler (str, optional): Reconstruction module type. Options: "pixelshuffle", "pixelshuffledirect", "nearest+conv", or None. Defaults to "pixelshuffle".
++            **kwargs: Additional keyword arguments passed to the parent PreTrainedConfig class.
++        
++        Notes:
++            - The lengths of `depths` and `num_heads` lists should match as they define corresponding properties for each stage.
++            - The `num_layers` attribute is automatically computed as the length of the `depths` list.
++            - If `num_channels_out` is not specified, it defaults to the same value as `num_channels`.
++            - The configuration inherits from PreTrainedConfig, enabling integration with HuggingFace's model hub and utilities.
++        """
++        # Validate that depths and num_heads have the same length
++        if len(depths) != len(num_heads):
++            raise ValueError(f"`depths` and `num_heads` must have the same length. Got depths={len(depths)} and num_heads={len(num_heads)}")
++            
++        # Set default num_channels_out if not provided
++        if num_channels_out is None:
++            num_channels_out = num_channels
++            
++        # Set num_layers based on depths
++        num_layers = len(depths)
++        
++        # Call parent constructor
++        super().__init__(**kwargs)
++        
++        # Set all attributes
++        self.image_size = image_size
++        self.patch_size = patch_size
++        self.num_channels = num_channels
++        self.num_channels_out = num_channels_out
++        self.embed_dim = embed_dim
++        self.depths = depths
++        self.num_heads = num_heads
++        self.window_size = window_size
++        self.mlp_ratio = mlp_ratio
++        self.qkv_bias = qkv_bias
++        self.hidden_dropout_prob = hidden_dropout_prob
++        self.attention_probs_dropout_prob = attention_probs_dropout_prob
++        self.drop_path_rate = drop_path_rate
++        self.hidden_act = hidden_act
++        self.use_absolute_embeddings = use_absolute_embeddings
++        self.initializer_range = initializer_range
++        self.layer_norm_eps = layer_norm_eps
++        self.upscale = upscale
++        self.img_range = img_range
++        self.resi_connection = resi_connection
++        self.upsampler = upsampler
++        self.num_layers = num_layers
++
+ 
+ 
+ 
+diff --git a/test_swin2sr_config.py b/test_swin2sr_config.py
+new file mode 100644
+index 0000000..c87de61
+--- /dev/null
++++ b/test_swin2sr_config.py
+@@ -0,0 +1,115 @@
++#!/usr/bin/env python3
++
++"""Test script for Swin2SRConfig implementation."""
++
++import sys
++import os
++sys.path.insert(0, '/testbed/src')
++
++from transformers.models.swin2sr.configuration_swin2sr import Swin2SRConfig
++
++def test_default_config():
++    """Test default configuration creation."""
++    print("Testing default configuration...")
++    config = Swin2SRConfig()
++    print(f"Default image_size: {config.image_size}")
++    print(f"Default patch_size: {config.patch_size}")
++    print(f"Default num_channels: {config.num_channels}")
++    print(f"Default embed_dim: {config.embed_dim}")
++    print(f"Default depths: {config.depths}")
++    print(f"Default num_heads: {config.num_heads}")
++    print(f"Default window_size: {config.window_size}")
++    print(f"Default mlp_ratio: {config.mlp_ratio}")
++    print(f"Default qkv_bias: {config.qkv_bias}")
++    print(f"Default upscale: {config.upscale}")
++    print(f"Default num_layers: {config.num_layers}")
++    assert config.image_size == 64
++    assert config.patch_size == 1
++    assert config.num_channels == 3
++    assert config.embed_dim == 180
++    assert config.depths == [6, 6, 6, 6, 6, 6]
++    assert config.num_heads == [6, 6, 6, 6, 6, 6]
++    assert config.window_size == 8
++    assert config.mlp_ratio == 2.0
++    assert config.qkv_bias == True
++    assert config.upscale == 2
++    assert config.num_layers == 6
++    print("✓ Default configuration test passed!")
++
++def test_custom_config():
++    """Test custom configuration creation."""
++    print("\nTesting custom configuration...")
++    config = Swin2SRConfig(
++        image_size=128,
++        patch_size=2,
++        num_channels=1,
++        num_channels_out=1,
++        embed_dim=120,
++        depths=[4, 4, 4, 4],
++        num_heads=[4, 4, 4, 4],
++        window_size=4,
++        mlp_ratio=1.5,
++        qkv_bias=False,
++        hidden_dropout_prob=0.1,
++        attention_probs_dropout_prob=0.1,
++        drop_path_rate=0.2,
++        hidden_act='relu',
++        use_absolute_embeddings=True,
++        initializer_range=0.05,
++        layer_norm_eps=1e-6,
++        upscale=4,
++        img_range=2.0,
++        resi_connection='3conv',
++        upsampler='pixelshuffledirect'
++    )
++    print(f"Custom image_size: {config.image_size}")
++    print(f"Custom patch_size: {config.patch_size}")
++    print(f"Custom num_channels: {config.num_channels}")
++    print(f"Custom embed_dim: {config.embed_dim}")
++    print(f"Custom depths: {config.depths}")
++    print(f"Custom num_heads: {config.num_heads}")
++    print(f"Custom window_size: {config.window_size}")
++    print(f"Custom mlp_ratio: {config.mlp_ratio}")
++    print(f"Custom qkv_bias: {config.qkv_bias}")
++    print(f"Custom upscale: {config.upscale}")
++    print(f"Custom num_layers: {config.num_layers}")
++    assert config.image_size == 128
++    assert config.patch_size == 2
++    assert config.num_channels == 1
++    assert config.embed_dim == 120
++    assert config.depths == [4, 4, 4, 4]
++    assert config.num_heads == [4, 4, 4, 4]
++    assert config.window_size == 4
++    assert config.mlp_ratio == 1.5
++    assert config.qkv_bias == False
++    assert config.upscale == 4
++    assert config.num_layers == 4
++    print("✓ Custom configuration test passed!")
++
++def test_validation():
++    """Test parameter validation."""
++    print("\nTesting parameter validation...")
++    try:
++        # This should raise an error because depths and num_heads have different lengths
++        config = Swin2SRConfig(depths=[6, 6, 6], num_heads=[6, 6])
++        print("✗ Validation test failed - should have raised an error")
++        return False
++    except ValueError as e:
++        print(f"✓ Validation test passed - correctly caught error: {e}")
++        return True
++
++def test_num_channels_out_default():
++    """Test that num_channels_out defaults to num_channels."""
++    print("\nTesting num_channels_out default behavior...")
++    config1 = Swin2SRConfig(num_channels=3)
++    config2 = Swin2SRConfig(num_channels=3, num_channels_out=None)
++    assert config1.num_channels_out == 3
++    assert config2.num_channels_out == 3
++    print("✓ num_channels_out default behavior test passed!")
++
++if __name__ == "__main__":
++    test_default_config()
++    test_custom_config()
++    test_validation()
++    test_num_channels_out_default()
++    print("\n🎉 All tests passed!")
+\ No newline at end of file

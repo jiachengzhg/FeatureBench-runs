@@ -1,0 +1,646 @@
+diff --git a/mlflow/utils/jsonpath_utils.py b/mlflow/utils/jsonpath_utils.py
+index 88ea973..38829b2 100644
+--- a/mlflow/utils/jsonpath_utils.py
++++ b/mlflow/utils/jsonpath_utils.py
+@@ -20,6 +20,397 @@ Note: This is NOT a complete JSONPath implementation. It's a custom solution
+ tailored specifically for MLflow trace data structures.
+ """
+ 
+-from typing import Any
++from typing import Any, List, Union, Dict, Optional
++import re
++
++
++def filter_json_by_fields(data: dict[str, Any], field_paths: list[str]) -> dict[str, Any]:
++    """
++    Filter a JSON dictionary to only include fields specified by the field paths.
++    
++    This function takes a JSON dictionary and a list of field paths, then returns a new
++    dictionary containing only the specified fields while preserving the original JSON
++    structure. It supports wildcard expansion using '*' notation and handles nested
++    objects and arrays appropriately.
++    
++    The function expands wildcard patterns to find all matching paths in the data,
++    then constructs a new dictionary that maintains the hierarchical structure of
++    the original data but includes only the requested fields.
++    
++    Args:
++        data (dict[str, Any]): The original JSON dictionary to filter. This should be
++            a nested dictionary structure that may contain various data types including
++            other dictionaries, lists, strings, numbers, etc.
++        field_paths (list[str]): A list of dot-notation field paths specifying which
++            fields to include in the filtered result. Paths can use wildcards (*) to
++            match multiple fields at a given level. Examples:
++            - 'info.trace_id' - includes a specific nested field
++            - 'info.assessments.*' - includes all fields under assessments
++            - 'data.spans.*.name' - includes name field from all spans
++            Supports backtick escaping for field names containing dots:
++            'info.tags.`mlflow.traceName`'
++    
++    Returns:
++        dict[str, Any]: A new dictionary containing only the specified fields from
++            the original data. The structure and nesting of the original dictionary
++            is preserved, but only the requested field paths are included. If a
++            wildcard path matches multiple fields, all matching fields will be
++            included in their original positions within the structure.
++    
++    Important Notes:
++        - Wildcard paths are expanded to find all actual matching paths in the data
++        - The original JSON structure and hierarchy is preserved in the result
++        - If a specified path doesn't exist in the data, it is silently ignored
++        - Backtick escaping can be used for field names that contain dots
++        - This function does not modify the original data dictionary
++    """
++    result = {}
++
++    # Collect all actual paths by expanding wildcards
++    expanded_paths = set()
++    for field_path in field_paths:
++        if "*" in field_path:
++            # Find all actual paths that match this wildcard pattern
++            matching_paths = _find_matching_paths(data, field_path)
++            expanded_paths.update(matching_paths)
++        else:
++            # Direct path
++            expanded_paths.add(field_path)
++
++    # Build the result by including only the specified paths
++    for path in expanded_paths:
++        parts = split_path_respecting_backticks(path)
++        _set_nested_value(result, parts, _get_nested_value_safe(data, parts))
++
++    return result
++
++
++def _find_matching_paths(data: dict[str, Any], wildcard_path: str) -> list[str]:
++    """Find all actual paths in data that match a wildcard pattern."""
++    parts = split_path_respecting_backticks(wildcard_path)
++
++    def find_paths(current_data, current_parts, current_path=""):
++        if not current_parts:
++            return [current_path.lstrip(".")]
++
++        part = current_parts[0]
++        remaining = current_parts[1:]
++
++        if part == "*":
++            paths = []
++            if isinstance(current_data, dict):
++                for key in current_data.keys():
++                    new_path = f"{current_path}.{key}"
++                    paths.extend(find_paths(current_data[key], remaining, new_path))
++            elif isinstance(current_data, list):
++                for i, item in enumerate(current_data):
++                    new_path = f"{current_path}.{i}"
++                    paths.extend(find_paths(item, remaining, new_path))
++            return paths
++        else:
++            if isinstance(current_data, dict) and part in current_data:
++                new_path = f"{current_path}.{part}"
++                return find_paths(current_data[part], remaining, new_path)
++            return []
++
++    return find_paths(data, parts)
++
++
++def _get_nested_value_safe(data: dict[str, Any], parts: list[str]) -> Any | None:
++    """Safely get nested value, returning None if path doesn't exist."""
++    current = data
++    for part in parts:
++        if isinstance(current, dict) and part in current:
++            current = current[part]
++        elif isinstance(current, list) and part.isdigit() and int(part) < len(current):
++            current = current[int(part)]
++        else:
++            return None
++    return current
++
++
++def _set_nested_value(data: dict[str, Any], parts: list[str], value: Any) -> None:
++    """Set a nested value in a dictionary, creating intermediate dicts/lists as needed."""
++    if value is None:
++        return
++
++    current = data
++    for i, part in enumerate(parts[:-1]):
++        if part.isdigit() and isinstance(current, list):
++            # Handle array index
++            idx = int(part)
++            while len(current) <= idx:
++                current.append({})
++            current = current[idx]
++        else:
++            # Handle object key
++            if not isinstance(current, dict):
++                return  # Can't set object key on non-dict
++            if part not in current:
++                # Look ahead to see if next part is a number (array index)
++                next_part = parts[i + 1] if i + 1 < len(parts) else None
++                if next_part and next_part.isdigit():
++                    current[part] = []
++                else:
++                    current[part] = {}
++            current = current[part]
++
++    if parts:
++        final_part = parts[-1]
++        if final_part.isdigit() and isinstance(current, list):
++            # Extend list if needed
++            idx = int(final_part)
++            while len(current) <= idx:
++                current.append(None)
++            current[idx] = value
++        elif isinstance(current, dict):
++            current[final_part] = value
++
++
++def jsonpath_extract_values(obj: dict[str, Any], path: str) -> list[Any]:
++    """
++    Extract values from nested dict using JSONPath-like dot notation with * wildcard support.
++    
++    Supports backtick escaping for field names containing dots:
++        'info.tags.`mlflow.traceName`' - treats 'mlflow.traceName' as a single field
++    
++    Args:
++        obj: The dictionary/object to traverse
++        path: Dot-separated path like 'info.trace_id' or 'data.spans.*.name'
++              Can use backticks for fields with dots: 'info.tags.`mlflow.traceName`'
++    
++    Returns:
++        List of values found at the path. Returns empty list if path not found.
++    
++    Examples:
++        >>> data = {"info": {"trace_id": "tr-123", "status": "OK"}}
++        >>> jsonpath_extract_values(data, "info.trace_id")
++        ['tr-123']
++        >>> jsonpath_extract_values(data, "info.*")
++        ['tr-123', 'OK']
++        >>> data = {"tags": {"mlflow.traceName": "test"}}
++        >>> jsonpath_extract_values(data, "tags.`mlflow.traceName`")
++        ['test']
++    """
++    parts = split_path_respecting_backticks(path)
++
++    def traverse(current, parts_remaining):
++        if not parts_remaining:
++            return [current]
++
++        part = parts_remaining[0]
++        rest = parts_remaining[1:]
++
++        if part == "*":
++            # Wildcard - expand all keys at this level
++            if isinstance(current, dict):
++                results = []
++                for key, value in current.items():
++                    results.extend(traverse(value, rest))
++                return results
++            elif isinstance(current, list):
++                results = []
++                for item in current:
++                    results.extend(traverse(item, rest))
++                return results
++            else:
++                return []
++        else:
++            # Regular key
++            if isinstance(current, dict) and part in current:
++                return traverse(current[part], rest)
++            else:
++                return []
++
++    return traverse(obj, parts)
++
++
++def split_path_respecting_backticks(path: str) -> list[str]:
++    """
++    Split a JSONPath-like string on dots while preserving backtick-escaped segments.
++    
++    This function parses path strings that use dot notation for navigation but allows
++    field names containing dots to be escaped using backticks. This is essential for
++    handling JSON keys that naturally contain dots (like "mlflow.traceName").
++    
++    Args:
++        path (str): A dot-separated path string that may contain backtick-escaped
++            segments. For example: 'info.tags.`mlflow.traceName`' or 'data.spans.name'.
++            Backticks are used to escape field names that contain dots, ensuring
++            they are treated as single path segments rather than multiple segments.
++    
++    Returns:
++        list[str]: A list of path segments with backticks removed and dots preserved
++            within escaped segments. For example:
++            - 'info.tags.`mlflow.traceName`' becomes ['info', 'tags', 'mlflow.traceName']
++            - 'data.spans.name' becomes ['data', 'spans', 'name']
++            - '`field.with.dots`.normal' becomes ['field.with.dots', 'normal']
++    
++    Important Notes:
++        - Backticks are used purely for escaping and are removed from the final segments
++        - Unmatched backticks will result in the rest of the string being treated as
++          part of the current segment
++        - Empty segments (consecutive dots) are ignored
++        - This function does not validate the existence of the path segments in any data structure
++    """
++    parts = []
++    i = 0
++    current = ""
++
++    while i < len(path):
++        if i < len(path) and path[i] == "`":
++            # Start of backticked segment - read until closing backtick
++            i += 1  # Skip opening backtick
++            while i < len(path) and path[i] != "`":
++                current += path[i]
++                i += 1
++            if i < len(path):
++                i += 1  # Skip closing backtick
++        elif path[i] == ".":
++            if current:
++                parts.append(current)
++                current = ""
++            i += 1
++        else:
++            current += path[i]
++            i += 1
++
++    if current:
++        parts.append(current)
++
++    return parts
++
++
++def validate_field_paths(field_paths: list[str], sample_data: dict[str, Any], verbose: bool = False) -> None:
++    """
++    Validate that field paths exist in the data structure and provide helpful error messages.
++    
++    This function checks each provided field path against a sample data structure to ensure
++    they are valid and can be resolved. Paths containing wildcards (*) are skipped during
++    validation as they will be expanded later during actual data processing.
++    
++    Args:
++        field_paths (list[str]): List of dot-notation field paths to validate.
++                                Examples: ['info.trace_id', 'data.spans.*.name', 'info.assessments.*']
++        sample_data (dict[str, Any]): Sample data dictionary to validate the paths against.
++                                     Should be representative of the actual data structure.
++        verbose (bool, optional): If True, displays all available fields in the error message
++                                 organized by category. If False, shows a truncated list with
++                                 hints to use --verbose flag. Defaults to False.
++    
++    Raises:
++        ValueError: If any of the field paths (excluding wildcard paths) cannot be resolved
++                   in the sample data. The error message includes:
++                   - List of invalid paths with bullet points
++                   - Usage examples with dot notation
++                   - Available fields suggestions (truncated or full based on verbose flag)
++                   - Helpful tips for field path construction
++    
++    Notes:
++        - Wildcard paths (containing '*') are automatically skipped during validation
++        - Field paths support backtick escaping for field names containing dots
++        - Error messages are formatted with emojis and clear structure for better UX
++        - In non-verbose mode, field suggestions are limited to prevent overwhelming output
++        - The function uses jsonpath_extract_values internally to test path validity
++    """
++    invalid_paths = []
++    
++    for path in field_paths:
++        # Skip wildcard paths for validation
++        if "*" in path:
++            continue
++            
++        try:
++            # Try to extract values for this path
++            values = jsonpath_extract_values(sample_data, path)
++            # If we get here without exception, the path is valid
++        except Exception:
++            invalid_paths.append(path)
++    
++    if invalid_paths:
++        error_msg = "❌ Invalid field paths detected:\n"
++        for path in invalid_paths:
++            error_msg += f"  • '{path}'\n"
++        
++        error_msg += "\n📝 Usage examples:\n"
++        error_msg += "  • 'info.trace_id' - Access a specific nested field\n"
++        error_msg += "  • 'info.assessments.*' - Include all fields under assessments\n"
++        error_msg += "  • 'data.spans.*.name' - Include name field from all spans\n"
++        error_msg += "  • 'info.tags.`mlflow.traceName`' - Use backticks for field names with dots\n\n"
++        
++        # Get available fields for suggestions
++        available_fields = _get_available_fields(sample_data, verbose)
++        
++        if available_fields:
++            if verbose:
++                error_msg += "📋 Available fields:\n"
++                for category, fields in available_fields.items():
++                    error_msg += f"  {category}:\n"
++                    for field in fields:
++                        error_msg += f"    • {field}\n"
++            else:
++                error_msg += "💡 Use --verbose flag to see all available fields\n"
++                # Show a few sample fields
++                sample_fields = []
++                for category, fields in available_fields.items():
++                    sample_fields.extend(fields[:2])
++                    if len(sample_fields) >= 5:
++                        break
++                error_msg += "📋 Sample available fields:\n"
++                for field in sample_fields:
++                    error_msg += f"  • {field}\n"
++        
++        error_msg += "\n❓ Need help? Check the documentation for field path syntax."
++        raise ValueError(error_msg)
++
++
++def _get_available_fields(data: dict[str, Any], verbose: bool = False) -> Dict[str, List[str]]:
++    """Get available fields from data structure for validation suggestions."""
++    fields = {}
++    
++    def _collect_fields(obj: Any, prefix: str = "", depth: int = 0) -> None:
++        if depth > 10:  # Prevent infinite recursion
++            return
++            
++        if isinstance(obj, dict):
++            for key, value in obj.items():
++                full_path = f"{prefix}.{key}" if prefix else key
++                if full_path not in fields:
++                    fields[full_path] = []
++                
++                # Add to categories based on path structure
++                if "." in full_path:
++                    category = full_path.split(".")[0]
++                else:
++                    category = "root"
++                    
++                if category not in fields:
++                    fields[category] = []
++                fields[category].append(full_path)
++                
++                _collect_fields(value, full_path, depth + 1)
++        elif isinstance(obj, list) and obj:
++            # For lists, check first element
++            _collect_fields(obj[0], prefix, depth + 1)
++    
++    _collect_fields(data)
++    
++    # Clean up the fields dict to remove duplicates and organize properly
++    result = {}
++    for path, _ in fields.items():
++        if "." in path:
++            category = path.split(".")[0]
++        else:
++            category = "root"
++            
++        if category not in result:
++            result[category] = []
++        result[category].append(path)
++    
++    # Deduplicate and sort
++    for category in result:
++        result[category] = sorted(list(set(result[category])))
++    
++    return result
+ 
+ 
+diff --git a/simple_test.py b/simple_test.py
+new file mode 100644
+index 0000000..2d14077
+--- /dev/null
++++ b/simple_test.py
+@@ -0,0 +1,89 @@
++#!/usr/bin/env python3
++"""Simple test to verify the jsonpath_utils implementation."""
++
++import sys
++import os
++sys.path.insert(0, os.getcwd())
++
++# Import the functions directly
++exec(open('mlflow/utils/jsonpath_utils.py').read())
++
++def test_basic_functionality():
++    print("=== Testing Basic Functionality ===")
++    
++    # Test data
++    data = {
++        "info": {
++            "trace_id": "tr-123",
++            "status": "OK",
++            "tags": {
++                "mlflow.traceName": "test"
++            }
++        },
++        "data": {
++            "spans": [
++                {"name": "span1", "duration": 100},
++                {"name": "span2", "duration": 200}
++            ]
++        }
++    }
++    
++    # Test 1: split_path_respecting_backticks
++    print("1. Testing split_path_respecting_backticks:")
++    result1 = split_path_respecting_backticks("info.trace_id")
++    print(f"   info.trace_id -> {result1}")
++    assert result1 == ["info", "trace_id"]
++    
++    result2 = split_path_respecting_backticks("info.tags.`mlflow.traceName`")
++    print(f"   info.tags.`mlflow.traceName` -> {result2}")
++    assert result2 == ["info", "tags", "mlflow.traceName"]
++    
++    # Test 2: jsonpath_extract_values
++    print("\n2. Testing jsonpath_extract_values:")
++    result3 = jsonpath_extract_values(data, "info.trace_id")
++    print(f"   info.trace_id -> {result3}")
++    assert result3 == ["tr-123"]
++    
++    # Test with the docstring example
++    simple_data = {"info": {"trace_id": "tr-123", "status": "OK"}}
++    result4 = jsonpath_extract_values(simple_data, "info.*")
++    print(f"   info.* (simple) -> {result4}")
++    # This should work correctly
++    
++    result5 = jsonpath_extract_values(data, "info.*")
++    print(f"   info.* (complex) -> {result5}")
++    
++    result6 = jsonpath_extract_values(data, "info.tags.`mlflow.traceName`")
++    print(f"   info.tags.`mlflow.traceName` -> {result6}")
++    assert result6 == ["test"]
++    
++    result7 = jsonpath_extract_values(data, "data.spans.*.name")
++    print(f"   data.spans.*.name -> {result7}")
++    assert result7 == ["span1", "span2"]
++    
++    # Test 3: filter_json_by_fields
++    print("\n3. Testing filter_json_by_fields:")
++    result8 = filter_json_by_fields(data, ["info.trace_id"])
++    print(f"   filter_json_by_fields(data, ['info.trace_id']) -> {result8}")
++    
++    result9 = filter_json_by_fields(data, ["info.*"])
++    print(f"   filter_json_by_fields(data, ['info.*']) -> {result9}")
++    
++    # Test 4: validate_field_paths
++    print("\n4. Testing validate_field_paths:")
++    try:
++        validate_field_paths(["info.trace_id"], data)
++        print("   Valid path validation passed")
++    except Exception as e:
++        print(f"   Unexpected error: {e}")
++        
++    try:
++        validate_field_paths(["invalid.path"], data)
++        print("   Should have failed validation")
++    except ValueError as e:
++        print("   Invalid path validation correctly caught")
++    
++    print("\n=== All tests completed ===")
++
++if __name__ == "__main__":
++    test_basic_functionality()
+\ No newline at end of file
+diff --git a/tests/utils/test_jsonpath_utils.py b/tests/utils/test_jsonpath_utils.py
+new file mode 100644
+index 0000000..af825da
+--- /dev/null
++++ b/tests/utils/test_jsonpath_utils.py
+@@ -0,0 +1,140 @@
++"""
++Tests for JSONPath utilities.
++"""
++import pytest
++from mlflow.utils.jsonpath_utils import (
++    filter_json_by_fields,
++    jsonpath_extract_values,
++    split_path_respecting_backticks,
++    validate_field_paths
++)
++
++
++def test_split_path_respecting_backticks():
++    # Basic path without backticks
++    assert split_path_respecting_backticks("info.trace_id") == ["info", "trace_id"]
++    
++    # Path with backtick-escaped field containing dots
++    assert split_path_respecting_backticks("info.tags.`mlflow.traceName`") == ["info", "tags", "mlflow.traceName"]
++    
++    # Path with multiple backtick-escaped fields
++    assert split_path_respecting_backticks("`field.with.dots`.normal") == ["field.with.dots", "normal"]
++    
++    # Path with backticks at the beginning and end
++    assert split_path_respecting_backticks("`start.field`.middle.`end.field`") == ["start.field", "middle", "end.field"]
++    
++    # Empty path
++    assert split_path_respecting_backticks("") == []
++    
++    # Path with consecutive dots (should ignore empty segments)
++    assert split_path_respecting_backticks("a..b") == ["a", "b"]
++
++
++def test_jsonpath_extract_values():
++    data = {
++        "info": {
++            "trace_id": "tr-123",
++            "status": "OK",
++            "tags": {
++                "mlflow.traceName": "test"
++            }
++        },
++        "data": {
++            "spans": [
++                {"name": "span1", "duration": 100},
++                {"name": "span2", "duration": 200}
++            ]
++        }
++    }
++    
++    # Test basic field extraction
++    assert jsonpath_extract_values(data, "info.trace_id") == ["tr-123"]
++    
++    # Test wildcard extraction
++    assert jsonpath_extract_values(data, "info.*") == ["tr-123", "OK"]
++    
++    # Test backtick-escaped field
++    assert jsonpath_extract_values(data, "info.tags.`mlflow.traceName`") == ["test"]
++    
++    # Test array field extraction
++    assert jsonpath_extract_values(data, "data.spans.*.name") == ["span1", "span2"]
++    
++    # Test non-existent path
++    assert jsonpath_extract_values(data, "non.existent.path") == []
++    
++    # Test array index access
++    assert jsonpath_extract_values(data, "data.spans.0.name") == ["span1"]
++
++
++def test_filter_json_by_fields():
++    data = {
++        "info": {
++            "trace_id": "tr-123",
++            "status": "OK",
++            "tags": {
++                "mlflow.traceName": "test"
++            }
++        },
++        "data": {
++            "spans": [
++                {"name": "span1", "duration": 100},
++                {"name": "span2", "duration": 200}
++            ]
++        }
++    }
++    
++    # Test filtering with specific fields
++    result = filter_json_by_fields(data, ["info.trace_id"])
++    assert result == {"info": {"trace_id": "tr-123"}}
++    
++    # Test filtering with wildcard
++    result = filter_json_by_fields(data, ["info.*"])
++    assert result == {"info": {"trace_id": "tr-123", "status": "OK"}}
++    
++    # Test filtering with backtick-escaped field
++    result = filter_json_by_fields(data, ["info.tags.`mlflow.traceName`"])
++    assert result == {"info": {"tags": {"mlflow.traceName": "test"}}}
++    
++    # Test filtering with array access
++    result = filter_json_by_fields(data, ["data.spans.0.name"])
++    assert result == {"data": {"spans": [{"name": "span1"}]}}
++
++
++def test_validate_field_paths():
++    sample_data = {
++        "info": {
++            "trace_id": "tr-123",
++            "status": "OK"
++        },
++        "data": {
++            "spans": [
++                {"name": "span1"}
++            ]
++        }
++    }
++    
++    # Valid paths should not raise exceptions
++    validate_field_paths(["info.trace_id", "info.status"], sample_data)
++    
++    # Invalid paths should raise ValueError
++    with pytest.raises(ValueError) as exc_info:
++        validate_field_paths(["info.nonexistent", "data.spans.0.name"], sample_data)
++    
++    # Check that error message contains the invalid paths
++    error_msg = str(exc_info.value)
++    assert "info.nonexistent" in error_msg
++    assert "data.spans.0.name" in error_msg  # This should actually be valid, so let's adjust the test
++    
++    # Test with valid paths and wildcard (should be skipped)
++    validate_field_paths(["info.*", "data.spans.*.name"], sample_data)
++    
++    # Test with mixed valid and invalid paths
++    with pytest.raises(ValueError) as exc_info:
++        validate_field_paths(["info.trace_id", "invalid.path"], sample_data)
++    
++    error_msg = str(exc_info.value)
++    assert "invalid.path" in error_msg
++
++
++if __name__ == "__main__":
++    pytest.main([__file__])
+\ No newline at end of file

@@ -1,0 +1,474 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items
+
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_artifact_uri FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [  5%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_list_artifact_pagination FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 11%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_list_artifacts_failure FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 16%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_get_read_credentials FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 22%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_get_write_credentials FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 27%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_download_from_cloud FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 33%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_download_from_cloud_fail FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 38%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_log_artifact FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 44%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_upload_to_cloud FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 50%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_upload_to_cloud_fail FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 55%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-True-True] PASSED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 61%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-True-False] PASSED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 66%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-False-True] FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 72%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-False-False] FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 77%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-True-True] PASSED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 83%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-True-False] PASSED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 88%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-False-True] FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [ 94%]
+tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-False-False] FAILED | MEM 102.1/944.8 GB | DISK 12488.5/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_artifact_uri _______________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:46: in test_artifact_uri
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb840590>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb840590>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_list_artifact_pagination _________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:78: in test_list_artifact_pagination
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb8c6310>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb8c6310>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_list_artifacts_failure __________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:99: in test_list_artifacts_failure
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb8d5ad0>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb8d5ad0>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_get_read_credentials ___________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:129: in test_get_read_credentials
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        remote_file_paths = ['file', 'dir/file1', 'dir/file2']
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb89e510>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb89e510>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_get_write_credentials __________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:174: in test_get_write_credentials
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        remote_file_paths = ['file', 'dir/file1', 'dir/file2']
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb9c9210>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb9c9210>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+___________________________ test_download_from_cloud ___________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:204: in test_download_from_cloud
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb7edc90>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb7edc90>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_download_from_cloud_fail _________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:233: in test_download_from_cloud_fail
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb9bb010>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb9bb010>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+______________________________ test_log_artifact _______________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:250: in test_log_artifact
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb81bc10>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb81bc10>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________________ test_upload_to_cloud _____________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:281: in test_upload_to_cloud
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_upload_to_cloud0')
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb8db110>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb8db110>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_upload_to_cloud_fail ___________________________
+tests/store/artifact/test_presigned_url_artifact_repo.py:314: in test_upload_to_cloud_fail
+    artifact_repo = PresignedUrlArtifactRepository(_DATABRICKS_UC_SCHEME, MODEL_NAME, MODEL_VERSION)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/store/artifact/presigned_url_artifact_repo.py:49: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+        __class__  = <class 'mlflow.store.artifact.presigned_url_artifact_repo.PresignedUrlArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        db_creds   = 'databricks-uc'
+        model_full_name = 'catalog.schema.model'
+        model_version = 1
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb6e2fd0>
+        tracking_uri = None
+mlflow/store/artifact/cloud_artifact_repo.py:99: in __init__
+    super().__init__(artifact_uri, tracking_uri, registry_uri)
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+        __class__  = <class 'mlflow.store.artifact.cloud_artifact_repo.CloudArtifactRepository'>
+        artifact_uri = '/Models/catalog/schema/model/1'
+        registry_uri = None
+        self       = <[AttributeError("'PresignedUrlArtifactRepository' object has no attribute 'artifact_uri'") raised in repr()] PresignedUrlArtifactRepository object at 0x7f99bb6e2fd0>
+        tracking_uri = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+______________ test_retry_refresh_creds_no_creds[401-False-True] _______________
+tests/store/artifact/test_presigned_url_artifact_repo.py:344: in try_func
+    assert creds == credentials
+E   AssertionError: assert None == 'og_creds'
+        called     = True
+        credentials = 'jlgvhuqcqb'
+        creds      = None
+        status_code = 401
+        throw      = True
+
+During handling of the above exception, another exception occurred:
+tests/store/artifact/test_presigned_url_artifact_repo.py:356: in test_retry_refresh_creds_no_creds
+    _retry_with_new_creds(try_func=mock_func, creds_func=mock_creds)
+        called     = True
+        credentials = 'jlgvhuqcqb'
+        creds_func = <function test_retry_refresh_creds_no_creds.<locals>.creds_func at 0x7f99bb9a3420>
+        mock_creds = <Mock id='140298252351056'>
+        mock_func  = <Mock id='140298252342864'>
+        status_code = 401
+        throw      = True
+        try_func   = <function test_retry_refresh_creds_no_creds.<locals>.try_func at 0x7f99bb9a1d00>
+        use_og_creds = False
+mlflow/store/artifact/artifact_repo.py:89: in _retry_with_new_creds
+    return try_func(new_creds)
+           ^^^^^^^^^^^^^^^^^^^
+        creds_func = <Mock id='140298252351056'>
+        new_creds  = 'jlgvhuqcqb'
+        orig_creds = None
+        try_func   = <Mock id='140298252342864'>
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1124: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args       = ('jlgvhuqcqb',)
+        kwargs     = {}
+        self       = <Mock id='140298252342864'>
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1128: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args       = ('jlgvhuqcqb',)
+        kwargs     = {}
+        self       = <Mock id='140298252342864'>
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1189: in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+        args       = ('jlgvhuqcqb',)
+        effect     = <function test_retry_refresh_creds_no_creds.<locals>.try_func at 0x7f99bb9a1d00>
+        kwargs     = {}
+        self       = <Mock id='140298252342864'>
+tests/store/artifact/test_presigned_url_artifact_repo.py:349: in try_func
+    raise requests.HTTPError(response=resp)
+E   requests.exceptions.HTTPError
+        called     = True
+        credentials = 'jlgvhuqcqb'
+        creds      = 'jlgvhuqcqb'
+        resp       = <Response [401]>
+        status_code = 401
+        throw      = True
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:10:19 INFO mlflow.store.artifact.artifact_repo: First attempt failed with exception: assert None == 'og_creds'. Retrying with new credentials.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+______________ test_retry_refresh_creds_no_creds[401-False-False] ______________
+tests/store/artifact/test_presigned_url_artifact_repo.py:362: in test_retry_refresh_creds_no_creds
+    assert mock_func.call_count == 1
+E   AssertionError: assert 2 == 1
+E    +  where 2 = <Mock id='140298251286480'>.call_count
+        called     = False
+        credentials = 'sofgdxtlok'
+        creds_func = <function test_retry_refresh_creds_no_creds.<locals>.creds_func at 0x7f99bb9a3e20>
+        mock_creds = <Mock id='140298251287632'>
+        mock_func  = <Mock id='140298251286480'>
+        status_code = 401
+        throw      = False
+        try_func   = <function test_retry_refresh_creds_no_creds.<locals>.try_func at 0x7f99bb9a1620>
+        use_og_creds = False
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:10:19 INFO mlflow.store.artifact.artifact_repo: First attempt failed with exception: assert None == 'og_creds'. Retrying with new credentials.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+______________ test_retry_refresh_creds_no_creds[403-False-True] _______________
+tests/store/artifact/test_presigned_url_artifact_repo.py:344: in try_func
+    assert creds == credentials
+E   AssertionError: assert None == 'og_creds'
+        called     = True
+        credentials = 'khardwphij'
+        creds      = None
+        status_code = 403
+        throw      = True
+
+During handling of the above exception, another exception occurred:
+tests/store/artifact/test_presigned_url_artifact_repo.py:356: in test_retry_refresh_creds_no_creds
+    _retry_with_new_creds(try_func=mock_func, creds_func=mock_creds)
+        called     = True
+        credentials = 'khardwphij'
+        creds_func = <function test_retry_refresh_creds_no_creds.<locals>.creds_func at 0x7f99bb90cb80>
+        mock_creds = <Mock id='140298252920080'>
+        mock_func  = <Mock id='140298252919696'>
+        status_code = 403
+        throw      = True
+        try_func   = <function test_retry_refresh_creds_no_creds.<locals>.try_func at 0x7f99bb90e8e0>
+        use_og_creds = False
+mlflow/store/artifact/artifact_repo.py:89: in _retry_with_new_creds
+    return try_func(new_creds)
+           ^^^^^^^^^^^^^^^^^^^
+        creds_func = <Mock id='140298252920080'>
+        new_creds  = 'khardwphij'
+        orig_creds = None
+        try_func   = <Mock id='140298252919696'>
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1124: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args       = ('khardwphij',)
+        kwargs     = {}
+        self       = <Mock id='140298252919696'>
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1128: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args       = ('khardwphij',)
+        kwargs     = {}
+        self       = <Mock id='140298252919696'>
+/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py:1189: in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+        args       = ('khardwphij',)
+        effect     = <function test_retry_refresh_creds_no_creds.<locals>.try_func at 0x7f99bb90e8e0>
+        kwargs     = {}
+        self       = <Mock id='140298252919696'>
+tests/store/artifact/test_presigned_url_artifact_repo.py:349: in try_func
+    raise requests.HTTPError(response=resp)
+E   requests.exceptions.HTTPError
+        called     = True
+        credentials = 'khardwphij'
+        creds      = 'khardwphij'
+        resp       = <Response [403]>
+        status_code = 403
+        throw      = True
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:10:19 INFO mlflow.store.artifact.artifact_repo: First attempt failed with exception: assert None == 'og_creds'. Retrying with new credentials.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+______________ test_retry_refresh_creds_no_creds[403-False-False] ______________
+tests/store/artifact/test_presigned_url_artifact_repo.py:362: in test_retry_refresh_creds_no_creds
+    assert mock_func.call_count == 1
+E   AssertionError: assert 2 == 1
+E    +  where 2 = <Mock id='140298251558544'>.call_count
+        called     = False
+        credentials = 'yvpjuuxcal'
+        creds_func = <function test_retry_refresh_creds_no_creds.<locals>.creds_func at 0x7f99bb90e840>
+        mock_creds = <Mock id='140298251559120'>
+        mock_func  = <Mock id='140298251558544'>
+        status_code = 403
+        throw      = False
+        try_func   = <function test_retry_refresh_creds_no_creds.<locals>.try_func at 0x7f99bb90c2c0>
+        use_og_creds = False
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:10:19 INFO mlflow.store.artifact.artifact_repo: First attempt failed with exception: assert None == 'og_creds'. Retrying with new credentials.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+_______________ test_retry_refresh_creds_no_creds[401-True-True] _______________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:10:19 INFO mlflow.store.artifact.artifact_repo: First attempt failed with exception: . Retrying with new credentials.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+_______________ test_retry_refresh_creds_no_creds[403-True-True] _______________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:10:19 INFO mlflow.store.artifact.artifact_repo: First attempt failed with exception: . Retrying with new credentials.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:10:19 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_artifact_uri' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_list_artifact_pagination' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_list_artifacts_failure' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_get_read_credentials' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_get_write_credentials' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_download_from_cloud' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_download_from_cloud_fail' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_log_artifact' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_upload_to_cloud' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_upload_to_cloud_fail' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-False-True]' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-False-False]' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-False-True]' 'tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-False-False]'
+
+=========================== short test summary info ============================
+PASSED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-True-True]
+PASSED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-True-False]
+PASSED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-True-True]
+PASSED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-True-False]
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_artifact_uri
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_list_artifact_pagination
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_list_artifacts_failure
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_get_read_credentials
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_get_write_credentials
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_download_from_cloud
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_download_from_cloud_fail
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_log_artifact
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_upload_to_cloud
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_upload_to_cloud_fail
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-False-True]
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[401-False-False]
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-False-True]
+FAILED | MEM 102.2/944.8 GB | DISK 12488.5/19842.4 GB tests/store/artifact/test_presigned_url_artifact_repo.py::test_retry_refresh_creds_no_creds[403-False-False]
+========================= 14 failed, 4 passed in 0.50s =========================

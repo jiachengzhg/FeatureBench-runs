@@ -1,0 +1,1160 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-8.4.2, pluggy-1.6.0
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, doctestplus-1.5.0, xdist-3.8.0, split-0.10.0, hypothesis-6.147.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 70 items
+
+sympy/polys/matrices/tests/test_nullspace.py FFFFFFFFFFFFFFFFFFFFFFFFFFF [ 38%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                              [100%]
+
+=================================== FAILURES ===================================
+____________________ test_Matrix_nullspace[zz_1-A0-A_null0] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:154: in test_Matrix_nullspace
+    A_null_cols = A.nullspace()
+                  ^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3644: in nullspace
+    return _nullspace(self, simplify=simplify, iszerofunc=iszerofunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/subspaces.py:73: in _nullspace
+    reduced, pivots = M.rref(iszerofunc=iszerofunc, simplify=simplify)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3453: in rref
+    return _rref(self, iszerofunc=iszerofunc, simplify=simplify,
+sympy/matrices/reductions.py:448: in _rref
+    mat, pivot_cols = _rref_dm(dM)
+                      ^^^^^^^^^^^^
+sympy/matrices/reductions.py:325: in _rref_dm
+    dM_rref, den, pivots = dM.rref_den(keep_domain=False)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+____________________ test_Matrix_nullspace[zz_2-A1-A_null1] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:154: in test_Matrix_nullspace
+    A_null_cols = A.nullspace()
+                  ^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3644: in nullspace
+    return _nullspace(self, simplify=simplify, iszerofunc=iszerofunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/subspaces.py:73: in _nullspace
+    reduced, pivots = M.rref(iszerofunc=iszerofunc, simplify=simplify)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3453: in rref
+    return _rref(self, iszerofunc=iszerofunc, simplify=simplify,
+sympy/matrices/reductions.py:448: in _rref
+    mat, pivot_cols = _rref_dm(dM)
+                      ^^^^^^^^^^^^
+sympy/matrices/reductions.py:325: in _rref_dm
+    dM_rref, den, pivots = dM.rref_den(keep_domain=False)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+____________________ test_Matrix_nullspace[zz_3-A2-A_null2] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:154: in test_Matrix_nullspace
+    A_null_cols = A.nullspace()
+                  ^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3644: in nullspace
+    return _nullspace(self, simplify=simplify, iszerofunc=iszerofunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/subspaces.py:73: in _nullspace
+    reduced, pivots = M.rref(iszerofunc=iszerofunc, simplify=simplify)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3453: in rref
+    return _rref(self, iszerofunc=iszerofunc, simplify=simplify,
+sympy/matrices/reductions.py:448: in _rref
+    mat, pivot_cols = _rref_dm(dM)
+                      ^^^^^^^^^^^^
+sympy/matrices/reductions.py:325: in _rref_dm
+    dM_rref, den, pivots = dM.rref_den(keep_domain=False)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+____________________ test_Matrix_nullspace[zz_4-A3-A_null3] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:167: in test_Matrix_nullspace
+    _check_divided(A_null_found, A_null)
+sympy/polys/matrices/tests/test_nullspace.py:146: in _check_divided
+    null_ans_norm = _divide_last(null_ans)
+                    ^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/tests/test_nullspace.py:128: in _divide_last
+    rows.append(null[i, :] / null[i, j])
+                ^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:1730: in __truediv__
+    elif A.domain.is_Field and lamda in A.domain:
+                               ^^^^^^^^^^^^^^^^^
+sympy/polys/domains/domain.py:645: in __contains__
+    self.convert(a)  # this might raise, too
+    ^^^^^^^^^^^^^^^
+sympy/polys/domains/domain.py:634: in convert
+    raise CoercionFailed("Cannot convert %s of type %s to %s" % (element, type(element), self))
+                                                                                         ^^^^
+sympy/polys/domains/domain.py:529: in __repr__
+    return str(self)
+           ^^^^^^^^^
+sympy/polys/domains/domain.py:529: in __repr__
+    return str(self)
+           ^^^^^^^^^
+E   RecursionError: maximum recursion depth exceeded while getting the str of an object
+!!! Recursion detected (same locals & position)
+____________________ test_Matrix_nullspace[zz_5-A4-A_null4] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:167: in test_Matrix_nullspace
+    _check_divided(A_null_found, A_null)
+sympy/polys/matrices/tests/test_nullspace.py:146: in _check_divided
+    null_ans_norm = _divide_last(null_ans)
+                    ^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/tests/test_nullspace.py:128: in _divide_last
+    rows.append(null[i, :] / null[i, j])
+                ^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:1730: in __truediv__
+    elif A.domain.is_Field and lamda in A.domain:
+                               ^^^^^^^^^^^^^^^^^
+sympy/polys/domains/domain.py:645: in __contains__
+    self.convert(a)  # this might raise, too
+    ^^^^^^^^^^^^^^^
+sympy/polys/domains/domain.py:634: in convert
+    raise CoercionFailed("Cannot convert %s of type %s to %s" % (element, type(element), self))
+                                                                                         ^^^^
+sympy/polys/domains/domain.py:529: in __repr__
+    return str(self)
+           ^^^^^^^^^
+sympy/polys/domains/domain.py:529: in __repr__
+    return str(self)
+           ^^^^^^^^^
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+____________________ test_Matrix_nullspace[zz_6-A5-A_null5] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:154: in test_Matrix_nullspace
+    A_null_cols = A.nullspace()
+                  ^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3644: in nullspace
+    return _nullspace(self, simplify=simplify, iszerofunc=iszerofunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/subspaces.py:73: in _nullspace
+    reduced, pivots = M.rref(iszerofunc=iszerofunc, simplify=simplify)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3453: in rref
+    return _rref(self, iszerofunc=iszerofunc, simplify=simplify,
+sympy/matrices/reductions.py:448: in _rref
+    mat, pivot_cols = _rref_dm(dM)
+                      ^^^^^^^^^^^^
+sympy/matrices/reductions.py:325: in _rref_dm
+    dM_rref, den, pivots = dM.rref_den(keep_domain=False)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+____________________ test_Matrix_nullspace[zz_7-A6-A_null6] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:154: in test_Matrix_nullspace
+    A_null_cols = A.nullspace()
+                  ^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3644: in nullspace
+    return _nullspace(self, simplify=simplify, iszerofunc=iszerofunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/subspaces.py:73: in _nullspace
+    reduced, pivots = M.rref(iszerofunc=iszerofunc, simplify=simplify)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3453: in rref
+    return _rref(self, iszerofunc=iszerofunc, simplify=simplify,
+sympy/matrices/reductions.py:448: in _rref
+    mat, pivot_cols = _rref_dm(dM)
+                      ^^^^^^^^^^^^
+sympy/matrices/reductions.py:325: in _rref_dm
+    dM_rref, den, pivots = dM.rref_den(keep_domain=False)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+____________________ test_Matrix_nullspace[zz_8-A7-A_null7] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:154: in test_Matrix_nullspace
+    A_null_cols = A.nullspace()
+                  ^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3644: in nullspace
+    return _nullspace(self, simplify=simplify, iszerofunc=iszerofunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/subspaces.py:73: in _nullspace
+    reduced, pivots = M.rref(iszerofunc=iszerofunc, simplify=simplify)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3453: in rref
+    return _rref(self, iszerofunc=iszerofunc, simplify=simplify,
+sympy/matrices/reductions.py:448: in _rref
+    mat, pivot_cols = _rref_dm(dM)
+                      ^^^^^^^^^^^^
+sympy/matrices/reductions.py:325: in _rref_dm
+    dM_rref, den, pivots = dM.rref_den(keep_domain=False)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+____________________ test_Matrix_nullspace[zz_9-A8-A_null8] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:154: in test_Matrix_nullspace
+    A_null_cols = A.nullspace()
+                  ^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3644: in nullspace
+    return _nullspace(self, simplify=simplify, iszerofunc=iszerofunc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/subspaces.py:73: in _nullspace
+    reduced, pivots = M.rref(iszerofunc=iszerofunc, simplify=simplify)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/matrices/matrixbase.py:3453: in rref
+    return _rref(self, iszerofunc=iszerofunc, simplify=simplify,
+sympy/matrices/reductions.py:448: in _rref
+    mat, pivot_cols = _rref_dm(dM)
+                      ^^^^^^^^^^^^
+sympy/matrices/reductions.py:325: in _rref_dm
+    dM_rref, den, pivots = dM.rref_den(keep_domain=False)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+___________________ test_Matrix_nullspace[zz_10-A9-A_null9] ____________________
+sympy/polys/matrices/tests/test_nullspace.py:167: in test_Matrix_nullspace
+    _check_divided(A_null_found, A_null)
+sympy/polys/matrices/tests/test_nullspace.py:146: in _check_divided
+    null_ans_norm = _divide_last(null_ans)
+                    ^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/tests/test_nullspace.py:128: in _divide_last
+    rows.append(null[i, :] / null[i, j])
+                ^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:1730: in __truediv__
+    elif A.domain.is_Field and lamda in A.domain:
+                               ^^^^^^^^^^^^^^^^^
+sympy/polys/domains/domain.py:645: in __contains__
+    self.convert(a)  # this might raise, too
+    ^^^^^^^^^^^^^^^
+sympy/polys/domains/domain.py:634: in convert
+    raise CoercionFailed("Cannot convert %s of type %s to %s" % (element, type(element), self))
+                                                                                         ^^^^
+sympy/polys/domains/domain.py:529: in __repr__
+    return str(self)
+           ^^^^^^^^^
+sympy/polys/domains/domain.py:529: in __repr__
+    return str(self)
+           ^^^^^^^^^
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+___________________ test_dm_dense_nullspace[zz_1-A0-A_null0] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+___________________ test_dm_dense_nullspace[zz_2-A1-A_null1] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+___________________ test_dm_dense_nullspace[zz_3-A2-A_null2] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+___________________ test_dm_dense_nullspace[zz_4-A3-A_null3] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+___________________ test_dm_dense_nullspace[zz_5-A4-A_null4] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+___________________ test_dm_dense_nullspace[zz_6-A5-A_null5] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+___________________ test_dm_dense_nullspace[zz_7-A6-A_null6] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+___________________ test_dm_dense_nullspace[zz_8-A7-A_null7] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+___________________ test_dm_dense_nullspace[zz_9-A8-A_null8] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_dense_nullspace[zz_10-A9-A_null9] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:173: in test_dm_dense_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_1-A0-A_null0] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_2-A1-A_null1] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_3-A2-A_null2] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_4-A3-A_null3] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_5-A4-A_null4] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_6-A5-A_null5] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_7-A6-A_null6] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_8-A7-A_null7] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_9-A8-A_null8] ___________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+__________________ test_dm_sparse_nullspace[zz_10-A9-A_null9] __________________
+sympy/polys/matrices/tests/test_nullspace.py:180: in test_dm_sparse_nullspace
+    A_null_found = A.nullspace(divide_last=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:109: in _dm_rref_den
+    method, use_fmt = _dm_rref_choose_method(M, method, denominator=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:254: in _dm_rref_choose_method
+    method = _dm_rref_choose_method_QQ(M, denominator=denominator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_choose_method_QQ' is not defined
+_____________________ test_ddm_nullspace[zz_1-A0-A_null0] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_2-A1-A_null1] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_3-A2-A_null2] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_4-A3-A_null3] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_5-A4-A_null4] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_6-A5-A_null5] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_7-A6-A_null6] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_8-A7-A_null7] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_9-A8-A_null8] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_ddm_nullspace[zz_10-A9-A_null9] _____________________
+sympy/polys/matrices/tests/test_nullspace.py:187: in test_ddm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/ddm.py:876: in nullspace
+    rref, pivots = a.rref()
+                   ^^^^^^^^
+sympy/polys/matrices/ddm.py:846: in rref
+    pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+             ^^^^^^^^^
+E   NameError: name 'ddm_irref' is not defined
+_____________________ test_sdm_nullspace[zz_1-A0-A_null0] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1154: in nullspace
+    K, nonpivots = sdm_nullspace_from_rref(B, one, ncols, pivots, nzcols)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'sdm_nullspace_from_rref' is not defined
+_____________________ test_sdm_nullspace[zz_2-A1-A_null1] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1154: in nullspace
+    K, nonpivots = sdm_nullspace_from_rref(B, one, ncols, pivots, nzcols)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'sdm_nullspace_from_rref' is not defined
+_____________________ test_sdm_nullspace[zz_3-A2-A_null2] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1154: in nullspace
+    K, nonpivots = sdm_nullspace_from_rref(B, one, ncols, pivots, nzcols)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'sdm_nullspace_from_rref' is not defined
+_____________________ test_sdm_nullspace[zz_4-A3-A_null3] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1154: in nullspace
+    K, nonpivots = sdm_nullspace_from_rref(B, one, ncols, pivots, nzcols)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'sdm_nullspace_from_rref' is not defined
+_____________________ test_sdm_nullspace[zz_5-A4-A_null4] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1154: in nullspace
+    K, nonpivots = sdm_nullspace_from_rref(B, one, ncols, pivots, nzcols)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'sdm_nullspace_from_rref' is not defined
+_____________________ test_sdm_nullspace[zz_6-A5-A_null5] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1153: in nullspace
+    B, pivots, nzcols = sdm_irref(A)
+                        ^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1757: in sdm_irref
+    Aik = Ai[k] - Aij * Aj[k]
+          ^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for -: 'PythonMPQ' and 'PythonMPQ'
+_____________________ test_sdm_nullspace[zz_7-A6-A_null6] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1153: in nullspace
+    B, pivots, nzcols = sdm_irref(A)
+                        ^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1757: in sdm_irref
+    Aik = Ai[k] - Aij * Aj[k]
+          ^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for -: 'PythonMPQ' and 'PythonMPQ'
+_____________________ test_sdm_nullspace[zz_8-A7-A_null7] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1154: in nullspace
+    K, nonpivots = sdm_nullspace_from_rref(B, one, ncols, pivots, nzcols)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'sdm_nullspace_from_rref' is not defined
+_____________________ test_sdm_nullspace[zz_9-A8-A_null8] ______________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1154: in nullspace
+    K, nonpivots = sdm_nullspace_from_rref(B, one, ncols, pivots, nzcols)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'sdm_nullspace_from_rref' is not defined
+_____________________ test_sdm_nullspace[zz_10-A9-A_null9] _____________________
+sympy/polys/matrices/tests/test_nullspace.py:194: in test_sdm_nullspace
+    A_null_found, _ = A.nullspace()
+                      ^^^^^^^^^^^^^
+sympy/polys/matrices/sdm.py:1154: in nullspace
+    K, nonpivots = sdm_nullspace_from_rref(B, one, ncols, pivots, nzcols)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'sdm_nullspace_from_rref' is not defined
+______________ test_dm_dense_nullspace_fracfree[zz_1-A0-A_null0] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_dense_nullspace_fracfree[zz_2-A1-A_null1] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_dense_nullspace_fracfree[zz_3-A2-A_null2] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_dense_nullspace_fracfree[zz_4-A3-A_null3] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:123: in _dm_rref_den
+    _, M_rref = M_rref_f.clear_denoms(convert=True)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DomainMatrix' object has no attribute 'clear_denoms'
+______________ test_dm_dense_nullspace_fracfree[zz_5-A4-A_null4] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:123: in _dm_rref_den
+    _, M_rref = M_rref_f.clear_denoms(convert=True)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DomainMatrix' object has no attribute 'clear_denoms'
+______________ test_dm_dense_nullspace_fracfree[zz_6-A5-A_null5] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_dense_nullspace_fracfree[zz_7-A6-A_null6] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_dense_nullspace_fracfree[zz_8-A7-A_null7] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_dense_nullspace_fracfree[zz_9-A8-A_null8] _______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_dense_nullspace_fracfree[zz_10-A9-A_null9] ______________
+sympy/polys/matrices/tests/test_nullspace.py:201: in test_dm_dense_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:123: in _dm_rref_den
+    _, M_rref = M_rref_f.clear_denoms(convert=True)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DomainMatrix' object has no attribute 'clear_denoms'
+______________ test_dm_sparse_nullspace_fracfree[zz_1-A0-A_null0] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_sparse_nullspace_fracfree[zz_2-A1-A_null1] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_sparse_nullspace_fracfree[zz_3-A2-A_null2] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_sparse_nullspace_fracfree[zz_4-A3-A_null3] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:123: in _dm_rref_den
+    _, M_rref = M_rref_f.clear_denoms(convert=True)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DomainMatrix' object has no attribute 'clear_denoms'
+______________ test_dm_sparse_nullspace_fracfree[zz_5-A4-A_null4] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:123: in _dm_rref_den
+    _, M_rref = M_rref_f.clear_denoms(convert=True)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DomainMatrix' object has no attribute 'clear_denoms'
+______________ test_dm_sparse_nullspace_fracfree[zz_6-A5-A_null5] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_sparse_nullspace_fracfree[zz_7-A6-A_null6] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_sparse_nullspace_fracfree[zz_8-A7-A_null7] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+______________ test_dm_sparse_nullspace_fracfree[zz_9-A8-A_null8] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:115: in _dm_rref_den
+    M_rref, den, pivots = _dm_rref_den_FF(M)
+                          ^^^^^^^^^^^^^^^
+E   NameError: name '_dm_rref_den_FF' is not defined
+_____________ test_dm_sparse_nullspace_fracfree[zz_10-A9-A_null9] ______________
+sympy/polys/matrices/tests/test_nullspace.py:208: in test_dm_sparse_nullspace_fracfree
+    A_null_found = A.nullspace()
+                   ^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2641: in nullspace
+    rref, pivots = self.rref_den()
+                   ^^^^^^^^^^^^^^^
+sympy/polys/matrices/domainmatrix.py:2524: in rref_den
+    return _dm_rref_den(self, method=method, keep_domain=keep_domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/matrices/rref.py:123: in _dm_rref_den
+    _, M_rref = M_rref_f.clear_denoms(convert=True)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DomainMatrix' object has no attribute 'clear_denoms'
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_1-A0-A_null0]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_2-A1-A_null1]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_3-A2-A_null2]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_4-A3-A_null3]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_5-A4-A_null4]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_6-A5-A_null5]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_7-A6-A_null6]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_8-A7-A_null7]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_9-A8-A_null8]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_Matrix_nullspace[zz_10-A9-A_null9]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_1-A0-A_null0]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_2-A1-A_null1]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_3-A2-A_null2]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_4-A3-A_null3]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_5-A4-A_null4]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_6-A5-A_null5]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_7-A6-A_null6]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_8-A7-A_null7]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_9-A8-A_null8]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace[zz_10-A9-A_null9]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_1-A0-A_null0]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_2-A1-A_null1]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_3-A2-A_null2]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_4-A3-A_null3]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_5-A4-A_null4]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_6-A5-A_null5]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_7-A6-A_null6]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_8-A7-A_null7]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_9-A8-A_null8]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace[zz_10-A9-A_null9]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_1-A0-A_null0]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_2-A1-A_null1]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_3-A2-A_null2]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_4-A3-A_null3]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_5-A4-A_null4]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_6-A5-A_null5]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_7-A6-A_null6]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_8-A7-A_null7]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_9-A8-A_null8]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_ddm_nullspace[zz_10-A9-A_null9]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_1-A0-A_null0]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_2-A1-A_null1]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_3-A2-A_null2]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_4-A3-A_null3]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_5-A4-A_null4]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_6-A5-A_null5]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_7-A6-A_null6]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_8-A7-A_null7]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_9-A8-A_null8]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_sdm_nullspace[zz_10-A9-A_null9]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_1-A0-A_null0]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_2-A1-A_null1]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_3-A2-A_null2]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_4-A3-A_null3]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_5-A4-A_null4]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_6-A5-A_null5]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_7-A6-A_null6]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_8-A7-A_null7]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_9-A8-A_null8]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_dense_nullspace_fracfree[zz_10-A9-A_null9]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_1-A0-A_null0]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_2-A1-A_null1]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_3-A2-A_null2]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_4-A3-A_null3]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_5-A4-A_null4]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_6-A5-A_null5]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_7-A6-A_null6]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_8-A7-A_null7]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_9-A8-A_null8]
+FAILED sympy/polys/matrices/tests/test_nullspace.py::test_dm_sparse_nullspace_fracfree[zz_10-A9-A_null9]
+============================== 70 failed in 2.95s ==============================

@@ -1,0 +1,149 @@
+diff --git a/mlflow/data/dataset.py b/mlflow/data/dataset.py
+index a69ce04..546d0a1 100644
+--- a/mlflow/data/dataset.py
++++ b/mlflow/data/dataset.py
+@@ -1,12 +1,12 @@
+ import json
+-from abc import abstractmethod
++from abc import ABC, abstractmethod
+ from typing import Any
+ 
+ from mlflow.data.dataset_source import DatasetSource
+ from mlflow.entities import Dataset as DatasetEntity
+ 
+ 
+-class Dataset:
++class Dataset(ABC):
+     """
+     Represents a dataset for use with MLflow Tracking, including the name, digest (hash),
+     schema, and profile of the dataset as well as source information (e.g. the S3 bucket or
+@@ -14,15 +14,63 @@ class Dataset:
+     and targets for training and evaluation as well.
+     """
+ 
++    def __init__(self, source: DatasetSource, name: str | None = None, digest: str | None = None):
++        """
++        Initialize a Dataset.
+ 
++        Args:
++            source: The source of the dataset.
++            name: The name of the dataset. If unspecified, defaults to "dataset".
++            digest: The digest (hash, fingerprint) of the dataset. If unspecified, a digest
++                is automatically computed.
++        """
++        self._source = source
++        self._name = name if name is not None else "dataset"
++        self._digest = digest
+ 
++    @property
++    def digest(self) -> str:
++        """
++        A unique hash or fingerprint of the dataset, e.g. ``"498c7496"``.
++        
++        This property provides a computed digest that uniquely identifies the dataset based on its
++        content and characteristics. The digest is automatically computed during dataset initialization
++        if not explicitly provided.
++        
++        Returns:
++            str: A string digest representing a unique fingerprint of the dataset. The digest
++                 is typically 8-10 characters long and serves as a content-based identifier
++                 for the dataset.
++        
++        Notes:
++            - The digest is computed once during dataset initialization and cached for subsequent access
++            - If no digest is provided during construction, it is automatically computed using the
++              dataset's ``_compute_digest()`` method
++            - The digest helps identify when datasets have changed and enables dataset versioning
++              and comparison in MLflow tracking
++        """
++        if self._digest is None:
++            self._digest = self._compute_digest()
++        return self._digest
+ 
+-
+-
+-
+-
+-
+-
++    @property
++    def name(self) -> str:
++        """
++        The name of the dataset, e.g. ``"iris_data"``, ``"myschema.mycatalog.mytable@v1"``, etc.
++        
++        This property returns the dataset's name if one was provided during initialization,
++        otherwise returns the default name ``"dataset"``.
++        
++        Returns:
++            str: The name of the dataset. If no name was specified during dataset creation,
++                 returns the default value ``"dataset"``.
++        
++        Note:
++            The name is typically used for identification and logging purposes in MLflow
++            tracking. It should be descriptive enough to distinguish this dataset from
++            others in your MLflow experiments.
++        """
++        return self._name
+ 
+     @abstractmethod
+     def _compute_digest(self) -> str:
+@@ -35,21 +83,20 @@ class Dataset:
+ 
+         """
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
++    def to_dict(self) -> dict[str, Any]:
++        """
++        Returns:
++            A dictionary containing the following fields: name, digest, source, source type,
++            schema (optional), profile (optional).
++        """
++        return {
++            "name": self.name,
++            "digest": self.digest,
++            "source": self.source.to_json(),
++            "source_type": self.source._get_source_type(),
++            "schema": None,
++            "profile": None,
++        }
+ 
+     def to_json(self) -> str:
+         """
+@@ -67,23 +114,6 @@ class Dataset:
+ 
+         return self.source._get_source_type()
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+     @property
+     def source(self) -> DatasetSource:
+         """

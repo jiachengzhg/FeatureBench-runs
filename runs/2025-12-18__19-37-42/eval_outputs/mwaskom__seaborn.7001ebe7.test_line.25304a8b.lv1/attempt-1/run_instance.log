@@ -1,0 +1,107 @@
+2025-12-19 14:29:46,733 - INFO - ============================================================
+2025-12-19 14:29:46,734 - INFO - Starting evaluation for instance: mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1
+2025-12-19 14:29:46,734 - INFO - Level: 1
+2025-12-19 14:29:46,734 - INFO - Attempt: 1
+2025-12-19 14:29:46,734 - INFO - ============================================================
+2025-12-19 14:29:46,741 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:29:46,741 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_seaborn-instance_52738fbb
+2025-12-19 14:29:46,743 - INFO - Image docker.io/libercoders/acebench-specs_seaborn-instance_52738fbb found locally
+2025-12-19 14:29:46,743 - INFO - Creating container: ace-eval-mwaskom__seaborn-7001ebe7-test_line-25304a8b-lv1-attempt-1
+2025-12-19 14:29:46,743 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:29:46,743 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:29:47,224 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:29:47,224 - INFO - Container ace-eval-mwaskom__seaborn-7001ebe7-test_line-25304a8b-lv1-attempt-1 created successfully
+2025-12-19 14:29:47,224 - INFO - Starting Level 1 evaluation for mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1
+2025-12-19 14:29:47,224 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:29:47,527 - INFO - Restore project exit code: 0
+2025-12-19 14:29:47,527 - INFO - Output: 
+2025-12-19 14:29:47,527 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:29:47,535 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:29:47,692 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:29:47,692 - INFO - Mask patch output: /tmp/mask_patch.diff:270: new blank line at EOF.
++
+/tmp/mask_patch.diff:533: new blank line at EOF.
++
+warning: 2 lines add whitespace errors.
+
+2025-12-19 14:29:47,692 - INFO - Successfully applied mask patch
+2025-12-19 14:29:47,693 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:29:47,701 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:29:47,701 - INFO - Deleting F2P test file: /testbed/tests/_marks/test_line.py
+2025-12-19 14:29:47,841 - INFO - Successfully deleted F2P test file: /testbed/tests/_marks/test_line.py
+2025-12-19 14:29:47,841 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:29:48,909 - INFO - Step 4: Applying agent patch
+2025-12-19 14:29:48,918 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:29:49,117 - INFO - Patch apply exit code: 0
+2025-12-19 14:29:49,117 - INFO - Patch output: /tmp/agent_patch.diff:25: trailing whitespace.
+            
+/tmp/agent_patch.diff:29: trailing whitespace.
+            
+/tmp/agent_patch.diff:35: trailing whitespace.
+            
+/tmp/agent_patch.diff:380: trailing whitespace.
+        
+/tmp/agent_patch.diff:385: trailing whitespace.
+        
+Checking patch seaborn/_core/moves.py...
+Checking patch seaborn/_core/moves.py.backup...
+Checking patch seaborn/_core/scales.py...
+Checking patch seaborn/_marks/line.py...
+Applied patch seaborn/_core/moves.py cleanly.
+Applied patch seaborn/_core/moves.py.backup cleanly.
+Applied patch seaborn/_core/scales.py cleanly.
+Applied patch seaborn/_marks/line.py cleanly.
+warning: squelched 10 whitespace errors
+warning: 15 lines applied after fixing whitespace errors.
+
+2025-12-19 14:29:49,117 - INFO - >>>>> Applied Patch
+2025-12-19 14:29:49,117 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:29:49,117 - INFO - F2P test path: /testbed/tests/_marks/test_line.py
+2025-12-19 14:29:49,301 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:29:49,302 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:29:49,443 - INFO - Reverse apply exit code: 0
+2025-12-19 14:29:49,443 - INFO - Reverse apply output: 
+2025-12-19 14:29:49,443 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:29:49,443 - INFO - Step 6: Running tests
+2025-12-19 14:29:49,444 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:29:49,444 - INFO - Test timeout: 600s
+2025-12-19 14:29:49,444 - INFO - Running F2P test: /testbed/tests/_marks/test_line.py
+2025-12-19 14:29:56,267 - INFO - F2P test exit code: 1
+2025-12-19 14:29:56,267 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 29 items
+
+tests/_marks/test_line.py FFFFFFFFFFFF.FF..F.F.FFFF.FFF                  [100%]
+
+=================================== FAILURES ===================================
+_____________________
+2025-12-19 14:29:56,268 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1/attempt-1/test_output.txt
+2025-12-19 14:29:56,268 - INFO - Running 5 P2P tests
+2025-12-19 14:29:56,268 - INFO - Running P2P test: /testbed/tests/_marks/test_dot.py
+2025-12-19 14:29:58,144 - INFO - P2P test /testbed/tests/_marks/test_dot.py exit code: 0
+2025-12-19 14:29:58,144 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1/attempt-1/test_output_p2p_test_dot.txt
+2025-12-19 14:29:58,144 - INFO - Running P2P test: /testbed/tests/test_algorithms.py
+2025-12-19 14:30:02,525 - INFO - P2P test /testbed/tests/test_algorithms.py exit code: 0
+2025-12-19 14:30:02,526 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1/attempt-1/test_output_p2p_test_algorithms.txt
+2025-12-19 14:30:02,526 - INFO - Running P2P test: /testbed/tests/_stats/test_regression.py
+2025-12-19 14:30:03,876 - INFO - P2P test /testbed/tests/_stats/test_regression.py exit code: 0
+2025-12-19 14:30:03,876 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1/attempt-1/test_output_p2p_test_regression.txt
+2025-12-19 14:30:03,876 - INFO - Running P2P test: /testbed/tests/_core/test_properties.py
+2025-12-19 14:30:05,940 - INFO - P2P test /testbed/tests/_core/test_properties.py exit code: 0
+2025-12-19 14:30:05,941 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1/attempt-1/test_output_p2p_test_properties.txt
+2025-12-19 14:30:05,941 - INFO - Running P2P test: /testbed/tests/_stats/test_aggregation.py
+2025-12-19 14:30:07,658 - INFO - P2P test /testbed/tests/_stats/test_aggregation.py exit code: 0
+2025-12-19 14:30:07,658 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1/attempt-1/test_output_p2p_test_aggregation.txt
+2025-12-19 14:30:07,660 - INFO - ============================================================
+2025-12-19 14:30:07,660 - INFO - Evaluation completed for mwaskom__seaborn.7001ebe7.test_line.25304a8b.lv1
+2025-12-19 14:30:07,660 - INFO - Resolved: False
+2025-12-19 14:30:07,660 - INFO - F2P Pass rate: 0.2069
+2025-12-19 14:30:07,660 - INFO - ============================================================
+2025-12-19 14:30:07,660 - INFO - Stopping and removing container
+2025-12-19 14:30:18,534 - INFO - Container removed successfully

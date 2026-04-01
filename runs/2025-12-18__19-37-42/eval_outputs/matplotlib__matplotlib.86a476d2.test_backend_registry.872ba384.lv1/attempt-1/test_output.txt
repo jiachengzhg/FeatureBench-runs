@@ -1,0 +1,91 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, mock-3.15.1, anyio-4.11.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 31 items
+
+lib/matplotlib/tests/test_backend_registry.py ...........F.......ss.FF.. [ 83%]
+....F                                                                    [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_list_gui_frameworks ___________________________
+lib/matplotlib/tests/test_backend_registry.py:73: in test_list_gui_frameworks
+    assert {*frameworks} == {
+E   AssertionError: assert {'gtk3', 'gtk...', 'qt5', ...} == {'gtk3', 'gtk...', 'qt6', ...}
+E     
+E     Extra items in the left set:
+E     'nbagg'
+E     'webagg'
+E     Extra items in the right set:
+E     'qt6'
+E     Use -v to get more diff
+_______________________ test_entry_point_name_duplicate ________________________
+lib/matplotlib/tests/test_backend_registry.py:117: in test_entry_point_name_duplicate
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+__________________________ test_entry_point_identical __________________________
+lib/matplotlib/tests/test_backend_registry.py:130: in test_entry_point_identical
+    assert backend_registry._name_to_module['some_name'] == 'module://some.module'
+E   AssertionError: assert 'some.module' == 'module://some.module'
+E     
+E     - module://some.module
+E     + some.module
+_____________________ test_resolve_gui_or_backend_invalid ______________________
+lib/matplotlib/backends/registry.py:565: in resolve_gui_or_backend
+    return self.resolve_backend(gui_or_backend)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lib/matplotlib/backends/registry.py:503: in resolve_backend
+    raise RuntimeError(f"Backend '{backend}' is not recognized.")
+E   RuntimeError: Backend 'no-such-name' is not recognized.
+
+During handling of the above exception, another exception occurred:
+lib/matplotlib/tests/test_backend_registry.py:169: in test_resolve_gui_or_backend_invalid
+    backend_registry.resolve_gui_or_backend('no-such-name')
+lib/matplotlib/backends/registry.py:568: in resolve_gui_or_backend
+    raise RuntimeError(f"'{gui_or_backend}' is not a recognized GUI loop or backend name.")
+E   RuntimeError: 'no-such-name' is not a recognized GUI loop or backend name.
+
+During handling of the above exception, another exception occurred:
+lib/matplotlib/tests/test_backend_registry.py:168: in test_resolve_gui_or_backend_invalid
+    with pytest.raises(RuntimeError, match=match):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'is not a recognised GUI loop or backend name'
+E     Actual message: "'no-such-name' is not a recognized GUI loop or backend name."
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_for_gui_framework[qt-qtagg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_for_gui_framework[gtk3-gtk3agg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_for_gui_framework[gtk4-gtk4agg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_for_gui_framework[wx-wxagg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_for_gui_framework[tk-tkagg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_for_gui_framework[macosx-macosx]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_for_gui_framework[headless-agg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_for_gui_framework[does not exist-None]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_list_builtin
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_list_builtin_with_filter[BackendFilter.INTERACTIVE-expected0]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_list_builtin_with_filter[BackendFilter.NON_INTERACTIVE-expected1]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_is_valid_backend[agg-True]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_is_valid_backend[QtAgg-True]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_is_valid_backend[module://anything-True]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_is_valid_backend[made-up-name-False]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_normalization[agg-matplotlib.backends.backend_agg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_normalization[QtAgg-matplotlib.backends.backend_qtagg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_backend_normalization[module://Anything-Anything]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_entry_point_name_shadows_builtin
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_entry_point_name_is_module
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_load_entry_points_only_if_needed[agg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_load_entry_points_only_if_needed[module://matplotlib.backends.backend_agg]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_resolve_gui_or_backend[agg-agg-None]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_resolve_gui_or_backend[qt-qtagg-qt]
+PASSED lib/matplotlib/tests/test_backend_registry.py::test_resolve_gui_or_backend[TkCairo-tkcairo-tk]
+SKIPPED [1] lib/matplotlib/tests/test_backend_registry.py:98: could not import 'matplotlib_inline': No module named 'matplotlib_inline'
+SKIPPED [1] lib/matplotlib/tests/test_backend_registry.py:104: could not import 'ipympl': No module named 'ipympl'
+FAILED lib/matplotlib/tests/test_backend_registry.py::test_list_gui_frameworks
+FAILED lib/matplotlib/tests/test_backend_registry.py::test_entry_point_name_duplicate
+FAILED lib/matplotlib/tests/test_backend_registry.py::test_entry_point_identical
+FAILED lib/matplotlib/tests/test_backend_registry.py::test_resolve_gui_or_backend_invalid
+=================== 4 failed, 25 passed, 2 skipped in 2.66s ====================

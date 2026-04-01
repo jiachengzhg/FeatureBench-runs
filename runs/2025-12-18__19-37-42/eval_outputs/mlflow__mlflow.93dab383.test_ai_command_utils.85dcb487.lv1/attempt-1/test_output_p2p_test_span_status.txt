@@ -1,0 +1,88 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 15 items
+
+tests/entities/test_span_status.py::test_span_status_init[OK0] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [  6%]
+tests/entities/test_span_status.py::test_span_status_init[OK1] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 13%]
+tests/entities/test_span_status.py::test_span_status_raise_invalid_status_code PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 20%]
+tests/entities/test_span_status.py::test_otel_status_conversion[OK-StatusCode.OK] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 26%]
+tests/entities/test_span_status.py::test_otel_status_conversion[ERROR-StatusCode.ERROR] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 33%]
+tests/entities/test_span_status.py::test_otel_status_conversion[UNSET-StatusCode.UNSET] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 40%]
+tests/entities/test_span_status.py::test_otel_status_to_mlflow_status_conversion[StatusCode.OK-Success-OK-] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 46%]
+tests/entities/test_span_status.py::test_otel_status_to_mlflow_status_conversion[StatusCode.ERROR-Failed-ERROR-Failed] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 53%]
+tests/entities/test_span_status.py::test_otel_status_to_mlflow_status_conversion[StatusCode.UNSET--UNSET-] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 60%]
+tests/entities/test_span_status.py::test_otel_proto_status_to_mlflow_status_conversion[1-OK] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 66%]
+tests/entities/test_span_status.py::test_otel_proto_status_to_mlflow_status_conversion[2-ERROR] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 73%]
+tests/entities/test_span_status.py::test_otel_proto_status_to_mlflow_status_conversion[0-UNSET] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 80%]
+tests/entities/test_span_status.py::test_mlflow_status_to_otel_proto_status_conversion[OK-Success-1] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 86%]
+tests/entities/test_span_status.py::test_mlflow_status_to_otel_proto_status_conversion[ERROR-Failed-2] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [ 93%]
+tests/entities/test_span_status.py::test_mlflow_status_to_otel_proto_status_conversion[UNSET--0] PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB [100%]
+
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+________________ test_otel_status_conversion[OK-StatusCode.OK] _________________
+------------------------------ Captured log call -------------------------------
+WARNING  opentelemetry.trace.status:status.py:57 description should only be set when status_code is set to StatusCode.ERROR
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+_____________ test_otel_status_conversion[UNSET-StatusCode.UNSET] ______________
+------------------------------ Captured log call -------------------------------
+WARNING  opentelemetry.trace.status:status.py:57 description should only be set when status_code is set to StatusCode.ERROR
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+___ test_otel_status_to_mlflow_status_conversion[StatusCode.OK-Success-OK-] ____
+------------------------------ Captured log call -------------------------------
+WARNING  opentelemetry.trace.status:status.py:57 description should only be set when status_code is set to StatusCode.ERROR
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:11:02 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_span_status_init[OK0]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_span_status_init[OK1]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_span_status_raise_invalid_status_code
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_status_conversion[OK-StatusCode.OK]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_status_conversion[ERROR-StatusCode.ERROR]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_status_conversion[UNSET-StatusCode.UNSET]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_status_to_mlflow_status_conversion[StatusCode.OK-Success-OK-]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_status_to_mlflow_status_conversion[StatusCode.ERROR-Failed-ERROR-Failed]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_status_to_mlflow_status_conversion[StatusCode.UNSET--UNSET-]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_proto_status_to_mlflow_status_conversion[1-OK]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_proto_status_to_mlflow_status_conversion[2-ERROR]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_otel_proto_status_to_mlflow_status_conversion[0-UNSET]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_mlflow_status_to_otel_proto_status_conversion[OK-Success-1]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_mlflow_status_to_otel_proto_status_conversion[ERROR-Failed-2]
+PASSED | MEM 101.8/944.8 GB | DISK 12488.8/19842.4 GB tests/entities/test_span_status.py::test_mlflow_status_to_otel_proto_status_conversion[UNSET--0]
+============================== 15 passed in 0.08s ==============================

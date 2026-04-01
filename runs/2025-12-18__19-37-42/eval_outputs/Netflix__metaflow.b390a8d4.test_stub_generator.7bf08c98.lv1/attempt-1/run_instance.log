@@ -1,0 +1,94 @@
+2025-12-19 14:12:26,036 - INFO - ============================================================
+2025-12-19 14:12:26,036 - INFO - Starting evaluation for instance: Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1
+2025-12-19 14:12:26,036 - INFO - Level: 1
+2025-12-19 14:12:26,036 - INFO - Attempt: 1
+2025-12-19 14:12:26,036 - INFO - ============================================================
+2025-12-19 14:12:26,047 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:12:26,047 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_metaflow-instance_87a4ffa7
+2025-12-19 14:12:26,049 - INFO - Image docker.io/libercoders/acebench-specs_metaflow-instance_87a4ffa7 found locally
+2025-12-19 14:12:26,049 - INFO - Creating container: ace-eval-Netflix__metaflow-b390a8d4-test_stub_generator-7bf08c98-lv1-attempt-1
+2025-12-19 14:12:26,049 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:12:26,050 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:12:26,533 - INFO - Container ace-eval-Netflix__metaflow-b390a8d4-test_stub_generator-7bf08c98-lv1-attempt-1 created successfully
+2025-12-19 14:12:26,534 - INFO - Starting Level 1 evaluation for Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1
+2025-12-19 14:12:26,534 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:12:27,017 - INFO - Restore project exit code: 0
+2025-12-19 14:12:27,017 - INFO - Output: 
+2025-12-19 14:12:27,017 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:12:27,029 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:12:27,173 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:12:27,173 - INFO - Mask patch output: 
+2025-12-19 14:12:27,173 - INFO - Successfully applied mask patch
+2025-12-19 14:12:27,173 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:12:27,181 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:12:27,181 - INFO - Deleting F2P test file: /testbed/test/cmd/develop/test_stub_generator.py
+2025-12-19 14:12:27,316 - INFO - Successfully deleted F2P test file: /testbed/test/cmd/develop/test_stub_generator.py
+2025-12-19 14:12:27,316 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:12:28,683 - INFO - Step 4: Applying agent patch
+2025-12-19 14:12:28,691 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:12:28,829 - INFO - Patch apply exit code: 0
+2025-12-19 14:12:28,829 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+        
+/tmp/agent_patch.diff:16: trailing whitespace.
+        
+/tmp/agent_patch.diff:24: trailing whitespace.
+        
+/tmp/agent_patch.diff:40: trailing whitespace.
+        
+/tmp/agent_patch.diff:41: trailing whitespace.
+        This method converts various types of annotation objects (type hints, generic types, 
+Checking patch metaflow/cmd/develop/stub_generator.py...
+Applied patch metaflow/cmd/develop/stub_generator.py cleanly.
+warning: squelched 45 whitespace errors
+warning: 50 lines applied after fixing whitespace errors.
+
+2025-12-19 14:12:28,829 - INFO - >>>>> Applied Patch
+2025-12-19 14:12:28,829 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:12:28,829 - INFO - F2P test path: /testbed/test/cmd/develop/test_stub_generator.py
+2025-12-19 14:12:28,993 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:12:28,993 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:12:29,139 - INFO - Reverse apply exit code: 0
+2025-12-19 14:12:29,139 - INFO - Reverse apply output: 
+2025-12-19 14:12:29,139 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:12:29,139 - INFO - Step 6: Running tests
+2025-12-19 14:12:29,139 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:12:29,139 - INFO - Test timeout: 600s
+2025-12-19 14:12:29,139 - INFO - Running F2P test: /testbed/test/cmd/develop/test_stub_generator.py
+2025-12-19 14:12:30,494 - INFO - F2P test exit code: 1
+2025-12-19 14:12:30,494 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 31 items
+
+test/cmd/develop/test_stub_generator.py .........F.....................  [100%]
+
+=================================== FAILURES ===================================
+_________________ TestStubGenerator
+2025-12-19 14:12:30,495 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1/attempt-1/test_output.txt
+2025-12-19 14:12:30,495 - INFO - Running 5 P2P tests
+2025-12-19 14:12:30,495 - INFO - Running P2P test: /testbed/test/unit/test_multicore_utils.py
+2025-12-19 14:12:31,347 - INFO - P2P test /testbed/test/unit/test_multicore_utils.py exit code: 0
+2025-12-19 14:12:31,347 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1/attempt-1/test_output_p2p_test_multicore_utils.txt
+2025-12-19 14:12:31,348 - INFO - Running P2P test: /testbed/test/unit/test_argo_workflows_cli.py
+2025-12-19 14:12:32,081 - INFO - P2P test /testbed/test/unit/test_argo_workflows_cli.py exit code: 0
+2025-12-19 14:12:32,082 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1/attempt-1/test_output_p2p_test_argo_workflows_cli.txt
+2025-12-19 14:12:32,082 - INFO - Running P2P test: /testbed/test/unit/test_pypi_parsers.py
+2025-12-19 14:12:32,837 - INFO - P2P test /testbed/test/unit/test_pypi_parsers.py exit code: 0
+2025-12-19 14:12:32,837 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1/attempt-1/test_output_p2p_test_pypi_parsers.txt
+2025-12-19 14:12:32,837 - INFO - Running P2P test: /testbed/test/unit/test_local_metadata_provider.py
+2025-12-19 14:12:33,511 - INFO - P2P test /testbed/test/unit/test_local_metadata_provider.py exit code: 0
+2025-12-19 14:12:33,511 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1/attempt-1/test_output_p2p_test_local_metadata_provider.txt
+2025-12-19 14:12:33,512 - INFO - Running P2P test: /testbed/test/unit/test_pypi_decorator.py
+2025-12-19 14:12:34,258 - INFO - P2P test /testbed/test/unit/test_pypi_decorator.py exit code: 0
+2025-12-19 14:12:34,258 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1/attempt-1/test_output_p2p_test_pypi_decorator.txt
+2025-12-19 14:12:34,259 - INFO - ============================================================
+2025-12-19 14:12:34,259 - INFO - Evaluation completed for Netflix__metaflow.b390a8d4.test_stub_generator.7bf08c98.lv1
+2025-12-19 14:12:34,259 - INFO - Resolved: False
+2025-12-19 14:12:34,259 - INFO - F2P Pass rate: 0.9677
+2025-12-19 14:12:34,259 - INFO - ============================================================
+2025-12-19 14:12:34,259 - INFO - Stopping and removing container
+2025-12-19 14:12:44,846 - INFO - Container removed successfully

@@ -1,0 +1,570 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..0240554
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,8 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/expression.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..518d9ef
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,7 @@
++"""
++Deferred column expression system for DataFrame operations.
++"""
++
++from .expression import Expression, col
++
++__all__ = ['Expression', 'col']
+\ No newline at end of file
+diff --git a/agent_code/expression.py b/agent_code/expression.py
+new file mode 100644
+index 0000000..171603f
+--- /dev/null
++++ b/agent_code/expression.py
+@@ -0,0 +1,238 @@
++"""
++Deferred column expression system for DataFrame operations.
++"""
++
++import operator
++from typing import Any, Union, Optional
++
++
++class Expression:
++    """
++    Class representing a deferred column.
++    
++    This is not meant to be instantiated directly. Instead, use :meth:`pandas.col`.
++    """
++    
++    def __init__(self, name: str, _repr_str: Optional[str] = None):
++        self._name = name
++        self._repr_str = _repr_str or f"col('{name}')"
++    
++    def __repr__(self) -> str:
++        """
++        Return the string representation of the Expression object.
++        
++        This method provides a human-readable string representation of the Expression,
++        which is useful for debugging and displaying the expression structure. The
++        representation shows the deferred operations that will be applied when the
++        expression is evaluated against a DataFrame.
++        
++        Returns
++        -------
++        str
++            A string representation of the expression. Returns the internal `_repr_str`
++            attribute if it exists and is not empty, otherwise returns the default
++            "Expr(...)" placeholder.
++        
++        Notes
++        -----
++        The returned string represents the symbolic form of the expression, showing
++        column references, operations, and method calls in a readable format. For
++        example, mathematical operations are displayed with their corresponding
++        symbols (e.g., "+", "-", "*"), and method calls are shown with their
++        arguments.
++        
++        The representation is built incrementally as operations are chained together,
++        creating a tree-like structure that reflects the order of operations.
++        
++        Examples
++        --------
++        For a simple column reference:
++        col('price') -> "col('price')"
++        
++        For a mathematical operation:
++        col('price') * 2 -> "(col('price') * 2)"
++        
++        For method chaining:
++        col('name').str.upper() -> "col('name').str.upper()"
++        """
++        return self._repr_str
++    
++    def __add__(self, other: Any) -> 'Expression':
++        """Addition operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} + {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} + {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __radd__(self, other: Any) -> 'Expression':
++        """Right addition operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} + {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} + {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __sub__(self, other: Any) -> 'Expression':
++        """Subtraction operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} - {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} - {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __rsub__(self, other: Any) -> 'Expression':
++        """Right subtraction operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} - {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} - {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __mul__(self, other: Any) -> 'Expression':
++        """Multiplication operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} * {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} * {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __rmul__(self, other: Any) -> 'Expression':
++        """Right multiplication operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} * {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} * {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __truediv__(self, other: Any) -> 'Expression':
++        """Division operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} / {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} / {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __rtruediv__(self, other: Any) -> 'Expression':
++        """Right division operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} / {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} / {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __pow__(self, other: Any) -> 'Expression':
++        """Power operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} ** {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} ** {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __rpow__(self, other: Any) -> 'Expression':
++        """Right power operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} ** {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} ** {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __eq__(self, other: Any) -> 'Expression':
++        """Equality comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} == {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} == {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __ne__(self, other: Any) -> 'Expression':
++        """Not equal comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} != {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} != {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __lt__(self, other: Any) -> 'Expression':
++        """Less than comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} < {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} < {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __le__(self, other: Any) -> 'Expression':
++        """Less than or equal comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} <= {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} <= {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __gt__(self, other: Any) -> 'Expression':
++        """Greater than comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} > {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} > {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __ge__(self, other: Any) -> 'Expression':
++        """Greater than or equal comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} >= {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} >= {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __getattr__(self, name: str) -> 'Expression':
++        """Handle attribute access for pandas accessor namespaces."""
++        # Special handling for common accessor names
++        if name in ('str', 'dt'):
++            # Return a special expression that indicates the accessor
++            repr_str = f"{self._repr_str}.{name}"
++            return Expression(self._name, repr_str)
++        else:
++            # For other attributes, we'll create a generic expression
++            repr_str = f"{self._repr_str}.{name}"
++            return Expression(self._name, repr_str)
++    
++    def __call__(self, *args, **kwargs) -> 'Expression':
++        """Handle method calls."""
++        # Build the method call string
++        arg_strs = []
++        for arg in args:
++            if isinstance(arg, Expression):
++                arg_strs.append(arg._repr_str)
++            else:
++                arg_strs.append(repr(arg))
++        
++        kwarg_strs = []
++        for k, v in kwargs.items():
++            if isinstance(v, Expression):
++                kwarg_strs.append(f"{k}={v._repr_str}")
++            else:
++                kwarg_strs.append(f"{k}={repr(v)}")
++        
++        all_args = arg_strs + kwarg_strs
++        args_str = ", ".join(all_args)
++        
++        repr_str = f"{self._repr_str}({args_str})"
++        return Expression(self._name, repr_str)
++
++
++def col(name: str) -> Expression:
++    """
++    Create a column expression.
++    
++    Parameters
++    ----------
++    name : str
++        Name of the column to reference.
++        
++    Returns
++    -------
++    Expression
++        An Expression object representing the column reference.
++    """
++    return Expression(name)
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..518d9ef
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,7 @@
++"""
++Deferred column expression system for DataFrame operations.
++"""
++
++from .expression import Expression, col
++
++__all__ = ['Expression', 'col']
+\ No newline at end of file
+diff --git a/build/lib/agent_code/expression.py b/build/lib/agent_code/expression.py
+new file mode 100644
+index 0000000..171603f
+--- /dev/null
++++ b/build/lib/agent_code/expression.py
+@@ -0,0 +1,238 @@
++"""
++Deferred column expression system for DataFrame operations.
++"""
++
++import operator
++from typing import Any, Union, Optional
++
++
++class Expression:
++    """
++    Class representing a deferred column.
++    
++    This is not meant to be instantiated directly. Instead, use :meth:`pandas.col`.
++    """
++    
++    def __init__(self, name: str, _repr_str: Optional[str] = None):
++        self._name = name
++        self._repr_str = _repr_str or f"col('{name}')"
++    
++    def __repr__(self) -> str:
++        """
++        Return the string representation of the Expression object.
++        
++        This method provides a human-readable string representation of the Expression,
++        which is useful for debugging and displaying the expression structure. The
++        representation shows the deferred operations that will be applied when the
++        expression is evaluated against a DataFrame.
++        
++        Returns
++        -------
++        str
++            A string representation of the expression. Returns the internal `_repr_str`
++            attribute if it exists and is not empty, otherwise returns the default
++            "Expr(...)" placeholder.
++        
++        Notes
++        -----
++        The returned string represents the symbolic form of the expression, showing
++        column references, operations, and method calls in a readable format. For
++        example, mathematical operations are displayed with their corresponding
++        symbols (e.g., "+", "-", "*"), and method calls are shown with their
++        arguments.
++        
++        The representation is built incrementally as operations are chained together,
++        creating a tree-like structure that reflects the order of operations.
++        
++        Examples
++        --------
++        For a simple column reference:
++        col('price') -> "col('price')"
++        
++        For a mathematical operation:
++        col('price') * 2 -> "(col('price') * 2)"
++        
++        For method chaining:
++        col('name').str.upper() -> "col('name').str.upper()"
++        """
++        return self._repr_str
++    
++    def __add__(self, other: Any) -> 'Expression':
++        """Addition operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} + {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} + {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __radd__(self, other: Any) -> 'Expression':
++        """Right addition operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} + {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} + {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __sub__(self, other: Any) -> 'Expression':
++        """Subtraction operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} - {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} - {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __rsub__(self, other: Any) -> 'Expression':
++        """Right subtraction operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} - {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} - {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __mul__(self, other: Any) -> 'Expression':
++        """Multiplication operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} * {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} * {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __rmul__(self, other: Any) -> 'Expression':
++        """Right multiplication operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} * {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} * {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __truediv__(self, other: Any) -> 'Expression':
++        """Division operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} / {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} / {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __rtruediv__(self, other: Any) -> 'Expression':
++        """Right division operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} / {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} / {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __pow__(self, other: Any) -> 'Expression':
++        """Power operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} ** {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} ** {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __rpow__(self, other: Any) -> 'Expression':
++        """Right power operation."""
++        if isinstance(other, Expression):
++            repr_str = f"({other._repr_str} ** {self._repr_str})"
++        else:
++            repr_str = f"({repr(other)} ** {self._repr_str})"
++        return Expression(self._name, repr_str)
++    
++    def __eq__(self, other: Any) -> 'Expression':
++        """Equality comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} == {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} == {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __ne__(self, other: Any) -> 'Expression':
++        """Not equal comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} != {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} != {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __lt__(self, other: Any) -> 'Expression':
++        """Less than comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} < {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} < {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __le__(self, other: Any) -> 'Expression':
++        """Less than or equal comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} <= {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} <= {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __gt__(self, other: Any) -> 'Expression':
++        """Greater than comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} > {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} > {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __ge__(self, other: Any) -> 'Expression':
++        """Greater than or equal comparison."""
++        if isinstance(other, Expression):
++            repr_str = f"({self._repr_str} >= {other._repr_str})"
++        else:
++            repr_str = f"({self._repr_str} >= {repr(other)})"
++        return Expression(self._name, repr_str)
++    
++    def __getattr__(self, name: str) -> 'Expression':
++        """Handle attribute access for pandas accessor namespaces."""
++        # Special handling for common accessor names
++        if name in ('str', 'dt'):
++            # Return a special expression that indicates the accessor
++            repr_str = f"{self._repr_str}.{name}"
++            return Expression(self._name, repr_str)
++        else:
++            # For other attributes, we'll create a generic expression
++            repr_str = f"{self._repr_str}.{name}"
++            return Expression(self._name, repr_str)
++    
++    def __call__(self, *args, **kwargs) -> 'Expression':
++        """Handle method calls."""
++        # Build the method call string
++        arg_strs = []
++        for arg in args:
++            if isinstance(arg, Expression):
++                arg_strs.append(arg._repr_str)
++            else:
++                arg_strs.append(repr(arg))
++        
++        kwarg_strs = []
++        for k, v in kwargs.items():
++            if isinstance(v, Expression):
++                kwarg_strs.append(f"{k}={v._repr_str}")
++            else:
++                kwarg_strs.append(f"{k}={repr(v)}")
++        
++        all_args = arg_strs + kwarg_strs
++        args_str = ", ".join(all_args)
++        
++        repr_str = f"{self._repr_str}({args_str})"
++        return Expression(self._name, repr_str)
++
++
++def col(name: str) -> Expression:
++    """
++    Create a column expression.
++    
++    Parameters
++    ----------
++    name : str
++        Name of the column to reference.
++        
++    Returns
++    -------
++    Expression
++        An Expression object representing the column reference.
++    """
++    return Expression(name)
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..002a434
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,7 @@
++from setuptools import setup, find_packages
++
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file

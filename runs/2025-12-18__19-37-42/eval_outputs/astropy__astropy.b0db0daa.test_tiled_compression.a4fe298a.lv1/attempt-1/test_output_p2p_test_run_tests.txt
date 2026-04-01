@@ -1,0 +1,85 @@
+INTERNALERROR> Traceback (most recent call last):
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/main.py", line 314, in wrap_session
+INTERNALERROR>     config._do_configure()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/config/__init__.py", line 1128, in _do_configure
+INTERNALERROR>     self.hook.pytest_configure.call_historic(kwargs=dict(config=self))
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_hooks.py", line 534, in call_historic
+INTERNALERROR>     res = self._hookexec(self.name, self._hookimpls.copy(), kwargs, False)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_manager.py", line 120, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_callers.py", line 167, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_callers.py", line 121, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/testbed/astropy/conftest.py", line 60, in pytest_configure
+INTERNALERROR>     from astropy.utils.iers import conf as iers_conf
+INTERNALERROR>   File "/testbed/astropy/utils/iers/__init__.py", line 1, in <module>
+INTERNALERROR>     from .iers import *
+INTERNALERROR>   File "/testbed/astropy/utils/iers/iers.py", line 37, in <module>
+INTERNALERROR>     from astropy.table import MaskedColumn, QTable
+INTERNALERROR>   File "/testbed/astropy/table/__init__.py", line 119, in <module>
+INTERNALERROR>     import astropy.io.fits.connect
+INTERNALERROR>   File "/testbed/astropy/io/fits/__init__.py", line 74, in <module>
+INTERNALERROR>     from . import card, column, convenience, hdu
+INTERNALERROR>   File "/testbed/astropy/io/fits/card.py", line 12, in <module>
+INTERNALERROR>     from .verify import VerifyError, VerifyWarning, _ErrList, _Verify
+INTERNALERROR>   File "/testbed/astropy/io/fits/verify.py", line 339
+INTERNALERROR>     element += 1
+INTERNALERROR> IndentationError: unexpected indent
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/testbed/bin/pytest", line 7, in <module>
+    sys.exit(console_main())
+             ^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/config/__init__.py", line 221, in console_main
+    code = main()
+           ^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/config/__init__.py", line 197, in main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/main.py", line 365, in pytest_cmdline_main
+    return wrap_session(config, _main)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/main.py", line 360, in wrap_session
+    config._ensure_unconfigure()
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/_pytest/config/__init__.py", line 1135, in _ensure_unconfigure
+    self.hook.pytest_unconfigure(config=self)
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/astropy/conftest.py", line 118, in pytest_unconfigure
+    from astropy.utils.iers import conf as iers_conf
+  File "/testbed/astropy/utils/iers/__init__.py", line 1, in <module>
+    from .iers import *
+  File "/testbed/astropy/utils/iers/iers.py", line 37, in <module>
+    from astropy.table import MaskedColumn, QTable
+  File "/testbed/astropy/table/__init__.py", line 119, in <module>
+    import astropy.io.fits.connect
+  File "/testbed/astropy/io/fits/__init__.py", line 74, in <module>
+    from . import card, column, convenience, hdu
+  File "/testbed/astropy/io/fits/card.py", line 12, in <module>
+    from .verify import VerifyError, VerifyWarning, _ErrList, _Verify
+  File "/testbed/astropy/io/fits/verify.py", line 339
+    element += 1
+IndentationError: unexpected indent

@@ -1,0 +1,33 @@
+diff --git a/mlflow/entities/webhook.py b/mlflow/entities/webhook.py
+index 1d50930..39b79e2 100644
+--- a/mlflow/entities/webhook.py
++++ b/mlflow/entities/webhook.py
+@@ -315,6 +315,28 @@ class Webhook:
+     def status(self) -> WebhookStatus:
+         return self._status
+ 
++    @property
++    def secret(self) -> str | None:
++        """
++        Get the secret key used for HMAC signature verification of webhook payloads.
++        
++        The secret is an optional security feature that allows webhook endpoints to verify
++        that incoming requests are genuinely from MLflow by computing and comparing HMAC
++        signatures of the request payload.
++        
++        Returns:
++            str | None: The secret key string if configured, None if no secret is set.
++                When None, webhook payloads will be sent without HMAC signature headers.
++        
++        Notes:
++            - The secret is used to generate HMAC-SHA256 signatures of webhook payloads
++            - Webhook endpoints should verify the signature to ensure payload authenticity
++            - If no secret is configured, webhooks will still function but without
++              cryptographic verification of payload origin
++            - The secret value is typically set during webhook creation or update operations
++        """
++        return self._secret
++
+ 
+ 
+ 

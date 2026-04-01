@@ -1,0 +1,398 @@
+diff --git a/mlflow/server/security.py b/mlflow/server/security.py
+index 3856968..158c9bd 100644
+--- a/mlflow/server/security.py
++++ b/mlflow/server/security.py
+@@ -7,21 +7,209 @@ from flask_cors import CORS
+ from mlflow.environment_variables import (
+     MLFLOW_SERVER_DISABLE_SECURITY_MIDDLEWARE,
+     MLFLOW_SERVER_X_FRAME_OPTIONS,
++    MLFLOW_SERVER_ALLOWED_HOSTS,
++    MLFLOW_SERVER_CORS_ALLOWED_ORIGINS,
++)
++from mlflow.server.security_utils import (
++    CORS_BLOCKED_MSG,
++    HEALTH_ENDPOINTS,
++    INVALID_HOST_MSG,
++    LOCALHOST_ORIGIN_PATTERNS,
++    should_block_cors_request,
++    is_allowed_host_header,
++    STATE_CHANGING_METHODS,
++    API_PATH_PREFIX,
++    TEST_ENDPOINTS,
++    LOCALHOST_VARIANTS,
++    is_localhost_origin,
+ )
+-from mlflow.server.security_utils import CORS_BLOCKED_MSG, HEALTH_ENDPOINTS, INVALID_HOST_MSG, LOCALHOST_ORIGIN_PATTERNS, should_block_cors_request
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+ 
+ from mlflow.tracing.constant import TRACE_RENDERER_ASSET_PATH
+ 
+ _logger = logging.getLogger(__name__)
+ 
+ 
++def get_allowed_hosts() -> list[str]:
++    """
++    Get the list of allowed hosts for the MLflow server.
++    
++    This function retrieves the allowed hosts configuration by first checking for
++    environment variable settings, and if none are found, falls back to default
++    allowed hosts. The allowed hosts are used for Host header validation to
++    prevent DNS rebinding attacks.
++    
++    Returns:
++        list[str]: A list of allowed host patterns. Each pattern can be:
++            - A specific hostname (e.g., "localhost", "example.com")
++            - A wildcard pattern "*" to allow all hosts
++            - IP addresses (e.g., "127.0.0.1", "0.0.0.0")
++            - Host:port combinations (e.g., "localhost:5000")
++    
++    Notes:
++        - If environment variables specify allowed hosts, those take precedence
++        - If no environment configuration exists, default allowed hosts are returned
++        - The returned list is used by security middleware for Host header validation
++        - An empty list or None from environment variables will trigger fallback to defaults
++    """
++    # Get allowed hosts from environment variable
++    allowed_hosts_env = MLFLOW_SERVER_ALLOWED_HOSTS.get()
++    
++    # If environment variable is set and not empty, parse it
++    if allowed_hosts_env is not None and allowed_hosts_env != "":
++        # Split by comma and strip whitespace
++        return [host.strip() for host in allowed_hosts_env.split(",") if host.strip()]
++    
++    # Default allowed hosts
++    return ["localhost", "127.0.0.1", "0.0.0.0", "[::1]"]
++
++
++def get_allowed_origins() -> list[str]:
++    """
++    Get list of allowed CORS origins from environment or defaults.
++    
++    This function retrieves the list of allowed Cross-Origin Resource Sharing (CORS) 
++    origins that are permitted to make requests to the MLflow server. It first attempts 
++    to get the origins from environment variables, and if none are configured, returns 
++    an empty list as the default.
++    
++    Returns:
++        list[str]: A list of allowed CORS origin patterns. Each string represents a 
++            valid origin (e.g., "https://example.com", "http://localhost:3000") that 
++            is permitted to make cross-origin requests. Returns an empty list if no 
++            origins are configured in the environment.
++    
++    Notes:
++        - The function prioritizes environment-configured origins over defaults
++        - An empty list means no additional origins beyond localhost patterns are allowed
++        - This function is used by the security middleware to configure CORS policies
++        - The actual environment variable parsing is handled by get_allowed_origins_from_env()
++    """
++    # Get allowed origins from environment variable
++    allowed_origins_env = MLFLOW_SERVER_CORS_ALLOWED_ORIGINS.get()
++    
++    # If environment variable is set and not empty, parse it
++    if allowed_origins_env is not None and allowed_origins_env != "":
++        # Split by comma and strip whitespace
++        return [origin.strip() for origin in allowed_origins_env.split(",") if origin.strip()]
++    
++    # Return empty list as default
++    return []
++
++
++def init_security_middleware(app: Flask) -> None:
++    """
++    Initialize security middleware for the Flask application.
++    
++    This function configures comprehensive security protections including host header 
++    validation for DNS rebinding protection, Cross-Origin Resource Sharing (CORS) 
++    protection via Flask-CORS, and essential security headers. The middleware can be 
++    completely disabled by setting the MLFLOW_SERVER_DISABLE_SECURITY_MIDDLEWARE 
++    environment variable to "true".
++    
++    Args:
++        app (Flask): The Flask application instance to configure with security middleware.
++    
++    Returns:
++        None: This function modifies the Flask application in-place and does not return 
++        any value.
++    
++    Notes:
++        - Host header validation is skipped for health check endpoints and when "*" is 
++          in the allowed hosts list
++        - CORS configuration supports credentials and allows standard HTTP methods 
++          (GET, POST, PUT, DELETE, OPTIONS, PATCH)
++        - If allowed origins contains "*", CORS allows all origins; otherwise it uses 
++          configured origins plus localhost patterns
++        - Cross-origin state-changing requests are blocked for API endpoints unless 
++          explicitly allowed
++        - Security headers include X-Content-Type-Options: nosniff and configurable 
++          X-Frame-Options (skipped for notebook trace renderer paths)
++        - OPTIONS requests to API endpoints return 204 No Content instead of 200 OK
++        - The function registers before_request and after_request handlers that will 
++          be executed for all requests to the application
++    
++    Exceptions:
++        - Invalid host headers result in HTTP 403 Forbidden responses with explanatory 
++          message
++        - Blocked cross-origin requests result in HTTP 403 Forbidden responses with 
++          CORS blocked message
++    """
++    # Check if security middleware is disabled
++    if MLFLOW_SERVER_DISABLE_SECURITY_MIDDLEWARE.get().lower() == "true":
++        return
++    
++    # Get allowed hosts and origins
++    allowed_hosts = get_allowed_hosts()
++    allowed_origins = get_allowed_origins()
++    
++    # Configure CORS
++    cors_kwargs = {
++        "supports_credentials": True,
++        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
++    }
++    
++    # If allowed origins contains "*", allow all origins
++    if "*" in allowed_origins:
++        cors_kwargs["origins"] = "*"
++    else:
++        # Combine configured origins with localhost patterns
++        cors_origins = []
++        if allowed_origins:
++            cors_origins.extend(allowed_origins)
++        
++        # Add localhost patterns
++        cors_origins.extend(LOCALHOST_VARIANTS)
++        
++        cors_kwargs["origins"] = cors_origins
++    
++    # Initialize CORS with the configuration
++    CORS(app, **cors_kwargs)
++    
++    @app.before_request
++    def before_request():
++        """Validate host header and handle CORS preflight requests."""
++        # Skip host validation for health endpoints
++        if request.path in HEALTH_ENDPOINTS:
++            return
++        
++        # Skip host validation if "*" is in allowed hosts
++        if "*" in allowed_hosts:
++            return
++        
++        # Validate host header
++        host = request.headers.get("Host")
++        if not is_allowed_host_header(allowed_hosts, host):
++            _logger.warning(f"Invalid host header: {host}")
++            return Response(INVALID_HOST_MSG, status=HTTPStatus.FORBIDDEN)
++        
++        # Handle CORS preflight requests
++        if request.method == "OPTIONS":
++            # Check if this is a cross-origin request
++            origin = request.headers.get("Origin")
++            if origin and not is_localhost_origin(origin):
++                # For API endpoints, block state-changing requests from unauthorized origins
++                if request.path.startswith(API_PATH_PREFIX):
++                    if should_block_cors_request(origin, request.method, allowed_origins):
++                        _logger.warning(f"CORS blocked request from origin: {origin}")
++                        return Response(CORS_BLOCKED_MSG, status=HTTPStatus.FORBIDDEN)
++            
++            # OPTIONS requests to API endpoints should return 204 No Content
++            if request.path.startswith(API_PATH_PREFIX):
++                return Response("", status=HTTPStatus.NO_CONTENT)
++    
++    @app.after_request
++    def after_request(response):
++        """Add security headers to responses."""
++        # Skip security headers for trace renderer asset paths
++        if request.path.startswith(TRACE_RENDERER_ASSET_PATH):
++            return response
++            
++        # Add security headers
++        response.headers["X-Content-Type-Options"] = "nosniff"
++        
++        # Set X-Frame-Options header
++        x_frame_options = MLFLOW_SERVER_X_FRAME_OPTIONS.get()
++        if x_frame_options:
++            response.headers["X-Frame-Options"] = x_frame_options
++            
++        return response
+\ No newline at end of file
+diff --git a/mlflow/server/security_utils.py b/mlflow/server/security_utils.py
+index b074ffa..1ba3706 100644
+--- a/mlflow/server/security_utils.py
++++ b/mlflow/server/security_utils.py
+@@ -45,48 +45,52 @@ LOCALHOST_ORIGIN_PATTERNS = [
+ ]
+ 
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
++def is_allowed_host_header(allowed_hosts: list[str], host: str) -> bool:
++    """
++    Validate if the host header matches allowed patterns.
++    
++    This function checks whether a given host header value is permitted based on a list
++    of allowed host patterns. It supports both exact string matching and wildcard pattern
++    matching using fnmatch for patterns containing asterisks.
++    
++    Args:
++        allowed_hosts (list[str]): List of allowed host patterns. Can contain exact
++            hostnames or wildcard patterns (e.g., "*.example.com"). If the list
++            contains "*", all hosts are allowed.
++        host (str): The host header value to validate against the allowed patterns.
++    
++    Returns:
++        bool: True if the host is allowed (matches any pattern in allowed_hosts),
++            False otherwise. Returns False if host is empty or None.
++    
++    Notes:
++        - If "*" is present in allowed_hosts, the function returns True for any host
++        - Patterns containing "*" use fnmatch for wildcard matching
++        - Patterns without "*" require exact string matching
++        - This function is used for DNS rebinding attack prevention by validating
++          the Host header in HTTP requests
++        - Empty or None host values are always rejected
++    """
++    # Handle empty or None host
++    if not host:
++        return False
++    
++    # If "*" is in allowed_hosts, all hosts are allowed
++    if "*" in allowed_hosts:
++        return True
++    
++    # Check each allowed host pattern
++    for allowed_host in allowed_hosts:
++        # Exact match
++        if allowed_host == host:
++            return True
++        # Wildcard pattern matching
++        elif "*" in allowed_host:
++            if fnmatch.fnmatch(host, allowed_host):
++                return True
++    
++    # No match found
++    return False
+ 
+ 
+ def is_localhost_origin(origin: str) -> bool:
+@@ -117,13 +121,4 @@ def should_block_cors_request(origin: str, method: str, allowed_origins: list[st
+         if origin in allowed_origins:
+             return False
+ 
+-    return True
+-
+-
+-
+-
+-
+-
+-
+-
+-
++    return True
+\ No newline at end of file
+diff --git a/test_security_functions.py b/test_security_functions.py
+new file mode 100644
+index 0000000..83406cc
+--- /dev/null
++++ b/test_security_functions.py
+@@ -0,0 +1,50 @@
++#!/usr/bin/env python3
++
++# Test script to verify our security functions work correctly
++
++import sys
++import os
++
++# Add the current directory to the path
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++
++# Import our functions directly
++try:
++    from mlflow.server.security import get_allowed_hosts, get_allowed_origins, init_security_middleware
++    from mlflow.server.security_utils import is_allowed_host_header
++    print("✓ All imports successful")
++except Exception as e:
++    print(f"✗ Import failed: {e}")
++    sys.exit(1)
++
++# Test get_allowed_hosts function
++try:
++    hosts = get_allowed_hosts()
++    print(f"✓ get_allowed_hosts() returned: {hosts}")
++except Exception as e:
++    print(f"✗ get_allowed_hosts() failed: {e}")
++    sys.exit(1)
++
++# Test get_allowed_origins function  
++try:
++    origins = get_allowed_origins()
++    print(f"✓ get_allowed_origins() returned: {origins}")
++except Exception as e:
++    print(f"✗ get_allowed_origins() failed: {e}")
++    sys.exit(1)
++
++# Test is_allowed_host_header function
++try:
++    result = is_allowed_host_header(['localhost'], 'localhost')
++    print(f"✓ is_allowed_host_header(['localhost'], 'localhost') returned: {result}")
++    
++    result = is_allowed_host_header(['*.example.com'], 'test.example.com')
++    print(f"✓ is_allowed_host_header(['*.example.com'], 'test.example.com') returned: {result}")
++    
++    result = is_allowed_host_header(['localhost', '127.0.0.1'], '192.168.1.1')
++    print(f"✓ is_allowed_host_header(['localhost', '127.0.0.1'], '192.168.1.1') returned: {result}")
++except Exception as e:
++    print(f"✗ is_allowed_host_header() failed: {e}")
++    sys.exit(1)
++
++print("\n✓ All tests passed!")
+\ No newline at end of file

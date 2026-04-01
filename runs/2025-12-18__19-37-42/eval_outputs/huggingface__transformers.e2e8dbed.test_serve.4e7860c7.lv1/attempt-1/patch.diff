@@ -1,0 +1,234 @@
+diff --git a/src/transformers/cli/serve.py b/src/transformers/cli/serve.py
+index 99715ad..41dd115 100644
+--- a/src/transformers/cli/serve.py
++++ b/src/transformers/cli/serve.py
+@@ -352,6 +352,229 @@ class Serve:
+     # Defining a class to help with internal state but in practice it's just a method to call
+     # TODO: refactor into a proper module with helpers + 1 main method
+ 
++    def build_chat_completion_chunk(
++        self, 
++        request_id: str = '', 
++        content: Optional[int] = None, 
++        model: Optional[str] = None, 
++        role: Optional[str] = None, 
++        finish_reason: Optional[str] = None, 
++        tool_calls: Optional[list['ChoiceDeltaToolCall']] = None, 
++        decode_stream: Optional[DecodeStream] = None, 
++        tokenizer: Optional[PreTrainedTokenizerFast] = None
++    ) -> ChatCompletionChunk:
++        """
++        Builds a chunk of a streaming OpenAI Chat Completion response.
++        
++        This method constructs a ChatCompletionChunk object that represents a single piece of a streaming
++        chat completion response, following the OpenAI API format. It handles token decoding when a
++        decode stream and tokenizer are provided.
++        
++        Args:
++            request_id (str, optional): The unique identifier for the request. Defaults to empty string.
++            content (int, optional): The token ID of the response content from the model. When provided
++                along with decode_stream and tokenizer, it will be decoded to text. Defaults to None.
++            model (str, optional): The name/identifier of the model that generated the content. 
++                Defaults to None.
++            role (str, optional): The role of the message sender (e.g., "assistant"). This is typically
++                only set in the first chunk of a response. Defaults to None.
++            finish_reason (str, optional): The reason why the model stopped generating tokens 
++                (e.g., "stop", "length", "tool_calls"). Only set in the final chunk. Defaults to None.
++            tool_calls (list[ChoiceDeltaToolCall], optional): List of tool call delta objects when
++                the model is making function/tool calls. Defaults to None.
++            decode_stream (DecodeStream, optional): A streaming decoder instance used to incrementally
++                decode tokens. Must be provided along with tokenizer for token decoding. Defaults to None.
++            tokenizer (PreTrainedTokenizerFast, optional): The tokenizer used to decode token IDs to text.
++                Must be provided along with decode_stream for token decoding. Defaults to None.
++        
++        Returns:
++            ChatCompletionChunk: A structured chunk object containing the response data, timestamp,
++                model information, and choice details. The chunk follows OpenAI's streaming format.
++        
++        Important notes:
++            - The serialized chunk will exclude fields with None values to maintain compatibility
++              with downstream applications that assume non-empty fields contain valid data
++            - When decode_stream and tokenizer are provided with content, the content token will be
++              decoded incrementally using the streaming decoder
++            - The chunk includes a timestamp (created field) set to the current Unix time
++            - Only one choice is supported per chunk (index 0)
++        """
++        # Prepare the content - decode if needed
++        decoded_content = None
++        if content is not None and decode_stream is not None and tokenizer is not None:
++            # Decode the token using the streaming decoder
++            decoded_content = decode_stream.decode(content)
++        elif content is not None:
++            # If we have content but no decode_stream/tokenizer, treat as raw text
++            decoded_content = str(content)
++            
++        # Build the choice delta
++        choice_delta = ChoiceDelta(
++            content=decoded_content,
++            role=role,
++            tool_calls=tool_calls
++        )
++        
++        # Remove None values from choice_delta
++        choice_delta_dict = choice_delta.model_dump(exclude_none=True)
++        
++        # Create the choice
++        choice = ChoiceChunk(
++            index=0,
++            delta=choice_delta_dict,
++            finish_reason=finish_reason
++        )
++        
++        # Remove None values from choice
++        choice_dict = choice.model_dump(exclude_none=True)
++        
++        # Create the chunk
++        chunk = ChatCompletionChunk(
++            id=request_id,
++            choices=[choice_dict],
++            created=int(time.time()),
++            model=model
++        )
++        
++        return chunk
++
++    @staticmethod
++    def chunk_to_sse_element(chunk: ChatCompletionChunk | BaseModel) -> str:
++        """
++        Converts a ChatCompletionChunk or BaseModel response into a Server-Sent Events (SSE) formatted string.
++        
++        This static method serializes the provided chunk into a JSON string and formats it as an SSE data event
++        that can be streamed to clients. The serialization excludes fields with None values to ensure compatibility
++        with downstream applications that may assume non-empty fields contain actual data.
++        
++        Args:
++            chunk (ChatCompletionChunk | BaseModel): The response chunk to convert to SSE format. Can be either
++                a ChatCompletionChunk from OpenAI's chat completion streaming or any BaseModel from the OpenAI
++                Response types (e.g., ResponseCreatedEvent, ResponseTextDeltaEvent, etc.).
++        
++        Returns:
++            str: A Server-Sent Events formatted string containing the JSON-serialized chunk data. The format
++                follows the SSE specification with "data: " prefix and double newline terminator.
++        
++        Important notes:
++            - Empty fields (fields with None values) are excluded from the JSON serialization to maintain
++              compatibility with applications like Cursor that assume existing fields contain valid data.
++            - The returned string is properly formatted for SSE streaming with the required "data: " prefix
++              and "\n\n" termination.
++            - This method is static and can be called without instantiating the Serve class.
++        """
++        # Serialize the chunk to JSON, excluding None values
++        if hasattr(chunk, 'model_dump'):
++            # For Pydantic models
++            json_str = json.dumps(chunk.model_dump(exclude_none=True))
++        else:
++            # For regular BaseModel objects
++            json_str = json.dumps(chunk.dict(exclude_none=True))
++            
++        # Format as SSE data event
++        sse_data = f"data: {json_str}\n\n"
++        return sse_data
++
++    @staticmethod
++    def get_processor_inputs_from_inbound_messages(messages, modality: Modality):
++        """
++        Converts inbound messages from OpenAI API format to processor-compatible format based on model modality.
++        
++        This method transforms messages from the OpenAI chat completion format into the format expected by
++        the model's processor. The transformation depends on the model's modality (LLM or VLM) and handles
++        different content types appropriately.
++        
++        Args:
++            messages (list): List of message dictionaries in OpenAI format. Each message should have 'role' 
++                and 'content' fields. The 'content' can be a string or a list of content objects with 'type' 
++                and associated data fields.
++            modality (Modality): The modality of the model, either Modality.LLM for text-only models or 
++                Modality.VLM for vision-language models.
++        
++        Returns:
++            list: List of processed message dictionaries compatible with the model's processor format.
++                For LLM modality: Each message has 'role' and 'content' (string) fields.
++                For VLM modality: Each message has 'role' and 'content' (list of content objects) fields,
++                where content objects can have types 'text' or 'image' with appropriate data.
++        
++        Important notes:
++            - For LLM modality, all text content from list-type inputs is concatenated with spaces
++            - For VLM modality, image URLs with base64 data are decoded and saved to temporary files
++            - Base64 image data is expected in the format "data:image/<format>;base64,<data>"
++            - Temporary image files are created with .png extension when processing base64 images
++            - Only 'text' and 'image_url' content types are supported for VLM processing
++        """
++        processed_messages = []
++        
++        for message in messages:
++            # Copy the message to avoid modifying the original
++            processed_message = {'role': message['role']}
++            
++            if modality == Modality.LLM:
++                # For LLM, concatenate all text content
++                content = message['content']
++                if isinstance(content, list):
++                    # Concatenate all text elements
++                    text_parts = []
++                    for item in content:
++                        if item.get('type') == 'text':
++                            text_parts.append(item.get('text', ''))
++                    processed_message['content'] = ' '.join(text_parts)
++                else:
++                    processed_message['content'] = content
++                    
++            elif modality == Modality.VLM:
++                # For VLM, handle content as list with text and image_url types
++                content = message['content']
++                if isinstance(content, str):
++                    # Convert string to list format
++                    processed_message['content'] = [{'type': 'text', 'text': content}]
++                elif isinstance(content, list):
++                    # Process list of content items
++                    processed_content = []
++                    for item in content:
++                        if item.get('type') == 'text':
++                            processed_content.append({
++                                'type': 'text',
++                                'text': item.get('text', '')
++                            })
++                        elif item.get('type') == 'image_url':
++                            image_url = item.get('image_url', {}).get('url', '')
++                            if image_url.startswith('data:image/'):
++                                # Handle base64 encoded image
++                                try:
++                                    # Extract base64 data
++                                    header, encoded = image_url.split(',', 1)
++                                    image_data = base64.b64decode(encoded)
++                                    
++                                    # Create temporary file
++                                    temp_file = tempfile.NamedTemporaryFile(suffix='.png', delete=False)
++                                    temp_file.write(image_data)
++                                    temp_file.close()
++                                    
++                                    # Add to content with file path
++                                    processed_content.append({
++                                        'type': 'image',
++                                        'image_path': temp_file.name
++                                    })
++                                except Exception:
++                                    # If base64 decoding fails, just pass the URL
++                                    processed_content.append({
++                                        'type': 'image',
++                                        'image_url': image_url
++                                    })
++                            else:
++                                # Regular URL
++                                processed_content.append({
++                                    'type': 'image',
++                                    'image_url': image_url
++                                })
++                    processed_message['content'] = processed_content
++                    
++            processed_messages.append(processed_message)
++            
++        return processed_messages
++
+ 
+ 
+ 

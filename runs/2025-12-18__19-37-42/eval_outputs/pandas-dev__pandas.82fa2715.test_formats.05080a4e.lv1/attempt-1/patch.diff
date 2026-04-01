@@ -1,0 +1,169 @@
+diff --git a/pandas/core/array_algos/putmask.py b/pandas/core/array_algos/putmask.py
+index 9a250bb..5788703 100644
+--- a/pandas/core/array_algos/putmask.py
++++ b/pandas/core/array_algos/putmask.py
+@@ -127,3 +127,55 @@ def extract_bool_array(mask: ArrayLike) -> npt.NDArray[np.bool_]:
+     return mask
+ 
+ 
++def setitem_datetimelike_compat(values: np.ndarray, num_set: int, other):
++    """
++    Compatibility function for setting datetime-like values in numpy arrays.
++    
++    This function handles special cases when setting datetime-like values (datetime64 or timedelta64)
++    in object dtype arrays to work around numpy limitations and ensure proper type handling.
++    
++    Parameters
++    ----------
++    values : np.ndarray
++        The target numpy array where values will be set.
++    num_set : int
++        The number of elements to be set. For putmask operations, this corresponds to mask.sum().
++    other : Any
++        The value(s) to be assigned. Can be a scalar or array-like object.
++    
++    Returns
++    -------
++    Any
++        The processed `other` value, potentially converted to a list format for proper
++        assignment when dealing with datetime-like types in object arrays.
++    
++    Notes
++    -----
++    This function specifically addresses numpy issue #12550 where timedelta64 values
++    are incorrectly cast to integers when assigned to object arrays. When the target
++    array has object dtype and the value being assigned is datetime-like (datetime64
++    or timedelta64), the function ensures proper conversion by:
++    
++    1. Converting scalar values to a list repeated `num_set` times
++    2. Converting array-like values to a regular Python list
++    
++    This preprocessing prevents numpy from performing incorrect type casting during
++    the actual assignment operation.
++    """
++    from pandas.core.dtypes.common import is_datetime64_any_dtype, is_timedelta64_dtype
++    
++    # Check if we're dealing with datetime-like values in object arrays
++    if (
++        values.dtype == object
++        and (is_datetime64_any_dtype(other) or is_timedelta64_dtype(other))
++    ):
++        # Convert scalar to list repeated num_set times
++        if np.isscalar(other):
++            return [other] * num_set
++        # Convert array-like to regular Python list
++        elif hasattr(other, "__len__") and not isinstance(other, str):
++            return list(other)
++    
++    return other
++
++
+diff --git a/pandas/core/dtypes/base.py b/pandas/core/dtypes/base.py
+index ae79094..f5a7d2f 100644
+--- a/pandas/core/dtypes/base.py
++++ b/pandas/core/dtypes/base.py
+@@ -476,6 +476,49 @@ class StorageExtensionDtype(ExtensionDtype):
+         # custom __eq__ so have to override __hash__
+         return super().__hash__()
+ 
++    @property
++    def na_value(self) -> libmissing.NAType:
++        """
++        Default NA value to use for this storage extension type.
++        
++        This property returns the NA (Not Available) value that should be used
++        for missing data in arrays of this storage extension dtype. Unlike the
++        base ExtensionDtype which uses numpy.nan, StorageExtensionDtype uses
++        pandas' dedicated NA singleton value.
++        
++        Returns
++        -------
++        libmissing.NAType
++            The pandas NA singleton value, which is the standard missing data
++            representation for storage extension dtypes.
++        
++        Notes
++        -----
++        This NA value is used throughout pandas operations for this dtype,
++        including:
++        - ExtensionArray.take operations
++        - Missing value representation in Series and DataFrame
++        - Comparison operations involving missing data
++        - Aggregation functions that need to handle missing values
++        
++        The returned value is the user-facing "boxed" version of the NA value,
++        not the physical storage representation. This ensures consistent
++        behavior across different storage backends while maintaining the
++        pandas NA semantics.
++        
++        Examples
++        --------
++        The NA value can be accessed directly from the dtype instance:
++        
++        >>> dtype = SomeStorageExtensionDtype()
++        >>> na_val = dtype.na_value
++        >>> print(na_val)
++        <NA>
++        >>> print(type(na_val))
++        <class 'pandas._libs.missing.NAType'>
++        """
++        return libmissing.NA
++
+ 
+ 
+ 
+diff --git a/test_changes.py b/test_changes.py
+new file mode 100644
+index 0000000..dc2b96f
+--- /dev/null
++++ b/test_changes.py
+@@ -0,0 +1,48 @@
++#!/usr/bin/env python3
++"""Test script to verify the changes to the extension dtype infrastructure."""
++
++import inspect
++from pandas.core.dtypes.base import StorageExtensionDtype
++
++def test_storage_extension_dtype():
++    """Test that StorageExtensionDtype has the required na_value property."""
++    print("Testing StorageExtensionDtype...")
++    
++    # Create an instance
++    dtype = StorageExtensionDtype()
++    
++    # Check that it has na_value property
++    assert hasattr(dtype, 'na_value'), "StorageExtensionDtype should have na_value property"
++    
++    # Check the property type
++    na_value = dtype.na_value
++    print(f"na_value: {na_value}")
++    print(f"na_value type: {type(na_value)}")
++    
++    # Check that it's the right type (should be libmissing.NA)
++    from pandas._libs import missing as libmissing
++    assert na_value is libmissing.NA, "na_value should be libmissing.NA"
++    
++    print("✓ StorageExtensionDtype na_value test passed")
++
++def test_function_signature():
++    """Test that the function signature matches the interface."""
++    print("\nTesting setitem_datetimelike_compat function...")
++    
++    # Import the function
++    from pandas.core.array_algos.putmask import setitem_datetimelike_compat
++    
++    # Check function signature
++    sig = inspect.signature(setitem_datetimelike_compat)
++    params = list(sig.parameters.keys())
++    print(f"Function parameters: {params}")
++    
++    expected_params = ['values', 'num_set', 'other']
++    assert params == expected_params, f"Expected {expected_params}, got {params}"
++    
++    print("✓ Function signature test passed")
++
++if __name__ == "__main__":
++    test_storage_extension_dtype()
++    test_function_signature()
++    print("\n✓ All tests passed!")
+\ No newline at end of file

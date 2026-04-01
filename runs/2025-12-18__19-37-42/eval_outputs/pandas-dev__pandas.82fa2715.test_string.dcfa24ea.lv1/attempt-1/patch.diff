@@ -1,0 +1,231 @@
+diff --git a/pandas/core/arraylike.py b/pandas/core/arraylike.py
+index 697cab5..82a419d 100644
+--- a/pandas/core/arraylike.py
++++ b/pandas/core/arraylike.py
+@@ -44,20 +44,21 @@ class OpsMixin:
+     def __ne__(self, other):
+         return self._cmp_method(other, operator.ne)
+ 
++    @unpack_zerodim_and_defer("__ge__")
++    def __ge__(self, other):
++        return self._cmp_method(other, operator.ge)
+ 
++    @unpack_zerodim_and_defer("__gt__")
++    def __gt__(self, other):
++        return self._cmp_method(other, operator.gt)
+ 
++    @unpack_zerodim_and_defer("__le__")
++    def __le__(self, other):
++        return self._cmp_method(other, operator.le)
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
++    @unpack_zerodim_and_defer("__lt__")
++    def __lt__(self, other):
++        return self._cmp_method(other, operator.lt)
+ 
+ 
+     # -------------------------------------------------------------
+@@ -66,28 +67,29 @@ class OpsMixin:
+     def _logical_method(self, other, op):
+         return NotImplemented
+ 
+-
+-
+-
++    @unpack_zerodim_and_defer("__and__")
++    def __and__(self, other):
++        return self._logical_method(other, operator.and_)
+ 
+     @unpack_zerodim_and_defer("__rand__")
+     def __rand__(self, other):
+         return self._logical_method(other, roperator.rand_)
+ 
++    @unpack_zerodim_and_defer("__or__")
++    def __or__(self, other):
++        return self._logical_method(other, operator.or_)
+ 
++    @unpack_zerodim_and_defer("__ror__")
++    def __ror__(self, other):
++        return self._logical_method(other, roperator.ror_)
+ 
++    @unpack_zerodim_and_defer("__xor__")
++    def __xor__(self, other):
++        return self._logical_method(other, operator.xor)
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
++    @unpack_zerodim_and_defer("__rxor__")
++    def __rxor__(self, other):
++        return self._logical_method(other, roperator.rxor)
+ 
+ 
+     # -------------------------------------------------------------
+@@ -96,101 +98,21 @@ class OpsMixin:
+     def _arith_method(self, other, op):
+         return NotImplemented
+ 
++    @unpack_zerodim_and_defer("__add__")
++    def __add__(self, other):
++        return self._arith_method(other, operator.add)
+ 
++    @unpack_zerodim_and_defer("__radd__")
++    def __radd__(self, other):
++        return self._arith_method(other, roperator.radd)
+ 
++    @unpack_zerodim_and_defer("__mul__")
++    def __mul__(self, other):
++        return self._arith_method(other, operator.mul)
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
++    @unpack_zerodim_and_defer("__rmul__")
++    def __rmul__(self, other):
++        return self._arith_method(other, roperator.rmul)
+ 
+     @unpack_zerodim_and_defer("__sub__")
+     def __sub__(self, other):
+@@ -200,21 +122,13 @@ class OpsMixin:
+     def __rsub__(self, other):
+         return self._arith_method(other, roperator.rsub)
+ 
++    @unpack_zerodim_and_defer("__truediv__")
++    def __truediv__(self, other):
++        return self._arith_method(other, operator.truediv)
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
++    @unpack_zerodim_and_defer("__rtruediv__")
++    def __rtruediv__(self, other):
++        return self._arith_method(other, roperator.rtruediv)
+ 
+     @unpack_zerodim_and_defer("__floordiv__")
+     def __floordiv__(self, other):
+@@ -252,7 +166,6 @@ class OpsMixin:
+ # -----------------------------------------------------------------------------
+ # Helpers to implement __array_ufunc__
+ 
+-
+ def array_ufunc(self, ufunc: np.ufunc, method: str, *inputs: Any, **kwargs: Any):
+     """
+     Compatibility with numpy ufuncs.

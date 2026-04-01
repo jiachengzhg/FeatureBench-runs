@@ -1,0 +1,90 @@
+2025-12-19 14:16:38,745 - INFO - ============================================================
+2025-12-19 14:16:38,745 - INFO - Starting evaluation for instance: pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1
+2025-12-19 14:16:38,745 - INFO - Level: 1
+2025-12-19 14:16:38,745 - INFO - Attempt: 1
+2025-12-19 14:16:38,745 - INFO - ============================================================
+2025-12-19 14:16:38,755 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:16:38,755 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_pandas-instance_15f634a6
+2025-12-19 14:16:38,757 - INFO - Image docker.io/libercoders/acebench-specs_pandas-instance_15f634a6 found locally
+2025-12-19 14:16:38,757 - INFO - Creating container: ace-eval-pandas-dev__pandas-82fa2715-test_concat-ebe5de39-lv1-attempt-1
+2025-12-19 14:16:38,759 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:16:38,759 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:16:39,229 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:16:39,230 - INFO - Container ace-eval-pandas-dev__pandas-82fa2715-test_concat-ebe5de39-lv1-attempt-1 created successfully
+2025-12-19 14:16:39,230 - INFO - Starting Level 1 evaluation for pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1
+2025-12-19 14:16:39,230 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:16:39,947 - INFO - Restore project exit code: 0
+2025-12-19 14:16:39,947 - INFO - Output: 
+2025-12-19 14:16:39,947 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:16:39,956 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:16:40,142 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:16:40,142 - INFO - Mask patch output: 
+2025-12-19 14:16:40,142 - INFO - Successfully applied mask patch
+2025-12-19 14:16:40,142 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:16:40,152 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:16:40,152 - INFO - Deleting F2P test file: /testbed/pandas/tests/arrays/string_/test_concat.py
+2025-12-19 14:16:40,307 - INFO - Successfully deleted F2P test file: /testbed/pandas/tests/arrays/string_/test_concat.py
+2025-12-19 14:16:40,307 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:16:42,915 - INFO - Step 4: Applying agent patch
+2025-12-19 14:16:42,927 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:16:43,088 - INFO - Patch apply exit code: 0
+2025-12-19 14:16:43,089 - INFO - Patch output: /tmp/agent_patch.diff:138: trailing whitespace.
+    
+/tmp/agent_patch.diff:140: trailing whitespace.
+    
+/tmp/agent_patch.diff:144: trailing whitespace.
+    
+/tmp/agent_patch.diff:180: trailing whitespace.
+    
+/tmp/agent_patch.diff:189: trailing whitespace.
+    
+Checking patch pandas/core/reshape/concat.py...
+Applied patch pandas/core/reshape/concat.py cleanly.
+warning: squelched 29 whitespace errors
+warning: 34 lines applied after fixing whitespace errors.
+
+2025-12-19 14:16:43,089 - INFO - >>>>> Applied Patch
+2025-12-19 14:16:43,089 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:16:43,089 - INFO - F2P test path: /testbed/pandas/tests/arrays/string_/test_concat.py
+2025-12-19 14:16:43,237 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:16:43,237 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:16:43,396 - INFO - Reverse apply exit code: 0
+2025-12-19 14:16:43,396 - INFO - Reverse apply output: 
+2025-12-19 14:16:43,396 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:16:43,396 - INFO - Step 6: Running tests
+2025-12-19 14:16:43,396 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:16:43,396 - INFO - Test timeout: 600s
+2025-12-19 14:16:43,396 - INFO - Running F2P test: /testbed/pandas/tests/arrays/string_/test_concat.py
+2025-12-19 14:17:37,864 - INFO - F2P test exit code: 1
+2025-12-19 14:17:37,864 - INFO - F2P output (truncated): /opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pytest_cython/__init__.py:2: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import get_distribution
+[0/1] Regenerating build files.
+Cleaning... 0 files.
+The Meson build system
+Version: 1.2.1
+Source dir: /testbed
+Build dir: /te
+2025-12-19 14:17:37,865 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1/attempt-1/test_output.txt
+2025-12-19 14:17:37,865 - INFO - Running 5 P2P tests
+2025-12-19 14:17:37,865 - INFO - Running P2P test: /testbed/pandas/tests/arrays/floating/test_contains.py
+2025-12-19 14:17:40,055 - INFO - P2P test /testbed/pandas/tests/arrays/floating/test_contains.py exit code: 0
+2025-12-19 14:17:40,056 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1/attempt-1/test_output_p2p_test_contains.txt
+2025-12-19 14:17:40,056 - INFO - Running P2P test: /testbed/pandas/tests/arrays/categorical/test_replace.py
+2025-12-19 14:17:42,492 - INFO - P2P test /testbed/pandas/tests/arrays/categorical/test_replace.py exit code: 0
+2025-12-19 14:17:42,493 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1/attempt-1/test_output_p2p_test_replace.txt
+2025-12-19 14:17:42,493 - INFO - Running P2P test: /testbed/pandas/tests/frame/methods/test_quantile.py
+2025-12-19 14:17:47,719 - INFO - P2P test /testbed/pandas/tests/frame/methods/test_quantile.py exit code: 0
+2025-12-19 14:17:47,719 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1/attempt-1/test_output_p2p_test_quantile.txt
+2025-12-19 14:17:47,719 - INFO - Running P2P test: /testbed/pandas/tests/frame/methods/test_pop.py
+2025-12-19 14:17:49,885 - INFO - P2P test /testbed/pandas/tests/frame/methods/test_pop.py exit code: 0
+2025-12-19 14:17:49,885 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1/attempt-1/test_output_p2p_test_pop.txt
+2025-12-19 14:17:49,885 - INFO - Running P2P test: /testbed/pandas/tests/indexes/base_class/test_formats.py
+2025-12-19 14:17:52,097 - INFO - P2P test /testbed/pandas/tests/indexes/base_class/test_formats.py exit code: 0
+2025-12-19 14:17:52,098 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1/attempt-1/test_output_p2p_test_formats.txt
+2025-12-19 14:17:52,100 - INFO - ============================================================
+2025-12-19 14:17:52,100 - INFO - Evaluation completed for pandas-dev__pandas.82fa2715.test_concat.ebe5de39.lv1
+2025-12-19 14:17:52,100 - INFO - Resolved: False
+2025-12-19 14:17:52,100 - INFO - F2P Pass rate: 0.2857
+2025-12-19 14:17:52,100 - INFO - ============================================================
+2025-12-19 14:17:52,100 - INFO - Stopping and removing container
+2025-12-19 14:18:03,061 - INFO - Container removed successfully

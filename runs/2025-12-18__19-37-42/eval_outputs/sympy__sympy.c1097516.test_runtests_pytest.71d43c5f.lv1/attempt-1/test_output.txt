@@ -1,0 +1,90 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-8.4.2, pluggy-1.6.0
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, doctestplus-1.5.0, xdist-3.8.0, split-0.10.0, hypothesis-6.147.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 22 items
+
+sympy/testing/tests/test_runtests_pytest.py ......F.FFFF....F...FF       [100%]
+
+=================================== FAILURES ===================================
+____ TestUpdateArgsWithPaths.test_one_file[sympy/core/tests/test_basic.py] _____
+sympy/testing/tests/test_runtests_pytest.py:63: in test_one_file
+    assert args == expected
+E   AssertionError: assert [] == ['/testbed/sy...est_basic.py']
+E     
+E     Right contains one more item: '/testbed/sympy/core/tests/test_basic.py'
+E     Use -v to get more diff
+_____________ TestUpdateArgsWithPaths.test_partial_path_from_root ______________
+sympy/testing/tests/test_runtests_pytest.py:70: in test_partial_path_from_root
+    assert args == expected
+E   AssertionError: assert [] == ['/testbed/sympy/functions']
+E     
+E     Right contains one more item: '/testbed/sympy/functions'
+E     Use -v to get more diff
+____________ TestUpdateArgsWithPaths.test_multiple_paths_from_root _____________
+sympy/testing/tests/test_runtests_pytest.py:81: in test_multiple_paths_from_root
+    assert args == expected
+E   AssertionError: assert [] == ['/testbed/sy...py/functions']
+E     
+E     Right contains 2 more items, first extra item: '/testbed/sympy/core/tests/test_basic.py'
+E     Use -v to get more diff
+_ TestUpdateArgsWithPaths.test_multiple_paths_from_non_root[paths0-expected_paths0] _
+sympy/testing/tests/test_runtests_pytest.py:102: in test_multiple_paths_from_non_root
+    assert len(args) == len(expected_paths)
+E   AssertionError: assert 0 == 5
+E    +  where 0 = len([])
+E    +  and   5 = len(['doc/src/modules/utilities', 'doc/src/reference/public/utilities', 'sympy/core', 'sympy/logic/utilities', 'sympy/utilities'])
+____________ TestUpdateArgsWithPaths.test_string_as_keyword[paths0] ____________
+sympy/testing/tests/test_runtests_pytest.py:123: in test_string_as_keyword
+    assert len(args) == len(expected_args)
+E   AssertionError: assert 2 == 1
+E    +  where 2 = len(['/testbed/sympy', '/testbed/doc/src'])
+E    +  and   1 = len(['sympy/physics/mechanics/tests/test_kane3.py::test_bicycle'])
+___________ TestUpdateArgsWithPaths.test_integer_as_keyword[paths0] ____________
+sympy/testing/tests/test_runtests_pytest.py:143: in test_integer_as_keyword
+    assert len(args) == len(expected_args)
+E   AssertionError: assert 2 == 1
+E    +  where 2 = len(['/testbed/sympy', '/testbed/doc/src'])
+E    +  and   1 = len(['sympy/core/tests/test_sympify.py::test_issue_3538'])
+________________ TestUpdateArgsWithPaths.test_multiple_keywords ________________
+sympy/testing/tests/test_runtests_pytest.py:158: in test_multiple_keywords
+    assert expected in arg
+E   AssertionError: assert 'sympy/core/tests/test_sympify.py::test_issue_3538' in '/testbed/doc/src'
+_________ TestUpdateArgsWithPaths.test_keyword_match_in_multiple_files _________
+sympy/testing/tests/test_runtests_pytest.py:171: in test_keyword_match_in_multiple_files
+    assert expected in arg
+E   AssertionError: assert 'sympy/integrals/tests/test_heurisch.py::test_heurisch_symbolic_coeffs_1130' in '/testbed/doc/src'
+==================================== PASSES ====================================
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestMakeAbsolutePath::test_valid_partial_path[sympy]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestMakeAbsolutePath::test_valid_partial_path[sympy/core]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestMakeAbsolutePath::test_valid_partial_path[sympy/nonexistant_directory]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestMakeAbsolutePath::test_invalid_partial_path_raises_value_error[not_sympy]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestMakeAbsolutePath::test_invalid_partial_path_raises_value_error[also/not/sympy]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_no_paths
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_one_file[_basic]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_string_as_keyword[paths1]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_string_as_keyword[paths2]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_string_as_keyword[paths3]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_string_as_keyword[paths4]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_integer_as_keyword[paths1]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_integer_as_keyword[paths2]
+PASSED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_integer_as_keyword[paths3]
+FAILED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_one_file[sympy/core/tests/test_basic.py]
+FAILED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_partial_path_from_root
+FAILED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_multiple_paths_from_root
+FAILED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_multiple_paths_from_non_root[paths0-expected_paths0]
+FAILED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_string_as_keyword[paths0]
+FAILED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_integer_as_keyword[paths0]
+FAILED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_multiple_keywords
+FAILED sympy/testing/tests/test_runtests_pytest.py::TestUpdateArgsWithPaths::test_keyword_match_in_multiple_files
+========================= 8 failed, 14 passed in 0.68s =========================

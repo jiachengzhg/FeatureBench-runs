@@ -1,0 +1,58 @@
+diff --git a/pandas/core/common.py b/pandas/core/common.py
+index a1ec90c..8795c43 100644
+--- a/pandas/core/common.py
++++ b/pandas/core/common.py
+@@ -428,6 +428,53 @@ def random_state(
+ ) -> np.random.RandomState: ...
+ 
+ 
++def random_state(
++    state: int | np.ndarray | np.random.BitGenerator | np.random.RandomState | np.random.Generator | None,
++) -> np.random.RandomState:
++    """
++    Standardize and validate random state inputs for reproducible random number generation.
++    
++    Parameters
++    ----------
++    state : int, array-like, BitGenerator, np.random.RandomState, np.random.Generator, or None
++        If int, array-like, or BitGenerator, seed for random number generator.
++        If np.random.RandomState or np.random.Generator, use as given.
++        Default ``None`` results in sampling with the current state of np.random.
++        
++    Returns
++    -------
++    np.random.RandomState
++        A standardized RandomState object for reproducible operations.
++        
++    Raises
++    ------
++    ValueError
++        If the input state is not a valid type for random number generation.
++    """
++    if state is None:
++        return np.random.RandomState()
++    elif isinstance(state, np.random.Generator):
++        # Convert Generator to RandomState for backward compatibility
++        return np.random.RandomState(state.bit_generator)
++    elif isinstance(state, np.random.RandomState):
++        # Already a RandomState, return as-is
++        return state
++    elif isinstance(state, np.random.BitGenerator):
++        # Convert BitGenerator to RandomState
++        return np.random.RandomState(state)
++    elif isinstance(state, (int, np.integer)):
++        # Convert integer to RandomState
++        return np.random.RandomState(int(state))
++    elif isinstance(state, (list, np.ndarray)):
++        # Convert array-like to RandomState
++        return np.random.RandomState(state)
++    else:
++        raise ValueError(
++            "random_state must be an integer, array-like, a BitGenerator, "
++            "Generator, a numpy RandomState, or None"
++        )
++
++
+ 
+ 
+ 

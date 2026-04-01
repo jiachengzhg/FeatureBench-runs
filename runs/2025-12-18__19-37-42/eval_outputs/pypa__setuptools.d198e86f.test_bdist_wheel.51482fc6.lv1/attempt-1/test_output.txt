@@ -1,0 +1,382 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pytest.ini
+plugins: timeout-2.4.0, enabler-3.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+created: 180/180 workers
+180 workers [30 items]
+
+.FF..FFFFFFFFFFFFEFFFFFFEFEFFF                                           [100%]
+==================================== ERRORS ====================================
+______________________ ERROR at setup of test_no_scripts _______________________
+[gw0] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+setuptools/tests/test_bdist_wheel.py:245: in wheel_paths
+    bdist_wheel_cmd(bdist_dir=str(build_dir), dist_dir=str(dist_dir)).run()
+setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+________________ ERROR at setup of test_wheelfile_line_endings _________________
+[gw16] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+setuptools/tests/test_bdist_wheel.py:245: in wheel_paths
+    bdist_wheel_cmd(bdist_dir=str(build_dir), dist_dir=str(dist_dir)).run()
+setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+____________________ ERROR at setup of test_unicode_record _____________________
+[gw1] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+setuptools/tests/test_bdist_wheel.py:245: in wheel_paths
+    bdist_wheel_cmd(bdist_dir=str(build_dir), dist_dir=str(dist_dir)).run()
+setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+=================================== FAILURES ===================================
+___________________________ test_get_abi_tag_windows ___________________________
+[gw18] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+setuptools/tests/test_bdist_wheel.py:508: in test_get_abi_tag_windows
+    assert get_abi_tag() == "cp313d"
+E   AssertionError: assert 'cp313' == 'cp313d'
+E     
+E     - cp313d
+E     ?      -
+E     + cp313
+________________________ test_preserve_unicode_metadata ________________________
+[gw2] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:306: in test_preserve_unicode_metadata
+    cmd_obj.egg2dist(egginfo, distinfo)
+/testbed/setuptools/command/bdist_wheel.py:703: in egg2dist
+    adios(egginfo_path)
+/testbed/setuptools/command/bdist_wheel.py:649: in adios
+    _shutil.rmtree(p)
+E   AttributeError: module 'setuptools._shutil' has no attribute 'rmtree'
+__________________________ test_get_abi_tag_fallback ___________________________
+[gw22] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+setuptools/tests/test_bdist_wheel.py:538: in test_get_abi_tag_fallback
+    assert get_abi_tag() == "unknown_python_310"
+E   AssertionError: assert 'cp39' == 'unknown_python_310'
+E     
+E     - unknown_python_310
+E     + cp39
+__________________________ test_get_abi_tag_pypy_old ___________________________
+[gw19] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+setuptools/tests/test_bdist_wheel.py:518: in test_get_abi_tag_pypy_old
+    assert get_abi_tag() == "pypy36_pp73"
+E   AssertionError: assert 'cp39' == 'pypy36_pp73'
+E     
+E     - pypy36_pp73
+E     + cp39
+___________________________ test_get_abi_tag_graalpy ___________________________
+[gw21] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+setuptools/tests/test_bdist_wheel.py:532: in test_get_abi_tag_graalpy
+    assert get_abi_tag() == "graalpy231_310_native"
+E   AssertionError: assert 'cp39' == 'graalpy231_310_native'
+E     
+E     - graalpy231_310_native
+E     + cp39
+__________________________ test_get_abi_tag_pypy_new ___________________________
+[gw20] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+setuptools/tests/test_bdist_wheel.py:524: in test_get_abi_tag_pypy_new
+    assert get_abi_tag() == "pypy37_pp73"
+E   AssertionError: assert 'cp39' == 'pypy37_pp73'
+E     
+E     - pypy37_pp73
+E     + cp39
+_______________________________ test_limited_abi _______________________________
+[gw12] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:454: in test_limited_abi
+    bdist_wheel_cmd(bdist_dir=str(build_dir), dist_dir=str(dist_dir)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:219: in bdist_wheel_cmd
+    run_setup("setup.py", stop_after="init")
+/testbed/setuptools/_distutils/core.py:268: in run_setup
+    exec(code, g)
+<string>:9: in <module>
+    ???
+/testbed/setuptools/extension.py:156: in __init__
+    super().__init__(
+E   TypeError: object.__init__() takes exactly one argument (the instance to initialize)
+_______________ test_allow_grace_period_parent_directory_license _______________
+[gw30] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:697: in test_allow_grace_period_parent_directory_license
+    bdist_wheel_cmd().run()
+/testbed/setuptools/tests/test_bdist_wheel.py:223: in bdist_wheel_cmd
+    dist_obj.parse_config_files()
+/testbed/setuptools/dist.py:762: in parse_config_files
+    pyprojecttoml.apply_configuration(self, filename, ignore_option_errors)
+/testbed/setuptools/config/pyprojecttoml.py:526: in apply_configuration
+    from ._apply_pyprojecttoml import apply as _apply
+E   ImportError: cannot import name 'apply' from 'setuptools.config._apply_pyprojecttoml' (/testbed/setuptools/config/_apply_pyprojecttoml.py)
+
+During handling of the above exception, another exception occurred:
+/testbed/setuptools/tests/test_bdist_wheel.py:696: in test_allow_grace_period_parent_directory_license
+    with pytest.warns(SetuptoolsDeprecationWarning, match=msg):
+E   Failed: DID NOT WARN. No warnings of type (<class 'setuptools.warnings.SetuptoolsDeprecationWarning'>,) were emitted.
+E    Emitted warnings: [].
+____________________________ test_licenses_default _____________________________
+[gw3] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:316: in test_licenses_default
+    bdist_wheel_cmd(bdist_dir=str(tmp_path)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+___________________________ test_dist_info_provided ____________________________
+[gw28] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:653: in test_dist_info_provided
+    bdist_wheel_cmd(bdist_dir=str(tmp_path), dist_info_dir=str(distinfo)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+_ test_licenses_override[setup.cfg-[metadata]\nlicense_files=licenses_dir/*\n  LICENSE] _
+[gw5] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:354: in test_licenses_override
+    bdist_wheel_cmd(bdist_dir=str(tmp_path)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+__________________________ test_unix_epoch_timestamps __________________________
+[gw17] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:497: in test_unix_epoch_timestamps
+    bdist_wheel_cmd(bdist_dir=str(tmp_path), build_number="2a").run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+___________________________ test_compression[stored] ___________________________
+[gw14] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:477: in test_compression
+    bdist_wheel_cmd(bdist_dir=str(tmp_path), compression=option).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+__________________________ test_compression[deflated] __________________________
+[gw15] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:477: in test_compression
+    bdist_wheel_cmd(bdist_dir=str(tmp_path), compression=option).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+___________________ test_licenses_preserve_folder_structure ____________________
+[gw8] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:368: in test_licenses_preserve_folder_structure
+    bdist_wheel_cmd(bdist_dir=str(tmp_path)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+______________________________ test_build_number _______________________________
+[gw10] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:394: in test_build_number
+    bdist_wheel_cmd(bdist_dir=str(tmp_path), build_number="2").run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+____________________________ test_licenses_disabled ____________________________
+[gw9] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:387: in test_licenses_disabled
+    bdist_wheel_cmd(bdist_dir=str(tmp_path)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+___________________________ test_licenses_deprecated ___________________________
+[gw4] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:331: in test_licenses_deprecated
+    bdist_wheel_cmd(bdist_dir=str(tmp_path)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+_ test_licenses_override[setup.cfg-[metadata]\nlicense_files=licenses_dir/*, LICENSE] _
+[gw6] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:354: in test_licenses_override
+    bdist_wheel_cmd(bdist_dir=str(tmp_path)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+___________________________ test_platform_with_space ___________________________
+[gw23] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:544: in test_platform_with_space
+    bdist_wheel_cmd(plat_name="isilon onefs").run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:344: in finalize_options
+    bdist_base = self.get_finalized_command("bdist").bdist_base
+/testbed/setuptools/_distutils/cmd.py:333: in get_finalized_command
+    cmd_obj = self.distribution.get_command_obj(command, create)
+/testbed/setuptools/_distutils/dist.py:884: in get_command_obj
+    klass = self.get_command_class(command)
+/testbed/setuptools/dist.py:855: in get_command_class
+    return _Distribution.get_command_class(self, command)
+E   AttributeError: type object 'Distribution' has no attribute 'get_command_class'. Did you mean: 'get_command_list'?
+_ test_licenses_override[setup.py-from setuptools import setup\n\nsetup(\n    name='dummy_dist',\n    version='1.0',\n  license_files=['licenses_dir/DUMMYFILE', 'LICENSE'])\n] _
+[gw7] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:354: in test_licenses_override
+    bdist_wheel_cmd(bdist_dir=str(tmp_path)).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+__________________________ test_universal_deprecated ___________________________
+[gw11] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:404: in test_universal_deprecated
+    bdist_wheel_cmd(bdist_dir=str(tmp_path), universal=True).run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:351: in finalize_options
+    self.data_dir = self.wheel_dist_name + ".data"
+/testbed/setuptools/command/bdist_wheel.py:408: in wheel_dist_name
+    safer_name(self.distribution.get_name()),
+E   NameError: name 'safer_name' is not defined
+
+During handling of the above exception, another exception occurred:
+/testbed/setuptools/tests/test_bdist_wheel.py:403: in test_universal_deprecated
+    with pytest.warns(SetuptoolsDeprecationWarning, match=".*universal is deprecated"):
+E   Failed: DID NOT WARN. No warnings of type (<class 'setuptools.warnings.SetuptoolsDeprecationWarning'>,) were emitted.
+E    Emitted warnings: [].
+_________________________ test_data_dir_with_tag_build _________________________
+[gw24] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:579: in test_data_dir_with_tag_build
+    bdist_wheel_cmd().run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:344: in finalize_options
+    bdist_base = self.get_finalized_command("bdist").bdist_base
+/testbed/setuptools/_distutils/cmd.py:333: in get_finalized_command
+    cmd_obj = self.distribution.get_command_obj(command, create)
+/testbed/setuptools/_distutils/dist.py:884: in get_command_obj
+    klass = self.get_command_class(command)
+/testbed/setuptools/dist.py:855: in get_command_class
+    return _Distribution.get_command_class(self, command)
+E   AttributeError: type object 'Distribution' has no attribute 'get_command_class'. Did you mean: 'get_command_list'?
+________________________ test_build_from_readonly_tree _________________________
+[gw13] linux -- Python 3.10.19 /opt/miniconda3/envs/testbed/bin/python3.10
+/testbed/setuptools/tests/test_bdist_wheel.py:467: in test_build_from_readonly_tree
+    bdist_wheel_cmd().run()
+/testbed/setuptools/tests/test_bdist_wheel.py:227: in bdist_wheel_cmd
+    cmd.finalize_options()
+/testbed/setuptools/command/bdist_wheel.py:344: in finalize_options
+    bdist_base = self.get_finalized_command("bdist").bdist_base
+/testbed/setuptools/_distutils/cmd.py:333: in get_finalized_command
+    cmd_obj = self.distribution.get_command_obj(command, create)
+/testbed/setuptools/_distutils/dist.py:884: in get_command_obj
+    klass = self.get_command_class(command)
+/testbed/setuptools/dist.py:855: in get_command_class
+    return _Distribution.get_command_class(self, command)
+E   AttributeError: type object 'Distribution' has no attribute 'get_command_class'. Did you mean: 'get_command_list'?
+==================================== PASSES ====================================
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.19-final-0 _______________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+_distutils_hack/__init__.py              101     96     5%   2-101, 111-239
+conftest.py                               36      7    81%   44, 60-61, 68, 70, 75-76
+setuptools/__init__.py                    87     67    23%   8-52, 74, 87-111, 120-170, 186-250
+setuptools/_normalization.py              44     39    11%   6-32, 44, 64-111, 120-173
+setuptools/_reqs.py                       13     11    15%   1-23, 38
+setuptools/_static.py                     38     37     3%   1-173, 187-188
+setuptools/command/bdist_wheel.py        307    174    43%   96-109, 125-134, 145-168, 179-186, 196-205, 345, 352-387, 390-397, 411-413, 419, 421, 433, 448-452, 459-460, 474-565, 570-589, 593-596, 600-641, 660-669, 698-701, 706-716
+setuptools/command/egg_info.py           360    333     8%   5-128, 131, 135, 159, 162, 164, 167-190, 200-221, 234-235, 246, 253-718
+setuptools/config/expand.py              188    171     9%   21-80, 97-98, 113-325, 333-344, 353, 361-389, 393-399, 402, 409-452
+setuptools/config/pyprojecttoml.py        65     64     2%   12-472, 529-542
+setuptools/config/setupcfg.py            298    207    31%   12-151, 197-245, 262-263, 272-280, 288-289, 293, 297-298, 306-307, 317, 326-354, 366-372, 376, 392, 397-403, 417-424, 443-444, 458-459, 471, 481, 499, 506, 515-517, 522-538, 551-552, 579, 589-600, 605-608, 619-636, 666-752, 761-782
+setuptools/discovery.py                  214    209     2%   40-303, 309, 325-614
+setuptools/dist.py                       491    355    28%   1-94, 102-179, 184-210, 213, 218-242, 300-303, 335-348, 358-359, 364, 370-371, 374, 380, 387-393, 407, 424-430, 436-447, 467-468, 487-488, 508, 519, 523, 534, 546, 581, 588, 596, 613-625, 629-648, 652-734, 739-741, 746, 768-774, 792-793, 806, 812-839, 842, 846-848, 857-1122
+setuptools/extension.py                   35     33     6%   1-145, 163-178
+setuptools/logging.py                     20     13    35%   1-14, 30-40
+setuptools/tests/__init__.py               9      1    89%   9
+setuptools/tests/contexts.py              81     56    31%   14-21, 30-45, 55-65, 70-74, 79-82, 90-94, 101-108, 114-119, 125-131
+setuptools/tests/environment.py           50     38    24%   19-34, 38-43, 51-95
+setuptools/tests/fixtures.py             142     98    31%   26-31, 36-37, 51, 62-67, 72-73, 113-118, 123-128, 134-150, 156-160, 166-170, 180-187, 199-227, 237-263, 267, 308-364, 369-406
+setuptools/tests/test_bdist_wheel.py     271     77    72%   228, 247, 262-264, 268-272, 308-311, 317-322, 333-335, 355-363, 369-379, 388-389, 395-398, 407, 478-483, 487-491, 498-500, 509-512, 582-599, 654-663, 698-708
+setuptools/tests/textwrap.py               3      1    67%   6
+--------------------------------------------------------------------
+TOTAL                                   2853   2087    27%
+=========================== short test summary info ============================
+PASSED setuptools/tests/test_bdist_wheel.py::test_no_ctypes
+PASSED setuptools/tests/test_bdist_wheel.py::test_platform_linux32[linux-x86_64-linux_i686]
+PASSED setuptools/tests/test_bdist_wheel.py::test_platform_linux32[linux-aarch64-linux_armv7l]
+ERROR setuptools/tests/test_bdist_wheel.py::test_no_scripts - NameError: name...
+ERROR setuptools/tests/test_bdist_wheel.py::test_wheelfile_line_endings - Nam...
+ERROR setuptools/tests/test_bdist_wheel.py::test_unicode_record - NameError: ...
+FAILED setuptools/tests/test_bdist_wheel.py::test_get_abi_tag_windows - Asser...
+FAILED setuptools/tests/test_bdist_wheel.py::test_preserve_unicode_metadata
+FAILED setuptools/tests/test_bdist_wheel.py::test_get_abi_tag_fallback - Asse...
+FAILED setuptools/tests/test_bdist_wheel.py::test_get_abi_tag_pypy_old - Asse...
+FAILED setuptools/tests/test_bdist_wheel.py::test_get_abi_tag_graalpy - Asser...
+FAILED setuptools/tests/test_bdist_wheel.py::test_get_abi_tag_pypy_new - Asse...
+FAILED setuptools/tests/test_bdist_wheel.py::test_limited_abi - TypeError: ob...
+FAILED setuptools/tests/test_bdist_wheel.py::test_allow_grace_period_parent_directory_license
+FAILED setuptools/tests/test_bdist_wheel.py::test_licenses_default - NameErro...
+FAILED setuptools/tests/test_bdist_wheel.py::test_dist_info_provided - NameEr...
+FAILED setuptools/tests/test_bdist_wheel.py::test_licenses_override[setup.cfg-[metadata]\nlicense_files=licenses_dir/*\n  LICENSE]
+FAILED setuptools/tests/test_bdist_wheel.py::test_unix_epoch_timestamps - Nam...
+FAILED setuptools/tests/test_bdist_wheel.py::test_compression[stored] - NameE...
+FAILED setuptools/tests/test_bdist_wheel.py::test_compression[deflated] - Nam...
+FAILED setuptools/tests/test_bdist_wheel.py::test_licenses_preserve_folder_structure
+FAILED setuptools/tests/test_bdist_wheel.py::test_build_number - NameError: n...
+FAILED setuptools/tests/test_bdist_wheel.py::test_licenses_disabled - NameErr...
+FAILED setuptools/tests/test_bdist_wheel.py::test_licenses_deprecated - NameE...
+FAILED setuptools/tests/test_bdist_wheel.py::test_licenses_override[setup.cfg-[metadata]\nlicense_files=licenses_dir/*, LICENSE]
+FAILED setuptools/tests/test_bdist_wheel.py::test_platform_with_space - Attri...
+FAILED setuptools/tests/test_bdist_wheel.py::test_licenses_override[setup.py-from setuptools import setup\n\nsetup(\n    name='dummy_dist',\n    version='1.0',\n  license_files=['licenses_dir/DUMMYFILE', 'LICENSE'])\n]
+FAILED setuptools/tests/test_bdist_wheel.py::test_universal_deprecated - Fail...
+FAILED setuptools/tests/test_bdist_wheel.py::test_data_dir_with_tag_build - A...
+FAILED setuptools/tests/test_bdist_wheel.py::test_build_from_readonly_tree - ...
+==================== 24 failed, 3 passed, 3 errors in 9.63s ====================

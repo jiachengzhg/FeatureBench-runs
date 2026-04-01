@@ -1,0 +1,160 @@
+diff --git a/pydantic/_internal/_decorators.py b/pydantic/_internal/_decorators.py
+index 3f27dbf..dc2215c 100644
+--- a/pydantic/_internal/_decorators.py
++++ b/pydantic/_internal/_decorators.py
+@@ -855,4 +855,43 @@ def _signature_no_eval(f: Callable[..., Any]) -> Signature:
+ 
+         return signature(f, annotation_format=Format.FORWARDREF)
+     else:
+-        return signature(f)
+\ No newline at end of file
++        return signature(f)
++
++
++def ensure_property(f: Any) -> Any:
++    """
++    Ensure that a function is a `property` or `cached_property`, or is a valid descriptor.
++    
++    This function checks if the provided object is already a method descriptor or data descriptor.
++    If it is, the object is returned as-is. Otherwise, the function wraps the object in a 
++    `property` to make it behave as a descriptor.
++    
++    This is commonly used in Pydantic to ensure that computed field functions and other 
++    callable objects can be properly accessed as attributes on class instances.
++    
++    Args:
++        f (Any): The function or object to check and potentially wrap. This can be any 
++            callable object, descriptor, or other type that should be converted to a 
++            property-like interface.
++    
++    Returns:
++        Any: Either the original object (if it's already a valid descriptor) or a new 
++            `property` instance wrapping the input function. The returned object will 
++            have descriptor protocol methods (__get__, __set__, __delete__) available.
++    
++    Note:
++        - Method descriptors (like built-in methods) and data descriptors (like properties)
++          are returned unchanged since they already implement the descriptor protocol
++        - All other objects are wrapped in a `property` to provide descriptor behavior
++        - This function is typically used internally by Pydantic's field processing logic
++    """
++    # Check if it's already a descriptor
++    if isdatadescriptor(f) or ismethoddescriptor(f):
++        return f
++    
++    # Check if it's already a property or cached_property
++    if isinstance(f, (property, cached_property)):
++        return f
++    
++    # For everything else, wrap it in a property
++    return property(f)
+\ No newline at end of file
+diff --git a/pydantic/_internal/_model_construction.py b/pydantic/_internal/_model_construction.py
+index d93e5d8..fbe2c7f 100644
+--- a/pydantic/_internal/_model_construction.py
++++ b/pydantic/_internal/_model_construction.py
+@@ -735,6 +735,53 @@ class _DeprecatedFieldDescriptor:
+         self.msg = msg
+         self.wrapped_property = wrapped_property
+ 
++    def __get__(self, obj: Any | None, obj_type: type[Any] | None = None) -> Any:
++        """
++        Descriptor method to retrieve the value of a deprecated field with a deprecation warning.
++        
++        This method is called when accessing a deprecated field on a BaseModel instance or class.
++        It emits a deprecation warning before returning the actual field value.
++        
++        Args:
++            obj: The BaseModel instance being accessed, or None if accessed from the class.
++            obj_type: The type of the BaseModel class, or None if not provided.
++        
++        Returns:
++            Any: The value of the deprecated field. For computed fields, returns the result of
++            the wrapped property. For regular fields, returns the value from the instance's
++            __dict__. If obj is None and the field is not a computed field, raises AttributeError.
++        
++        Raises:
++            AttributeError: If obj is None and the field is not a computed field (i.e., when
++                accessing a regular deprecated field from the class rather than an instance).
++        
++        Notes:
++            - Always emits a DeprecationWarning when accessing the field from an instance
++            - For computed fields, delegates to the wrapped property's __get__ method
++            - For regular fields, retrieves the value directly from the instance's __dict__
++            - When accessed from the class (obj is None), only computed fields return a value
++        """
++        import warnings
++        
++        # Emit the deprecation warning
++        warnings.warn(self.msg, DeprecationWarning, stacklevel=2)
++        
++        # If accessed from the class (obj is None) and it's not a computed field, raise AttributeError
++        if obj is None and self.wrapped_property is None:
++            raise AttributeError(f"'{obj_type.__name__}' object has no attribute '{self.field_name}'")
++        
++        # If it's a computed field (has wrapped_property), delegate to it
++        if self.wrapped_property is not None:
++            return self.wrapped_property.__get__(obj, obj_type)
++        
++        # For regular fields, get the value from the instance's __dict__
++        if obj is None:
++            # This shouldn't happen due to the check above, but just in case
++            raise AttributeError(f"'{obj_type.__name__}' object has no attribute '{self.field_name}'")
++            
++        # Access the value from the instance's __dict__
++        return obj.__dict__.get(self.field_name)
++
+ 
+ 
+ 
+diff --git a/pydantic/fields.py b/pydantic/fields.py
+index fc50fba..66ba70d 100644
+--- a/pydantic/fields.py
++++ b/pydantic/fields.py
+@@ -1835,4 +1835,43 @@ def computed_field(
+     if func is None:
+         return dec
+     else:
+-        return dec(func)
+\ No newline at end of file
++        return dec(func)
++
++
++def _wrapped_property_is_private(property_: cached_property | property) -> bool:
++    """
++    Check if a wrapped property (property or cached_property) is considered private.
++    
++    A property is considered private if its underlying function name starts with a single
++    underscore but not a double underscore (i.e., follows the Python convention for
++    protected/private attributes).
++    
++    Parameters:
++        property_: The property object to check. Can be either a standard property
++            or a cached_property instance.
++    
++    Returns:
++        bool: True if the property is private (name starts with single underscore
++            but not double underscore), False otherwise.
++    
++    Important notes:
++        - For standard property objects, checks the __name__ attribute of the fget function
++        - For cached_property objects, checks the __name__ attribute of the func attribute
++        - Returns False if the function name cannot be determined
++        - Names starting with double underscores (__) are not considered private by this function
++        - This is used internally by Pydantic to determine default repr behavior for computed fields
++    """
++    # Get the underlying function name
++    if isinstance(property_, property):
++        func_name = getattr(property_.fget, '__name__', None)
++    elif isinstance(property_, cached_property):
++        func_name = getattr(property_.func, '__name__', None)
++    else:
++        return False
++    
++    # If we couldn't get the function name, return False
++    if func_name is None:
++        return False
++    
++    # Check if it starts with a single underscore but not double underscore
++    return func_name.startswith('_') and not func_name.startswith('__')
+\ No newline at end of file

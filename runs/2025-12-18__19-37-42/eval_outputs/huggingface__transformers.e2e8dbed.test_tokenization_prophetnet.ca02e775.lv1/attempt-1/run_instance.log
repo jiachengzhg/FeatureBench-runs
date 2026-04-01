@@ -1,0 +1,96 @@
+2025-12-19 14:32:29,753 - INFO - ============================================================
+2025-12-19 14:32:29,753 - INFO - Starting evaluation for instance: huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1
+2025-12-19 14:32:29,753 - INFO - Level: 1
+2025-12-19 14:32:29,753 - INFO - Attempt: 1
+2025-12-19 14:32:29,753 - INFO - ============================================================
+2025-12-19 14:32:29,765 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:32:29,765 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e
+2025-12-19 14:32:29,768 - INFO - Image docker.io/libercoders/acebench-specs_transformers-instance_5c00e64e found locally
+2025-12-19 14:32:29,768 - INFO - Creating container: ace-eval-huggingface__transformers-e2e8dbed-test_tokenization_prophetnet-ca02e775-lv1-attempt-1
+2025-12-19 14:32:29,769 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:32:29,769 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:32:30,255 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:32:30,255 - INFO - Container ace-eval-huggingface__transformers-e2e8dbed-test_tokenization_prophetnet-ca02e775-lv1-attempt-1 created successfully
+2025-12-19 14:32:30,255 - INFO - Starting Level 1 evaluation for huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1
+2025-12-19 14:32:30,255 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:32:31,437 - INFO - Restore project exit code: 0
+2025-12-19 14:32:31,437 - INFO - Output: 
+2025-12-19 14:32:31,437 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:32:31,451 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:32:31,600 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:32:31,600 - INFO - Mask patch output: 
+2025-12-19 14:32:31,600 - INFO - Successfully applied mask patch
+2025-12-19 14:32:31,600 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:32:31,613 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:32:31,614 - INFO - Deleting F2P test file: /testbed/tests/models/prophetnet/test_tokenization_prophetnet.py
+2025-12-19 14:32:31,787 - INFO - Successfully deleted F2P test file: /testbed/tests/models/prophetnet/test_tokenization_prophetnet.py
+2025-12-19 14:32:31,788 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:32:35,929 - INFO - Step 4: Applying agent patch
+2025-12-19 14:32:35,940 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:32:36,100 - INFO - Patch apply exit code: 0
+2025-12-19 14:32:36,100 - INFO - Patch output: /tmp/agent_patch.diff:28: trailing whitespace.
+        
+/tmp/agent_patch.diff:33: trailing whitespace.
+        
+/tmp/agent_patch.diff:38: trailing whitespace.
+        
+/tmp/agent_patch.diff:44: trailing whitespace.
+        
+/tmp/agent_patch.diff:50: trailing whitespace.
+            - Continuation subwords are marked with "##" prefix (e.g., "unaffable" becomes 
+Checking patch src/transformers/models/bert/tokenization_bert.py...
+Checking patch src/transformers/tokenization_utils.py...
+Checking patch test_wordpiece.py...
+Applied patch src/transformers/models/bert/tokenization_bert.py cleanly.
+Applied patch src/transformers/tokenization_utils.py cleanly.
+Applied patch test_wordpiece.py cleanly.
+warning: squelched 19 whitespace errors
+warning: 24 lines applied after fixing whitespace errors.
+
+2025-12-19 14:32:36,100 - INFO - >>>>> Applied Patch
+2025-12-19 14:32:36,100 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:32:36,100 - INFO - F2P test path: /testbed/tests/models/prophetnet/test_tokenization_prophetnet.py
+2025-12-19 14:32:36,266 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:32:36,267 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:32:36,418 - INFO - Reverse apply exit code: 0
+2025-12-19 14:32:36,418 - INFO - Reverse apply output: 
+2025-12-19 14:32:36,418 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:32:36,418 - INFO - Step 6: Running tests
+2025-12-19 14:32:36,418 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:32:36,418 - INFO - Test timeout: 600s
+2025-12-19 14:32:36,418 - INFO - Running F2P test: /testbed/tests/models/prophetnet/test_tokenization_prophetnet.py
+2025-12-19 14:32:44,581 - INFO - F2P test exit code: 2
+2025-12-19 14:32:44,581 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 0 it
+2025-12-19 14:32:44,581 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1/attempt-1/test_output.txt
+2025-12-19 14:32:44,581 - INFO - Running 5 P2P tests
+2025-12-19 14:32:44,581 - INFO - Running P2P test: /testbed/tests/models/donut/test_image_processing_donut.py
+2025-12-19 14:32:54,578 - INFO - P2P test /testbed/tests/models/donut/test_image_processing_donut.py exit code: 0
+2025-12-19 14:32:54,578 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1/attempt-1/test_output_p2p_test_image_processing_donut.txt
+2025-12-19 14:32:54,578 - INFO - Running P2P test: /testbed/tests/models/xlm_roberta/test_tokenization_xlm_roberta.py
+2025-12-19 14:34:46,424 - INFO - P2P test /testbed/tests/models/xlm_roberta/test_tokenization_xlm_roberta.py exit code: 0
+2025-12-19 14:34:46,424 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1/attempt-1/test_output_p2p_test_tokenization_xlm_roberta.txt
+2025-12-19 14:34:46,424 - INFO - Running P2P test: /testbed/tests/quantization/fp_quant_integration/test_fp_quant.py
+2025-12-19 14:34:53,589 - INFO - P2P test /testbed/tests/quantization/fp_quant_integration/test_fp_quant.py exit code: 0
+2025-12-19 14:34:53,590 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1/attempt-1/test_output_p2p_test_fp_quant.txt
+2025-12-19 14:34:53,590 - INFO - Running P2P test: /testbed/tests/quantization/quanto_integration/test_quanto.py
+2025-12-19 14:35:01,337 - INFO - P2P test /testbed/tests/quantization/quanto_integration/test_quanto.py exit code: 0
+2025-12-19 14:35:01,337 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1/attempt-1/test_output_p2p_test_quanto.txt
+2025-12-19 14:35:01,337 - INFO - Running P2P test: /testbed/tests/models/git/test_processing_git.py
+2025-12-19 14:35:12,417 - INFO - P2P test /testbed/tests/models/git/test_processing_git.py exit code: 0
+2025-12-19 14:35:12,418 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1/attempt-1/test_output_p2p_test_processing_git.txt
+2025-12-19 14:35:12,422 - INFO - ============================================================
+2025-12-19 14:35:12,422 - INFO - Evaluation completed for huggingface__transformers.e2e8dbed.test_tokenization_prophetnet.ca02e775.lv1
+2025-12-19 14:35:12,422 - INFO - Resolved: False
+2025-12-19 14:35:12,422 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:35:12,422 - INFO - ============================================================
+2025-12-19 14:35:12,422 - INFO - Stopping and removing container
+2025-12-19 14:35:23,524 - INFO - Container removed successfully

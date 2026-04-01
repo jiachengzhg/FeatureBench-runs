@@ -1,0 +1,149 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 21 items
+
+tests/tests_pytorch/accelerators/test_xla.py ssFFFFsFFsssFFsFFFFFF       [100%]
+
+=================================== FAILURES ===================================
+___________________ test_accelerator_cpu_when_tpu_available ____________________
+tests/tests_pytorch/accelerators/test_xla.py:92: in test_accelerator_cpu_when_tpu_available
+    trainer = Trainer(accelerator="cpu", devices=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/argparse.py:70: in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/trainer/trainer.py:268: in __init__
+    self._accelerator_connector = _AcceleratorConnector(
+E   TypeError: _AcceleratorConnector() takes no arguments
+_________________________ test_accelerator_tpu[auto-8] _________________________
+tests/tests_pytorch/accelerators/test_xla.py:101: in test_accelerator_tpu
+    trainer = Trainer(accelerator=accelerator, devices=devices)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/argparse.py:70: in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/trainer/trainer.py:268: in __init__
+    self._accelerator_connector = _AcceleratorConnector(
+E   TypeError: _AcceleratorConnector() takes no arguments
+_______________________ test_accelerator_tpu[auto-auto] ________________________
+tests/tests_pytorch/accelerators/test_xla.py:101: in test_accelerator_tpu
+    trainer = Trainer(accelerator=accelerator, devices=devices)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/argparse.py:70: in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/trainer/trainer.py:268: in __init__
+    self._accelerator_connector = _AcceleratorConnector(
+E   TypeError: _AcceleratorConnector() takes no arguments
+________________________ test_accelerator_tpu[tpu-auto] ________________________
+tests/tests_pytorch/accelerators/test_xla.py:101: in test_accelerator_tpu
+    trainer = Trainer(accelerator=accelerator, devices=devices)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/argparse.py:70: in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/trainer/trainer.py:268: in __init__
+    self._accelerator_connector = _AcceleratorConnector(
+E   TypeError: _AcceleratorConnector() takes no arguments
+____________________ test_strategy_choice_tpu_str_ddp_spawn ____________________
+tests/tests_pytorch/accelerators/test_xla.py:182: in test_strategy_choice_tpu_str_ddp_spawn
+    Trainer(strategy="ddp_spawn", accelerator="tpu", devices=8)
+src/lightning/pytorch/utilities/argparse.py:70: in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/trainer/trainer.py:268: in __init__
+    self._accelerator_connector = _AcceleratorConnector(
+E   TypeError: _AcceleratorConnector() takes no arguments
+____________________ test_strategy_choice_tpu_str_xla_debug ____________________
+tests/tests_pytorch/accelerators/test_xla.py:188: in test_strategy_choice_tpu_str_xla_debug
+    trainer = Trainer(strategy="xla_debug", accelerator="tpu", devices=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/argparse.py:70: in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/trainer/trainer.py:268: in __init__
+    self._accelerator_connector = _AcceleratorConnector(
+E   TypeError: _AcceleratorConnector() takes no arguments
+___________________________ test_tpu_invalid_raises ____________________________
+tests/tests_pytorch/accelerators/test_xla.py:246: in test_tpu_invalid_raises
+    strategy = DDPStrategy(accelerator=XLAAccelerator(), precision_plugin=XLAPrecision())
+                                       ^^^^^^^^^^^^^^^^
+src/lightning/fabric/accelerators/xla.py:36: in __init__
+    if not _using_pjrt():
+           ^^^^^^^^^^^
+E   NameError: name '_using_pjrt' is not defined
+___________________ test_xla_checkpoint_plugin_being_default ___________________
+tests/tests_pytorch/accelerators/test_xla.py:265: in test_xla_checkpoint_plugin_being_default
+    trainer = Trainer(accelerator="tpu", devices=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/utilities/argparse.py:70: in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/trainer/trainer.py:268: in __init__
+    self._accelerator_connector = _AcceleratorConnector(
+E   TypeError: _AcceleratorConnector() takes no arguments
+________________________ test_warning_if_tpus_not_used _________________________
+tests/tests_pytorch/accelerators/test_xla.py:300: in test_warning_if_tpus_not_used
+    Trainer(accelerator="cpu")
+src/lightning/pytorch/utilities/argparse.py:70: in insert_env_defaults
+    return fn(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/trainer/trainer.py:268: in __init__
+    self._accelerator_connector = _AcceleratorConnector(
+E   TypeError: _AcceleratorConnector() takes no arguments
+
+During handling of the above exception, another exception occurred:
+tests/tests_pytorch/accelerators/test_xla.py:299: in test_warning_if_tpus_not_used
+    with pytest.warns(UserWarning, match="TPU available but not used"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+____________ test_trainer_config_device_ids[1-expected_device_ids0] ____________
+tests/tests_pytorch/accelerators/test_xla.py:315: in test_trainer_config_device_ids
+    monkeypatch.setattr(lightning.fabric.accelerators.xla, "_using_pjrt", lambda: True)
+E   AttributeError: <module 'lightning.fabric.accelerators.xla' from '/testbed/src/lightning/fabric/accelerators/xla.py'> has no attribute '_using_pjrt'
+____________ test_trainer_config_device_ids[8-expected_device_ids1] ____________
+tests/tests_pytorch/accelerators/test_xla.py:315: in test_trainer_config_device_ids
+    monkeypatch.setattr(lightning.fabric.accelerators.xla, "_using_pjrt", lambda: True)
+E   AttributeError: <module 'lightning.fabric.accelerators.xla' from '/testbed/src/lightning/fabric/accelerators/xla.py'> has no attribute '_using_pjrt'
+____________ test_trainer_config_device_ids[8-expected_device_ids2] ____________
+tests/tests_pytorch/accelerators/test_xla.py:315: in test_trainer_config_device_ids
+    monkeypatch.setattr(lightning.fabric.accelerators.xla, "_using_pjrt", lambda: True)
+E   AttributeError: <module 'lightning.fabric.accelerators.xla' from '/testbed/src/lightning/fabric/accelerators/xla.py'> has no attribute '_using_pjrt'
+________ test_trainer_config_device_ids[devices3-expected_device_ids3] _________
+tests/tests_pytorch/accelerators/test_xla.py:315: in test_trainer_config_device_ids
+    monkeypatch.setattr(lightning.fabric.accelerators.xla, "_using_pjrt", lambda: True)
+E   AttributeError: <module 'lightning.fabric.accelerators.xla' from '/testbed/src/lightning/fabric/accelerators/xla.py'> has no attribute '_using_pjrt'
+___________ test_trainer_config_device_ids[2,-expected_device_ids4] ____________
+tests/tests_pytorch/accelerators/test_xla.py:315: in test_trainer_config_device_ids
+    monkeypatch.setattr(lightning.fabric.accelerators.xla, "_using_pjrt", lambda: True)
+E   AttributeError: <module 'lightning.fabric.accelerators.xla' from '/testbed/src/lightning/fabric/accelerators/xla.py'> has no attribute '_using_pjrt'
+=========================== short test summary info ============================
+SKIPPED [1] tests/tests_pytorch/accelerators/test_xla.py:52: Requires: [TPU + Standalone execution]
+SKIPPED [1] tests/tests_pytorch/accelerators/test_xla.py:78: Requires: [TPU]
+SKIPPED [1] tests/tests_pytorch/accelerators/test_xla.py:159: Requires: [TPU]
+SKIPPED [1] tests/tests_pytorch/accelerators/test_xla.py:192: Requires: [TPU]
+SKIPPED [1] tests/tests_pytorch/accelerators/test_xla.py:198: Requires: [TPU]
+SKIPPED [1] tests/tests_pytorch/accelerators/test_xla.py:235: Requires: [TPU]
+SKIPPED [1] tests/tests_pytorch/accelerators/test_xla.py:269: Requires: [TPU]
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_accelerator_cpu_when_tpu_available
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_accelerator_tpu[auto-8]
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_accelerator_tpu[auto-auto]
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_accelerator_tpu[tpu-auto]
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_strategy_choice_tpu_str_ddp_spawn
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_strategy_choice_tpu_str_xla_debug
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_tpu_invalid_raises
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_xla_checkpoint_plugin_being_default
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_warning_if_tpus_not_used
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_trainer_config_device_ids[1-expected_device_ids0]
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_trainer_config_device_ids[8-expected_device_ids1]
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_trainer_config_device_ids[8-expected_device_ids2]
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_trainer_config_device_ids[devices3-expected_device_ids3]
+FAILED tests/tests_pytorch/accelerators/test_xla.py::test_trainer_config_device_ids[2,-expected_device_ids4]
+======================== 14 failed, 7 skipped in 0.73s =========================

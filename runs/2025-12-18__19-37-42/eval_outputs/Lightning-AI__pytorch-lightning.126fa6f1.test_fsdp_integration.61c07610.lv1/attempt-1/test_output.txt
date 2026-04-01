@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 24 items
+
+tests/tests_fabric/strategies/test_fsdp_integration.py ssssssssssssssFFs [ 70%]
+sssssss                                                                  [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_manual_activation_checkpointing _____________________
+tests/tests_fabric/strategies/test_fsdp_integration.py:504: in test_manual_activation_checkpointing
+    strategy = FSDPStrategy(activation_checkpointing_policy={torch.nn.Linear})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:166: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+_____________________________ test_rewrap_warnings _____________________________
+tests/tests_fabric/strategies/test_fsdp_integration.py:532: in test_rewrap_warnings
+    strategy = FSDPStrategy(auto_wrap_policy={torch.nn.Linear})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:166: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+=========================== short test summary info ============================
+SKIPPED [4] tests/tests_fabric/strategies/test_fsdp_integration.py:122: Requires: [torch<2.4, 2.9.1+cu128 installed + Standalone execution]
+SKIPPED [1] tests/tests_fabric/strategies/test_fsdp_integration.py:177: Requires: [Standalone execution]
+SKIPPED [1] tests/tests_fabric/strategies/test_fsdp_integration.py:292: Requires: [Standalone execution]
+SKIPPED [2] tests/tests_fabric/strategies/test_fsdp_integration.py:347: Requires: [Standalone execution]
+SKIPPED [1] tests/tests_fabric/strategies/test_fsdp_integration.py:373: Requires: [Standalone execution]
+SKIPPED [1] tests/tests_fabric/strategies/test_fsdp_integration.py:405: Requires: [Standalone execution]
+SKIPPED [3] tests/tests_fabric/strategies/test_fsdp_integration.py:439: Requires: [Standalone execution]
+SKIPPED [1] tests/tests_fabric/strategies/test_fsdp_integration.py:477: Requires: [Standalone execution]
+SKIPPED [6] tests/tests_fabric/strategies/test_fsdp_integration.py:550: Requires: [Standalone execution]
+SKIPPED [1] tests/tests_fabric/strategies/test_fsdp_integration.py:611: Requires: [Standalone execution]
+SKIPPED [1] tests/tests_fabric/strategies/test_fsdp_integration.py:661: Requires: [Standalone execution]
+FAILED tests/tests_fabric/strategies/test_fsdp_integration.py::test_manual_activation_checkpointing
+FAILED tests/tests_fabric/strategies/test_fsdp_integration.py::test_rewrap_warnings
+======================== 2 failed, 22 skipped in 0.48s =========================

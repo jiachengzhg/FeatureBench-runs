@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_______ ERROR collecting tests/deployments/databricks/test_databricks.py _______
+tests/deployments/databricks/test_databricks.py:7: in <module>
+    from mlflow.deployments import get_deploy_client
+        __builtins__ = <builtins>
+        __cached__ = '/testbed/tests/deployments/databricks/__pycache__/test_databricks.cpython-311.pyc'
+        __doc__    = None
+        __file__   = '/testbed/tests/deployments/databricks/test_databricks.py'
+        __loader__ = <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x7f15b8d836d0>
+        __name__   = 'tests.deployments.databricks.test_databricks'
+        __package__ = 'tests.deployments.databricks'
+        __spec__   = ModuleSpec(name='tests.deployments.databricks.test_databricks', loader=<_pytest.assertion.rewrite.AssertionRewritingHook object at 0x7f15b8d836d0>, origin='/testbed/tests/deployments/databricks/test_databricks.py')
+        mock       = <module 'unittest.mock' from '/opt/miniconda3/envs/testbed/lib/python3.11/unittest/mock.py'>
+        os         = <module 'os' (frozen)>
+        pytest     = <module 'pytest' from '/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pytest/__init__.py'>
+        warnings   = <module 'warnings' from '/opt/miniconda3/envs/testbed/lib/python3.11/warnings.py'>
+mlflow/deployments/__init__.py:22: in <module>
+    from mlflow.deployments.interface import run_local
+        BaseDeploymentClient = <class 'mlflow.deployments.base.BaseDeploymentClient'>
+        DatabricksDeploymentClient = <class 'mlflow.deployments.databricks.DatabricksDeploymentClient'>
+        DatabricksEndpoint = <class 'mlflow.deployments.databricks.DatabricksEndpoint'>
+        __builtins__ = <builtins>
+        __cached__ = '/testbed/mlflow/deployments/__pycache__/__init__.cpython-311.pyc'
+        __doc__    = '\nExposes functionality for deploying MLflow models to custom serving tools.\n\nNote: model deployment to AWS Sagemak...stom serving tool, see\n`plugin docs <http://mlflow.org/docs/latest/plugins.html#writing-your-own-mlflow-plugins>`_.\n'
+        __file__   = '/testbed/mlflow/deployments/__init__.py'
+        __loader__ = <_frozen_importlib_external.SourceFileLoader object at 0x7f1505da4490>
+        __name__   = 'mlflow.deployments'
+        __package__ = 'mlflow.deployments'
+        __path__   = ['/testbed/mlflow/deployments']
+        __spec__   = ModuleSpec(name='mlflow.deployments', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7f1505da4490>, origin='/testbed/mlflow/deployments/__init__.py', submodule_search_locations=['/testbed/mlflow/deployments'])
+        base       = <module 'mlflow.deployments.base' from '/testbed/mlflow/deployments/base.py'>
+        constants  = <module 'mlflow.deployments.constants' from '/testbed/mlflow/deployments/constants.py'>
+        contextlib = <module 'contextlib' from '/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py'>
+        databricks = <module 'mlflow.deployments.databricks' from '/testbed/mlflow/deployments/databricks/__init__.py'>
+        json       = <module 'json' from '/opt/miniconda3/envs/testbed/lib/python3.11/json/__init__.py'>
+        plugin_manager = <module 'mlflow.deployments.plugin_manager' from '/testbed/mlflow/deployments/plugin_manager.py'>
+        utils      = <module 'mlflow.deployments.utils' from '/testbed/mlflow/deployments/utils.py'>
+mlflow/deployments/interface.py:9: in <module>
+    plugin_store = DeploymentPlugins()
+                   ^^^^^^^^^^^^^^^^^^^
+        BaseDeploymentClient = <class 'mlflow.deployments.base.BaseDeploymentClient'>
+        DeploymentPlugins = <class 'mlflow.deployments.plugin_manager.DeploymentPlugins'>
+        Logger     = <class 'logging.Logger'>
+        MlflowException = <class 'mlflow.exceptions.MlflowException'>
+        __builtins__ = <builtins>
+        __cached__ = '/testbed/mlflow/deployments/__pycache__/interface.cpython-311.pyc'
+        __doc__    = None
+        __file__   = '/testbed/mlflow/deployments/interface.py'
+        __loader__ = <_frozen_importlib_external.SourceFileLoader object at 0x7f1505e14590>
+        __name__   = 'mlflow.deployments.interface'
+        __package__ = 'mlflow.deployments'
+        __spec__   = ModuleSpec(name='mlflow.deployments.interface', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7f1505e14590>, origin='/testbed/mlflow/deployments/interface.py')
+        get_deployments_target = <function get_deployments_target at 0x7f1505daf740>
+        inspect    = <module 'inspect' from '/opt/miniconda3/envs/testbed/lib/python3.11/inspect.py'>
+mlflow/deployments/plugin_manager.py:84: in __init__
+    self.register_entrypoints()
+        __class__  = <class 'mlflow.deployments.plugin_manager.DeploymentPlugins'>
+        self       = <mlflow.deployments.plugin_manager.DeploymentPlugins object at 0x7f150c909590>
+mlflow/deployments/plugin_manager.py:76: in register_entrypoints
+    self.registry[entrypoint.name] = entrypoint
+    ^^^^^^^^^^^^^
+E   AttributeError: 'DeploymentPlugins' object has no attribute 'registry'
+        entrypoint = EntryPoint(name='databricks', value='mlflow.deployments.databricks', group='mlflow.deployments')
+        self       = <mlflow.deployments.plugin_manager.DeploymentPlugins object at 0x7f150c909590>
+=========================== short test summary info ============================
+ERROR tests/deployments/databricks/test_databricks.py - AttributeError: 'Depl...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.20s ===============================

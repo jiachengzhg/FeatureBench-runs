@@ -1,0 +1,112 @@
+2025-12-19 14:07:02,186 - INFO - ============================================================
+2025-12-19 14:07:02,187 - INFO - Starting evaluation for instance: mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1
+2025-12-19 14:07:02,187 - INFO - Level: 1
+2025-12-19 14:07:02,187 - INFO - Attempt: 1
+2025-12-19 14:07:02,187 - INFO - ============================================================
+2025-12-19 14:07:02,195 - INFO - Docker runtime config: shm_size=4g, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:07:02,195 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e
+2025-12-19 14:07:02,197 - INFO - Image docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e found locally
+2025-12-19 14:07:02,197 - INFO - Creating container: ace-eval-mlflow__mlflow-93dab383-test_unity_catalog_rest_store-f47a7d9f-lv1-attempt-1
+2025-12-19 14:07:02,199 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:07:02,199 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:07:02,199 - INFO - Using shared memory size: 4g
+2025-12-19 14:07:02,742 - INFO - Container ace-eval-mlflow__mlflow-93dab383-test_unity_catalog_rest_store-f47a7d9f-lv1-attempt-1 created successfully
+2025-12-19 14:07:02,742 - INFO - Starting Level 1 evaluation for mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1
+2025-12-19 14:07:02,742 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:07:04,641 - INFO - Restore project exit code: 0
+2025-12-19 14:07:04,641 - INFO - Output: 
+2025-12-19 14:07:04,641 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:07:04,653 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:07:04,818 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:07:04,818 - INFO - Mask patch output: /tmp/mask_patch.diff:180: new blank line at EOF.
++
+/tmp/mask_patch.diff:446: new blank line at EOF.
++
+/tmp/mask_patch.diff:3703: new blank line at EOF.
++
+/tmp/mask_patch.diff:4257: new blank line at EOF.
++
+warning: 4 lines add whitespace errors.
+
+2025-12-19 14:07:04,818 - INFO - Successfully applied mask patch
+2025-12-19 14:07:04,818 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:07:04,830 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:07:04,830 - INFO - Deleting F2P test file: /testbed/tests/store/_unity_catalog/model_registry/test_unity_catalog_rest_store.py
+2025-12-19 14:07:04,983 - INFO - Successfully deleted F2P test file: /testbed/tests/store/_unity_catalog/model_registry/test_unity_catalog_rest_store.py
+2025-12-19 14:07:04,983 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:07:38,885 - INFO - Step 4: Applying agent patch
+2025-12-19 14:07:38,893 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:07:39,071 - INFO - Patch apply exit code: 0
+2025-12-19 14:07:39,071 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+        
+/tmp/agent_patch.diff:16: trailing whitespace.
+        
+/tmp/agent_patch.diff:28: trailing whitespace.
+        
+/tmp/agent_patch.diff:78: trailing whitespace.
+        
+/tmp/agent_patch.diff:81: trailing whitespace.
+        
+Checking patch mlflow/data/dataset.py...
+Checking patch mlflow/models/signature.py...
+Checking patch mlflow/models/signature.py.backup...
+Checking patch mlflow/types/schema.py...
+Checking patch mlflow/utils/_unity_catalog_utils.py...
+Checking patch mlflow/utils/proto_json_utils.py...
+Applied patch mlflow/data/dataset.py cleanly.
+Applied patch mlflow/models/signature.py cleanly.
+Applied patch mlflow/models/signature.py.backup cleanly.
+Applied patch mlflow/types/schema.py cleanly.
+Applied patch mlflow/utils/_unity_catalog_utils.py cleanly.
+Applied patch mlflow/utils/proto_json_utils.py cleanly.
+warning: squelched 29 whitespace errors
+warning: 34 lines applied after fixing whitespace errors.
+
+2025-12-19 14:07:39,071 - INFO - >>>>> Applied Patch
+2025-12-19 14:07:39,071 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:07:39,072 - INFO - F2P test path: /testbed/tests/store/_unity_catalog/model_registry/test_unity_catalog_rest_store.py
+2025-12-19 14:07:39,216 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:07:39,216 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:07:39,388 - INFO - Reverse apply exit code: 0
+2025-12-19 14:07:39,388 - INFO - Reverse apply output: 
+2025-12-19 14:07:39,388 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:07:39,388 - INFO - Step 6: Running tests
+2025-12-19 14:07:39,388 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:07:39,388 - INFO - Test timeout: 1200s
+2025-12-19 14:07:39,388 - INFO - Running F2P test: /testbed/tests/store/_unity_catalog/model_registry/test_unity_catalog_rest_store.py
+2025-12-19 14:07:41,826 - INFO - F2P test exit code: 4
+2025-12-19 14:07:41,826 - INFO - F2P output (truncated): ImportError while loading conftest '/testbed/tests/conftest.py'.
+tests/__init__.py:1: in <module>
+    from mlflow.utils.logging_utils import _configure_mlflow_loggers
+mlflow/__init__.py:44: in <module>
+    from mlflow import (
+mlflow/genai/__init__.py:1: in <module>
+    from mlflow.genai import (
+mlflow/genai/judges/__init__.py:4: in <module>
+    from mlflow.genai.judges.builtin import (
+mlflow/genai/judges/builtin.py:5: in <module>
+    from mlflow.genai.judges.prompts.relevance_to_query import 
+2025-12-19 14:07:41,826 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1/attempt-1/test_output.txt
+2025-12-19 14:07:41,826 - INFO - Running 5 P2P tests
+2025-12-19 14:07:41,826 - INFO - Running P2P test: /testbed/tests/deployments/test_interface.py
+2025-12-19 14:07:43,410 - INFO - P2P test /testbed/tests/deployments/test_interface.py exit code: 4
+2025-12-19 14:07:43,411 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1/attempt-1/test_output_p2p_test_interface.txt
+2025-12-19 14:07:43,411 - INFO - Running P2P test: /testbed/tests/entities/test_run_data.py
+2025-12-19 14:07:45,040 - INFO - P2P test /testbed/tests/entities/test_run_data.py exit code: 4
+2025-12-19 14:07:45,040 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1/attempt-1/test_output_p2p_test_run_data.txt
+2025-12-19 14:07:45,040 - INFO - Running P2P test: /testbed/tests/tracing/utils/test_prompt.py
+2025-12-19 14:07:46,664 - INFO - P2P test /testbed/tests/tracing/utils/test_prompt.py exit code: 4
+2025-12-19 14:07:46,664 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1/attempt-1/test_output_p2p_test_prompt.txt
+2025-12-19 14:07:46,664 - INFO - Running P2P test: /testbed/tests/pytorch/test_pytorch_metric_value_conversion_utils.py
+2025-12-19 14:07:48,211 - INFO - P2P test /testbed/tests/pytorch/test_pytorch_metric_value_conversion_utils.py exit code: 4
+2025-12-19 14:07:48,211 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1/attempt-1/test_output_p2p_test_pytorch_metric_value_conversion_utils.txt
+2025-12-19 14:07:48,211 - INFO - Running P2P test: /testbed/tests/db/test_schema.py
+2025-12-19 14:07:49,985 - INFO - P2P test /testbed/tests/db/test_schema.py exit code: 4
+2025-12-19 14:07:49,986 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1/attempt-1/test_output_p2p_test_schema.txt
+2025-12-19 14:07:49,987 - INFO - ============================================================
+2025-12-19 14:07:49,987 - INFO - Evaluation completed for mlflow__mlflow.93dab383.test_unity_catalog_rest_store.f47a7d9f.lv1
+2025-12-19 14:07:49,987 - INFO - Resolved: False
+2025-12-19 14:07:49,987 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:07:49,987 - INFO - ============================================================
+2025-12-19 14:07:49,987 - INFO - Stopping and removing container
+2025-12-19 14:08:01,637 - INFO - Container removed successfully

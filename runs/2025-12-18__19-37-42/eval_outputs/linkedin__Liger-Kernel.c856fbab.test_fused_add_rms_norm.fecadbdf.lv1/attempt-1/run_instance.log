@@ -1,0 +1,98 @@
+2025-12-19 14:23:51,486 - INFO - ============================================================
+2025-12-19 14:23:51,486 - INFO - Starting evaluation for instance: linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1
+2025-12-19 14:23:51,486 - INFO - Level: 1
+2025-12-19 14:23:51,486 - INFO - Attempt: 1
+2025-12-19 14:23:51,486 - INFO - ============================================================
+2025-12-19 14:23:51,493 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:23:51,493 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_liger_kernel-instance_23e4cbae
+2025-12-19 14:23:51,494 - INFO - Image docker.io/libercoders/acebench-specs_liger_kernel-instance_23e4cbae found locally
+2025-12-19 14:23:51,494 - INFO - Creating container: ace-eval-linkedin__Liger-Kernel-c856fbab-test_fused_add_rms_norm-fecadbdf-lv1-attempt-1
+2025-12-19 14:23:51,495 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:23:51,495 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:23:51,979 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:23:51,979 - INFO - Container ace-eval-linkedin__Liger-Kernel-c856fbab-test_fused_add_rms_norm-fecadbdf-lv1-attempt-1 created successfully
+2025-12-19 14:23:51,979 - INFO - Starting Level 1 evaluation for linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1
+2025-12-19 14:23:51,979 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:23:52,363 - INFO - Restore project exit code: 0
+2025-12-19 14:23:52,363 - INFO - Output: 
+2025-12-19 14:23:52,363 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:23:52,372 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:23:52,532 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:23:52,532 - INFO - Mask patch output: 
+2025-12-19 14:23:52,532 - INFO - Successfully applied mask patch
+2025-12-19 14:23:52,532 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:23:52,540 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:23:52,541 - INFO - Deleting F2P test file: /testbed/test/transformers/test_fused_add_rms_norm.py
+2025-12-19 14:23:52,709 - INFO - Successfully deleted F2P test file: /testbed/test/transformers/test_fused_add_rms_norm.py
+2025-12-19 14:23:52,709 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:23:54,043 - INFO - Step 4: Applying agent patch
+2025-12-19 14:23:54,055 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:23:54,214 - INFO - Patch apply exit code: 0
+2025-12-19 14:23:54,214 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+    
+/tmp/agent_patch.diff:15: trailing whitespace.
+        
+/tmp/agent_patch.diff:18: trailing whitespace.
+        
+/tmp/agent_patch.diff:25: trailing whitespace.
+    
+/tmp/agent_patch.diff:35: trailing whitespace.
+    
+Checking patch src/liger_kernel/ops/fused_add_rms_norm.py...
+Checking patch src/liger_kernel/transformers/__init__.py...
+Checking patch src/liger_kernel/transformers/functional.py...
+Applied patch src/liger_kernel/ops/fused_add_rms_norm.py cleanly.
+Applied patch src/liger_kernel/transformers/__init__.py cleanly.
+Applied patch src/liger_kernel/transformers/functional.py cleanly.
+warning: squelched 31 whitespace errors
+warning: 36 lines applied after fixing whitespace errors.
+
+2025-12-19 14:23:54,215 - INFO - >>>>> Applied Patch
+2025-12-19 14:23:54,215 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:23:54,215 - INFO - F2P test path: /testbed/test/transformers/test_fused_add_rms_norm.py
+2025-12-19 14:23:54,364 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:23:54,364 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:23:54,516 - INFO - Reverse apply exit code: 0
+2025-12-19 14:23:54,516 - INFO - Reverse apply output: 
+2025-12-19 14:23:54,516 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:23:54,516 - INFO - Step 6: Running tests
+2025-12-19 14:23:54,516 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:23:54,516 - INFO - Test timeout: 600s
+2025-12-19 14:23:54,516 - INFO - Running F2P test: /testbed/test/transformers/test_fused_add_rms_norm.py
+2025-12-19 14:26:46,744 - INFO - F2P test exit code: 1
+2025-12-19 14:26:46,744 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-16.1, xdist-3.8.0, cov-7.0.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=auto, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 40 items
+
+test/transformers/t
+2025-12-19 14:26:46,744 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1/attempt-1/test_output.txt
+2025-12-19 14:26:46,744 - INFO - Running 5 P2P tests
+2025-12-19 14:26:46,744 - INFO - Running P2P test: /testbed/test/chunked_loss/test_kto_loss.py
+2025-12-19 14:27:38,453 - INFO - P2P test /testbed/test/chunked_loss/test_kto_loss.py exit code: 0
+2025-12-19 14:27:38,453 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1/attempt-1/test_output_p2p_test_kto_loss.txt
+2025-12-19 14:27:38,454 - INFO - Running P2P test: /testbed/test/chunked_loss/test_orpo_loss.py
+2025-12-19 14:29:19,234 - INFO - P2P test /testbed/test/chunked_loss/test_orpo_loss.py exit code: 0
+2025-12-19 14:29:19,234 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1/attempt-1/test_output_p2p_test_orpo_loss.txt
+2025-12-19 14:29:19,234 - INFO - Running P2P test: /testbed/test/transformers/test_rope.py
+2025-12-19 14:29:48,969 - INFO - P2P test /testbed/test/transformers/test_rope.py exit code: 0
+2025-12-19 14:29:48,970 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1/attempt-1/test_output_p2p_test_rope.txt
+2025-12-19 14:29:48,970 - INFO - Running P2P test: /testbed/test/triton/test_triton_monkey_patch.py
+2025-12-19 14:29:55,661 - INFO - P2P test /testbed/test/triton/test_triton_monkey_patch.py exit code: 0
+2025-12-19 14:29:55,662 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1/attempt-1/test_output_p2p_test_triton_monkey_patch.txt
+2025-12-19 14:29:55,662 - INFO - Running P2P test: /testbed/test/transformers/test_grpo_loss.py
+2025-12-19 14:30:11,672 - INFO - P2P test /testbed/test/transformers/test_grpo_loss.py exit code: 0
+2025-12-19 14:30:11,672 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1/attempt-1/test_output_p2p_test_grpo_loss.txt
+2025-12-19 14:30:11,675 - INFO - ============================================================
+2025-12-19 14:30:11,675 - INFO - Evaluation completed for linkedin__Liger-Kernel.c856fbab.test_fused_add_rms_norm.fecadbdf.lv1
+2025-12-19 14:30:11,675 - INFO - Resolved: False
+2025-12-19 14:30:11,675 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:30:11,675 - INFO - ============================================================
+2025-12-19 14:30:11,675 - INFO - Stopping and removing container
+2025-12-19 14:30:22,393 - INFO - Container removed successfully

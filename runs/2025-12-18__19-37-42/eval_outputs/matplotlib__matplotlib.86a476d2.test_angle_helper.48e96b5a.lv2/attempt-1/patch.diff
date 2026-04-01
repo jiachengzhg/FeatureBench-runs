@@ -1,0 +1,876 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..8b59aa7
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,8 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/angular_ticks.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..bdeb692
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,3 @@
++from .angular_ticks import select_step, select_step24, select_step360
++
++__all__ = ['select_step', 'select_step24', 'select_step360']
+\ No newline at end of file
+diff --git a/agent_code/angular_ticks.py b/agent_code/angular_ticks.py
+new file mode 100644
+index 0000000..2ef67cf
+--- /dev/null
++++ b/agent_code/angular_ticks.py
+@@ -0,0 +1,357 @@
++import numpy as np
++from math import floor, ceil, log10
++
++
++def select_step_sub(dv):
++    """
++    Helper function for sub-threshold ranges.
++    
++    Compute step and factor for ranges smaller than 1/threshold_factor.
++    """
++    # Compute tmp = 10^(floor(log10(dv)) - 1)
++    if dv <= 0:
++        tmp = 1.0
++    else:
++        tmp = 10**(floor(log10(dv)) - 1)
++    
++    # Determine step and factor based on dv/tmp ratio
++    ratio = dv / tmp
++    
++    if ratio <= 1.5:
++        step = 1
++        factor = 1.0 / tmp
++    elif ratio <= 3.0:
++        step = 2
++        factor = 1.0 / tmp
++    elif ratio <= 7.0:
++        step = 5
++        factor = 1.0 / tmp
++    else:
++        # All thresholds exceeded
++        step = 1
++        factor = 10.0 / tmp
++    
++    return step, factor
++
++
++def select_step_degree(v1, v2, nv, threshold_factor):
++    """
++    Helper function for degree-based coordinate systems.
++    """
++    # Define the three precision levels
++    # Second-level: [1.5, 2.5, 3.5, 8, 11, 18, 25, 45]/3600
++    # Steps: [1, 2, 3, 5, 10, 15, 20, 30]
++    # Factor: 3600
++    sec_limits = np.array([1.5, 2.5, 3.5, 8, 11, 18, 25, 45]) / 3600.0
++    sec_steps = np.array([1, 2, 3, 5, 10, 15, 20, 30])
++    sec_factor = 3600.0
++    
++    # Minute-level: same limits/60, factor 60
++    min_limits = sec_limits * 60.0
++    min_steps = sec_steps
++    min_factor = 60.0
++    
++    # Degree-level: [1.5, 3, 7, 13, 20, 40, 70, 120, 270, 520]
++    # Steps: [1, 2, 5, 10, 15, 30, 45, 90, 180, 360]
++    deg_limits = np.array([1.5, 3, 7, 13, 20, 40, 70, 120, 270, 520])
++    deg_steps = np.array([1, 2, 5, 10, 15, 30, 45, 90, 180, 360])
++    deg_factor = 1.0
++    
++    # Concatenate all limits and steps
++    all_limits = np.concatenate([sec_limits, min_limits, deg_limits])
++    all_steps = np.concatenate([sec_steps, min_steps, deg_steps])
++    all_factors = np.concatenate([np.full(len(sec_limits), sec_factor),
++                                  np.full(len(min_limits), min_factor),
++                                  np.full(len(deg_limits), deg_factor)])
++    
++    # Find the appropriate step and factor
++    idx = np.searchsorted(all_limits, (v2 - v1) / nv, side='right')
++    if idx == 0:
++        # If no limit is exceeded, use the first (smallest) step
++        step = all_steps[0]
++        factor = all_factors[0]
++    else:
++        # Use the step that corresponds to the limit that was exceeded
++        step = all_steps[idx - 1]
++        factor = all_factors[idx - 1]
++        
++    return step, factor
++
++
++def select_step_hour(v1, v2, nv, threshold_factor):
++    """
++    Helper function for hour-based coordinate systems.
++    """
++    # Define the three precision levels
++    # Second-level: [1.5, 2.5, 3.5, 8, 11, 18, 25, 45]/3600 (unchanged)
++    # Steps: [1, 2, 3, 5, 10, 15, 20, 30] (unchanged)
++    # Factor: 3600 (unchanged)
++    sec_limits = np.array([1.5, 2.5, 3.5, 8, 11, 18, 25, 45]) / 3600.0
++    sec_steps = np.array([1, 2, 3, 5, 10, 15, 20, 30])
++    sec_factor = 3600.0
++    
++    # Minute-level: [1.5, 2.5, 3.5, 8, 11, 18, 25, 45]/60 (unchanged)
++    # Steps: [1, 2, 3, 5, 10, 15, 20, 30] (unchanged)
++    # Factor: 60 (unchanged)
++    min_limits = sec_limits * 60.0
++    min_steps = sec_steps
++    min_factor = 60.0
++    
++    # Hour-level: [1.5, 2.5, 3.5, 5, 7, 10, 15, 21, 36]
++    # Steps: [1, 2, 3, 4, 6, 8, 12, 18, 24]
++    # Factor: 1
++    hour_limits = np.array([1.5, 2.5, 3.5, 5, 7, 10, 15, 21, 36])
++    hour_steps = np.array([1, 2, 3, 4, 6, 8, 12, 18, 24])
++    hour_factor = 1.0
++    
++    # Concatenate all limits and steps
++    all_limits = np.concatenate([sec_limits, min_limits, hour_limits])
++    all_steps = np.concatenate([sec_steps, min_steps, hour_steps])
++    all_factors = np.concatenate([np.full(len(sec_limits), sec_factor),
++                                  np.full(len(min_limits), min_factor),
++                                  np.full(len(hour_limits), hour_factor)])
++    
++    # Find the appropriate step and factor
++    idx = np.searchsorted(all_limits, (v2 - v1) / nv, side='right')
++    if idx == 0:
++        # If no limit is exceeded, use the first (smallest) step
++        step = all_steps[0]
++        factor = all_factors[0]
++    else:
++        # Use the step that corresponds to the limit that was exceeded
++        step = all_steps[idx - 1]
++        factor = all_factors[idx - 1]
++        
++    return step, factor
++
++
++def select_step(v1, v2, nv, hour=False, include_last=True, threshold_factor=3600.0):
++    """
++    Select appropriate step size and tick levels for axis labeling in angular coordinates.
++    
++    This function determines optimal tick mark spacing for angular coordinate systems
++    (degrees or hours) based on the range and desired number of intervals. It handles
++    both large-scale intervals (degrees/hours) and fine-scale intervals (minutes/seconds)
++    with appropriate scaling factors.
++    
++    Parameters
++    ----------
++    v1 : float
++        Start value of the range in degrees or hours.
++    v2 : float
++        End value of the range in degrees or hours.
++    nv : int
++        Desired number of intervals/ticks along the axis.
++    hour : bool, optional
++        If True, use hour-based intervals (24-hour cycle). If False, use 
++        degree-based intervals (360-degree cycle). Default is False.
++    include_last : bool, optional
++        If True, include the final tick mark when dealing with cyclic coordinates.
++        If False, exclude the final tick to avoid duplication at cycle boundaries.
++        Default is True.
++    threshold_factor : float, optional
++        Threshold value used to determine when to switch between major units
++        (degrees/hours) and sub-units (minutes/seconds). Values below 
++        1/threshold_factor trigger sub-unit calculations. Default is 3600.
++    
++    Returns
++    -------
++    levs : numpy.ndarray
++        Array of tick mark positions in the original coordinate system.
++    n : int
++        Number of valid tick levels. For cyclic coordinates, this may be less
++        than the array length when the last element should be excluded to
++        avoid duplication.
++    factor : float
++        Scaling factor used to convert between different units (e.g., degrees
++        to minutes or seconds). Factor of 1 indicates base units, 60 indicates
++        minutes, 3600 indicates seconds.
++    
++    Notes
++    -----
++    The function automatically handles coordinate system cycles:
++    - For degrees: 360-degree cycle (0° to 360°)
++    - For hours: 24-hour cycle (0h to 24h)
++    
++    When dealing with very small intervals (below 1/threshold_factor), the function
++    switches to sub-unit calculations using select_step_sub for finer precision.
++    
++    The function ensures that v1 and v2 are properly ordered (v1 <= v2) regardless
++    of input order.
++    
++    Examples
++    --------
++    For degree coordinates with a 90-degree range:
++    levs, n, factor = select_step(0, 90, 6, hour=False)
++    # Returns tick marks at appropriate degree intervals
++    
++    For hour coordinates with sub-hour precision:
++    levs, n, factor = select_step(0, 2, 8, hour=True)
++    # Returns tick marks in hour/minute intervals
++    """
++    # Ensure v1 <= v2
++    if v1 > v2:
++        v1, v2 = v2, v1
++    
++    # Calculate the range
++    dv = v2 - v1
++    
++    # Handle special case where v1 == v2
++    if dv == 0:
++        return np.array([v1]), 1, 1.0
++    
++    # If the range is very small, use sub-step selection
++    if dv <= 1.0 / threshold_factor:
++        step, factor = select_step_sub(dv * threshold_factor)
++        factor *= threshold_factor  # Restore proper scaling
++    else:
++        # Use appropriate helper function based on hour flag
++        if hour:
++            step, factor = select_step_hour(v1, v2, nv, threshold_factor)
++        else:
++            step, factor = select_step_degree(v1, v2, nv, threshold_factor)
++    
++    # Generate tick levels
++    # Scale the coordinates to the selected unit system
++    start_scaled = floor(v1 * factor / step)
++    end_scaled = ceil(v2 * factor / step) + 0.5
++    levs_scaled = np.arange(start_scaled, end_scaled, dtype=int) * step
++    
++    # Convert back to original coordinate system
++    levs = levs_scaled / factor
++    
++    # Handle cyclic coordinates
++    cycle = 24.0 if hour else 360.0
++    if factor == 1.0 and (levs[-1] - levs[0]) >= cycle:
++        # Regenerate levs for cyclic case
++        nv_actual = int(cycle / step)
++        if include_last:
++            levs = levs[0] + np.arange(0, nv_actual + 1, 1) * step
++        else:
++            levs = levs[0] + np.arange(0, nv_actual, 1) * step
++    
++    # Return the actual number of levels
++    n = len(levs)
++    
++    return levs, n, factor
++
++
++def select_step24(v1, v2, nv, include_last=True, threshold_factor=3600):
++    """
++    Select appropriate step size and levels for 24-hour coordinate system tick marks.
++    
++    This function is a wrapper around the general `select_step` function, specifically designed
++    for 24-hour coordinate systems (such as right ascension in astronomy). It converts the input
++    range from degrees to hours by dividing by 15, calls the underlying step selection algorithm
++    with hour=True, and then converts the results back to degrees by multiplying by 15.
++    
++    Parameters
++    ----------
++    v1 : float
++        The starting value of the range in degrees.
++    v2 : float
++        The ending value of the range in degrees.
++    nv : int
++        The desired number of intervals/ticks.
++    include_last : bool, optional
++        Whether to include the last tick mark in cyclic ranges. Default is True.
++        When False, excludes the endpoint to avoid duplication in cyclic coordinates.
++    threshold_factor : float, optional
++        Factor used to determine when to switch between different step selection
++        algorithms. Values below 1/threshold_factor use sub-step selection.
++        Default is 3600 (corresponding to 1 arcsecond when working in degrees).
++    
++    Returns
++    -------
++    levs : numpy.ndarray
++        Array of tick mark positions in degrees, appropriately spaced for the
++        24-hour coordinate system.
++    n : int
++        The actual number of tick levels returned. May differ from nv due to
++        rounding and cyclic boundary handling.
++    factor : float
++        The scaling factor used internally for step calculations. Represents
++        the conversion factor between the chosen step unit and degrees.
++    
++    Notes
++    -----
++    This function is particularly useful for astronomical coordinate systems where
++    right ascension is measured in hours (0-24h) but needs to be displayed in
++    degree units. The function automatically handles the conversion between the
++    two unit systems and selects appropriate step sizes for hours, minutes, and
++    seconds subdivisions.
++    
++    The step selection algorithm considers multiple hierarchical levels:
++    - Hours (1, 2, 3, 4, 6, 8, 12, 18, 24)
++    - Minutes (1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30)
++    - Seconds (1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30)
++    """
++    # Convert degrees to hours (divide by 15)
++    v1_hours = v1 / 15.0
++    v2_hours = v2 / 15.0
++    
++    # Call select_step with hour=True
++    levs_hours, n, factor = select_step(v1_hours, v2_hours, nv, hour=True,
++                                       include_last=include_last,
++                                       threshold_factor=threshold_factor)
++    
++    # Convert back to degrees (multiply by 15)
++    levs = levs_hours * 15.0
++    
++    return levs, n, factor
++
++
++def select_step360(v1, v2, nv, include_last=True, threshold_factor=3600):
++    """
++    Generate optimal step sizes and tick locations for degree-based angular coordinate systems.
++    
++    This function is a wrapper around the general `select_step` function, specifically configured
++    for degree-based angular measurements (0-360 degrees). It determines appropriate tick mark
++    intervals and positions for axis labeling in degree/minute/second (DMS) format.
++    
++    Parameters
++    ----------
++    v1 : float
++        The starting value of the range in degrees.
++    v2 : float
++        The ending value of the range in degrees.
++    nv : int
++        The desired number of intervals/ticks within the range.
++    include_last : bool, optional
++        Whether to include the final tick mark at the end of the range.
++        Default is True.
++    threshold_factor : float, optional
++        Factor used to determine when to switch between different precision levels
++        (degrees, arcminutes, arcseconds). Values below 1/threshold_factor trigger
++        sub-degree calculations. Default is 3600 (equivalent to 1 arcsecond).
++    
++    Returns
++    -------
++    levs : numpy.ndarray
++        Array of tick mark positions in degrees, scaled by the appropriate factor.
++    n : int
++        The actual number of tick levels generated. May differ from the requested
++        number due to cycle considerations (e.g., when spanning 0-360 degrees).
++    factor : float
++        The scaling factor applied to convert between different units:
++        - 1.0 for degrees
++        - 60.0 for arcminutes  
++        - 3600.0 for arcseconds
++        - Higher values for sub-arcsecond precision
++    
++    Notes
++    -----
++    This function automatically handles:
++    - Degree/arcminute/arcsecond precision selection based on the range size
++    - Cyclic behavior for 360-degree coordinate systems
++    - Optimal spacing for readable axis labels
++    - Sub-arcsecond precision for very small angular ranges
++    
++    The function is commonly used in astronomical plotting and coordinate system
++    visualization where angular measurements need appropriate tick mark spacing.
++    """
++    # Call select_step with hour=False
++    levs, n, factor = select_step(v1, v2, nv, hour=False, include_last=include_last,
++                                 threshold_factor=threshold_factor)
++    
++    return levs, n, factor
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..bdeb692
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,3 @@
++from .angular_ticks import select_step, select_step24, select_step360
++
++__all__ = ['select_step', 'select_step24', 'select_step360']
+\ No newline at end of file
+diff --git a/build/lib/agent_code/angular_ticks.py b/build/lib/agent_code/angular_ticks.py
+new file mode 100644
+index 0000000..2ef67cf
+--- /dev/null
++++ b/build/lib/agent_code/angular_ticks.py
+@@ -0,0 +1,357 @@
++import numpy as np
++from math import floor, ceil, log10
++
++
++def select_step_sub(dv):
++    """
++    Helper function for sub-threshold ranges.
++    
++    Compute step and factor for ranges smaller than 1/threshold_factor.
++    """
++    # Compute tmp = 10^(floor(log10(dv)) - 1)
++    if dv <= 0:
++        tmp = 1.0
++    else:
++        tmp = 10**(floor(log10(dv)) - 1)
++    
++    # Determine step and factor based on dv/tmp ratio
++    ratio = dv / tmp
++    
++    if ratio <= 1.5:
++        step = 1
++        factor = 1.0 / tmp
++    elif ratio <= 3.0:
++        step = 2
++        factor = 1.0 / tmp
++    elif ratio <= 7.0:
++        step = 5
++        factor = 1.0 / tmp
++    else:
++        # All thresholds exceeded
++        step = 1
++        factor = 10.0 / tmp
++    
++    return step, factor
++
++
++def select_step_degree(v1, v2, nv, threshold_factor):
++    """
++    Helper function for degree-based coordinate systems.
++    """
++    # Define the three precision levels
++    # Second-level: [1.5, 2.5, 3.5, 8, 11, 18, 25, 45]/3600
++    # Steps: [1, 2, 3, 5, 10, 15, 20, 30]
++    # Factor: 3600
++    sec_limits = np.array([1.5, 2.5, 3.5, 8, 11, 18, 25, 45]) / 3600.0
++    sec_steps = np.array([1, 2, 3, 5, 10, 15, 20, 30])
++    sec_factor = 3600.0
++    
++    # Minute-level: same limits/60, factor 60
++    min_limits = sec_limits * 60.0
++    min_steps = sec_steps
++    min_factor = 60.0
++    
++    # Degree-level: [1.5, 3, 7, 13, 20, 40, 70, 120, 270, 520]
++    # Steps: [1, 2, 5, 10, 15, 30, 45, 90, 180, 360]
++    deg_limits = np.array([1.5, 3, 7, 13, 20, 40, 70, 120, 270, 520])
++    deg_steps = np.array([1, 2, 5, 10, 15, 30, 45, 90, 180, 360])
++    deg_factor = 1.0
++    
++    # Concatenate all limits and steps
++    all_limits = np.concatenate([sec_limits, min_limits, deg_limits])
++    all_steps = np.concatenate([sec_steps, min_steps, deg_steps])
++    all_factors = np.concatenate([np.full(len(sec_limits), sec_factor),
++                                  np.full(len(min_limits), min_factor),
++                                  np.full(len(deg_limits), deg_factor)])
++    
++    # Find the appropriate step and factor
++    idx = np.searchsorted(all_limits, (v2 - v1) / nv, side='right')
++    if idx == 0:
++        # If no limit is exceeded, use the first (smallest) step
++        step = all_steps[0]
++        factor = all_factors[0]
++    else:
++        # Use the step that corresponds to the limit that was exceeded
++        step = all_steps[idx - 1]
++        factor = all_factors[idx - 1]
++        
++    return step, factor
++
++
++def select_step_hour(v1, v2, nv, threshold_factor):
++    """
++    Helper function for hour-based coordinate systems.
++    """
++    # Define the three precision levels
++    # Second-level: [1.5, 2.5, 3.5, 8, 11, 18, 25, 45]/3600 (unchanged)
++    # Steps: [1, 2, 3, 5, 10, 15, 20, 30] (unchanged)
++    # Factor: 3600 (unchanged)
++    sec_limits = np.array([1.5, 2.5, 3.5, 8, 11, 18, 25, 45]) / 3600.0
++    sec_steps = np.array([1, 2, 3, 5, 10, 15, 20, 30])
++    sec_factor = 3600.0
++    
++    # Minute-level: [1.5, 2.5, 3.5, 8, 11, 18, 25, 45]/60 (unchanged)
++    # Steps: [1, 2, 3, 5, 10, 15, 20, 30] (unchanged)
++    # Factor: 60 (unchanged)
++    min_limits = sec_limits * 60.0
++    min_steps = sec_steps
++    min_factor = 60.0
++    
++    # Hour-level: [1.5, 2.5, 3.5, 5, 7, 10, 15, 21, 36]
++    # Steps: [1, 2, 3, 4, 6, 8, 12, 18, 24]
++    # Factor: 1
++    hour_limits = np.array([1.5, 2.5, 3.5, 5, 7, 10, 15, 21, 36])
++    hour_steps = np.array([1, 2, 3, 4, 6, 8, 12, 18, 24])
++    hour_factor = 1.0
++    
++    # Concatenate all limits and steps
++    all_limits = np.concatenate([sec_limits, min_limits, hour_limits])
++    all_steps = np.concatenate([sec_steps, min_steps, hour_steps])
++    all_factors = np.concatenate([np.full(len(sec_limits), sec_factor),
++                                  np.full(len(min_limits), min_factor),
++                                  np.full(len(hour_limits), hour_factor)])
++    
++    # Find the appropriate step and factor
++    idx = np.searchsorted(all_limits, (v2 - v1) / nv, side='right')
++    if idx == 0:
++        # If no limit is exceeded, use the first (smallest) step
++        step = all_steps[0]
++        factor = all_factors[0]
++    else:
++        # Use the step that corresponds to the limit that was exceeded
++        step = all_steps[idx - 1]
++        factor = all_factors[idx - 1]
++        
++    return step, factor
++
++
++def select_step(v1, v2, nv, hour=False, include_last=True, threshold_factor=3600.0):
++    """
++    Select appropriate step size and tick levels for axis labeling in angular coordinates.
++    
++    This function determines optimal tick mark spacing for angular coordinate systems
++    (degrees or hours) based on the range and desired number of intervals. It handles
++    both large-scale intervals (degrees/hours) and fine-scale intervals (minutes/seconds)
++    with appropriate scaling factors.
++    
++    Parameters
++    ----------
++    v1 : float
++        Start value of the range in degrees or hours.
++    v2 : float
++        End value of the range in degrees or hours.
++    nv : int
++        Desired number of intervals/ticks along the axis.
++    hour : bool, optional
++        If True, use hour-based intervals (24-hour cycle). If False, use 
++        degree-based intervals (360-degree cycle). Default is False.
++    include_last : bool, optional
++        If True, include the final tick mark when dealing with cyclic coordinates.
++        If False, exclude the final tick to avoid duplication at cycle boundaries.
++        Default is True.
++    threshold_factor : float, optional
++        Threshold value used to determine when to switch between major units
++        (degrees/hours) and sub-units (minutes/seconds). Values below 
++        1/threshold_factor trigger sub-unit calculations. Default is 3600.
++    
++    Returns
++    -------
++    levs : numpy.ndarray
++        Array of tick mark positions in the original coordinate system.
++    n : int
++        Number of valid tick levels. For cyclic coordinates, this may be less
++        than the array length when the last element should be excluded to
++        avoid duplication.
++    factor : float
++        Scaling factor used to convert between different units (e.g., degrees
++        to minutes or seconds). Factor of 1 indicates base units, 60 indicates
++        minutes, 3600 indicates seconds.
++    
++    Notes
++    -----
++    The function automatically handles coordinate system cycles:
++    - For degrees: 360-degree cycle (0° to 360°)
++    - For hours: 24-hour cycle (0h to 24h)
++    
++    When dealing with very small intervals (below 1/threshold_factor), the function
++    switches to sub-unit calculations using select_step_sub for finer precision.
++    
++    The function ensures that v1 and v2 are properly ordered (v1 <= v2) regardless
++    of input order.
++    
++    Examples
++    --------
++    For degree coordinates with a 90-degree range:
++    levs, n, factor = select_step(0, 90, 6, hour=False)
++    # Returns tick marks at appropriate degree intervals
++    
++    For hour coordinates with sub-hour precision:
++    levs, n, factor = select_step(0, 2, 8, hour=True)
++    # Returns tick marks in hour/minute intervals
++    """
++    # Ensure v1 <= v2
++    if v1 > v2:
++        v1, v2 = v2, v1
++    
++    # Calculate the range
++    dv = v2 - v1
++    
++    # Handle special case where v1 == v2
++    if dv == 0:
++        return np.array([v1]), 1, 1.0
++    
++    # If the range is very small, use sub-step selection
++    if dv <= 1.0 / threshold_factor:
++        step, factor = select_step_sub(dv * threshold_factor)
++        factor *= threshold_factor  # Restore proper scaling
++    else:
++        # Use appropriate helper function based on hour flag
++        if hour:
++            step, factor = select_step_hour(v1, v2, nv, threshold_factor)
++        else:
++            step, factor = select_step_degree(v1, v2, nv, threshold_factor)
++    
++    # Generate tick levels
++    # Scale the coordinates to the selected unit system
++    start_scaled = floor(v1 * factor / step)
++    end_scaled = ceil(v2 * factor / step) + 0.5
++    levs_scaled = np.arange(start_scaled, end_scaled, dtype=int) * step
++    
++    # Convert back to original coordinate system
++    levs = levs_scaled / factor
++    
++    # Handle cyclic coordinates
++    cycle = 24.0 if hour else 360.0
++    if factor == 1.0 and (levs[-1] - levs[0]) >= cycle:
++        # Regenerate levs for cyclic case
++        nv_actual = int(cycle / step)
++        if include_last:
++            levs = levs[0] + np.arange(0, nv_actual + 1, 1) * step
++        else:
++            levs = levs[0] + np.arange(0, nv_actual, 1) * step
++    
++    # Return the actual number of levels
++    n = len(levs)
++    
++    return levs, n, factor
++
++
++def select_step24(v1, v2, nv, include_last=True, threshold_factor=3600):
++    """
++    Select appropriate step size and levels for 24-hour coordinate system tick marks.
++    
++    This function is a wrapper around the general `select_step` function, specifically designed
++    for 24-hour coordinate systems (such as right ascension in astronomy). It converts the input
++    range from degrees to hours by dividing by 15, calls the underlying step selection algorithm
++    with hour=True, and then converts the results back to degrees by multiplying by 15.
++    
++    Parameters
++    ----------
++    v1 : float
++        The starting value of the range in degrees.
++    v2 : float
++        The ending value of the range in degrees.
++    nv : int
++        The desired number of intervals/ticks.
++    include_last : bool, optional
++        Whether to include the last tick mark in cyclic ranges. Default is True.
++        When False, excludes the endpoint to avoid duplication in cyclic coordinates.
++    threshold_factor : float, optional
++        Factor used to determine when to switch between different step selection
++        algorithms. Values below 1/threshold_factor use sub-step selection.
++        Default is 3600 (corresponding to 1 arcsecond when working in degrees).
++    
++    Returns
++    -------
++    levs : numpy.ndarray
++        Array of tick mark positions in degrees, appropriately spaced for the
++        24-hour coordinate system.
++    n : int
++        The actual number of tick levels returned. May differ from nv due to
++        rounding and cyclic boundary handling.
++    factor : float
++        The scaling factor used internally for step calculations. Represents
++        the conversion factor between the chosen step unit and degrees.
++    
++    Notes
++    -----
++    This function is particularly useful for astronomical coordinate systems where
++    right ascension is measured in hours (0-24h) but needs to be displayed in
++    degree units. The function automatically handles the conversion between the
++    two unit systems and selects appropriate step sizes for hours, minutes, and
++    seconds subdivisions.
++    
++    The step selection algorithm considers multiple hierarchical levels:
++    - Hours (1, 2, 3, 4, 6, 8, 12, 18, 24)
++    - Minutes (1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30)
++    - Seconds (1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30)
++    """
++    # Convert degrees to hours (divide by 15)
++    v1_hours = v1 / 15.0
++    v2_hours = v2 / 15.0
++    
++    # Call select_step with hour=True
++    levs_hours, n, factor = select_step(v1_hours, v2_hours, nv, hour=True,
++                                       include_last=include_last,
++                                       threshold_factor=threshold_factor)
++    
++    # Convert back to degrees (multiply by 15)
++    levs = levs_hours * 15.0
++    
++    return levs, n, factor
++
++
++def select_step360(v1, v2, nv, include_last=True, threshold_factor=3600):
++    """
++    Generate optimal step sizes and tick locations for degree-based angular coordinate systems.
++    
++    This function is a wrapper around the general `select_step` function, specifically configured
++    for degree-based angular measurements (0-360 degrees). It determines appropriate tick mark
++    intervals and positions for axis labeling in degree/minute/second (DMS) format.
++    
++    Parameters
++    ----------
++    v1 : float
++        The starting value of the range in degrees.
++    v2 : float
++        The ending value of the range in degrees.
++    nv : int
++        The desired number of intervals/ticks within the range.
++    include_last : bool, optional
++        Whether to include the final tick mark at the end of the range.
++        Default is True.
++    threshold_factor : float, optional
++        Factor used to determine when to switch between different precision levels
++        (degrees, arcminutes, arcseconds). Values below 1/threshold_factor trigger
++        sub-degree calculations. Default is 3600 (equivalent to 1 arcsecond).
++    
++    Returns
++    -------
++    levs : numpy.ndarray
++        Array of tick mark positions in degrees, scaled by the appropriate factor.
++    n : int
++        The actual number of tick levels generated. May differ from the requested
++        number due to cycle considerations (e.g., when spanning 0-360 degrees).
++    factor : float
++        The scaling factor applied to convert between different units:
++        - 1.0 for degrees
++        - 60.0 for arcminutes  
++        - 3600.0 for arcseconds
++        - Higher values for sub-arcsecond precision
++    
++    Notes
++    -----
++    This function automatically handles:
++    - Degree/arcminute/arcsecond precision selection based on the range size
++    - Cyclic behavior for 360-degree coordinate systems
++    - Optimal spacing for readable axis labels
++    - Sub-arcsecond precision for very small angular ranges
++    
++    The function is commonly used in astronomical plotting and coordinate system
++    visualization where angular measurements need appropriate tick mark spacing.
++    """
++    # Call select_step with hour=False
++    levs, n, factor = select_step(v1, v2, nv, hour=False, include_last=include_last,
++                                 threshold_factor=threshold_factor)
++    
++    return levs, n, factor
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..b2ab9e9
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,6 @@
++from setuptools import setup, find_packages
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file
+diff --git a/simple_test.py b/simple_test.py
+new file mode 100644
+index 0000000..cadf1b5
+--- /dev/null
++++ b/simple_test.py
+@@ -0,0 +1,25 @@
++#!/usr/bin/env python3
++"""
++Simple test to verify the module structure works.
++"""
++
++import sys
++import os
++sys.path.insert(0, '/testbed')
++
++# Test importing the functions
++try:
++    from agent_code.angular_ticks import select_step, select_step24, select_step360
++    print("✓ All functions imported successfully")
++    
++    # Test that they are callable
++    print(f"✓ select_step is callable: {callable(select_step)}")
++    print(f"✓ select_step24 is callable: {callable(select_step24)}")
++    print(f"✓ select_step360 is callable: {callable(select_step360)}")
++    
++    print("All basic tests passed!")
++    
++except Exception as e:
++    print(f"✗ Error: {e}")
++    import traceback
++    traceback.print_exc()
+\ No newline at end of file
+diff --git a/test_implementation.py b/test_implementation.py
+new file mode 100644
+index 0000000..326bba6
+--- /dev/null
++++ b/test_implementation.py
+@@ -0,0 +1,38 @@
++#!/usr/bin/env python3
++"""
++Simple test script to verify the implementation works correctly.
++"""
++
++import sys
++sys.path.insert(0, '/testbed/agent_code')
++
++from angular_ticks import select_step, select_step24, select_step360
++import numpy as np
++
++def test_select_step():
++    print("Testing select_step function...")
++    
++    # Test degree case
++    levs, n, factor = select_step(0, 90, 6, hour=False)
++    print(f"Degree case: levs={levs}, n={n}, factor={factor}")
++    
++    # Test hour case
++    levs, n, factor = select_step(0, 2, 8, hour=True)
++    print(f"Hour case: levs={levs}, n={n}, factor={factor}")
++
++def test_select_step24():
++    print("\nTesting select_step24 function...")
++    
++    levs, n, factor = select_step24(0, 360, 6)
++    print(f"24-hour case: levs={levs}, n={n}, factor={factor}")
++
++def test_select_step360():
++    print("\nTesting select_step360 function...")
++    
++    levs, n, factor = select_step360(0, 90, 6)
++    print(f"360-degree case: levs={levs}, n={n}, factor={factor}")
++
++if __name__ == "__main__":
++    test_select_step()
++    test_select_step24()
++    test_select_step360()
+\ No newline at end of file

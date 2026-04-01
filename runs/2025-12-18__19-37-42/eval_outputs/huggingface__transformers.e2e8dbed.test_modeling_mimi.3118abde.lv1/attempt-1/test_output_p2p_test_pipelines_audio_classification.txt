@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 6 items
+
+tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_large_model_pt SKIPPED [ 16%]
+tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_small_model_pt PASSED [ 33%]
+tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_small_model_pt_fp16 PASSED [ 50%]
+tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_top_k_greater_than_labels SKIPPED [ 66%]
+tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_top_k_none_returns_all_labels SKIPPED [ 83%]
+tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_top_k_none_with_few_labels SKIPPED [100%]
+
+=============================== warnings summary ===============================
+tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_small_model_pt
+tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_small_model_pt_fp16
+  /testbed/src/transformers/configuration_utils.py:322: UserWarning: Passing `gradient_checkpointing` to a config initialization is deprecated and will be removed in v5 Transformers. Using `model.gradient_checkpointing_enable()` instead, or if you are using the `Trainer` API, pass `gradient_checkpointing=True` in your `TrainingArguments`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_small_model_pt
+PASSED tests/pipelines/test_pipelines_audio_classification.py::AudioClassificationPipelineTests::test_small_model_pt_fp16
+SKIPPED [1] tests/pipelines/test_pipelines_audio_classification.py:173: test is slow
+SKIPPED [1] tests/pipelines/test_pipelines_audio_classification.py:231: test is slow
+SKIPPED [1] tests/pipelines/test_pipelines_audio_classification.py:193: test is slow
+SKIPPED [1] tests/pipelines/test_pipelines_audio_classification.py:212: test is slow
+=================== 2 passed, 4 skipped, 2 warnings in 6.83s ===================

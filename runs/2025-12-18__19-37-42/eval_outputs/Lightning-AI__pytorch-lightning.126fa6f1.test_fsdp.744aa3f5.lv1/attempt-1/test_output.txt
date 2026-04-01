@@ -1,0 +1,208 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 22 items
+
+tests/tests_fabric/strategies/test_fsdp.py FFFFFFFFFFFFFFFFFFFFFF        [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_custom_mixed_precision __________________________
+tests/tests_fabric/strategies/test_fsdp.py:40: in test_custom_mixed_precision
+    strategy = FSDPStrategy(mixed_precision=config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+_______________________________ test_cpu_offload _______________________________
+tests/tests_fabric/strategies/test_fsdp.py:47: in test_cpu_offload
+    strategy = FSDPStrategy(cpu_offload=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+____________________________ test_sharding_strategy ____________________________
+tests/tests_fabric/strategies/test_fsdp.py:61: in test_sharding_strategy
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________ test_hybrid_shard_configuration[HYBRID_SHARD] _________________
+tests/tests_fabric/strategies/test_fsdp.py:79: in test_hybrid_shard_configuration
+    FSDPStrategy(sharding_strategy=sharding_strategy)
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+_____________ test_hybrid_shard_configuration[_HYBRID_SHARD_ZERO2] _____________
+tests/tests_fabric/strategies/test_fsdp.py:79: in test_hybrid_shard_configuration
+    FSDPStrategy(sharding_strategy=sharding_strategy)
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________________ test_checkpoint_io_unsupported ________________________
+tests/tests_fabric/strategies/test_fsdp.py:105: in test_checkpoint_io_unsupported
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+__________________________ test_setup_use_orig_params __________________________
+tests/tests_fabric/strategies/test_fsdp.py:118: in test_setup_use_orig_params
+    strategy = FSDPStrategy(parallel_devices=[torch.device("cpu")], use_orig_params=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+____________________________ test_no_backward_sync _____________________________
+tests/tests_fabric/strategies/test_fsdp.py:134: in test_no_backward_sync
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________________ test_activation_checkpointing _________________________
+tests/tests_fabric/strategies/test_fsdp.py:170: in test_activation_checkpointing
+    strategy = FSDPStrategy(activation_checkpointing_policy={Block1})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+_______________________ test_forbidden_precision_raises ________________________
+tests/tests_fabric/strategies/test_fsdp.py:193: in test_forbidden_precision_raises
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________________ test_grad_clipping_norm_error _________________________
+tests/tests_fabric/strategies/test_fsdp.py:199: in test_grad_clipping_norm_error
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+_____________________ test_save_checkpoint_storage_options _____________________
+tests/tests_fabric/strategies/test_fsdp.py:209: in test_save_checkpoint_storage_options
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+_______________________ test_save_checkpoint_path_exists _______________________
+tests/tests_fabric/strategies/test_fsdp.py:220: in test_save_checkpoint_path_exists
+    strategy = FSDPStrategy(state_dict_type="full")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________ test_save_checkpoint_one_fsdp_module_required _________________
+tests/tests_fabric/strategies/test_fsdp.py:278: in test_save_checkpoint_one_fsdp_module_required
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________________ test_load_checkpoint_no_state _________________________
+tests/tests_fabric/strategies/test_fsdp.py:297: in test_load_checkpoint_no_state
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________ test_load_checkpoint_one_fsdp_module_required _________________
+tests/tests_fabric/strategies/test_fsdp.py:309: in test_load_checkpoint_one_fsdp_module_required
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+_________________ test_save_checkpoint_unknown_state_dict_type _________________
+tests/tests_fabric/strategies/test_fsdp.py:335: in test_save_checkpoint_unknown_state_dict_type
+    strategy = FSDPStrategy(state_dict_type="invalid")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+______________________ test_load_unknown_checkpoint_type _______________________
+tests/tests_fabric/strategies/test_fsdp.py:344: in test_load_unknown_checkpoint_type
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________ test_load_raw_checkpoint_validate_single_file _________________
+tests/tests_fabric/strategies/test_fsdp.py:355: in test_load_raw_checkpoint_validate_single_file
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+________________ test_load_raw_checkpoint_optimizer_unsupported ________________
+tests/tests_fabric/strategies/test_fsdp.py:365: in test_load_raw_checkpoint_optimizer_unsupported
+    strategy = FSDPStrategy()
+               ^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+_______________________________ test_set_timeout _______________________________
+tests/tests_fabric/strategies/test_fsdp.py:377: in test_set_timeout
+    strategy = FSDPStrategy(timeout=test_timedelta, parallel_devices=[torch.device("cpu")])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/strategies/fsdp.py:179: in __init__
+    self._fsdp_kwargs = _auto_wrap_policy_kwargs(auto_wrap_policy, kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_auto_wrap_policy_kwargs' is not defined
+___________________ test_get_full_state_dict_context_offload ___________________
+tests/tests_fabric/strategies/test_fsdp.py:396: in test_get_full_state_dict_context_offload
+    with _get_full_state_dict_context(module=Mock(spec=FullyShardedDataParallel), world_size=1):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'generator' object does not support the context manager protocol
+=========================== short test summary info ============================
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_custom_mixed_precision
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_cpu_offload - NameErr...
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_sharding_strategy - N...
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_hybrid_shard_configuration[HYBRID_SHARD]
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_hybrid_shard_configuration[_HYBRID_SHARD_ZERO2]
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_checkpoint_io_unsupported
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_setup_use_orig_params
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_no_backward_sync - Na...
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_activation_checkpointing
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_forbidden_precision_raises
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_grad_clipping_norm_error
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_save_checkpoint_storage_options
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_save_checkpoint_path_exists
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_save_checkpoint_one_fsdp_module_required
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_load_checkpoint_no_state
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_load_checkpoint_one_fsdp_module_required
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_save_checkpoint_unknown_state_dict_type
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_load_unknown_checkpoint_type
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_load_raw_checkpoint_validate_single_file
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_load_raw_checkpoint_optimizer_unsupported
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_set_timeout - NameErr...
+FAILED tests/tests_fabric/strategies/test_fsdp.py::test_get_full_state_dict_context_offload
+============================== 22 failed in 0.67s ==============================

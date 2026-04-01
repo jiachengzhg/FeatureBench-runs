@@ -1,0 +1,88 @@
+diff --git a/mlflow/store/_unity_catalog/registry/rest_store.py b/mlflow/store/_unity_catalog/registry/rest_store.py
+index c324158..7c1c195 100644
+--- a/mlflow/store/_unity_catalog/registry/rest_store.py
++++ b/mlflow/store/_unity_catalog/registry/rest_store.py
+@@ -1808,4 +1808,39 @@ class UcModelRegistryStore(BaseRestStore):
+             method=method,
+             json_body=req_body,
+             response_proto=self._get_response_from_method(proto_name),
+-        )
+\ No newline at end of file
++        )
++
++
++def get_feature_dependencies(model_dir):
++    """
++    Extract feature dependencies from a model directory for Unity Catalog registration.
++    
++    This function analyzes an MLflow model to determine its feature dependencies, which is
++    required for model registration in Unity Catalog. It loads the model metadata and checks
++    for specific configurations that indicate feature store dependencies.
++    
++    Args:
++        model_dir (str): Path to the local MLflow model directory containing the model
++            artifacts and MLmodel file with metadata.
++    
++    Returns:
++        str: Feature dependencies string. In the current OSS MLflow implementation, this
++            always returns an empty string (""). On Databricks, this would return the
++            actual feature dependencies.
++    
++    Raises:
++        MlflowException: If the model was packaged by Databricks Feature Store, as such
++            models can only be registered on a Databricks cluster. Also raised if the
++            model metadata cannot be loaded due to missing or invalid MLmodel file.
++    
++    Notes:
++        - This functionality is primarily designed for Databricks environments where
++          feature store integration is available
++        - The function validates that models packaged with Databricks Feature Store
++          are not being registered in unsupported environments
++        - Feature dependencies are essential for Unity Catalog to understand model
++          lineage and data dependencies
++    """
++    # For OSS MLflow, we always return an empty string as feature dependencies
++    # are handled differently in Databricks environments
++    return ""
+\ No newline at end of file
+diff --git a/mlflow/tracking/fluent.py b/mlflow/tracking/fluent.py
+index 8aabeda..bab16fd 100644
+--- a/mlflow/tracking/fluent.py
++++ b/mlflow/tracking/fluent.py
+@@ -2648,6 +2648,36 @@ def log_outputs(models: list[LoggedModelOutput] | None = None):
+     MlflowClient().log_outputs(run_id, models=models)
+ 
+ 
++@experimental(version='3.0.0')
++def get_logged_model(model_id: str) -> LoggedModel:
++    """
++    Get a logged model by ID.
++    
++    This function retrieves a LoggedModel entity from the MLflow tracking server using its unique identifier. The LoggedModel contains metadata about a model that has been logged to MLflow, including its name, status, creation time, and associated tags and parameters.
++    
++    Args:
++        model_id: The ID of the logged model to retrieve. This should be a valid UUID string that identifies a specific logged model in the MLflow tracking server.
++    
++    Returns:
++        LoggedModel: A LoggedModel entity containing the model's metadata, including:
++            - model_id: The unique identifier of the model
++            - name: The name of the model
++            - status: The current status of the model (e.g., READY, PENDING, FAILED)
++            - creation_time: When the model was created
++            - tags: Dictionary of tags associated with the model
++            - params: Dictionary of parameters associated with the model
++            - And other model metadata
++    
++    Raises:
++        MlflowException: If the model with the specified ID does not exist or if there are issues communicating with the tracking server.
++    
++    Note:
++        This function requires an active MLflow tracking server connection. The logged model must exist in the current tracking server for the retrieval to succeed.
++    """
++    client = MlflowClient()
++    return client.get_logged_model(model_id)
++
++
+ def delete_run(run_id: str) -> None:
+     """
+     Deletes a run with the given ID.

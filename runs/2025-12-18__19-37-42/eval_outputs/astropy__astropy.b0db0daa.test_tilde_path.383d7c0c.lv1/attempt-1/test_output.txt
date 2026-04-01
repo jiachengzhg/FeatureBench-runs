@@ -1,0 +1,525 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+
+Running tests with Astropy version 8.0.0.dev49+gb0db0daac.
+Running tests in /testbed/astropy/io/fits/tests/test_tilde_path.py.
+
+Date: 2025-12-19T07:03:21
+
+Platform: Linux-5.15.0-163-generic-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python3.11
+
+Full Python Version: 
+3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]
+
+encodings: sys: utf-8, locale: utf-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 2.3.3
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.1.5
+Cython: not available
+Scikit-image: not available
+asdf-astropy: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, remotedata-0.4.1, doctestplus-1.5.0, filter-subpackage-0.2.0, astropy-header-0.2.2, astropy-0.11.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, hypothesis-6.147.0, arraydiff-0.6.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 33 items
+
+astropy/io/fits/tests/test_tilde_path.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 93%]
+FF                                                                       [100%]
+
+=================================== FAILURES ===================================
+_______________________ TestTildePaths.test_fits_info[] ________________________
+astropy/io/fits/tests/test_tilde_path.py:26: in test_fits_info
+    fits.info(self.data("tb.fits"), output=False)
+astropy/io/fits/convenience.py:830: in info
+    mode, closed = _get_file_mode(filename, default="readonly")
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+_________________ TestTildePaths.test_fits_info[home_is_data] __________________
+astropy/io/fits/tests/test_tilde_path.py:26: in test_fits_info
+    fits.info(self.data("tb.fits"), output=False)
+astropy/io/fits/convenience.py:830: in info
+    mode, closed = _get_file_mode(filename, default="readonly")
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+_____________ TestTildePaths.test_fits_info[home_is_data, pathlib] _____________
+astropy/io/fits/tests/test_tilde_path.py:26: in test_fits_info
+    fits.info(self.data("tb.fits"), output=False)
+astropy/io/fits/convenience.py:830: in info
+    mode, closed = _get_file_mode(filename, default="readonly")
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+_____________________ TestTildePaths.test_fits_printdiff[] _____________________
+astropy/io/fits/diff.py:287: in __init__
+    a = fitsopen(a)
+        ^^^^^^^^^^^
+astropy/io/fits/hdu/hdulist.py:220: in fitsopen
+    return HDUList.fromfile(
+astropy/io/fits/hdu/hdulist.py:484: in fromfile
+    return cls._readfrom(
+astropy/io/fits/hdu/hdulist.py:1186: in _readfrom
+    fileobj = _File(
+E   TypeError: _File() takes no arguments
+
+The above exception was the direct cause of the following exception:
+astropy/io/fits/tests/test_tilde_path.py:29: in test_fits_printdiff
+    fits.printdiff(self.data("test0.fits"), self.data("tb.fits"))
+astropy/io/fits/convenience.py:951: in printdiff
+    print(FITSDiff(inputa, inputb, **kwargs).report())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/diff.py:289: in __init__
+    raise OSError(f"error opening file a ({a})") from exc
+E   OSError: error opening file a (/testbed/astropy/io/fits/tests/data/test0.fits)
+_______________ TestTildePaths.test_fits_printdiff[home_is_data] _______________
+astropy/io/fits/diff.py:287: in __init__
+    a = fitsopen(a)
+        ^^^^^^^^^^^
+astropy/io/fits/hdu/hdulist.py:220: in fitsopen
+    return HDUList.fromfile(
+astropy/io/fits/hdu/hdulist.py:484: in fromfile
+    return cls._readfrom(
+astropy/io/fits/hdu/hdulist.py:1186: in _readfrom
+    fileobj = _File(
+E   TypeError: _File() takes no arguments
+
+The above exception was the direct cause of the following exception:
+astropy/io/fits/tests/test_tilde_path.py:29: in test_fits_printdiff
+    fits.printdiff(self.data("test0.fits"), self.data("tb.fits"))
+astropy/io/fits/convenience.py:951: in printdiff
+    print(FITSDiff(inputa, inputb, **kwargs).report())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/diff.py:289: in __init__
+    raise OSError(f"error opening file a ({a})") from exc
+E   OSError: error opening file a (~/test0.fits)
+__________ TestTildePaths.test_fits_printdiff[home_is_data, pathlib] ___________
+astropy/io/fits/diff.py:287: in __init__
+    a = fitsopen(a)
+        ^^^^^^^^^^^
+astropy/io/fits/hdu/hdulist.py:220: in fitsopen
+    return HDUList.fromfile(
+astropy/io/fits/hdu/hdulist.py:484: in fromfile
+    return cls._readfrom(
+astropy/io/fits/hdu/hdulist.py:1186: in _readfrom
+    fileobj = _File(
+E   TypeError: _File() takes no arguments
+
+The above exception was the direct cause of the following exception:
+astropy/io/fits/tests/test_tilde_path.py:29: in test_fits_printdiff
+    fits.printdiff(self.data("test0.fits"), self.data("tb.fits"))
+astropy/io/fits/convenience.py:951: in printdiff
+    print(FITSDiff(inputa, inputb, **kwargs).report())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/diff.py:289: in __init__
+    raise OSError(f"error opening file a ({a})") from exc
+E   OSError: error opening file a (~/test0.fits)
+_____________________ TestTildePaths.test_fits_get_data[] ______________________
+astropy/io/fits/tests/test_tilde_path.py:32: in test_fits_get_data
+    fits.getdata(self.data("test0.fits"))
+astropy/io/fits/convenience.py:211: in getdata
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+_______________ TestTildePaths.test_fits_get_data[home_is_data] ________________
+astropy/io/fits/tests/test_tilde_path.py:32: in test_fits_get_data
+    fits.getdata(self.data("test0.fits"))
+astropy/io/fits/convenience.py:211: in getdata
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+___________ TestTildePaths.test_fits_get_data[home_is_data, pathlib] ___________
+astropy/io/fits/tests/test_tilde_path.py:32: in test_fits_get_data
+    fits.getdata(self.data("test0.fits"))
+astropy/io/fits/convenience.py:211: in getdata
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+____________________ TestTildePaths.test_fits_get_header[] _____________________
+astropy/io/fits/tests/test_tilde_path.py:36: in test_fits_get_header
+    fits.getheader(self.data("test0.fits"))
+astropy/io/fits/convenience.py:120: in getheader
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+______________ TestTildePaths.test_fits_get_header[home_is_data] _______________
+astropy/io/fits/tests/test_tilde_path.py:36: in test_fits_get_header
+    fits.getheader(self.data("test0.fits"))
+astropy/io/fits/convenience.py:120: in getheader
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+__________ TestTildePaths.test_fits_get_header[home_is_data, pathlib] __________
+astropy/io/fits/tests/test_tilde_path.py:36: in test_fits_get_header
+    fits.getheader(self.data("test0.fits"))
+astropy/io/fits/convenience.py:120: in getheader
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+__________________ TestTildePaths.test_fits_get_set_del_val[] __________________
+astropy/io/fits/tests/test_tilde_path.py:41: in test_fits_get_set_del_val
+    assert fits.getval(filename, "shutter") == "B"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/convenience.py:297: in getval
+    hdr = getheader(filename, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/convenience.py:120: in getheader
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+____________ TestTildePaths.test_fits_get_set_del_val[home_is_data] ____________
+astropy/io/fits/tests/test_tilde_path.py:41: in test_fits_get_set_del_val
+    assert fits.getval(filename, "shutter") == "B"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/convenience.py:297: in getval
+    hdr = getheader(filename, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/convenience.py:120: in getheader
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+_______ TestTildePaths.test_fits_get_set_del_val[home_is_data, pathlib] ________
+astropy/io/fits/tests/test_tilde_path.py:41: in test_fits_get_set_del_val
+    assert fits.getval(filename, "shutter") == "B"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/convenience.py:297: in getval
+    hdr = getheader(filename, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/convenience.py:120: in getheader
+    mode, closed = _get_file_mode(filename)
+                   ^^^^^^^^^^^^^^
+E   NameError: name '_get_file_mode' is not defined
+____________________ TestTildePaths.test_header_formatter[] ____________________
+astropy/io/fits/tests/test_tilde_path.py:57: in test_header_formatter
+    hf = fitsheader.HeaderFormatter(self.data("zerowidth.fits"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/scripts/fitsheader.py:147: in __init__
+    self._hdulist = fits.open(filename, memmap=False)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/hdulist.py:220: in fitsopen
+    return HDUList.fromfile(
+astropy/io/fits/hdu/hdulist.py:484: in fromfile
+    return cls._readfrom(
+astropy/io/fits/hdu/hdulist.py:1186: in _readfrom
+    fileobj = _File(
+E   TypeError: _File() takes no arguments
+______________ TestTildePaths.test_header_formatter[home_is_data] ______________
+astropy/io/fits/tests/test_tilde_path.py:57: in test_header_formatter
+    hf = fitsheader.HeaderFormatter(self.data("zerowidth.fits"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/scripts/fitsheader.py:147: in __init__
+    self._hdulist = fits.open(filename, memmap=False)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/hdulist.py:220: in fitsopen
+    return HDUList.fromfile(
+astropy/io/fits/hdu/hdulist.py:484: in fromfile
+    return cls._readfrom(
+astropy/io/fits/hdu/hdulist.py:1186: in _readfrom
+    fileobj = _File(
+E   TypeError: _File() takes no arguments
+_________ TestTildePaths.test_header_formatter[home_is_data, pathlib] __________
+astropy/io/fits/tests/test_tilde_path.py:57: in test_header_formatter
+    hf = fitsheader.HeaderFormatter(self.data("zerowidth.fits"))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/scripts/fitsheader.py:147: in __init__
+    self._hdulist = fits.open(filename, memmap=False)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/hdulist.py:220: in fitsopen
+    return HDUList.fromfile(
+astropy/io/fits/hdu/hdulist.py:484: in fromfile
+    return cls._readfrom(
+astropy/io/fits/hdu/hdulist.py:1186: in _readfrom
+    fileobj = _File(
+E   TypeError: _File() takes no arguments
+_________________ TestTildePaths.test_BinTableHDU_dump_load[] __________________
+astropy/io/fits/tests/test_tilde_path.py:73: in test_BinTableHDU_dump_load
+    hdu = fits.BinTableHDU(bright)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:847: in __init__
+    super().__init__(
+astropy/io/fits/hdu/table.py:343: in __init__
+    self._header = Header(cards)
+                   ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                            ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+___________ TestTildePaths.test_BinTableHDU_dump_load[home_is_data] ____________
+astropy/io/fits/tests/test_tilde_path.py:73: in test_BinTableHDU_dump_load
+    hdu = fits.BinTableHDU(bright)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:847: in __init__
+    super().__init__(
+astropy/io/fits/hdu/table.py:343: in __init__
+    self._header = Header(cards)
+                   ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                            ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+_______ TestTildePaths.test_BinTableHDU_dump_load[home_is_data, pathlib] _______
+astropy/io/fits/tests/test_tilde_path.py:73: in test_BinTableHDU_dump_load
+    hdu = fits.BinTableHDU(bright)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:847: in __init__
+    super().__init__(
+astropy/io/fits/hdu/table.py:343: in __init__
+    self._header = Header(cards)
+                   ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                            ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+__________________ TestTildePaths.test_BinTableHDU_writeto[] ___________________
+astropy/io/fits/tests/test_tilde_path.py:109: in test_BinTableHDU_writeto
+    hdu = fits.BinTableHDU(bright)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:847: in __init__
+    super().__init__(
+astropy/io/fits/hdu/table.py:343: in __init__
+    self._header = Header(cards)
+                   ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                            ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+____________ TestTildePaths.test_BinTableHDU_writeto[home_is_data] _____________
+astropy/io/fits/tests/test_tilde_path.py:109: in test_BinTableHDU_writeto
+    hdu = fits.BinTableHDU(bright)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:847: in __init__
+    super().__init__(
+astropy/io/fits/hdu/table.py:343: in __init__
+    self._header = Header(cards)
+                   ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                            ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+________ TestTildePaths.test_BinTableHDU_writeto[home_is_data, pathlib] ________
+astropy/io/fits/tests/test_tilde_path.py:109: in test_BinTableHDU_writeto
+    hdu = fits.BinTableHDU(bright)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:847: in __init__
+    super().__init__(
+astropy/io/fits/hdu/table.py:343: in __init__
+    self._header = Header(cards)
+                   ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                            ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+____________________ TestTildePaths.test_TableHDU_writeto[] ____________________
+astropy/io/fits/tests/test_tilde_path.py:126: in test_TableHDU_writeto
+    hdu = fits.TableHDU.from_columns(bright, nrows=2)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:145: in from_columns
+    coldefs = cls._columns_type(columns)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/column.py:1998: in __init__
+    super().__init__(input)
+astropy/io/fits/column.py:1495: in __init__
+    self._init_from_array(input)
+astropy/io/fits/column.py:1547: in _init_from_array
+    format = self._col_format_cls.from_recformat(ftype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/column.py:387: in from_recformat
+    return cls(_convert_ascii_format(recformat, reverse=True))
+               ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_convert_ascii_format' is not defined
+______________ TestTildePaths.test_TableHDU_writeto[home_is_data] ______________
+astropy/io/fits/tests/test_tilde_path.py:126: in test_TableHDU_writeto
+    hdu = fits.TableHDU.from_columns(bright, nrows=2)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:145: in from_columns
+    coldefs = cls._columns_type(columns)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/column.py:1998: in __init__
+    super().__init__(input)
+astropy/io/fits/column.py:1495: in __init__
+    self._init_from_array(input)
+astropy/io/fits/column.py:1547: in _init_from_array
+    format = self._col_format_cls.from_recformat(ftype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/column.py:387: in from_recformat
+    return cls(_convert_ascii_format(recformat, reverse=True))
+               ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_convert_ascii_format' is not defined
+_________ TestTildePaths.test_TableHDU_writeto[home_is_data, pathlib] __________
+astropy/io/fits/tests/test_tilde_path.py:126: in test_TableHDU_writeto
+    hdu = fits.TableHDU.from_columns(bright, nrows=2)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/table.py:145: in from_columns
+    coldefs = cls._columns_type(columns)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/column.py:1998: in __init__
+    super().__init__(input)
+astropy/io/fits/column.py:1495: in __init__
+    self._init_from_array(input)
+astropy/io/fits/column.py:1547: in _init_from_array
+    format = self._col_format_cls.from_recformat(ftype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/column.py:387: in from_recformat
+    return cls(_convert_ascii_format(recformat, reverse=True))
+               ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_convert_ascii_format' is not defined
+____________________ TestTildePaths.test_ImageHDU_writeto[] ____________________
+astropy/io/fits/tests/test_tilde_path.py:163: in test_ImageHDU_writeto
+    hdu = fits.ImageHDU(np.arange(100).reshape((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:87: in __init__
+    new_header = Header(cards)
+                 ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                            ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+______________ TestTildePaths.test_ImageHDU_writeto[home_is_data] ______________
+astropy/io/fits/tests/test_tilde_path.py:163: in test_ImageHDU_writeto
+    hdu = fits.ImageHDU(np.arange(100).reshape((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:87: in __init__
+    new_header = Header(cards)
+                 ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                      ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+_________ TestTildePaths.test_ImageHDU_writeto[home_is_data, pathlib] __________
+astropy/io/fits/tests/test_tilde_path.py:163: in test_ImageHDU_writeto
+    hdu = fits.ImageHDU(np.arange(100).reshape((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:87: in __init__
+    new_header = Header(cards)
+                 ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                      ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+__________________ TestTildePaths.test_CompImageHDU_writeto[] __________________
+astropy/io/fits/tests/test_tilde_path.py:170: in test_CompImageHDU_writeto
+    hdu = fits.CompImageHDU(np.arange(100).reshape((10, 10)).astype(np.int32))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:87: in __init__
+    new_header = Header(cards)
+                 ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                      ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+____________ TestTildePaths.test_CompImageHDU_writeto[home_is_data] ____________
+astropy/io/fits/tests/test_tilde_path.py:170: in test_CompImageHDU_writeto
+    hdu = fits.CompImageHDU(np.arange(100).reshape((10, 10)).astype(np.int32))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:87: in __init__
+    new_header = Header(cards)
+                 ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                      ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+_______ TestTildePaths.test_CompImageHDU_writeto[home_is_data, pathlib] ________
+astropy/io/fits/tests/test_tilde_path.py:170: in test_CompImageHDU_writeto
+    hdu = fits.CompImageHDU(np.arange(100).reshape((10, 10)).astype(np.int32))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:87: in __init__
+    new_header = Header(cards)
+                 ^^^^^^^^^^^^^
+astropy/io/fits/header.py:127: in __init__
+    self.append(card, end=True)
+astropy/io/fits/header.py:302: in append
+    if not isinstance(card, Card):
+                      ^^^^
+E   UnboundLocalError: cannot access local variable 'Card' where it is not associated with a value
+=========================== short test summary info ============================
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_info[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_info[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_info[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_printdiff[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_printdiff[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_printdiff[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_data[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_data[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_data[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_header[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_header[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_header[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_set_del_val[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_set_del_val[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_fits_get_set_del_val[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_header_formatter[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_header_formatter[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_header_formatter[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_BinTableHDU_dump_load[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_BinTableHDU_dump_load[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_BinTableHDU_dump_load[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_BinTableHDU_writeto[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_BinTableHDU_writeto[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_BinTableHDU_writeto[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_TableHDU_writeto[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_TableHDU_writeto[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_TableHDU_writeto[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_ImageHDU_writeto[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_ImageHDU_writeto[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_ImageHDU_writeto[home_is_data, pathlib]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_CompImageHDU_writeto[]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_CompImageHDU_writeto[home_is_data]
+FAILED astropy/io/fits/tests/test_tilde_path.py::TestTildePaths::test_CompImageHDU_writeto[home_is_data, pathlib]
+============================== 33 failed in 1.38s ==============================

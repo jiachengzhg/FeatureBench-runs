@@ -1,0 +1,526 @@
+2025-12-19 12:23:20 - INFO - Warmup cache using image docker.io/libercoders/acebench-specs_packaging-instance_c393a6a8
+2025-12-19 12:23:20 - INFO - Image docker.io/libercoders/acebench-specs_packaging-instance_c393a6a8 already exists locally
+2025-12-19 12:23:20 - INFO - Using proxy port 17890 via Docker host gateway (172.17.0.1)
+2025-12-19 12:23:20 - INFO - GPU access requested for all available GPUs
+2025-12-19 12:23:20 - INFO - Container can access 8 GPU(s)
+2025-12-19 12:23:20 - INFO - Created container bf1745b01a7c (network: bridge)
+2025-12-19 12:23:20 - INFO - Installing openhands agent...
+2025-12-19 12:23:41 - INFO - openhands agent installed successfully
+2025-12-19 12:23:45 - INFO - Stopped and removed container bf1745b01a7c
+==================
+
+$ mkdir -p /installed-agent
+
+[Exit code: 0]
+
+$ cat > /installed-agent/setup-env.sh << 'ENVEOF'
+#!/bin/bash
+
+export LLM_API_KEY='test'
+export LLM_MODEL='openai/Qwen3-Coder-30B-A3B-Instruct'
+export LLM_BASE_URL='http://172.17.0.1:8080/v1'
+export AGENT_ENABLE_PROMPT_EXTENSIONS='false'
+export AGENT_ENABLE_BROWSING='false'
+export ENABLE_BROWSER='false'
+export SANDBOX_ENABLE_AUTO_LINT='true'
+export SKIP_DEPENDENCY_CHECK='1'
+export SAVE_TRAJECTORY_PATH='/agent-logs/trajectory.json'
+export RUN_AS_OPENHANDS='false'
+export RUNTIME='local'
+export VERSION='0.62.0'
+ENVEOF
+
+[Exit code: 0]
+
+$ cat > /installed-agent/install-agent.sh << 'INSTALLEOF'
+#!/bin/bash
+set -e
+
+echo "Installing OpenHands agent..."
+
+# Update package manager
+apt-get update
+apt-get install -y curl git build-essential
+
+CACHE_ROOT="${AGENT_DOWNLOAD_CACHE:-/download}"
+mkdir -p "$CACHE_ROOT" "$CACHE_ROOT/uv" "$CACHE_ROOT/pip"
+
+export PIP_CACHE_DIR="$CACHE_ROOT/pip"
+export UV_CACHE_DIR="$CACHE_ROOT/uv"
+
+UV_DIR="/opt/acebench/uv"
+UV_BIN_PRIMARY="$UV_DIR/bin/uv"
+UV_BIN_ALT="$UV_DIR/uv"
+UV_BIN="$UV_BIN_PRIMARY"
+PY_VERSION="3.13"
+VENV_DIR="/opt/openhands-venv"
+
+# Install uv if missing
+mkdir -p "$UV_DIR"
+if [ ! -x "$UV_BIN_PRIMARY" ] && [ ! -x "$UV_BIN_ALT" ]; then
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="$UV_DIR" sh
+fi
+
+# Select uv binary
+if [ -x "$UV_BIN_PRIMARY" ]; then
+    UV_BIN="$UV_BIN_PRIMARY"
+elif [ -x "$UV_BIN_ALT" ]; then
+    UV_BIN="$UV_BIN_ALT"
+else
+    echo "uv not found after install" >&2
+    exit 1
+fi
+
+export PATH="$UV_DIR/bin:$UV_DIR:$PATH"
+source "$UV_DIR/env" 2>/dev/null || true
+
+# Install Python via uv (downloads cached via UV_CACHE_DIR)
+$UV_BIN python install $PY_VERSION
+
+# Create venv (container-local)
+$UV_BIN venv "$VENV_DIR" --python $PY_VERSION
+
+# Activate virtual environment
+source "$VENV_DIR/bin/activate"
+
+# Skip VSCode extension build
+export SKIP_VSCODE_BUILD=true
+
+ADD_DEPS='deprecated typing_extensions numpy>=2.0.0'
+uv pip install --prerelease=allow openhands-ai==0.62.0
+uv pip install $ADD_DEPS
+
+# venv is already at fixed path used by runner
+mkdir -p /opt
+
+echo "OpenHands installation complete"
+
+echo 'export LOG_ALL_EVENTS=true' >> ~/.bashrc
+echo 'export LLM_LOG_COMPLETIONS=true' >> ~/.bashrc
+echo 'export LLM_LOG_COMPLETIONS_FOLDER=/agent-logs/completions' >> ~/.bashrc
+
+INSTALLEOF
+
+[Exit code: 0]
+
+$ chmod +x /installed-agent/*.sh
+
+[Exit code: 0]
+
+$ source /installed-agent/install-agent.sh
+Installing OpenHands agent...
+Get:1 http://mirrors.aliyun.com/ubuntu jammy InRelease [270 kB]
+Get:2 http://mirrors.aliyun.com/ubuntu jammy-updates InRelease [128 kB]
+Get:3 http://mirrors.aliyun.com/ubuntu jammy-backports InRelease [127 kB]
+Get:4 http://mirrors.aliyun.com/ubuntu jammy-security InRelease [129 kB]
+Get:5 http://mirrors.aliyun.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+Get:6 http://mirrors.aliyun.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+Get:7 http://mirrors.aliyun.com/ubuntu jammy/main amd64 Packages [1792 kB]
+Get:8 http://mirrors.aliyun.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+Get:9 http://mirrors.aliyun.com/ubuntu jammy-updates/multiverse amd64 Packages [69.3 kB]
+Get:10 http://mirrors.aliyun.com/ubuntu jammy-updates/main amd64 Packages [3966 kB]
+Get:11 http://mirrors.aliyun.com/ubuntu jammy-updates/universe amd64 Packages [1598 kB]
+Get:12 http://mirrors.aliyun.com/ubuntu jammy-updates/restricted amd64 Packages [6411 kB]
+Get:13 http://mirrors.aliyun.com/ubuntu jammy-backports/main amd64 Packages [114 kB]
+Get:14 http://mirrors.aliyun.com/ubuntu jammy-backports/universe amd64 Packages [40.7 kB]
+Get:15 http://mirrors.aliyun.com/ubuntu jammy-security/main amd64 Packages [3633 kB]
+Get:16 http://mirrors.aliyun.com/ubuntu jammy-security/multiverse amd64 Packages [60.9 kB]
+Get:17 http://mirrors.aliyun.com/ubuntu jammy-security/restricted amd64 Packages [6205 kB]
+Get:18 http://mirrors.aliyun.com/ubuntu jammy-security/universe amd64 Packages [1287 kB]
+Fetched 43.7 MB in 5s (8810 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+build-essential is already the newest version (12.9ubuntu3).
+curl is already the newest version (7.81.0-1ubuntu1.21).
+git is already the newest version (1:2.34.1-1ubuntu1.15).
+0 upgraded, 0 newly installed, 0 to remove and 26 not upgraded.
+downloading uv 0.9.18 x86_64-unknown-linux-gnu
+no checksums to verify
+installing to /opt/acebench/uv
+  uv
+  uvx
+everything's installed!
+
+To add /opt/acebench/uv to your PATH, either restart your shell or run:
+
+    source /opt/acebench/uv/env (sh, bash, zsh)
+    source /opt/acebench/uv/env.fish (fish)
+Downloading cpython-3.13.11-linux-x86_64-gnu (download) (32.7MiB)
+ Downloaded cpython-3.13.11-linux-x86_64-gnu (download)
+Installed Python 3.13.11 in 4.21s
+ + cpython-3.13.11-linux-x86_64-gnu (python3.13)
+warning: `/root/.local/bin` is not on your PATH. To use installed Python executables, run `export PATH="/root/.local/bin:$PATH"` or `uv python update-shell`.
+Using CPython 3.13.11
+Creating virtual environment at: /opt/openhands-venv
+Activate with: source /opt/openhands-venv/bin/activate
+Using Python 3.13.11 environment at: /opt/openhands-venv
+Resolved 349 packages in 1.12s
+Downloading botocore (13.9MiB)
+ Downloaded botocore
+Prepared 2 packages in 1.18s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 349 packages in 1.21s
+ + aiofiles==25.1.0
+ + aiohappyeyeballs==2.6.1
+ + aiohttp==3.12.15
+ + aiosignal==1.4.0
+ + aiosqlite==0.22.0
+ + alembic==1.17.2
+ + annotated-doc==0.0.4
+ + annotated-types==0.7.0
+ + anthropic==0.75.0
+ + anyio==4.9.0
+ + argon2-cffi==25.1.0
+ + argon2-cffi-bindings==25.1.0
+ + arrow==1.4.0
+ + asn1crypto==1.5.1
+ + asttokens==3.0.1
+ + asyncpg==0.30.0
+ + attrs==25.4.0
+ + audioop-lts==0.2.2
+ + authlib==1.6.6
+ + backoff==2.2.1
+ + bashlex==0.18
+ + beartype==0.22.9
+ + beautifulsoup4==4.14.3
+ + bidict==0.23.1
+ + binaryornot==0.4.4
+ + bleach==6.3.0
+ + boto3==1.42.13
+ + botocore==1.42.13
+ + browser-use==0.10.0rc1
+ + browsergym-core==0.13.3
+ + bubus==1.5.6
+ + build==1.3.0
+ + cachecontrol==0.14.4
+ + cachetools==5.5.2
+ + cdp-use==1.4.4
+ + certifi==2025.11.12
+ + cffi==2.0.0
+ + chardet==5.2.0
+ + charset-normalizer==3.4.4
+ + cleo==2.1.0
+ + click==8.3.1
+ + cloudpickle==3.1.2
+ + clr-loader==0.2.9
+ + cobble==0.1.4
+ + comm==0.2.3
+ + contourpy==1.3.3
+ + crashtest==0.4.1
+ + cryptography==46.0.3
+ + cycler==0.12.1
+ + cyclopts==5.0.0a1
+ + debugpy==1.8.19
+ + decorator==5.2.1
+ + defusedxml==0.7.1
+ + deprecated==1.3.1
+ + dirhash==0.5.0
+ + diskcache==5.6.3
+ + distlib==0.4.0
+ + distro==1.9.0
+ + dnspython==2.8.0
+ + docker==7.1.0
+ + docstring-parser==0.17.0
+ + dulwich==0.24.10
+ + durationpy==0.10
+ + ecdsa==0.19.1
+ + email-validator==2.3.0
+ + et-xmlfile==2.0.0
+ + exceptiongroup==1.3.1
+ + executing==2.2.1
+ + fakeredis==2.33.0
+ + farama-notifications==0.0.4
+ + fastapi==0.125.0
+ + fastjsonschema==2.21.2
+ + fastmcp==2.14.1
+ + fastuuid==0.14.0
+ + filelock==3.20.1
+ + findpython==0.7.1
+ + flake8==7.3.0
+ + fonttools==4.61.1
+ + fqdn==1.5.1
+ + frozenlist==1.8.0
+ + fsspec==2025.12.0
+ + func-timeout==4.3.5
+ + gitdb==4.0.12
+ + gitpython==3.1.45
+ + google-api-core==2.28.1
+ + google-api-python-client==2.187.0
+ + google-auth==2.45.0
+ + google-auth-httplib2==0.3.0
+ + google-auth-oauthlib==1.2.2
+ + google-cloud-aiplatform==1.132.0
+ + google-cloud-bigquery==3.39.0
+ + google-cloud-core==2.5.0
+ + google-cloud-resource-manager==1.15.0
+ + google-cloud-storage==3.7.0
+ + google-crc32c==1.8.0
+ + google-genai==1.56.0
+ + google-resumable-media==2.8.0
+ + googleapis-common-protos==1.72.0
+ + greenlet==3.3.0
+ + grep-ast==0.9.0
+ + groq==1.0.0
+ + grpc-google-iam-v1==0.14.3
+ + grpcio==1.76.0
+ + grpcio-status==1.71.2
+ + gymnasium==1.2.3
+ + h11==0.16.0
+ + hf-xet==1.2.1rc0
+ + html2text==2025.4.15
+ + httpcore==1.0.9
+ + httplib2==0.31.0
+ + httpx==0.28.1
+ + httpx-aiohttp==0.1.12
+ + httpx-sse==0.4.3
+ + huggingface-hub==1.2.3
+ + idna==3.11
+ + importlib-metadata==8.7.0
+ + inquirerpy==0.3.4
+ + installer==0.7.0
+ + ipykernel==7.1.0
+ + ipython==9.8.0
+ + ipython-pygments-lexers==1.1.1
+ + ipywidgets==8.1.8
+ + isoduration==20.11.0
+ + jaraco-classes==3.4.0
+ + jaraco-context==6.0.1
+ + jaraco-functools==4.3.0
+ + jedi==0.19.2
+ + jeepney==0.9.0
+ + jinja2==3.1.6
+ + jiter==0.12.0
+ + jmespath==1.0.1
+ + joblib==1.5.3
+ + json-repair==0.54.3
+ + jsonpointer==3.0.0
+ + jsonschema==4.25.1
+ + jsonschema-path==0.4.0b1
+ + jsonschema-specifications==2025.9.1
+ + jupyter-client==8.7.0
+ + jupyter-core==5.9.1
+ + jupyter-events==0.12.0
+ + jupyter-kernel-gateway==3.0.1
+ + jupyter-server==2.17.0
+ + jupyter-server-terminals==0.5.3
+ + jupyterlab-pygments==0.3.0
+ + jupyterlab-widgets==3.0.16
+ + keyring==25.7.0
+ + kiwisolver==1.4.10rc0
+ + kubernetes==33.1.0
+ + lark==1.3.1
+ + libcst==1.5.0
+ + libtmux==0.53.0
+ + litellm==1.77.7
+ + lmnr==0.7.25
+ + lupa==2.6
+ + lxml==6.0.2
+ + mako==1.3.10
+ + mammoth==1.11.0
+ + markdown-it-py==4.0.0
+ + markdownify==1.2.2
+ + markupsafe==3.0.3
+ + matplotlib==3.10.8
+ + matplotlib-inline==0.2.1
+ + mccabe==0.7.0
+ + mcp==1.24.0
+ + mdurl==0.1.2
+ + memory-profiler==0.61.0
+ + mistune==3.1.4
+ + more-itertools==10.8.0
+ + msgpack==1.1.2
+ + multidict==6.7.0
+ + nbclient==0.10.2
+ + nbconvert==7.16.6
+ + nbformat==5.10.4
+ + nest-asyncio==1.6.0
+ + networkx==3.6.1
+ + numpy==2.4.0rc1
+ + oauthlib==3.3.1
+ + ollama==0.6.1
+ + openai==1.99.9
+ + openapi-pydantic==0.5.1
+ + openhands-aci==0.3.2
+ + openhands-agent-server==1.0.0a6
+ + openhands-ai==0.62.0
+ + openhands-sdk==1.0.0a6
+ + openhands-tools==1.0.0a6
+ + openpyxl==3.1.5
+ + opentelemetry-api==1.39.1
+ + opentelemetry-exporter-otlp-proto-common==1.39.1
+ + opentelemetry-exporter-otlp-proto-grpc==1.39.1
+ + opentelemetry-exporter-otlp-proto-http==1.39.1
+ + opentelemetry-exporter-prometheus==0.60b1
+ + opentelemetry-instrumentation==0.60b1
+ + opentelemetry-instrumentation-threading==0.60b1
+ + opentelemetry-proto==1.39.1
+ + opentelemetry-sdk==1.39.1
+ + opentelemetry-semantic-conventions==0.60b1
+ + opentelemetry-semantic-conventions-ai==0.4.13
+ + orjson==3.11.5
+ + packaging==25.0
+ + pandas==3.0.0rc0
+ + pandocfilters==1.5.1
+ + parso==0.8.5
+ + pathable==0.5.0b2
+ + pathspec==0.12.1
+ + pathvalidate==3.3.1
+ + pbs-installer==2025.12.17
+ + pdfminer-six==20251107
+ + pexpect==4.9.0
+ + pfzy==0.3.4
+ + pg8000==1.31.5
+ + pillow==11.3.0
+ + pkginfo==1.12.1.2
+ + platformdirs==4.5.1
+ + playwright==1.57.0
+ + poetry==2.2.1
+ + poetry-core==2.2.1
+ + portalocker==2.10.1
+ + posthog==7.4.0
+ + prometheus-client==0.23.1
+ + prompt-toolkit==3.0.52
+ + propcache==0.4.1
+ + proto-plus==1.27.0
+ + protobuf==5.29.5
+ + psutil==7.1.3
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.3
+ + puremagic==2.0.0b4
+ + py-key-value-aio==0.3.0
+ + py-key-value-shared==0.3.0
+ + pyasn1==0.6.1
+ + pyasn1-modules==0.4.2
+ + pybase62==1.0.0
+ + pycodestyle==2.14.0
+ + pycparser==2.23
+ + pydantic==2.12.5
+ + pydantic-core==2.41.5
+ + pydantic-settings==2.12.0
+ + pydocket==0.16.0
+ + pydub==0.25.1
+ + pyee==13.0.0
+ + pyflakes==3.4.0
+ + pygithub==2.8.1
+ + pygments==2.19.2
+ + pyjwt==2.10.1
+ + pylatexenc==3.0a33
+ + pynacl==1.6.1
+ + pyotp==2.9.0
+ + pyparsing==3.3.0b1
+ + pypdf==6.4.2
+ + pypdf2==3.0.1
+ + pyperclip==1.11.0
+ + pyproject-hooks==1.2.0
+ + pyrsistent==0.20.0
+ + python-dateutil==2.9.0.post0
+ + python-docx==1.2.0
+ + python-dotenv==1.2.1
+ + python-engineio==4.12.3
+ + python-frontmatter==1.1.0
+ + python-jose==3.5.0
+ + python-json-logger==3.3.0
+ + python-multipart==0.0.21
+ + python-pptx==1.0.2
+ + python-socketio==5.15.1
+ + pythonnet==3.0.5
+ + pyyaml==6.0.3
+ + pyzmq==27.1.0
+ + qtconsole==5.7.0
+ + qtpy==2.4.3
+ + rapidfuzz==3.14.3
+ + redis==6.4.0
+ + referencing==0.36.2
+ + regex==2025.11.3
+ + reportlab==4.4.6
+ + requests==2.32.5
+ + requests-oauthlib==2.0.0
+ + requests-toolbelt==1.0.0
+ + rfc3339-validator==0.1.4
+ + rfc3986-validator==0.1.1
+ + rfc3987-syntax==1.1.0
+ + rich==14.2.0
+ + rpds-py==0.30.0
+ + rsa==4.9.1
+ + s3transfer==0.16.0
+ + scantree==0.0.4
+ + scramp==1.4.6
+ + screeninfo==0.8.1
+ + secretstorage==3.5.0
+ + send2trash==1.8.3
+ + setuptools==80.9.0
+ + shapely==2.1.2
+ + shellingham==1.5.4
+ + simple-websocket==1.1.0
+ + six==1.17.0
+ + smmap==5.0.2
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + soupsieve==2.8.1
+ + speechrecognition==3.14.4
+ + sqlalchemy==2.0.45
+ + sse-starlette==3.0.3
+ + stack-data==0.6.3
+ + standard-aifc==3.13.0
+ + standard-chunk==3.13.0
+ + starlette==0.48.0
+ + tenacity==9.1.2
+ + termcolor==3.2.0
+ + terminado==0.18.1
+ + tiktoken==0.12.0
+ + tinycss2==1.4.0
+ + tokenizers==0.22.2rc0
+ + toml==0.10.2
+ + tomlkit==0.13.3
+ + tornado==6.5.4
+ + tqdm==4.67.1
+ + traitlets==5.14.3
+ + tree-sitter==0.24.0
+ + tree-sitter-c-sharp==0.23.1
+ + tree-sitter-embedded-template==0.25.0
+ + tree-sitter-language-pack==0.7.3
+ + tree-sitter-yaml==0.7.2
+ + trove-classifiers==2025.12.1.14
+ + typer==0.20.0
+ + typer-slim==0.20.0
+ + types-toml==0.10.8.20240310
+ + typing-extensions==4.15.0
+ + typing-inspection==0.4.2
+ + tzdata==2025.3
+ + uri-template==1.3.0
+ + uritemplate==4.2.0
+ + urllib3==2.6.2
+ + uuid7==0.1.0
+ + uvicorn==0.38.0
+ + virtualenv==20.35.4
+ + wcwidth==0.2.14
+ + webcolors==25.10.0
+ + webencodings==0.5.1
+ + websocket-client==1.9.0
+ + websockets==15.0.1
+ + whatthepatch==1.0.7
+ + widgetsnbextension==4.0.15
+ + wrapt==1.17.3
+ + wsproto==1.3.2
+ + xlrd==2.0.2
+ + xlsxwriter==3.2.9
+ + yarl==1.22.0
+ + youtube-transcript-api==1.2.3
+ + zipp==3.23.0
+ + zope-interface==7.2
+ + zstandard==0.25.0
+Using Python 3.13.11 environment at: /opt/openhands-venv
+Audited 3 packages in 7ms
+OpenHands installation complete
+
+[Exit code: 0]
+
+
+============================================================
+END Agent Installation: openhands
+============================================================
+

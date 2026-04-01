@@ -1,0 +1,122 @@
+diff --git a/src/transformers/models/pixtral/configuration_pixtral.py b/src/transformers/models/pixtral/configuration_pixtral.py
+index 824d5b6..650595e 100644
+--- a/src/transformers/models/pixtral/configuration_pixtral.py
++++ b/src/transformers/models/pixtral/configuration_pixtral.py
+@@ -16,7 +16,7 @@
+ from typing import Optional
+ 
+ from ...configuration_utils import PreTrainedConfig
+-from ...modeling_rope_utils import RopeParameters
++from ...modeling_rope_utils import RopeParameters, rope_config_validation, standardize_rope_params
+ from ...utils import logging
+ 
+ 
+@@ -75,6 +75,108 @@ class PixtralVisionConfig(PreTrainedConfig):
+ 
+     model_type = "pixtral"
+ 
++    def __init__(
++        self,
++        hidden_size: Optional[int] = 1024,
++        intermediate_size: Optional[int] = 4096,
++        num_hidden_layers: Optional[int] = 24,
++        num_attention_heads: Optional[int] = 16,
++        num_channels: Optional[int] = 3,
++        image_size: Optional[int] = 1024,
++        patch_size: Optional[int] = 16,
++        hidden_act: Optional[str] = "gelu",
++        attention_dropout: Optional[float] = 0.0,
++        rope_parameters: Optional[RopeParameters | dict[RopeParameters]] = None,
++        initializer_range: Optional[float] = 0.02,
++        **kwargs,
++    ):
++        """
++        Initialize a PixtralVisionConfig instance for configuring a Pixtral vision model.
++        
++        This constructor sets up the configuration parameters for the Pixtral vision encoder, which is used
++        to process images in the Pixtral multimodal model. The configuration defines the architecture
++        parameters including transformer layers, attention mechanisms, image processing settings, and
++        rotary position embeddings.
++        
++        Args:
++            hidden_size (int, optional): Dimension of the hidden representations. Defaults to 1024.
++            intermediate_size (int, optional): Dimension of the MLP (feed-forward) representations. 
++                Defaults to 4096.
++            num_hidden_layers (int, optional): Number of hidden layers in the Transformer encoder. 
++                Defaults to 24.
++            num_attention_heads (int, optional): Number of attention heads in each Transformer layer. 
++                Defaults to 16.
++            num_channels (int, optional): Number of input channels in the input images (typically 3 for RGB). 
++                Defaults to 3.
++            image_size (int, optional): Maximum dimension of the input images in pixels. Defaults to 1024.
++            patch_size (int, optional): Size of the square image patches that images are divided into. 
++                Defaults to 16.
++            hidden_act (str, optional): Activation function used in the hidden layers. Defaults to "gelu".
++            attention_dropout (float, optional): Dropout probability applied to attention weights. 
++                Defaults to 0.0.
++            rope_parameters (RopeParameters or dict, optional): Configuration for Rotary Position 
++                Embeddings (RoPE). Can be a RopeParameters object or dictionary. Defaults to None.
++            initializer_range (float, optional): Standard deviation for truncated normal weight 
++                initialization. Defaults to 0.02.
++            **kwargs: Additional keyword arguments passed to the parent PreTrainedConfig class.
++        
++        Returns:
++            None: This is a constructor method.
++        
++        Notes:
++            - The head_dim is automatically calculated as hidden_size // num_attention_heads
++            - RoPE parameters are validated and standardized during initialization
++            - The rope_scaling parameter from kwargs takes precedence over rope_parameters if both are provided
++            - All configuration parameters are stored as instance attributes for later use by the model
++        
++        Raises:
++            Validation errors may be raised during rope_config_validation() if RoPE parameters are invalid.
++        """
++        # Set basic configuration parameters
++        self.hidden_size = hidden_size
++        self.intermediate_size = intermediate_size
++        self.num_hidden_layers = num_hidden_layers
++        self.num_attention_heads = num_attention_heads
++        self.num_channels = num_channels
++        self.image_size = image_size
++        self.patch_size = patch_size
++        self.hidden_act = hidden_act
++        self.attention_dropout = attention_dropout
++        self.initializer_range = initializer_range
++        
++        # Calculate head dimension
++        self.head_dim = hidden_size // num_attention_heads
++        
++        # Handle rope parameters
++        # Check if rope_scaling is provided in kwargs (takes precedence)
++        if "rope_scaling" in kwargs:
++            rope_scaling = kwargs.pop("rope_scaling")
++            if rope_parameters is not None:
++                logger.warning(
++                    "Both `rope_scaling` and `rope_parameters` were provided. "
++                    "`rope_scaling` will be used."
++                )
++            # Convert rope_scaling to rope_parameters format
++            if isinstance(rope_scaling, dict):
++                rope_parameters = rope_scaling
++            else:
++                rope_parameters = {"rope_type": "linear", "factor": rope_scaling}
++        
++        # Store rope parameters
++        self.rope_parameters = rope_parameters
++        
++        # Validate and standardize rope parameters if provided
++        if rope_parameters is not None:
++            # Standardize the rope parameters
++            rope_theta = kwargs.pop("rope_theta", None)
++            standardize_rope_params(self, rope_theta=rope_theta)
++            
++            # Validate the rope configuration
++            rope_config_validation(self)
++        
++        # Call parent constructor with remaining kwargs
++        super().__init__(**kwargs)
++
+ 
+ 
+ 

@@ -1,0 +1,147 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.12
+codspeed: 4.2.0 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=True warmup_iterations=100000)
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, run-parallel-0.7.1, examples-0.0.18, mock-3.15.1, Faker-38.0.0, codspeed-4.2.0, benchmark-5.2.3, pretty-1.3.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 11 items
+Collected 0 items to run in parallel
+
+tests/test_parse.py::test_obj PASSED                                     [  9%]
+tests/test_parse.py::test_model_validate_fails PASSED                    [ 18%]
+tests/test_parse.py::test_model_validate_submodel PASSED                 [ 27%]
+tests/test_parse.py::test_model_validate_wrong_model PASSED              [ 36%]
+tests/test_parse.py::test_root_model_error PASSED                        [ 45%]
+tests/test_parse.py::test_model_validate_root FAILED                     [ 54%] [ 54%]
+tests/test_parse.py:69 test_model_validate_root - TypeError: No meth…
+tests/test_parse.py::test_parse_root_list PASSED                         [ 63%]
+tests/test_parse.py::test_parse_nested_root_list PASSED                  [ 72%]
+tests/test_parse.py::test_parse_nested_root_tuple PASSED                 [ 81%]
+tests/test_parse.py::test_parse_nested_custom_root PASSED                [ 90%]
+tests/test_parse.py::test_json PASSED                                    [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_model_validate_root ___________________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7f3c56824e90>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'bool_schema'. Did you mean: 'call_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_model_validate_root():
+        class MyModel(BaseModel):
+            root: str
+    
+            # Note that the following three definitions require no changes across all __root__ models
+            # I couldn't see a nice way to create a decorator that reduces the boilerplate,
+            # but if we want to discourage this pattern, perhaps that's okay?
+            @model_validator(mode='before')
+            @classmethod
+            def populate_root(cls, values):
+                return {'root': values}
+    
+            @model_serializer(mode='wrap')
+            def _serialize(self, handler, info):
+                data = handler(self)
+                if info.mode == 'json':
+                    return data['root']
+                else:
+                    return data
+    
+            @classmethod
+            def __get_pydantic_json_schema__(
+                cls, core_schema: CoreSchema, handler: GetJsonSchemaHandler
+            ) -> JsonSchemaValue:
+                json_schema = handler(core_schema)
+                root = handler.resolve_ref_schema(json_schema)['properties']['root']
+                return root
+    
+        # Validation
+        m = MyModel.model_validate('a')
+        assert m.root == 'a'
+    
+        # Serialization
+        assert m.model_dump() == {'root': 'a'}
+        assert m.model_dump_json() == '"a"'
+    
+        # JSON schema
+>       assert m.model_json_schema() == {'title': 'Root', 'type': 'string'}
+               ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_parse.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:576: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7f3c56824e90>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='bool' (expected: GenerateJsonSchema.bool_schema)
+
+pydantic/json_schema.py:344: TypeError
+==================================== PASSES ====================================
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃                ┃               ┃  Function      ┃              ┃             ┃
+┃  File          ┃  Function     ┃  Line          ┃  Error Line  ┃  Error      ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│  tests/test_…  │  test_model…  │  70            │  107         │  TypeError  │
+└────────────────┴───────────────┴────────────────┴──────────────┴─────────────┘
+Results (0.23s):
+         1 failed
+        10 passed

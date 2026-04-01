@@ -1,0 +1,209 @@
+diff --git a/seaborn/algorithms.py b/seaborn/algorithms.py
+index 005edcd..dcec4f4 100644
+--- a/seaborn/algorithms.py
++++ b/seaborn/algorithms.py
+@@ -1,5 +1,204 @@
+ """Algorithms to support fitting routines in seaborn plotting functions."""
+ import numpy as np
+ import warnings
++from collections import defaultdict
+ 
+ 
++def bootstrap(*args, **kwargs):
++    """
++    Resample one or more arrays with replacement and store aggregate values.
++    
++    This function performs bootstrap resampling on input arrays, applying a summary
++    function to each bootstrap sample to create a distribution of the statistic.
++    Bootstrap resampling is a statistical technique used to estimate the sampling
++    distribution of a statistic by repeatedly sampling with replacement from the
++    original data.
++    
++    Parameters
++    ----------
++    *args : array-like
++        One or more arrays to bootstrap along the first axis. All arrays must
++        have the same length and will be resampled together to maintain
++        correspondence between observations.
++    
++    **kwargs : dict
++        Keyword arguments controlling the bootstrap procedure:
++        
++        n_boot : int, default=10000
++            Number of bootstrap iterations to perform.
++        
++        axis : int, optional, default=None
++            Axis parameter to pass to the summary function. If None, no axis
++            parameter is passed.
++        
++        units : array-like, optional, default=None
++            Array of sampling unit identifiers with same length as input arrays.
++            When provided, bootstrap resamples units first, then observations
++            within units, enabling hierarchical/clustered bootstrap resampling.
++        
++        func : str or callable, default="mean"
++            Summary function to apply to each bootstrap sample. If string,
++            uses the corresponding function from numpy namespace. When NaN
++            values are detected, automatically attempts to use nan-aware
++            version (e.g., "nanmean" instead of "mean").
++        
++        seed : Generator | SeedSequence | RandomState | int | None, optional
++            Seed for random number generator to ensure reproducible results.
++            Can be any valid numpy random seed type.
++        
++        random_seed : deprecated
++            Use 'seed' parameter instead. Will be removed in future versions.
++    
++    Returns
++    -------
++    boot_dist : numpy.ndarray
++        Array of bootstrapped statistic values with length n_boot. Each element
++        represents the summary statistic computed on one bootstrap sample.
++    
++    Raises
++    ------
++    ValueError
++        If input arrays have different lengths.
++    
++    UserWarning
++        If data contains NaN values but no nan-aware version of the specified
++        function is available in numpy.
++    
++    Notes
++    -----
++    - When units parameter is provided, the function performs structured bootstrap
++      resampling where sampling units are resampled first, then individual
++      observations within each selected unit are resampled.
++    - The function automatically handles missing data by attempting to use
++      nan-aware numpy functions when NaN values are detected.
++    - For reproducible results across different numpy versions, the function
++      handles API changes in random number generation methods.
++    
++    Examples
++    --------
++    Basic bootstrap of sample mean:
++        data = [1, 2, 3, 4, 5]
++        boot_means = bootstrap(data, n_boot=1000, func='mean', seed=42)
++    
++    Bootstrap with multiple arrays:
++        x = [1, 2, 3, 4, 5]
++        y = [2, 4, 6, 8, 10]
++        boot_corr = bootstrap(x, y, n_boot=1000, func=np.corrcoef, seed=42)
++    
++    Hierarchical bootstrap with units:
++        data = [1, 2, 3, 4, 5, 6]
++        units = ['A', 'A', 'B', 'B', 'C', 'C']
++        boot_means = bootstrap(data, n_boot=1000, units=units, seed=42)
++    """
++    # Parse keyword arguments
++    n_boot = kwargs.get('n_boot', 10000)
++    axis = kwargs.get('axis', None)
++    units = kwargs.get('units', None)
++    func = kwargs.get('func', 'mean')
++    seed = kwargs.get('seed', None)
++    random_seed = kwargs.get('random_seed', None)
++    
++    # Handle deprecated random_seed parameter
++    if random_seed is not None:
++        warnings.warn(
++            "The 'random_seed' parameter is deprecated and will be "
++            "removed in a future version. Use 'seed' instead.",
++            FutureWarning,
++            stacklevel=2
++        )
++        seed = random_seed
++    
++    # Validate inputs
++    if len(args) == 0:
++        raise ValueError("At least one array must be provided")
++    
++    # Check that all arrays have the same length
++    lengths = [len(arg) for arg in args]
++    if len(set(lengths)) > 1:
++        raise ValueError("All input arrays must have the same length")
++    
++    # Get the common length
++    n = lengths[0]
++    
++    # Convert args to numpy arrays for easier handling
++    arrays = [np.asarray(arg) for arg in args]
++    
++    # Set up random number generator
++    rng = np.random.default_rng(seed)
++    
++    # Determine the function to use
++    if isinstance(func, str):
++        # Try to get the function from numpy namespace
++        if hasattr(np, func):
++            func_obj = getattr(np, func)
++        else:
++            raise ValueError(f"Function '{func}' not found in numpy namespace")
++    else:
++        func_obj = func
++    
++    # Check for NaN values and handle appropriately
++    has_nan = any(np.isnan(arr).any() for arr in arrays)
++    if has_nan and isinstance(func, str):
++        # Try to use nan-aware version of the function
++        nan_func_name = f"nan{func}"
++        if hasattr(np, nan_func_name):
++            func_obj = getattr(np, nan_func_name)
++        else:
++            warnings.warn(
++                f"Data contains NaN values but no nan-aware version of '{func}' "
++                f"is available in numpy. Using standard function which may "
++                f"produce unexpected results.",
++                UserWarning,
++                stacklevel=2
++            )
++    
++    # Initialize result array
++    boot_dist = np.empty(n_boot)
++    
++    # Handle structured bootstrap with units
++    if units is not None:
++        units = np.asarray(units)
++        # Group indices by units
++        unit_to_indices = defaultdict(list)
++        for i, unit in enumerate(units):
++            unit_to_indices[unit].append(i)
++        
++        # Get unique units
++        unique_units = list(unit_to_indices.keys())
++        n_units = len(unique_units)
++        
++        # Perform bootstrap resampling
++        for i in range(n_boot):
++            # Sample units with replacement
++            sampled_units = rng.choice(unique_units, size=n_units, replace=True)
++            
++            # Collect indices for sampled units
++            sampled_indices = []
++            for unit in sampled_units:
++                sampled_indices.extend(unit_to_indices[unit])
++            
++            # Apply function to sampled data
++            sampled_arrays = [arr[sampled_indices] for arr in arrays]
++            
++            # Apply the function
++            if axis is not None:
++                boot_dist[i] = func_obj(*sampled_arrays, axis=axis)
++            else:
++                boot_dist[i] = func_obj(*sampled_arrays)
++                
++    else:
++        # Simple bootstrap resampling
++        for i in range(n_boot):
++            # Sample indices with replacement
++            sampled_indices = rng.choice(n, size=n, replace=True)
++            
++            # Apply function to sampled data
++            sampled_arrays = [arr[sampled_indices] for arr in arrays]
++            
++            # Apply the function
++            if axis is not None:
++                boot_dist[i] = func_obj(*sampled_arrays, axis=axis)
++            else:
++                boot_dist[i] = func_obj(*sampled_arrays)
++    
++    return boot_dist

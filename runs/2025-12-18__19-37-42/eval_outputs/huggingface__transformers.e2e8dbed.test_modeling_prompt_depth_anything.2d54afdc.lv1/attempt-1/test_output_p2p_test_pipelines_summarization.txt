@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 2 items
+
+tests/pipelines/test_pipelines_summarization.py::SummarizationPipelineTests::test_integration_torch_summarization SKIPPED [ 50%]
+tests/pipelines/test_pipelines_summarization.py::SummarizationPipelineTests::test_small_model_pt PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/pipelines/test_pipelines_summarization.py::SummarizationPipelineTests::test_small_model_pt
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/pipelines/test_pipelines_summarization.py::SummarizationPipelineTests::test_small_model_pt
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________________ SummarizationPipelineTests.test_small_model_pt ________________
+----------------------------- Captured stderr call -----------------------------
+Your max_new_tokens is set to 19, but your input_length is only 7. Since this is a summarization task, where outputs shorter than the input are typically wanted, you might consider decreasing max_new_tokens manually, e.g. summarizer('...', max_new_tokens=3)
+=========================== short test summary info ============================
+PASSED tests/pipelines/test_pipelines_summarization.py::SummarizationPipelineTests::test_small_model_pt
+SKIPPED [1] tests/pipelines/test_pipelines_summarization.py:96: test is slow
+================== 1 passed, 1 skipped, 2 warnings in 11.70s ===================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

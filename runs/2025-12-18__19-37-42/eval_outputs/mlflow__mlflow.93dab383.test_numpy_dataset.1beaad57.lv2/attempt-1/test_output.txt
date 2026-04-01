@@ -1,0 +1,266 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 15 items
+
+tests/data/test_numpy_dataset.py::test_conversion_to_json FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB [  6%]
+tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features0-targets0] FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB [ 13%]
+tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features1-targets1] FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB [ 20%]
+tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features2-targets2] FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB [ 26%]
+tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features0-targets0] FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB [ 33%]
+tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features1-targets1] FAILED | MEM 103.1/944.8 GB | DISK 12484.3/19842.4 GB [ 40%]
+tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features2-targets2] FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB [ 46%]
+tests/data/test_numpy_dataset.py::test_digest_property_has_expected_value PASSED | MEM 103.1/944.8 GB | DISK 12484.3/19842.4 GB [ 53%]
+tests/data/test_numpy_dataset.py::test_features_property PASSED | MEM 103.1/944.8 GB | DISK 12484.3/19842.4 GB [ 60%]
+tests/data/test_numpy_dataset.py::test_targets_property PASSED | MEM 103.1/944.8 GB | DISK 12484.3/19842.4 GB [ 66%]
+tests/data/test_numpy_dataset.py::test_to_pyfunc PASSED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB [ 73%]
+tests/data/test_numpy_dataset.py::test_to_evaluation_dataset FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB [ 80%]
+tests/data/test_numpy_dataset.py::test_from_numpy_features_only FAILED | MEM 103.1/944.8 GB | DISK 12484.3/19842.4 GB [ 86%]
+tests/data/test_numpy_dataset.py::test_from_numpy_features_and_targets FAILED | MEM 103.1/944.8 GB | DISK 12484.3/19842.4 GB [ 93%]
+tests/data/test_numpy_dataset.py::test_from_numpy_no_source_specified FAILED | MEM 103.1/944.8 GB | DISK 12484.3/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_conversion_to_json ____________________________
+tests/data/test_numpy_dataset.py:35: in test_conversion_to_json
+    assert agent_code.TensorDatasetSchema.from_dict(parsed_schema) == dataset.schema
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dataset    = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe831439310>
+        dataset_json = '{"name": "testname", "digest": "fdf1765f", "source": "{\\"uri\\": \\"test:/my/test/uri\\"}", "source_type": "test", "..., \\"targets\\": null}}", "profile": "{\\"features_shape\\": [3], \\"features_size\\": 3, \\"features_nbytes\\": 24}"}'
+        parsed_json = {'digest': 'fdf1765f', 'name': 'testname', 'profile': '{"features_shape": [3], "features_size": 3, "features_nbytes": ...\\"type\\": \\"tensor\\", \\"tensor-spec\\": {\\"dtype\\": \\"int64\\", \\"shape\\": [-1]}}]", "targets": null}}', ...}
+        parsed_schema = {'mlflow_tensorspec': {'features': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]', 'targets': None}}
+        source     = <tests.resources.data.dataset_source.SampleDatasetSource object at 0x7fe831439290>
+        source_uri = 'test:/my/test/uri'
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/tensor_dataset_schema.py:103: in from_dict
+    features_schema = Schema.from_dict(tensorspec_data['features'])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MlflowException = <class 'agent_code.tensor_dataset_schema.TensorDatasetSchema.from_dict.<locals>.MlflowException'>
+        cls        = <class 'agent_code.tensor_dataset_schema.TensorDatasetSchema'>
+        features_schema = None
+        schema_dict = {'mlflow_tensorspec': {'features': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]', 'targets': None}}
+        tensorspec_data = {'features': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]', 'targets': None}
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/schema.py:169: in from_dict
+    for inp_dict in schema_dict.get('inputs', []):
+                    ^^^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'get'
+        cls        = <class 'agent_code.schema.Schema'>
+        inputs     = []
+        schema_dict = '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+_ test_conversion_to_json_with_multi_tensor_features_and_targets[features0-targets0] _
+tests/data/test_numpy_dataset.py:81: in test_conversion_to_json_with_multi_tensor_features_and_targets
+    assert agent_code.TensorDatasetSchema.from_dict(parsed_schema) == dataset.schema
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dataset    = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe8313aae90>
+        dataset_json = '{"name": "dataset", "digest": "8f24666d", "source": "{\\"uri\\": \\"test:/my/test/uri\\"}", "source_type": "test", "s..., \\"d\\": [1, 1, 1]}, \\"targets_size\\": {\\"c\\": 1, \\"d\\": 1}, \\"targets_nbytes\\": {\\"c\\": 8, \\"d\\": 8}}"}'
+        features   = {'a': array([1, 2, 3]), 'b': array([[4, 5]])}
+        parsed_json = {'digest': '8f24666d', 'name': 'dataset', 'profile': '{"features_shape": {"a": [3], "b": [1, 2]}, "features_size": {"a...: \\"d\\", \\"type\\": \\"tensor\\", \\"tensor-spec\\": {\\"dtype\\": \\"int64\\", \\"shape\\": [-1, 1, 1]}}]"}}', ...}
+        parsed_schema = {'mlflow_tensorspec': {'features': '[{"name": "a", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}...: "int64", "shape": [-1]}}, {"name": "d", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1, 1, 1]}}]'}}
+        source     = <tests.resources.data.dataset_source.SampleDatasetSource object at 0x7fe8313a9d50>
+        source_uri = 'test:/my/test/uri'
+        targets    = {'c': array([1]), 'd': array([[[2]]])}
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/tensor_dataset_schema.py:103: in from_dict
+    features_schema = Schema.from_dict(tensorspec_data['features'])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MlflowException = <class 'agent_code.tensor_dataset_schema.TensorDatasetSchema.from_dict.<locals>.MlflowException'>
+        cls        = <class 'agent_code.tensor_dataset_schema.TensorDatasetSchema'>
+        features_schema = None
+        schema_dict = {'mlflow_tensorspec': {'features': '[{"name": "a", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}...: "int64", "shape": [-1]}}, {"name": "d", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1, 1, 1]}}]'}}
+        tensorspec_data = {'features': '[{"name": "a", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}, {"name": "b", "type"...": "int64", "shape": [-1]}}, {"name": "d", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1, 1, 1]}}]'}
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/schema.py:169: in from_dict
+    for inp_dict in schema_dict.get('inputs', []):
+                    ^^^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'get'
+        cls        = <class 'agent_code.schema.Schema'>
+        inputs     = []
+        schema_dict = '[{"name": "a", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}, {"name": "b", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1, 2]}}]'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+_ test_conversion_to_json_with_multi_tensor_features_and_targets[features1-targets1] _
+tests/data/test_numpy_dataset.py:81: in test_conversion_to_json_with_multi_tensor_features_and_targets
+    assert agent_code.TensorDatasetSchema.from_dict(parsed_schema) == dataset.schema
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dataset    = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe83142c850>
+        dataset_json = '{"name": "dataset", "digest": "f9d69584", "source": "{\\"uri\\": \\"test:/my/test/uri\\"}", "source_type": "test", "s..., \\"d\\": [1, 1, 1]}, \\"targets_size\\": {\\"c\\": 1, \\"d\\": 1}, \\"targets_nbytes\\": {\\"c\\": 8, \\"d\\": 8}}"}'
+        features   = array([1, 2, 3])
+        parsed_json = {'digest': 'f9d69584', 'name': 'dataset', 'profile': '{"features_shape": [3], "features_size": 3, "features_nbytes": 2...: \\"d\\", \\"type\\": \\"tensor\\", \\"tensor-spec\\": {\\"dtype\\": \\"int64\\", \\"shape\\": [-1, 1, 1]}}]"}}', ...}
+        parsed_schema = {'mlflow_tensorspec': {'features': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]', 'targets'...: "int64", "shape": [-1]}}, {"name": "d", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1, 1, 1]}}]'}}
+        source     = <tests.resources.data.dataset_source.SampleDatasetSource object at 0x7fe83142d1d0>
+        source_uri = 'test:/my/test/uri'
+        targets    = {'c': array([1]), 'd': array([[[2]]])}
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/tensor_dataset_schema.py:103: in from_dict
+    features_schema = Schema.from_dict(tensorspec_data['features'])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MlflowException = <class 'agent_code.tensor_dataset_schema.TensorDatasetSchema.from_dict.<locals>.MlflowException'>
+        cls        = <class 'agent_code.tensor_dataset_schema.TensorDatasetSchema'>
+        features_schema = None
+        schema_dict = {'mlflow_tensorspec': {'features': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]', 'targets'...: "int64", "shape": [-1]}}, {"name": "d", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1, 1, 1]}}]'}}
+        tensorspec_data = {'features': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]', 'targets': '[{"name": "c", "typ...": "int64", "shape": [-1]}}, {"name": "d", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1, 1, 1]}}]'}
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/schema.py:169: in from_dict
+    for inp_dict in schema_dict.get('inputs', []):
+                    ^^^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'get'
+        cls        = <class 'agent_code.schema.Schema'>
+        inputs     = []
+        schema_dict = '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+_ test_conversion_to_json_with_multi_tensor_features_and_targets[features2-targets2] _
+tests/data/test_numpy_dataset.py:81: in test_conversion_to_json_with_multi_tensor_features_and_targets
+    assert agent_code.TensorDatasetSchema.from_dict(parsed_schema) == dataset.schema
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dataset    = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe831391e10>
+        dataset_json = '{"name": "dataset", "digest": "73e24d42", "source": "{\\"uri\\": \\"test:/my/test/uri\\"}", "source_type": "test", "s...es_nbytes\\": {\\"a\\": 24, \\"b\\": 16}, \\"targets_shape\\": [3], \\"targets_size\\": 3, \\"targets_nbytes\\": 24}"}'
+        features   = {'a': array([1, 2, 3]), 'b': array([[4, 5]])}
+        parsed_json = {'digest': '73e24d42', 'name': 'dataset', 'profile': '{"features_shape": {"a": [3], "b": [1, 2]}, "features_size": {"a...", "targets": "[{\\"type\\": \\"tensor\\", \\"tensor-spec\\": {\\"dtype\\": \\"int64\\", \\"shape\\": [-1]}}]"}}', ...}
+        parsed_schema = {'mlflow_tensorspec': {'features': '[{"name": "a", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}...": "int64", "shape": [-1, 2]}}]', 'targets': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'}}
+        source     = <tests.resources.data.dataset_source.SampleDatasetSource object at 0x7fe831391e90>
+        source_uri = 'test:/my/test/uri'
+        targets    = array([1, 2, 3])
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/tensor_dataset_schema.py:103: in from_dict
+    features_schema = Schema.from_dict(tensorspec_data['features'])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        MlflowException = <class 'agent_code.tensor_dataset_schema.TensorDatasetSchema.from_dict.<locals>.MlflowException'>
+        cls        = <class 'agent_code.tensor_dataset_schema.TensorDatasetSchema'>
+        features_schema = None
+        schema_dict = {'mlflow_tensorspec': {'features': '[{"name": "a", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}...": "int64", "shape": [-1, 2]}}]', 'targets': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'}}
+        tensorspec_data = {'features': '[{"name": "a", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}, {"name": "b", "type"...e": "int64", "shape": [-1, 2]}}]', 'targets': '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'}
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/schema.py:169: in from_dict
+    for inp_dict in schema_dict.get('inputs', []):
+                    ^^^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'get'
+        cls        = <class 'agent_code.schema.Schema'>
+        inputs     = []
+        schema_dict = '[{"name": "a", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}, {"name": "b", "type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1, 2]}}]'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+_ test_schema_and_profile_with_multi_tensor_features_and_targets[features0-targets0] _
+tests/data/test_numpy_dataset.py:119: in test_schema_and_profile_with_multi_tensor_features_and_targets
+    assert dataset.schema.features == agent_code._infer_schema(features)
+E   AssertionError: assert ['a': Tensor('int64', (-1,)), 'b': Tensor('int64', (-1, 2))] == <agent_code.schema.Schema object at 0x7fe8314492d0>
+E    +  where ['a': Tensor('int64', (-1,)), 'b': Tensor('int64', (-1, 2))] = features:\n  ['a': Tensor('int64', (-1,)), 'b': Tensor('int64', (-1, 2))]\ntargets:\n  ['c': Tensor('int64', (-1,)), 'd': Tensor('int64', (-1, 1, 1))]\n.features
+E    +    where features:\n  ['a': Tensor('int64', (-1,)), 'b': Tensor('int64', (-1, 2))]\ntargets:\n  ['c': Tensor('int64', (-1,)), 'd': Tensor('int64', (-1, 1, 1))]\n = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe831448290>.schema
+E    +  and   <agent_code.schema.Schema object at 0x7fe8314492d0> = <function _infer_schema at 0x7fe83147a3e0>({'a': array([1, 2, 3]), 'b': array([[4, 5]])})
+E    +    where <function _infer_schema at 0x7fe83147a3e0> = agent_code._infer_schema
+        dataset    = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe831448290>
+        features   = {'a': array([1, 2, 3]), 'b': array([[4, 5]])}
+        source     = <tests.resources.data.dataset_source.SampleDatasetSource object at 0x7fe83144bfd0>
+        source_uri = 'test:/my/test/uri'
+        targets    = {'c': array([1]), 'd': array([[[2]]])}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+_ test_schema_and_profile_with_multi_tensor_features_and_targets[features1-targets1] _
+tests/data/test_numpy_dataset.py:119: in test_schema_and_profile_with_multi_tensor_features_and_targets
+    assert dataset.schema.features == agent_code._infer_schema(features)
+E   AssertionError: assert [Tensor('int64', (-1,))] == <agent_code.schema.Schema object at 0x7fe83136b090>
+E    +  where [Tensor('int64', (-1,))] = features:\n  [Tensor('int64', (-1,))]\ntargets:\n  ['c': Tensor('int64', (-1,)), 'd': Tensor('int64', (-1, 1, 1))]\n.features
+E    +    where features:\n  [Tensor('int64', (-1,))]\ntargets:\n  ['c': Tensor('int64', (-1,)), 'd': Tensor('int64', (-1, 1, 1))]\n = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe83136b4d0>.schema
+E    +  and   <agent_code.schema.Schema object at 0x7fe83136b090> = <function _infer_schema at 0x7fe83147a3e0>(array([1, 2, 3]))
+E    +    where <function _infer_schema at 0x7fe83147a3e0> = agent_code._infer_schema
+        dataset    = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe83136b4d0>
+        features   = array([1, 2, 3])
+        source     = <tests.resources.data.dataset_source.SampleDatasetSource object at 0x7fe83136b710>
+        source_uri = 'test:/my/test/uri'
+        targets    = {'c': array([1]), 'd': array([[[2]]])}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+_ test_schema_and_profile_with_multi_tensor_features_and_targets[features2-targets2] _
+tests/data/test_numpy_dataset.py:119: in test_schema_and_profile_with_multi_tensor_features_and_targets
+    assert dataset.schema.features == agent_code._infer_schema(features)
+E   AssertionError: assert ['a': Tensor('int64', (-1,)), 'b': Tensor('int64', (-1, 2))] == <agent_code.schema.Schema object at 0x7fe83141c350>
+E    +  where ['a': Tensor('int64', (-1,)), 'b': Tensor('int64', (-1, 2))] = features:\n  ['a': Tensor('int64', (-1,)), 'b': Tensor('int64', (-1, 2))]\ntargets:\n  [Tensor('int64', (-1,))]\n.features
+E    +    where features:\n  ['a': Tensor('int64', (-1,)), 'b': Tensor('int64', (-1, 2))]\ntargets:\n  [Tensor('int64', (-1,))]\n = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe83141d950>.schema
+E    +  and   <agent_code.schema.Schema object at 0x7fe83141c350> = <function _infer_schema at 0x7fe83147a3e0>({'a': array([1, 2, 3]), 'b': array([[4, 5]])})
+E    +    where <function _infer_schema at 0x7fe83147a3e0> = agent_code._infer_schema
+        dataset    = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe83141d950>
+        features   = {'a': array([1, 2, 3]), 'b': array([[4, 5]])}
+        source     = <tests.resources.data.dataset_source.SampleDatasetSource object at 0x7fe83141f350>
+        source_uri = 'test:/my/test/uri'
+        targets    = array([1, 2, 3])
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_to_evaluation_dataset __________________________
+tests/data/test_numpy_dataset.py:203: in test_to_evaluation_dataset
+    assert isinstance(evaluation_dataset, agent_code.EvaluationDataset)
+E   AssertionError: assert False
+E    +  where False = isinstance(<mlflow.data.evaluation_dataset.EvaluationDataset object at 0x7fe83140b150>, <class 'agent_code.evaluation_dataset.EvaluationDataset'>)
+E    +    where <class 'agent_code.evaluation_dataset.EvaluationDataset'> = agent_code.EvaluationDataset
+        dataset    = <mlflow.data.numpy_dataset.NumpyDataset object at 0x7fe83140bc90>
+        evaluation_dataset = <mlflow.data.evaluation_dataset.EvaluationDataset object at 0x7fe83140b150>
+        features   = array([[1, 2],
+       [3, 4]])
+        source     = <tests.resources.data.dataset_source.SampleDatasetSource object at 0x7fe83140b910>
+        source_uri = 'test:/my/test/uri'
+        targets    = array([0, 1])
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_from_numpy_features_only _________________________
+tests/data/test_numpy_dataset.py:212: in test_from_numpy_features_only
+    mlflow_features = agent_code.from_numpy(features, source=path)
+                      ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'agent_code' has no attribute 'from_numpy'
+        features   = array([1, 2, 3])
+        path       = PosixPath('/tmp/pytest-of-root/pytest-0/test_from_numpy_features_only0/temp.csv')
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_from_numpy_features_only0')
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________ test_from_numpy_features_and_targets _____________________
+tests/data/test_numpy_dataset.py:231: in test_from_numpy_features_and_targets
+    mlflow_ds = agent_code.from_numpy(features, targets=targets, source=path)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'agent_code' has no attribute 'from_numpy'
+        features   = array([[1, 2, 3],
+       [3, 2, 1],
+       [2, 3, 1]])
+        path       = PosixPath('/tmp/pytest-of-root/pytest-0/test_from_numpy_features_and_t0/temp.csv')
+        targets    = array([4, 5, 6])
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_from_numpy_features_and_t0')
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________ test_from_numpy_no_source_specified ______________________
+tests/data/test_numpy_dataset.py:253: in test_from_numpy_no_source_specified
+    mlflow_features = agent_code.from_numpy(features)
+                      ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'agent_code' has no attribute 'from_numpy'
+        features   = array([1, 2, 3])
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:56:17 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/data/test_numpy_dataset.py::test_conversion_to_json' 'tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features0-targets0]' 'tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features1-targets1]' 'tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features2-targets2]' 'tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features0-targets0]' 'tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features1-targets1]' 'tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features2-targets2]' 'tests/data/test_numpy_dataset.py::test_to_evaluation_dataset' 'tests/data/test_numpy_dataset.py::test_from_numpy_features_only' 'tests/data/test_numpy_dataset.py::test_from_numpy_features_and_targets' 'tests/data/test_numpy_dataset.py::test_from_numpy_no_source_specified'
+
+=========================== short test summary info ============================
+PASSED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_digest_property_has_expected_value
+PASSED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_features_property
+PASSED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_targets_property
+PASSED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_to_pyfunc
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_conversion_to_json
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features0-targets0]
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features1-targets1]
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_conversion_to_json_with_multi_tensor_features_and_targets[features2-targets2]
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features0-targets0]
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features1-targets1]
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_schema_and_profile_with_multi_tensor_features_and_targets[features2-targets2]
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_to_evaluation_dataset
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_from_numpy_features_only
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_from_numpy_features_and_targets
+FAILED | MEM 103.2/944.8 GB | DISK 12484.3/19842.4 GB tests/data/test_numpy_dataset.py::test_from_numpy_no_source_specified
+========================= 11 failed, 4 passed in 0.27s =========================

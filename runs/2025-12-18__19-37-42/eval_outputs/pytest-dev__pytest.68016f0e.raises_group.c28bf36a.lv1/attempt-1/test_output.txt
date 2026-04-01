@@ -1,0 +1,785 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-8.5.0.dev216+g68016f0ef, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, mock-3.15.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 29 items
+
+testing/python/raises_group.py FFFFFFFF.FFFFFFFFFFF....FF.F.             [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_raises_group _______________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 56, in test_raises_group
+  |     raise ExceptionGroup("foo", (ValueError(),))
+  | exceptiongroup.ExceptionGroup: foo (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | ValueError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 55, in test_raises_group
+    with RaisesGroup(ValueError):
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:55: in test_raises_group
+    with RaisesGroup(ValueError):
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+_______________________ test_incorrect_number_exceptions _______________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 100, in test_incorrect_number_exceptions
+  |     raise ExceptionGroup("", (RuntimeError(), ValueError()))
+  | exceptiongroup.ExceptionGroup:  (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | RuntimeError
+    +---------------- 2 ----------------
+    | ValueError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 94, in test_incorrect_number_exceptions
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:94: in test_incorrect_number_exceptions
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+____________________________ test_flatten_subgroups ____________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 156, in test_flatten_subgroups
+  |     raise ExceptionGroup("", (ExceptionGroup("", (ValueError(),)),))
+  | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | ValueError
+      +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 155, in test_flatten_subgroups
+    with RaisesGroup(ValueError, flatten_subgroups=True):
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:155: in test_flatten_subgroups
+    with RaisesGroup(ValueError, flatten_subgroups=True):
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+_______________________ test_catch_unwrapped_exceptions ________________________
+testing/python/raises_group.py:284: in test_catch_unwrapped_exceptions
+    raise ValueError
+E   ValueError
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:283: in test_catch_unwrapped_exceptions
+    with RaisesGroup(ValueError, allow_unwrapped=True):
+src/_pytest/raises.py:1184: in matches
+    res = self._check_expected(self.expected_exceptions[0], exception)
+E   AttributeError: 'RaisesGroup' object has no attribute '_check_expected'
+__________________________________ test_match __________________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 363, in test_match
+  |     raise ExceptionGroup("bar", (ValueError(),))
+  | exceptiongroup.ExceptionGroup: bar (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | ValueError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 362, in test_match
+    with RaisesGroup(ValueError, match="bar"):
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:362: in test_match
+    with RaisesGroup(ValueError, match="bar"):
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+__________________________________ test_check __________________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 417, in test_check
+  |     raise exc
+  | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | ValueError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 416, in test_check
+    with RaisesGroup(ValueError, check=is_exc):
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:416: in test_check
+    with RaisesGroup(ValueError, check=is_exc):
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+__________________________ test_unwrapped_match_check __________________________
+testing/python/raises_group.py:460: in test_unwrapped_match_check
+    raise ValueError("foo")
+E   ValueError: foo
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:459: in test_unwrapped_match_check
+    with rg:
+src/_pytest/raises.py:1184: in matches
+    res = self._check_expected(self.expected_exceptions[0], exception)
+E   AttributeError: 'RaisesGroup' object has no attribute '_check_expected'
+_________________________________ test_matches _________________________________
+testing/python/raises_group.py:474: in test_matches
+    assert not rg.matches(ValueError())
+src/_pytest/raises.py:1184: in matches
+    res = self._check_expected(self.expected_exceptions[0], exception)
+E   AttributeError: 'RaisesGroup' object has no attribute '_check_expected'
+_____________________________ test_assert_message ______________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 562, in test_assert_message
+  |     raise ExceptionGroup("a", [TypeError()])
+  | exceptiongroup.ExceptionGroup: a (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | TypeError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 558, in test_assert_message
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:558: in test_assert_message
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+_____________________________ test_message_indent ______________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 710, in test_message_indent
+  |     raise ExceptionGroup(
+  | exceptiongroup.ExceptionGroup:  (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | exceptiongroup.ExceptionGroup:  (2 sub-exceptions)
+    +-+---------------- 1 ----------------
+      | TypeError
+      +---------------- 2 ----------------
+      | RuntimeError
+      +------------------------------------
+    +---------------- 2 ----------------
+    | TypeError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 678, in test_message_indent
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:678: in test_message_indent
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+__________________ test_suggestion_on_nested_and_brief_error ___________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 761, in test_suggestion_on_nested_and_brief_error
+  |     raise ExceptionGroup(
+  | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+      +-+---------------- 1 ----------------
+        | ValueError
+        +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 747, in test_suggestion_on_nested_and_brief_error
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:747: in test_suggestion_on_nested_and_brief_error
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+__________________________ test_assert_message_nested __________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 882, in test_assert_message_nested
+  |     raise ExceptionGroup(
+  | exceptiongroup.ExceptionGroup:  (3 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | TypeError: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    +---------------- 2 ----------------
+    | exceptiongroup.ExceptionGroup: Exceptions from Trio nursery (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | TypeError: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      +------------------------------------
+    +---------------- 3 ----------------
+    | exceptiongroup.ExceptionGroup: Exceptions from Trio nursery (2 sub-exceptions)
+    +-+---------------- 1 ----------------
+      | TypeError: cccccccccccccccccccccccccccccc
+      +---------------- 2 ----------------
+      | TypeError: dddddddddddddddddddddddddddddd
+      +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 815, in test_assert_message_nested
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:815: in test_assert_message_nested
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+__________________________ test_check_no_patched_repr __________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 929, in test_check_no_patched_repr
+  |     raise ExceptionGroup("", [ValueError("foo"), ValueError("bar")])
+  | exceptiongroup.ExceptionGroup:  (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | ValueError: foo
+    +---------------- 2 ----------------
+    | ValueError: bar
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 925, in test_check_no_patched_repr
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:925: in test_check_no_patched_repr
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+___________________________ test_misordering_example ___________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 956, in test_misordering_example
+  |     raise ExceptionGroup(
+  | exceptiongroup.ExceptionGroup:  (4 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | ValueError: foo
+    +---------------- 2 ----------------
+    | ValueError: foo
+    +---------------- 3 ----------------
+    | ValueError: foo
+    +---------------- 4 ----------------
+    | ValueError: bar
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 933, in test_misordering_example
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:933: in test_misordering_example
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+_________________________ test_brief_error_on_one_fail _________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 977, in test_brief_error_on_one_fail
+  |     raise ExceptionGroup("", [ValueError(), TypeError()])
+  | exceptiongroup.ExceptionGroup:  (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | ValueError
+    +---------------- 2 ----------------
+    | TypeError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 971, in test_brief_error_on_one_fail
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:971: in test_brief_error_on_one_fail
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+____________________________ test_identity_oopsies _____________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 1023, in test_identity_oopsies
+  |     raise ExceptionGroup(
+  | exceptiongroup.ExceptionGroup:  (4 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | ValueError
+    +---------------- 2 ----------------
+    | ValueError
+    +---------------- 3 ----------------
+    | ValueError
+    +---------------- 4 ----------------
+    | RuntimeError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 1017, in test_identity_oopsies
+    with (
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:1017: in test_identity_oopsies
+    with (
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+________________________________ test_raisesexc ________________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 1088, in test_raisesexc
+  |     raise ExceptionGroup("", (ValueError(),))
+  | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | ValueError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 1087, in test_raisesexc
+    with RaisesGroup(RaisesExc(ValueError)):
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:1087: in test_raisesexc
+    with RaisesGroup(RaisesExc(ValueError)):
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+_____________________________ test_raisesexc_match _____________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 1131, in test_raisesexc_match
+  |     raise ExceptionGroup("", (ValueError("foo"),))
+  | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | ValueError: foo
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 1130, in test_raisesexc_match
+    with RaisesGroup(RaisesExc(ValueError, match="foo")):
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:1130: in test_raisesexc_match
+    with RaisesGroup(RaisesExc(ValueError, match="foo")):
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+_____________________________ test_RaisesExc_check _____________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 1172, in test_RaisesExc_check
+  |     raise ExceptionGroup("", (OSError(5, ""),))
+  | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | OSError: [Errno 5] 
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 1171, in test_RaisesExc_check
+    with RaisesGroup(RaisesExc(check=check_oserror_and_errno_is_5)):
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:1171: in test_RaisesExc_check
+    with RaisesGroup(RaisesExc(check=check_oserror_and_errno_is_5)):
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+__________ test_parametrizing_conditional_raisesgroup[True-handler1] ___________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 1300, in test_parametrizing_conditional_raisesgroup
+  |     raise ExceptionGroup("", [ValueError()])
+  | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | ValueError
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 1298, in test_parametrizing_conditional_raisesgroup
+    with handler:
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:1298: in test_parametrizing_conditional_raisesgroup
+    with handler:
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+_____________________________ test_annotated_group _____________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/testbed/testing/python/raises_group.py", line 1322, in test_annotated_group
+  |     raise ExceptionGroup(
+  | exceptiongroup.ExceptionGroup:  (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | exceptiongroup.ExceptionGroup:  (3 sub-exceptions)
+    +-+---------------- 1 ----------------
+      | ValueError
+      +---------------- 2 ----------------
+      | ValueError
+      +---------------- 3 ----------------
+      | ValueError
+      +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/testbed/testing/python/raises_group.py", line 1321, in test_annotated_group
+    with RaisesGroup(ExceptionGroup[Exception]):
+  File "/testbed/src/_pytest/raises.py", line 1481, in __exit__
+    if not self.matches(exc_val):
+  File "/testbed/src/_pytest/raises.py", line 1224, in matches
+    if not self._check_exceptions(
+  File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+    raise NotImplementedError(
+NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+During handling of the above exception, another exception occurred:
+testing/python/raises_group.py:1321: in test_annotated_group
+    with RaisesGroup(ExceptionGroup[Exception]):
+src/_pytest/raises.py:1224: in matches
+    if not self._check_exceptions(
+/opt/miniconda3/envs/testbed/lib/python3.10/typing.py:2011: in _overload_dummy
+    raise NotImplementedError(
+E   NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+____________________________ test_xfail_raisesgroup ____________________________
+/testbed/testing/python/raises_group.py:1272: in test_xfail_raisesgroup
+    result.assert_outcomes(xfailed=1)
+E   AssertionError: assert {'errors': 0,...pped': 0, ...} == {'errors': 0,...pped': 0, ...}
+E     
+E     Omitting 5 identical items, use -vv to show
+E     Differing items:
+E     {'xfailed': 0} != {'xfailed': 1}
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-8.5.0.dev216+g68016f0ef, pluggy-1.6.0
+rootdir: /tmp/pytest-of-root/pytest-0/test_xfail_raisesgroup0
+collected 1 item
+
+test_xfail_raisesgroup.py 
+INTERNALERROR> Traceback (most recent call last):
+INTERNALERROR>   File "/testbed/src/_pytest/main.py", line 290, in wrap_session
+INTERNALERROR>     session.exitstatus = doit(config, session) or 0
+INTERNALERROR>   File "/testbed/src/_pytest/main.py", line 344, in _main
+INTERNALERROR>     config.hook.pytest_runtestloop(session=session)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+INTERNALERROR>     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 475, in traced_hookexec
+INTERNALERROR>     return outcome.get_result()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_result.py", line 103, in get_result
+INTERNALERROR>     raise exc.with_traceback(tb)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_result.py", line 62, in from_call
+INTERNALERROR>     result = func()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 472, in <lambda>
+INTERNALERROR>     lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/testbed/src/_pytest/logging.py", line 801, in pytest_runtestloop
+INTERNALERROR>     return (yield)  # Run all the tests.
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/testbed/src/_pytest/terminal.py", line 703, in pytest_runtestloop
+INTERNALERROR>     result = yield
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>   File "/testbed/src/_pytest/main.py", line 368, in pytest_runtestloop
+INTERNALERROR>     item.config.hook.pytest_runtest_protocol(item=item, nextitem=nextitem)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+INTERNALERROR>     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 475, in traced_hookexec
+INTERNALERROR>     return outcome.get_result()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_result.py", line 103, in get_result
+INTERNALERROR>     raise exc.with_traceback(tb)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_result.py", line 62, in from_call
+INTERNALERROR>     result = func()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 472, in <lambda>
+INTERNALERROR>     lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/testbed/src/_pytest/warnings.py", line 89, in pytest_runtest_protocol
+INTERNALERROR>     return (yield)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/testbed/src/_pytest/assertion/__init__.py", line 192, in pytest_runtest_protocol
+INTERNALERROR>     return (yield)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/testbed/src/_pytest/unittest.py", line 461, in pytest_runtest_protocol
+INTERNALERROR>     return (yield)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/testbed/src/_pytest/faulthandler.py", line 102, in pytest_runtest_protocol
+INTERNALERROR>     return (yield)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 121, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>   File "/testbed/src/_pytest/runner.py", line 117, in pytest_runtest_protocol
+INTERNALERROR>     runtestprotocol(item, nextitem=nextitem)
+INTERNALERROR>   File "/testbed/src/_pytest/runner.py", line 136, in runtestprotocol
+INTERNALERROR>     reports.append(call_and_report(item, "call", log))
+INTERNALERROR>   File "/testbed/src/_pytest/runner.py", line 248, in call_and_report
+INTERNALERROR>     report: TestReport = ihook.pytest_runtest_makereport(item=item, call=call)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_hooks.py", line 512, in __call__
+INTERNALERROR>     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 120, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 475, in traced_hookexec
+INTERNALERROR>     return outcome.get_result()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_result.py", line 103, in get_result
+INTERNALERROR>     raise exc.with_traceback(tb)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_result.py", line 62, in from_call
+INTERNALERROR>     result = func()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_manager.py", line 472, in <lambda>
+INTERNALERROR>     lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 167, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 139, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/testbed/src/_pytest/tmpdir.py", line 308, in pytest_runtest_makereport
+INTERNALERROR>     rep = yield
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pluggy/_callers.py", line 152, in _multicall
+INTERNALERROR>     teardown.send(result)
+INTERNALERROR>   File "/testbed/src/_pytest/skipping.py", line 292, in pytest_runtest_makereport
+INTERNALERROR>     and raises.matches(call.excinfo.value)
+INTERNALERROR>   File "/testbed/src/_pytest/raises.py", line 1224, in matches
+INTERNALERROR>     if not self._check_exceptions(
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.10/typing.py", line 2011, in _overload_dummy
+INTERNALERROR>     raise NotImplementedError(
+INTERNALERROR> NotImplementedError: You should not call an overloaded function. A series of @overload-decorated functions outside a stub module should always be followed by an implementation that is not @overload-ed.
+
+============================ no tests ran in 0.01s =============================
+==================================== PASSES ====================================
+_____________________________ test_xfail_RaisesExc _____________________________
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-8.5.0.dev216+g68016f0ef, pluggy-1.6.0
+rootdir: /tmp/pytest-of-root/pytest-0/test_xfail_RaisesExc0
+collected 1 item
+
+test_xfail_RaisesExc.py x                                                [100%]
+
+============================== 1 xfailed in 0.01s ==============================
+=========================== short test summary info ============================
+PASSED testing/python/raises_group.py::test_message
+PASSED testing/python/raises_group.py::test_raisesexc_tostring
+PASSED testing/python/raises_group.py::test_raisesgroup_tostring
+PASSED testing/python/raises_group.py::test_assert_matches
+PASSED testing/python/raises_group.py::test_parametrizing_conditional_raisesgroup[False-handler0]
+PASSED testing/python/raises_group.py::test_tuples
+PASSED testing/python/raises_group.py::test_xfail_RaisesExc
+FAILED testing/python/raises_group.py::test_raises_group - NotImplementedErro...
+FAILED testing/python/raises_group.py::test_incorrect_number_exceptions - Not...
+FAILED testing/python/raises_group.py::test_flatten_subgroups - NotImplemente...
+FAILED testing/python/raises_group.py::test_catch_unwrapped_exceptions - Attr...
+FAILED testing/python/raises_group.py::test_match - NotImplementedError: You ...
+FAILED testing/python/raises_group.py::test_check - NotImplementedError: You ...
+FAILED testing/python/raises_group.py::test_unwrapped_match_check - Attribute...
+FAILED testing/python/raises_group.py::test_matches - AttributeError: 'Raises...
+FAILED testing/python/raises_group.py::test_assert_message - NotImplementedEr...
+FAILED testing/python/raises_group.py::test_message_indent - NotImplementedEr...
+FAILED testing/python/raises_group.py::test_suggestion_on_nested_and_brief_error
+FAILED testing/python/raises_group.py::test_assert_message_nested - NotImplem...
+FAILED testing/python/raises_group.py::test_check_no_patched_repr - NotImplem...
+FAILED testing/python/raises_group.py::test_misordering_example - NotImplemen...
+FAILED testing/python/raises_group.py::test_brief_error_on_one_fail - NotImpl...
+FAILED testing/python/raises_group.py::test_identity_oopsies - NotImplemented...
+FAILED testing/python/raises_group.py::test_raisesexc - NotImplementedError: ...
+FAILED testing/python/raises_group.py::test_raisesexc_match - NotImplementedE...
+FAILED testing/python/raises_group.py::test_RaisesExc_check - NotImplementedE...
+FAILED testing/python/raises_group.py::test_parametrizing_conditional_raisesgroup[True-handler1]
+FAILED testing/python/raises_group.py::test_annotated_group - NotImplementedE...
+FAILED testing/python/raises_group.py::test_xfail_raisesgroup - AssertionErro...
+========================= 22 failed, 7 passed in 1.19s =========================

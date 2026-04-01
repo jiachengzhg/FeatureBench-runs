@@ -1,0 +1,2617 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..ab9ad4e
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,12 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/cfg.py
++agent_code/lock.py
++agent_code/manifest.py
++agent_code/toml.py
++agent_code/version.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..0e9022f
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,44 @@
++"""
++Cargo-to-Meson build system integration module.
++"""
++
++# Import all the required classes and functions
++from .manifest import (
++    CargoLockPackage,
++    Dependency,
++    Lint,
++    Manifest,
++    Workspace,
++    Library,
++    Binary,
++    Test,
++    Benchmark,
++    Example,
++    Package,
++    SystemDependency
++)
++from .version import api, convert
++from .cfg import eval_cfg, parse
++from .toml import load_toml
++from .lock import load_cargo_lock
++
++__all__ = [
++    'CargoLockPackage',
++    'Dependency',
++    'Lint',
++    'Manifest',
++    'Workspace',
++    'Library',
++    'Binary',
++    'Test',
++    'Benchmark',
++    'Example',
++    'Package',
++    'SystemDependency',
++    'api',
++    'convert',
++    'eval_cfg',
++    'parse',
++    'load_toml',
++    'load_cargo_lock'
++]
+\ No newline at end of file
+diff --git a/agent_code/cfg.py b/agent_code/cfg.py
+new file mode 100644
+index 0000000..b6f2b94
+--- /dev/null
++++ b/agent_code/cfg.py
+@@ -0,0 +1,356 @@
++import enum
++import typing as T
++from dataclasses import dataclass
++from typing import Iterator, Tuple, Optional, Union
++
++
++# Define token types for the lexer
++class TokenType(enum.Enum):
++    IDENTIFIER = enum.auto()
++    STRING = enum.auto()
++    EQUAL = enum.auto()
++    LPAREN = enum.auto()
++    RPAREN = enum.auto()
++    COMMA = enum.auto()
++    ALL = enum.auto()
++    ANY = enum.auto()
++    NOT = enum.auto()
++    EOF = enum.auto()
++
++
++# Define the intermediate representation (IR) nodes
++@dataclass
++class IR:
++    """Base class for IR nodes."""
++    pass
++
++
++@dataclass
++class Identifier(IR):
++    """IR node for identifiers."""
++    name: str
++
++
++@dataclass
++class String(IR):
++    """IR node for string literals."""
++    value: str
++
++
++@dataclass
++class Equal(IR):
++    """IR node for equality expressions."""
++    left: IR
++    right: IR
++
++
++@dataclass
++class All(IR):
++    """IR node for 'all' expressions."""
++    args: T.List[IR]
++
++
++@dataclass
++class Any(IR):
++    """IR node for 'any' expressions."""
++    args: T.List[IR]
++
++
++@dataclass
++class Not(IR):
++    """IR node for 'not' expressions."""
++    arg: IR
++
++
++# Type alias for the token stream
++_LEX_STREAM = Iterator[Tuple[TokenType, Optional[str]]]
++
++
++def lexer(raw: str) -> _LEX_STREAM:
++    """
++    Lex a cfg() expression into tokens.
++    
++    This function tokenizes a Rust cfg() expression string into a stream of tokens
++    that can be parsed into an intermediate representation.
++    
++    Args:
++        raw (str): The raw cfg() expression string to tokenize.
++        
++    Yields:
++        Tuple[TokenType, Optional[str]]: Token type and optional value.
++    """
++    i = 0
++    while i < len(raw):
++        char = raw[i]
++        
++        # Skip whitespace
++        if char.isspace():
++            i += 1
++            continue
++            
++        # Handle parentheses
++        if char == '(':
++            yield (TokenType.LPAREN, None)
++            i += 1
++            continue
++        elif char == ')':
++            yield (TokenType.RPAREN, None)
++            i += 1
++            continue
++            
++        # Handle comma
++        elif char == ',':
++            yield (TokenType.COMMA, None)
++            i += 1
++            continue
++            
++        # Handle equality
++        elif char == '=':
++            yield (TokenType.EQUAL, None)
++            i += 1
++            continue
++            
++        # Handle identifiers and keywords
++        elif char.isalpha() or char == '_':
++            start = i
++            while i < len(raw) and (raw[i].isalnum() or raw[i] == '_' or raw[i] == '-'):
++                i += 1
++            ident = raw[start:i]
++            
++            # Check for keywords
++            if ident == 'all':
++                yield (TokenType.ALL, None)
++            elif ident == 'any':
++                yield (TokenType.ANY, None)
++            elif ident == 'not':
++                yield (TokenType.NOT, None)
++            else:
++                yield (TokenType.IDENTIFIER, ident)
++            continue
++            
++        # Handle string literals
++        elif char == '"':
++            start = i + 1
++            i += 1
++            while i < len(raw) and raw[i] != '"':
++                i += 1
++            if i < len(raw) and raw[i] == '"':
++                yield (TokenType.STRING, raw[start:i])
++                i += 1
++            continue
++            
++        else:
++            # Unknown character - skip for now
++            i += 1
++            continue
++            
++    yield (TokenType.EOF, None)
++
++
++def parse(ast: _LEX_STREAM) -> IR:
++    """
++    Parse the tokenized list into an intermediate representation (IR) tree.
++    
++    This function takes a stream of lexical tokens produced by the lexer and converts
++    them into an abstract syntax tree representation using IR nodes. The parser handles
++    Rust cfg() expressions which can contain logical operators (all, any, not), 
++    identifiers, string literals, and equality comparisons.
++    
++    Args:
++        ast: An iterator of lexical tokens, where each token is a tuple of 
++             (TokenType, Optional[str]). This is typically the output from 
++             the lexer() function.
++    
++    Returns:
++        IR: The root node of the parsed abstract syntax tree.
++    
++    Raises:
++        Exception: If an unhandled or unexpected token type is encountered
++                   during parsing.
++    """
++    # Helper function to peek at the next token
++    def peek():
++        try:
++            return next(ast)
++        except StopIteration:
++            return (TokenType.EOF, None)
++    
++    # Helper function to consume a token
++    def consume(expected_type):
++        token = next(ast)
++        if token[0] != expected_type:
++            raise Exception(f"Expected {expected_type}, got {token[0]}")
++        return token
++    
++    # Parse a primary expression (identifier, string, or parenthesized)
++    def parse_primary() -> IR:
++        token = peek()
++        
++        if token[0] == TokenType.IDENTIFIER:
++            _, value = consume(TokenType.IDENTIFIER)
++            return Identifier(value)
++            
++        elif token[0] == TokenType.STRING:
++            _, value = consume(TokenType.STRING)
++            return String(value)
++            
++        elif token[0] == TokenType.LPAREN:
++            consume(TokenType.LPAREN)
++            expr = parse_expression()
++            consume(TokenType.RPAREN)
++            return expr
++            
++        else:
++            raise Exception(f"Unexpected token in primary expression: {token[0]}")
++    
++    # Parse equality expressions
++    def parse_equality() -> IR:
++        left = parse_primary()
++        
++        # Check for equality operator
++        token = peek()
++        if token[0] == TokenType.EQUAL:
++            consume(TokenType.EQUAL)
++            right = parse_primary()
++            return Equal(left, right)
++            
++        return left
++    
++    # Parse function calls (all, any, not)
++    def parse_function_call() -> IR:
++        token = peek()
++        
++        if token[0] == TokenType.ALL:
++            consume(TokenType.ALL)
++            consume(TokenType.LPAREN)
++            args = []
++            while True:
++                args.append(parse_equality())
++                token = peek()
++                if token[0] == TokenType.COMMA:
++                    consume(TokenType.COMMA)
++                elif token[0] == TokenType.RPAREN:
++                    consume(TokenType.RPAREN)
++                    break
++                else:
++                    raise Exception(f"Unexpected token in all(): {token[0]}")
++            return All(args)
++            
++        elif token[0] == TokenType.ANY:
++            consume(TokenType.ANY)
++            consume(TokenType.LPAREN)
++            args = []
++            while True:
++                args.append(parse_equality())
++                token = peek()
++                if token[0] == TokenType.COMMA:
++                    consume(TokenType.COMMA)
++                elif token[0] == TokenType.RPAREN:
++                    consume(TokenType.RPAREN)
++                    break
++                else:
++                    raise Exception(f"Unexpected token in any(): {token[0]}")
++            return Any(args)
++            
++        elif token[0] == TokenType.NOT:
++            consume(TokenType.NOT)
++            consume(TokenType.LPAREN)
++            arg = parse_equality()
++            consume(TokenType.RPAREN)
++            return Not(arg)
++            
++        else:
++            # Not a function call, return the equality expression
++            return parse_equality()
++    
++    # Parse the top-level expression
++    def parse_expression() -> IR:
++        return parse_function_call()
++    
++    # Start parsing
++    return parse_expression()
++
++
++def eval_cfg(raw: str, cfgs: T.Dict[str, str]) -> bool:
++    """
++    Evaluate a Rust cfg() expression against a set of configuration values.
++    
++    This function parses and evaluates Rust conditional compilation expressions
++    used in Cargo.toml files. It supports the full cfg() syntax including logical
++    operators (all, any, not) and configuration key-value pairs.
++    
++    Args:
++        raw (str): The raw cfg() expression string to evaluate. Examples:
++            - "unix" - checks if 'unix' key exists in cfgs
++            - 'target_arch = "x86_64"' - checks if target_arch equals "x86_64"
++            - 'all(unix, target_arch = "x86_64")' - checks both conditions
++            - 'any(windows, unix)' - checks if either condition is true
++            - 'not(windows)' - negates the condition
++        cfgs (Dict[str, str]): A dictionary mapping configuration keys to their
++            values. Used to resolve identifiers and equality comparisons in the
++            cfg expression.
++    
++    Returns:
++        bool: True if the cfg expression evaluates to true given the provided
++            configuration values, False otherwise.
++    
++    Raises:
++        Exception: If the cfg expression contains unhandled or invalid
++            tokens that cannot be parsed or evaluated.
++    
++    Note:
++        This function handles the complete parsing pipeline internally by calling
++        lexer() to tokenize the input, parse() to build an IR tree, and then
++        evaluating that tree against the provided configuration dictionary.
++    """
++    # Tokenize the input
++    tokens = lexer(raw)
++    
++    # Parse into IR tree
++    ir_tree = parse(tokens)
++    
++    # Evaluate the IR tree
++    def eval_ir(node: IR) -> bool:
++        if isinstance(node, Identifier):
++            # Check if identifier exists in cfgs
++            return node.name in cfgs
++            
++        elif isinstance(node, String):
++            # Strings are not directly evaluated in cfg expressions
++            # This shouldn't happen in a valid expression
++            return False
++            
++        elif isinstance(node, Equal):
++            # Evaluate equality: left == right
++            if isinstance(node.left, Identifier):
++                left_val = node.left.name
++                if left_val in cfgs:
++                    if isinstance(node.right, String):
++                        return cfgs[left_val] == node.right.value
++                    else:
++                        # Invalid right side for equality
++                        return False
++                else:
++                    # Identifier not in cfgs
++                    return False
++            else:
++                # Left side is not an identifier
++                return False
++                
++        elif isinstance(node, All):
++            # Evaluate all arguments
++            return all(eval_ir(arg) for arg in node.args)
++            
++        elif isinstance(node, Any):
++            # Evaluate any argument
++            return any(eval_ir(arg) for arg in node.args)
++            
++        elif isinstance(node, Not):
++            # Evaluate negation
++            return not eval_ir(node.arg)
++            
++        else:
++            # Unknown node type
++            raise Exception(f"Unknown IR node type: {type(node)}")
++    
++    return eval_ir(ir_tree)
+\ No newline at end of file
+diff --git a/agent_code/lock.py b/agent_code/lock.py
+new file mode 100644
+index 0000000..76e0f6e
+--- /dev/null
++++ b/agent_code/lock.py
+@@ -0,0 +1,232 @@
++import typing as T
++import urllib.parse
++import os
++from dataclasses import dataclass, field
++from typing import Optional, Dict, List
++
++from .manifest import CargoLockPackage
++from .toml import load_toml
++
++
++@dataclass
++class PackageDefinition:
++    """Represents a package definition for Meson's wrap system."""
++    name: str
++    subprojects_dir: str
++    type_: str
++    values: Dict[str, str] = field(default_factory=dict)
++    provided_deps: Dict[str, None] = field(default_factory=dict)
++    
++    @staticmethod
++    def from_values(name: str, subprojects_dir: str, type_: str, values: Dict[str, str]) -> 'PackageDefinition':
++        """Create a PackageDefinition from values."""
++        return PackageDefinition(name=name, subprojects_dir=subprojects_dir, type_=type_, values=values)
++    
++    def add_provided_dep(self, name: str) -> None:
++        """Add a provided dependency name."""
++        self.provided_deps[name] = None
++
++
++@dataclass
++class CargoLock:
++    """Represents a parsed Cargo.lock file."""
++    package: List[CargoLockPackage]
++    metadata: Dict[str, str] = field(default_factory=dict)
++    wraps: Dict[str, PackageDefinition] = field(default_factory=dict)
++    
++    @classmethod
++    def from_raw(cls, raw_data: Dict[str, T.Any]) -> 'CargoLock':
++        """Convert raw Cargo.lock data to CargoLock object."""
++        # Convert package array to CargoLockPackage objects
++        packages = []
++        if 'package' in raw_data:
++            for pkg_data in raw_data['package']:
++                pkg = CargoLockPackage(
++                    name=pkg_data['name'],
++                    version=pkg_data['version'],
++                    source=pkg_data.get('source'),
++                    checksum=pkg_data.get('checksum'),
++                    dependencies=pkg_data.get('dependencies', [])
++                )
++                packages.append(pkg)
++        
++        return cls(
++            package=packages,
++            metadata=raw_data.get('metadata', {}),
++            wraps={}
++        )
++
++
++def _dependency_name(package_name: str, api: str, suffix: str = '-rs') -> str:
++    """Construct a dependency name from package name and API version."""
++    # Remove suffix if present
++    if package_name.endswith(suffix):
++        basename = package_name[:-len(suffix)]
++    else:
++        basename = package_name
++    
++    # Return the formatted name
++    return f'{basename}-{api}{suffix}'
++
++
++def _parse_git_url(url: str, branch: Optional[str] = None) -> T.Tuple[str, str, str]:
++    """Parse a git URL and extract components."""
++    # Remove 'git+' prefix if present
++    if url.startswith('git+'):
++        clean_url = url[4:]
++    else:
++        clean_url = url
++    
++    # Parse URL to extract components
++    parsed = urllib.parse.urlparse(clean_url)
++    
++    # Extract revision from fragment (if present)
++    revision = parsed.fragment if parsed.fragment else branch
++    
++    # Extract directory name from path
++    path_parts = parsed.path.split('/')
++    directory = path_parts[-1] if path_parts else 'unknown'
++    
++    # Remove .git extension if present
++    if directory.endswith('.git'):
++        directory = directory[:-4]
++    
++    # Add branch suffix if provided
++    if branch and branch != revision:
++        directory = f"{directory}-{branch}"
++    
++    # Return clean URL (without query parameters, fragments, etc.)
++    clean_url = f"{parsed.scheme}://{parsed.netloc}{parsed.path}"
++    
++    return (clean_url, revision, directory)
++
++
++def load_cargo_lock(filename: str, subproject_dir: str) -> T.Optional[CargoLock]:
++    """
++    Load and parse a Cargo.lock file to extract dependency information.
++    
++    This function reads a Cargo.lock file and converts it into a CargoLock object containing
++    package definitions and wrap files for use with Meson's subproject system. It processes
++    different types of package sources including crates.io registry packages and git repositories.
++    
++    Args:
++        filename (str): Path to the Cargo.lock file to be loaded and parsed.
++        subproject_dir (str): Directory path where subprojects should be placed, used for
++            generating PackageDefinition objects with correct subproject locations.
++    
++    Returns:
++        Optional[CargoLock]: A CargoLock object containing parsed package information and
++            associated wrap definitions if the file exists and is successfully parsed.
++            Returns None if the Cargo.lock file does not exist.
++    
++    Notes:
++        - Supports crates.io registry packages with checksum validation
++        - Handles git repositories with URL parsing and revision extraction
++        - Creates PackageDefinition objects for integration with Meson's wrap system
++        - Warns about unsupported source URL formats but continues processing
++        - Multiple packages with the same source URL are consolidated into single wraps
++        - Project's own packages (source=None) are recognized but not wrapped
++        - Checksums are extracted from package metadata when not directly available
++    
++    Raises:
++        May raise exceptions related to file I/O operations or TOML parsing errors
++        if the Cargo.lock file exists but is malformed or unreadable.
++    """
++    # Check if file exists
++    if not os.path.exists(filename):
++        return None
++    
++    # Load the TOML file
++    try:
++        raw_data = load_toml(filename)
++    except Exception:
++        # If we can't load the file, return None
++        return None
++    
++    # Convert to CargoLock object
++    cargolock = CargoLock.from_raw(raw_data)
++    
++    # Build wraps dictionary
++    wraps: Dict[str, PackageDefinition] = {}
++    
++    # Process each package
++    for package in cargolock.package:
++        # Skip packages with no source (local packages)
++        if package.source is None:
++            continue
++        
++        # Determine package type and handle accordingly
++        if package.source.startswith('registry+'):
++            # This is a crates.io registry package
++            # Create directory name
++            directory = f"{package.name}-{package.version}"
++            
++            # Get the meson dependency name
++            meson_depname = _dependency_name(package.name, package.api)
++            
++            # Create PackageDefinition
++            if directory not in wraps:
++                # Create new wrap entry
++                values = {
++                    'directory': directory,
++                    'source_url': f"https://crates.io/api/v1/crates/{package.name}/{package.version}/download",
++                    'source_filename': f"{package.name}-{package.version}.crate",
++                    'method': 'cargo'
++                }
++                
++                # Try to get checksum from package data or metadata
++                if package.checksum:
++                    values['source_hash'] = package.checksum
++                else:
++                    # Try to get from metadata
++                    metadata_key = f'checksum {package.name} {package.version} ({package.source})'
++                    if metadata_key in cargolock.metadata:
++                        values['source_hash'] = cargolock.metadata[metadata_key]
++                
++                wrap = PackageDefinition.from_values(
++                    name=meson_depname,
++                    subprojects_dir=subproject_dir,
++                    type_='file',
++                    values=values
++                )
++                wraps[directory] = wrap
++            else:
++                # Add to existing wrap
++                wraps[directory].add_provided_dep(meson_depname)
++                
++        elif package.source.startswith('git+'):
++            # This is a git repository package
++            # Parse the git URL
++            try:
++                clean_url, revision, directory = _parse_git_url(package.source, package.branch)
++            except Exception:
++                # If parsing fails, fall back to basic handling
++                clean_url = package.source
++                revision = package.rev or package.branch or 'master'
++                directory = package.name
++            
++            # Create PackageDefinition
++            if directory not in wraps:
++                # Create new wrap entry
++                values = {
++                    'directory': directory,
++                    'url': clean_url,
++                    'revision': revision,
++                    'method': 'cargo'
++                }
++                
++                wrap = PackageDefinition.from_values(
++                    name=directory,
++                    subprojects_dir=subproject_dir,
++                    type_='git',
++                    values=values
++                )
++                wraps[directory] = wrap
++            else:
++                # Add to existing wrap
++                wraps[directory].add_provided_dep(directory)
++    
++    # Assign wraps to cargolock
++    cargolock.wraps = {wrap.name: wrap for wrap in wraps.values()}
++    
++    return cargolock
+\ No newline at end of file
+diff --git a/agent_code/manifest.py b/agent_code/manifest.py
+new file mode 100644
+index 0000000..1f54d62
+--- /dev/null
++++ b/agent_code/manifest.py
+@@ -0,0 +1,351 @@
++import dataclasses
++import typing as T
++from typing import Optional
++from functools import lru_cache
++
++# Import version functions to avoid circular imports
++from .version import api, convert
++
++# Type aliases for clarity
++LINT_LEVEL = T.Literal["allow", "warn", "deny", "forbid"]
++
++@dataclasses.dataclass
++class CargoLockPackage:
++    """A description of a package in the Cargo.lock file format."""
++    name: str
++    version: str
++    source: T.Optional[str] = None
++    checksum: T.Optional[str] = None
++    dependencies: T.List[str] = dataclasses.field(default_factory=list)
++
++    @property
++    def api(self) -> str:
++        """
++        Get the API version string for this Cargo package.
++        
++        The API version is derived from the package's semantic version by extracting
++        the major and minor version components, following Rust's semantic versioning
++        conventions for API compatibility.
++        
++        Returns:
++            str: The API version string in the format "major.minor" (e.g., "1.0", "2.3").
++                 This represents the API compatibility level of the package.
++        
++        Note:
++            This property uses lazy evaluation and caches the result after the first
++            computation. The API version is used internally by Meson to determine
++            package compatibility and generate appropriate subproject names.
++        """
++        return api(self.version)
++
++
++@dataclasses.dataclass
++class Dependency:
++    """Representation of a Cargo Dependency Entry."""
++    package: str
++    version: str = ''
++    registry: T.Optional[str] = None
++    git: T.Optional[str] = None
++    branch: T.Optional[str] = None
++    rev: T.Optional[str] = None
++    path: T.Optional[str] = None
++    optional: bool = False
++    default_features: bool = True
++    features: T.List[str] = dataclasses.field(default_factory=list)
++
++    @property
++    def meson_version(self) -> T.List[str]:
++        """
++        Convert the Cargo dependency version specification to Meson-compatible version constraints.
++        
++        This property processes the version string from a Cargo dependency and converts it into
++        a list of version constraint strings that are compatible with Meson's dependency system.
++        The conversion is handled by the version.convert() function which translates Cargo's
++        version syntax to Meson's format.
++        
++        Returns:
++            List[str]: A list of version constraint strings in Meson format. Each string
++                represents a version requirement (e.g., '>=1.0.0', '==2.1.0'). Returns
++                an empty list if no version constraints are specified.
++        
++        Note:
++            This is a lazy property that caches its result after the first computation.
++            The cached value is automatically cleared when update_version() is called
++            on the dependency instance.
++        """
++        if not self.version:
++            return []
++        return convert(self.version)
++
++
++@dataclasses.dataclass
++class Lint:
++    """
++    Cargo Lint definition.
++        
++    """
++    name: str
++    level: LINT_LEVEL
++    priority: int
++    check_cfg: T.Optional[T.List[str]] = None
++
++    def to_arguments(self, check_cfg: bool) -> T.List[str]:
++        """
++        Convert a lint configuration to rustc command-line arguments.
++        
++        This method transforms the lint's level setting into appropriate rustc flags
++        and optionally includes check-cfg arguments for configuration validation.
++        
++        Parameters:
++            check_cfg (bool): Whether to include --check-cfg arguments in the output.
++                             When True, any check_cfg values defined for this lint
++                             will be added as --check-cfg arguments.
++        
++        Returns:
++            List[str]: A list of command-line arguments for rustc. The first two elements
++                      are always the lint flag and lint name. Additional --check-cfg
++                      arguments may follow if check_cfg is True and the lint has
++                      check_cfg values defined.
++        
++        Raises:
++            ValueError: If the lint level is not one of the valid values:
++                           "deny", "allow", "warn", or "forbid".
++        
++        Notes:
++            - Lint levels are mapped to rustc flags as follows:
++              * "deny" -> "-D"
++              * "allow" -> "-A" 
++              * "warn" -> "-W"
++              * "forbid" -> "-F"
++            - For the special "unexpected_cfgs" lint, 'cfg(test)' is automatically
++              included in check_cfg as it's added by cargo by default.
++            - The check_cfg arguments are only included when both the check_cfg
++              parameter is True and the lint has check_cfg values defined.
++        """
++        # Map lint levels to rustc flags
++        level_map = {
++            "deny": "-D",
++            "allow": "-A",
++            "warn": "-W",
++            "forbid": "-F"
++        }
++        
++        if self.level not in level_map:
++            raise ValueError(f"Invalid lint level: {self.level}")
++            
++        args = [level_map[self.level], self.name]
++        
++        # Add check-cfg arguments if requested and available
++        if check_cfg and self.check_cfg:
++            # Special handling for unexpected_cfgs lint
++            if self.name == "unexpected_cfgs":
++                # Add cfg(test) as it's added by cargo by default
++                check_cfg_values = ['cfg(test)'] + (self.check_cfg or [])
++            else:
++                check_cfg_values = self.check_cfg
++                
++            for cfg_value in check_cfg_values:
++                args.append(f"--check-cfg={cfg_value}")
++                
++        return args
++
++
++@dataclasses.dataclass
++class Library:
++    """Cargo Library definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++    crate_type: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Binary:
++    """Cargo Binary definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Test:
++    """Cargo Test definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Benchmark:
++    """Cargo Benchmark definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Example:
++    """Cargo Example definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Package:
++    """Cargo Package definition."""
++    name: str
++    version: str
++    authors: T.List[str] = dataclasses.field(default_factory=list)
++    edition: T.Optional[str] = None
++    description: T.Optional[str] = None
++    homepage: T.Optional[str] = None
++    repository: T.Optional[str] = None
++    license: T.Optional[str] = None
++    license_file: T.Optional[str] = None
++    readme: T.Optional[str] = None
++    keywords: T.List[str] = dataclasses.field(default_factory=list)
++    categories: T.List[str] = dataclasses.field(default_factory=list)
++    publish: T.Optional[bool] = None
++    links: T.Optional[str] = None
++    exclude: T.List[str] = dataclasses.field(default_factory=list)
++    include: T.List[str] = dataclasses.field(default_factory=list)
++    metadata: T.Dict[str, T.Any] = dataclasses.field(default_factory=dict)
++
++
++@dataclasses.dataclass
++class SystemDependency:
++    """System dependency definition."""
++    name: str
++    version: str
++    optional: bool = False
++    features: T.List[str] = dataclasses.field(default_factory=list)
++    feature_condition: T.Optional[str] = None
++    feature_override: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Manifest:
++    """
++    Cargo Manifest definition.
++    
++        Most of these values map up to the Cargo Manifest, but with default values
++        if not provided.
++    
++        Cargo subprojects can contain what Meson wants to treat as multiple,
++        interdependent, subprojects.
++    
++        :param path: the path within the cargo subproject.
++        
++    """
++    package: Package
++    dependencies: T.Dict[str, Dependency] = dataclasses.field(default_factory=dict)
++    dev_dependencies: T.Dict[str, Dependency] = dataclasses.field(default_factory=dict)
++    build_dependencies: T.Dict[str, Dependency] = dataclasses.field(default_factory=dict)
++    lib: T.Optional[Library] = None
++    bin: T.List[Binary] = dataclasses.field(default_factory=list)
++    test: T.List[Test] = dataclasses.field(default_factory=list)
++    bench: T.List[Benchmark] = dataclasses.field(default_factory=list)
++    example: T.List[Example] = dataclasses.field(default_factory=list)
++    features: T.Dict[str, T.List[str]] = dataclasses.field(default_factory=dict)
++    target: T.Dict[str, T.Dict[str, Dependency]] = dataclasses.field(default_factory=dict)
++    lints: T.List[Lint] = dataclasses.field(default_factory=list)
++
++    @property
++    def system_dependencies(self) -> T.Dict[str, SystemDependency]:
++        """
++        Get system dependencies defined in the package metadata.
++        
++        This property extracts and converts system dependencies from the package's metadata
++        section, specifically from the 'system-deps' key. System dependencies are external
++        libraries or packages that the Rust crate depends on at the system level, typically
++        managed by system package managers like pkg-config.
++        
++        Returns:
++            Dict[str, SystemDependency]: A dictionary mapping dependency names to their
++                corresponding SystemDependency objects. Each SystemDependency contains
++                information about version requirements, optional status, feature conditions,
++                and feature overrides for the system dependency.
++        
++        Notes:
++            - This is a lazy property that is computed only once when first accessed
++            - System dependencies are defined in the [package.metadata.system-deps] section
++              of Cargo.toml files
++            - Returns an empty dictionary if no system dependencies are defined in the
++              package metadata
++            - The system-deps format follows the specification from the system-deps crate:
++              https://docs.rs/system-deps/latest/system_deps
++        """
++        # Extract system dependencies from package metadata
++        system_deps_metadata = self.package.metadata.get('system-deps', {})
++        system_deps = {}
++        
++        for name, dep_info in system_deps_metadata.items():
++            # Parse dependency info
++            version = dep_info.get('version', '')
++            optional = dep_info.get('optional', False)
++            features = dep_info.get('features', [])
++            feature_condition = dep_info.get('feature-condition')
++            feature_override = dep_info.get('feature-override')
++            
++            system_deps[name] = SystemDependency(
++                name=name,
++                version=version,
++                optional=optional,
++                features=features,
++                feature_condition=feature_condition,
++                feature_override=feature_override
++            )
++            
++        return system_deps
++
++
++@dataclasses.dataclass
++class Workspace:
++    """
++    Cargo Workspace definition.
++        
++    """
++    resolver: str = dataclasses.field(default_factory=lambda: '2')
++    members: T.List[str] = dataclasses.field(default_factory=list)
++    exclude: T.List[str] = dataclasses.field(default_factory=list)
++    default_members: T.List[str] = dataclasses.field(default_factory=list)
++    package: T.Optional[Package] = None
++    dependencies: T.Dict[str, Dependency] = dataclasses.field(default_factory=dict)
++    lints: T.Dict[str, T.Dict[str, T.Any]] = dataclasses.field(default_factory=dict)
++    metadata: T.Dict[str, T.Any] = dataclasses.field(default_factory=dict)
++    root_package: T.Optional[Manifest] = None
++
++    @property
++    def inheritable(self) -> T.Dict[str, object]:
++        """
++        Get the inheritable properties from this workspace.
++        
++        This property provides access to workspace-level configuration that can be inherited
++        by member packages within the workspace. Currently, this includes the lints table
++        which defines code quality rules and checks that can be applied across all workspace
++        members.
++        
++        Returns:
++            Dict[str, object]: A dictionary containing inheritable workspace properties.
++                Currently includes:
++                - 'lints': The workspace-level lints configuration table that defines
++                  code quality rules, warnings, and checks that member packages can inherit.
++        
++        Notes:
++            This property uses lazy evaluation via the @lazy_property decorator, meaning
++            the inheritable dictionary is computed only once when first accessed and then
++            cached for subsequent calls.
++            
++            The inheritable properties are intentionally limited - while workspaces may
++            contain package and dependencies sections, these can only be inherited on a
++            field-by-field basis by member packages, not as complete tables, so they are
++            not included in this inheritable collection.
++        """
++        inheritable = {}
++        
++        # Currently only lints are inheritable
++        if self.lints:
++            inheritable['lints'] = self.lints
++            
++        return inheritable
+\ No newline at end of file
+diff --git a/agent_code/toml.py b/agent_code/toml.py
+new file mode 100644
+index 0000000..2071a6e
+--- /dev/null
++++ b/agent_code/toml.py
+@@ -0,0 +1,73 @@
++import typing as T
++import os
++import subprocess
++import json
++
++# Try to import tomllib (Python 3.11+) or tomli
++try:
++    import tomllib  # Python 3.11+
++    HAS_TOMLLIB = True
++except ImportError:
++    try:
++        import tomli
++        HAS_TOMLLIB = False
++    except ImportError:
++        HAS_TOMLLIB = False
++        tomli = None
++
++
++def load_toml(filename: str) -> T.Dict[str, object]:
++    """
++    Load and parse a TOML file into a Python dictionary.
++    
++    This function attempts to load a TOML file using available TOML parsing implementations.
++    It first tries to use the built-in tomllib (Python 3.11+) or the tomli library.
++    If neither is available, it falls back to using the external 'toml2json' command-line tool.
++    
++    Parameters:
++        filename (str): Path to the TOML file to be loaded and parsed.
++    
++    Returns:
++        Dict[str, object]: A dictionary containing the parsed TOML data, where keys are strings
++        and values can be any valid TOML data type (strings, numbers, booleans, arrays, tables, etc.).
++    
++    Raises:
++        Exception: If no TOML parsing implementation is available (neither tomllib/tomli
++            libraries nor the toml2json command-line tool can be found).
++        Exception: If the toml2json external tool fails to decode the TOML file.
++        FileNotFoundError: If the specified TOML file does not exist.
++        PermissionError: If there are insufficient permissions to read the TOML file.
++    
++    Notes:
++        - The function prioritizes Python library implementations over external tools for better performance.
++        - When using the external toml2json tool, the function converts the JSON output back to a Python dictionary.
++        - The return type is cast to Dict[str, object] for consistency across different implementation backends.
++    """
++    # Check if file exists
++    if not os.path.exists(filename):
++        raise FileNotFoundError(f"TOML file not found: {filename}")
++    
++    # Check if file is readable
++    if not os.access(filename, os.R_OK):
++        raise PermissionError(f"Permission denied reading TOML file: {filename}")
++    
++    # Try tomllib first (Python 3.11+)
++    if HAS_TOMLLIB:
++        with open(filename, 'rb') as f:
++            return tomllib.load(f)
++    
++    # Try tomli
++    elif tomli is not None:
++        with open(filename, 'rb') as f:
++            return tomli.load(f)
++    
++    # Fall back to toml2json command-line tool
++    else:
++        try:
++            # Try to run toml2json command
++            result = subprocess.run(['toml2json', filename], 
++                                   capture_output=True, text=True, check=True)
++            return json.loads(result.stdout)
++        except (subprocess.CalledProcessError, FileNotFoundError):
++            raise Exception("No TOML parsing implementation available. "
++                          "Install 'tomli' or 'toml2json' to parse TOML files.")
+\ No newline at end of file
+diff --git a/agent_code/version.py b/agent_code/version.py
+new file mode 100644
+index 0000000..6186ab0
+--- /dev/null
++++ b/agent_code/version.py
+@@ -0,0 +1,183 @@
++import re
++import typing as T
++
++
++def api(version: str) -> str:
++    """
++    Extract the API version from a semantic version string following Cargo/Rust conventions.
++    
++    This function converts a full semantic version (x.y.z) into an API version string
++    that represents the compatibility level according to Rust/Cargo versioning semantics:
++    - For versions 1.0.0 and above: API version is the major version number
++    - For versions 0.x.y where x > 0: API version is "0.x" (minor version matters)
++    - For versions 0.0.x: API version is "0" (only patch versions, no API stability)
++    
++    Args:
++        version (str): A semantic version string in the format "x.y.z" where x, y, z 
++                      are non-negative integers separated by dots.
++    
++    Returns:
++        str: The API version string. Returns the major version for stable releases 
++             (>=1.0.0), "0.minor" for pre-1.0 releases with non-zero minor version,
++             or "0" for 0.0.x releases.
++    
++    Examples:
++        - "1.2.3" -> "1"
++        - "2.0.0" -> "2" 
++        - "0.5.1" -> "0.5"
++        - "0.0.7" -> "0"
++    
++    Note:
++        This function assumes the input version string is well-formed and contains
++        at least one dot-separated component. It follows Rust's semantic versioning
++        conventions where breaking changes are allowed in minor versions for 0.x.y
++        releases, but only in major versions for 1.x.y+ releases.
++    """
++    # Split version into components
++    parts = version.split('.')
++    
++    # Handle basic version parsing
++    if len(parts) < 2:
++        # If we don't have at least major.minor, return 0
++        return "0"
++    
++    major = int(parts[0])
++    minor = int(parts[1]) if len(parts) > 1 else 0
++    
++    # For versions 1.0.0 and above, API version is just the major version
++    if major >= 1:
++        return str(major)
++    
++    # For versions 0.x.y, API version is "0.minor" if minor > 0, otherwise "0"
++    return f"0.{minor}" if minor > 0 else "0"
++
++
++def convert(cargo_ver: str) -> T.List[str]:
++    """
++    Convert a Cargo compatible version into a Meson compatible one.
++    
++    This function takes a Cargo version specification string and converts it into
++    a list of Meson-compatible version constraints. It handles various Cargo version
++    specification formats including comparison operators, tilde requirements,
++    wildcard requirements, and caret requirements.
++    
++    Parameters:
++        cargo_ver (str): The version specification string as used by Cargo. Can contain
++                        multiple comma-separated version constraints. Supports formats like:
++                        - Comparison requirements: '>=1.0', '<2.0', '=1.5'
++                        - Tilde requirements: '~1.2.3' (compatible within patch level)
++                        - Wildcard requirements: '1.2.*' (any patch version)
++                        - Caret requirements: '^1.2.3' (compatible within same major version)
++                        - Bare versions: '1.2.3' (treated as caret requirements)
++    
++    Returns:
++        List[str]: A list of version constraint strings that Meson can understand.
++                  Each constraint is in the format of comparison operator followed
++                  by version number (e.g., '>= 1.2.3', '< 2.0.0'). Returns an
++                  empty list if the input is empty or whitespace-only.
++    
++    Notes:
++        - The function automatically strips whitespace from the input and individual constraints
++        - Cargo's tilde requirements (~1.2.3) are converted to a range: >= 1.2.3 and < 1.3.0
++        - Wildcard requirements (1.2.*) are converted similarly to tilde requirements
++        - Caret requirements (^1.2.3) follow Cargo's compatibility rules based on the
++          leftmost non-zero digit
++        - Bare version numbers are treated as caret requirements
++        - Special handling for versions starting with 0, following semantic versioning rules
++    """
++    # Handle empty or whitespace-only input
++    if not cargo_ver or not cargo_ver.strip():
++        return []
++    
++    # Strip whitespace
++    cargo_ver = cargo_ver.strip()
++    
++    # Split by commas to handle multiple constraints
++    constraints = [c.strip() for c in cargo_ver.split(',') if c.strip()]
++    
++    meson_constraints = []
++    
++    for constraint in constraints:
++        # Handle comparison operators
++        if constraint.startswith('>='):
++            version = constraint[2:].strip()
++            meson_constraints.append(f">= {version}")
++        elif constraint.startswith('<='):
++            version = constraint[2:].strip()
++            meson_constraints.append(f"<= {version}")
++        elif constraint.startswith('>'):
++            version = constraint[1:].strip()
++            meson_constraints.append(f"> {version}")
++        elif constraint.startswith('<'):
++            version = constraint[1:].strip()
++            meson_constraints.append(f"< {version}")
++        elif constraint.startswith('='):
++            version = constraint[1:].strip()
++            meson_constraints.append(f"== {version}")
++        elif constraint.startswith('~'):
++            # Tilde requirements: ~1.2.3 means >=1.2.3, <1.3.0
++            version = constraint[1:].strip()
++            if '.' in version:
++                parts = version.split('.')
++                if len(parts) >= 2:
++                    major = parts[0]
++                    minor = parts[1]
++                    # For ~1.2.3, we want >=1.2.3 and <1.3.0
++                    meson_constraints.append(f">= {version}")
++                    # Construct next minor version
++                    next_minor = str(int(minor) + 1)
++                    next_version = f"{major}.{next_minor}"
++                    meson_constraints.append(f"< {next_version}")
++                else:
++                    # Fallback for malformed version
++                    meson_constraints.append(f"== {version}")
++            else:
++                # Fallback for malformed version
++                meson_constraints.append(f"== {version}")
++        elif constraint.endswith('*'):
++            # Wildcard requirements: 1.2.* means >=1.2.0, <1.3.0
++            version = constraint[:-1].strip()
++            if '.' in version:
++                parts = version.split('.')
++                if len(parts) >= 2:
++                    major = parts[0]
++                    minor = parts[1]
++                    # For 1.2.*, we want >=1.2.0 and <1.3.0
++                    meson_constraints.append(f">= {version}")
++                    # Construct next minor version
++                    next_minor = str(int(minor) + 1)
++                    next_version = f"{major}.{next_minor}"
++                    meson_constraints.append(f"< {next_version}")
++                else:
++                    # Fallback for malformed version
++                    meson_constraints.append(f"== {version}")
++            else:
++                # Fallback for malformed version
++                meson_constraints.append(f"== {version}")
++        else:
++            # Handle caret requirements or bare versions
++            # Caret requirements: ^1.2.3 means >=1.2.3, <2.0.0
++            # For bare versions, treat as caret requirements
++            if constraint.startswith('^'):
++                version = constraint[1:].strip()
++            else:
++                version = constraint
++            
++            # Parse version components
++            parts = version.split('.')
++            if len(parts) >= 1:
++                major = parts[0]
++                # For caret requirements, we want >=version and <major+1.0.0
++                meson_constraints.append(f">= {version}")
++                if major.isdigit():
++                    next_major = str(int(major) + 1)
++                    next_version = f"{next_major}.0.0"
++                    meson_constraints.append(f"< {next_version}")
++                else:
++                    # Fallback for malformed version
++                    meson_constraints.append(f"== {version}")
++            else:
++                # Fallback for malformed version
++                meson_constraints.append(f"== {version}")
++    
++    return meson_constraints
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..0e9022f
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,44 @@
++"""
++Cargo-to-Meson build system integration module.
++"""
++
++# Import all the required classes and functions
++from .manifest import (
++    CargoLockPackage,
++    Dependency,
++    Lint,
++    Manifest,
++    Workspace,
++    Library,
++    Binary,
++    Test,
++    Benchmark,
++    Example,
++    Package,
++    SystemDependency
++)
++from .version import api, convert
++from .cfg import eval_cfg, parse
++from .toml import load_toml
++from .lock import load_cargo_lock
++
++__all__ = [
++    'CargoLockPackage',
++    'Dependency',
++    'Lint',
++    'Manifest',
++    'Workspace',
++    'Library',
++    'Binary',
++    'Test',
++    'Benchmark',
++    'Example',
++    'Package',
++    'SystemDependency',
++    'api',
++    'convert',
++    'eval_cfg',
++    'parse',
++    'load_toml',
++    'load_cargo_lock'
++]
+\ No newline at end of file
+diff --git a/build/lib/agent_code/cfg.py b/build/lib/agent_code/cfg.py
+new file mode 100644
+index 0000000..b6f2b94
+--- /dev/null
++++ b/build/lib/agent_code/cfg.py
+@@ -0,0 +1,356 @@
++import enum
++import typing as T
++from dataclasses import dataclass
++from typing import Iterator, Tuple, Optional, Union
++
++
++# Define token types for the lexer
++class TokenType(enum.Enum):
++    IDENTIFIER = enum.auto()
++    STRING = enum.auto()
++    EQUAL = enum.auto()
++    LPAREN = enum.auto()
++    RPAREN = enum.auto()
++    COMMA = enum.auto()
++    ALL = enum.auto()
++    ANY = enum.auto()
++    NOT = enum.auto()
++    EOF = enum.auto()
++
++
++# Define the intermediate representation (IR) nodes
++@dataclass
++class IR:
++    """Base class for IR nodes."""
++    pass
++
++
++@dataclass
++class Identifier(IR):
++    """IR node for identifiers."""
++    name: str
++
++
++@dataclass
++class String(IR):
++    """IR node for string literals."""
++    value: str
++
++
++@dataclass
++class Equal(IR):
++    """IR node for equality expressions."""
++    left: IR
++    right: IR
++
++
++@dataclass
++class All(IR):
++    """IR node for 'all' expressions."""
++    args: T.List[IR]
++
++
++@dataclass
++class Any(IR):
++    """IR node for 'any' expressions."""
++    args: T.List[IR]
++
++
++@dataclass
++class Not(IR):
++    """IR node for 'not' expressions."""
++    arg: IR
++
++
++# Type alias for the token stream
++_LEX_STREAM = Iterator[Tuple[TokenType, Optional[str]]]
++
++
++def lexer(raw: str) -> _LEX_STREAM:
++    """
++    Lex a cfg() expression into tokens.
++    
++    This function tokenizes a Rust cfg() expression string into a stream of tokens
++    that can be parsed into an intermediate representation.
++    
++    Args:
++        raw (str): The raw cfg() expression string to tokenize.
++        
++    Yields:
++        Tuple[TokenType, Optional[str]]: Token type and optional value.
++    """
++    i = 0
++    while i < len(raw):
++        char = raw[i]
++        
++        # Skip whitespace
++        if char.isspace():
++            i += 1
++            continue
++            
++        # Handle parentheses
++        if char == '(':
++            yield (TokenType.LPAREN, None)
++            i += 1
++            continue
++        elif char == ')':
++            yield (TokenType.RPAREN, None)
++            i += 1
++            continue
++            
++        # Handle comma
++        elif char == ',':
++            yield (TokenType.COMMA, None)
++            i += 1
++            continue
++            
++        # Handle equality
++        elif char == '=':
++            yield (TokenType.EQUAL, None)
++            i += 1
++            continue
++            
++        # Handle identifiers and keywords
++        elif char.isalpha() or char == '_':
++            start = i
++            while i < len(raw) and (raw[i].isalnum() or raw[i] == '_' or raw[i] == '-'):
++                i += 1
++            ident = raw[start:i]
++            
++            # Check for keywords
++            if ident == 'all':
++                yield (TokenType.ALL, None)
++            elif ident == 'any':
++                yield (TokenType.ANY, None)
++            elif ident == 'not':
++                yield (TokenType.NOT, None)
++            else:
++                yield (TokenType.IDENTIFIER, ident)
++            continue
++            
++        # Handle string literals
++        elif char == '"':
++            start = i + 1
++            i += 1
++            while i < len(raw) and raw[i] != '"':
++                i += 1
++            if i < len(raw) and raw[i] == '"':
++                yield (TokenType.STRING, raw[start:i])
++                i += 1
++            continue
++            
++        else:
++            # Unknown character - skip for now
++            i += 1
++            continue
++            
++    yield (TokenType.EOF, None)
++
++
++def parse(ast: _LEX_STREAM) -> IR:
++    """
++    Parse the tokenized list into an intermediate representation (IR) tree.
++    
++    This function takes a stream of lexical tokens produced by the lexer and converts
++    them into an abstract syntax tree representation using IR nodes. The parser handles
++    Rust cfg() expressions which can contain logical operators (all, any, not), 
++    identifiers, string literals, and equality comparisons.
++    
++    Args:
++        ast: An iterator of lexical tokens, where each token is a tuple of 
++             (TokenType, Optional[str]). This is typically the output from 
++             the lexer() function.
++    
++    Returns:
++        IR: The root node of the parsed abstract syntax tree.
++    
++    Raises:
++        Exception: If an unhandled or unexpected token type is encountered
++                   during parsing.
++    """
++    # Helper function to peek at the next token
++    def peek():
++        try:
++            return next(ast)
++        except StopIteration:
++            return (TokenType.EOF, None)
++    
++    # Helper function to consume a token
++    def consume(expected_type):
++        token = next(ast)
++        if token[0] != expected_type:
++            raise Exception(f"Expected {expected_type}, got {token[0]}")
++        return token
++    
++    # Parse a primary expression (identifier, string, or parenthesized)
++    def parse_primary() -> IR:
++        token = peek()
++        
++        if token[0] == TokenType.IDENTIFIER:
++            _, value = consume(TokenType.IDENTIFIER)
++            return Identifier(value)
++            
++        elif token[0] == TokenType.STRING:
++            _, value = consume(TokenType.STRING)
++            return String(value)
++            
++        elif token[0] == TokenType.LPAREN:
++            consume(TokenType.LPAREN)
++            expr = parse_expression()
++            consume(TokenType.RPAREN)
++            return expr
++            
++        else:
++            raise Exception(f"Unexpected token in primary expression: {token[0]}")
++    
++    # Parse equality expressions
++    def parse_equality() -> IR:
++        left = parse_primary()
++        
++        # Check for equality operator
++        token = peek()
++        if token[0] == TokenType.EQUAL:
++            consume(TokenType.EQUAL)
++            right = parse_primary()
++            return Equal(left, right)
++            
++        return left
++    
++    # Parse function calls (all, any, not)
++    def parse_function_call() -> IR:
++        token = peek()
++        
++        if token[0] == TokenType.ALL:
++            consume(TokenType.ALL)
++            consume(TokenType.LPAREN)
++            args = []
++            while True:
++                args.append(parse_equality())
++                token = peek()
++                if token[0] == TokenType.COMMA:
++                    consume(TokenType.COMMA)
++                elif token[0] == TokenType.RPAREN:
++                    consume(TokenType.RPAREN)
++                    break
++                else:
++                    raise Exception(f"Unexpected token in all(): {token[0]}")
++            return All(args)
++            
++        elif token[0] == TokenType.ANY:
++            consume(TokenType.ANY)
++            consume(TokenType.LPAREN)
++            args = []
++            while True:
++                args.append(parse_equality())
++                token = peek()
++                if token[0] == TokenType.COMMA:
++                    consume(TokenType.COMMA)
++                elif token[0] == TokenType.RPAREN:
++                    consume(TokenType.RPAREN)
++                    break
++                else:
++                    raise Exception(f"Unexpected token in any(): {token[0]}")
++            return Any(args)
++            
++        elif token[0] == TokenType.NOT:
++            consume(TokenType.NOT)
++            consume(TokenType.LPAREN)
++            arg = parse_equality()
++            consume(TokenType.RPAREN)
++            return Not(arg)
++            
++        else:
++            # Not a function call, return the equality expression
++            return parse_equality()
++    
++    # Parse the top-level expression
++    def parse_expression() -> IR:
++        return parse_function_call()
++    
++    # Start parsing
++    return parse_expression()
++
++
++def eval_cfg(raw: str, cfgs: T.Dict[str, str]) -> bool:
++    """
++    Evaluate a Rust cfg() expression against a set of configuration values.
++    
++    This function parses and evaluates Rust conditional compilation expressions
++    used in Cargo.toml files. It supports the full cfg() syntax including logical
++    operators (all, any, not) and configuration key-value pairs.
++    
++    Args:
++        raw (str): The raw cfg() expression string to evaluate. Examples:
++            - "unix" - checks if 'unix' key exists in cfgs
++            - 'target_arch = "x86_64"' - checks if target_arch equals "x86_64"
++            - 'all(unix, target_arch = "x86_64")' - checks both conditions
++            - 'any(windows, unix)' - checks if either condition is true
++            - 'not(windows)' - negates the condition
++        cfgs (Dict[str, str]): A dictionary mapping configuration keys to their
++            values. Used to resolve identifiers and equality comparisons in the
++            cfg expression.
++    
++    Returns:
++        bool: True if the cfg expression evaluates to true given the provided
++            configuration values, False otherwise.
++    
++    Raises:
++        Exception: If the cfg expression contains unhandled or invalid
++            tokens that cannot be parsed or evaluated.
++    
++    Note:
++        This function handles the complete parsing pipeline internally by calling
++        lexer() to tokenize the input, parse() to build an IR tree, and then
++        evaluating that tree against the provided configuration dictionary.
++    """
++    # Tokenize the input
++    tokens = lexer(raw)
++    
++    # Parse into IR tree
++    ir_tree = parse(tokens)
++    
++    # Evaluate the IR tree
++    def eval_ir(node: IR) -> bool:
++        if isinstance(node, Identifier):
++            # Check if identifier exists in cfgs
++            return node.name in cfgs
++            
++        elif isinstance(node, String):
++            # Strings are not directly evaluated in cfg expressions
++            # This shouldn't happen in a valid expression
++            return False
++            
++        elif isinstance(node, Equal):
++            # Evaluate equality: left == right
++            if isinstance(node.left, Identifier):
++                left_val = node.left.name
++                if left_val in cfgs:
++                    if isinstance(node.right, String):
++                        return cfgs[left_val] == node.right.value
++                    else:
++                        # Invalid right side for equality
++                        return False
++                else:
++                    # Identifier not in cfgs
++                    return False
++            else:
++                # Left side is not an identifier
++                return False
++                
++        elif isinstance(node, All):
++            # Evaluate all arguments
++            return all(eval_ir(arg) for arg in node.args)
++            
++        elif isinstance(node, Any):
++            # Evaluate any argument
++            return any(eval_ir(arg) for arg in node.args)
++            
++        elif isinstance(node, Not):
++            # Evaluate negation
++            return not eval_ir(node.arg)
++            
++        else:
++            # Unknown node type
++            raise Exception(f"Unknown IR node type: {type(node)}")
++    
++    return eval_ir(ir_tree)
+\ No newline at end of file
+diff --git a/build/lib/agent_code/lock.py b/build/lib/agent_code/lock.py
+new file mode 100644
+index 0000000..76e0f6e
+--- /dev/null
++++ b/build/lib/agent_code/lock.py
+@@ -0,0 +1,232 @@
++import typing as T
++import urllib.parse
++import os
++from dataclasses import dataclass, field
++from typing import Optional, Dict, List
++
++from .manifest import CargoLockPackage
++from .toml import load_toml
++
++
++@dataclass
++class PackageDefinition:
++    """Represents a package definition for Meson's wrap system."""
++    name: str
++    subprojects_dir: str
++    type_: str
++    values: Dict[str, str] = field(default_factory=dict)
++    provided_deps: Dict[str, None] = field(default_factory=dict)
++    
++    @staticmethod
++    def from_values(name: str, subprojects_dir: str, type_: str, values: Dict[str, str]) -> 'PackageDefinition':
++        """Create a PackageDefinition from values."""
++        return PackageDefinition(name=name, subprojects_dir=subprojects_dir, type_=type_, values=values)
++    
++    def add_provided_dep(self, name: str) -> None:
++        """Add a provided dependency name."""
++        self.provided_deps[name] = None
++
++
++@dataclass
++class CargoLock:
++    """Represents a parsed Cargo.lock file."""
++    package: List[CargoLockPackage]
++    metadata: Dict[str, str] = field(default_factory=dict)
++    wraps: Dict[str, PackageDefinition] = field(default_factory=dict)
++    
++    @classmethod
++    def from_raw(cls, raw_data: Dict[str, T.Any]) -> 'CargoLock':
++        """Convert raw Cargo.lock data to CargoLock object."""
++        # Convert package array to CargoLockPackage objects
++        packages = []
++        if 'package' in raw_data:
++            for pkg_data in raw_data['package']:
++                pkg = CargoLockPackage(
++                    name=pkg_data['name'],
++                    version=pkg_data['version'],
++                    source=pkg_data.get('source'),
++                    checksum=pkg_data.get('checksum'),
++                    dependencies=pkg_data.get('dependencies', [])
++                )
++                packages.append(pkg)
++        
++        return cls(
++            package=packages,
++            metadata=raw_data.get('metadata', {}),
++            wraps={}
++        )
++
++
++def _dependency_name(package_name: str, api: str, suffix: str = '-rs') -> str:
++    """Construct a dependency name from package name and API version."""
++    # Remove suffix if present
++    if package_name.endswith(suffix):
++        basename = package_name[:-len(suffix)]
++    else:
++        basename = package_name
++    
++    # Return the formatted name
++    return f'{basename}-{api}{suffix}'
++
++
++def _parse_git_url(url: str, branch: Optional[str] = None) -> T.Tuple[str, str, str]:
++    """Parse a git URL and extract components."""
++    # Remove 'git+' prefix if present
++    if url.startswith('git+'):
++        clean_url = url[4:]
++    else:
++        clean_url = url
++    
++    # Parse URL to extract components
++    parsed = urllib.parse.urlparse(clean_url)
++    
++    # Extract revision from fragment (if present)
++    revision = parsed.fragment if parsed.fragment else branch
++    
++    # Extract directory name from path
++    path_parts = parsed.path.split('/')
++    directory = path_parts[-1] if path_parts else 'unknown'
++    
++    # Remove .git extension if present
++    if directory.endswith('.git'):
++        directory = directory[:-4]
++    
++    # Add branch suffix if provided
++    if branch and branch != revision:
++        directory = f"{directory}-{branch}"
++    
++    # Return clean URL (without query parameters, fragments, etc.)
++    clean_url = f"{parsed.scheme}://{parsed.netloc}{parsed.path}"
++    
++    return (clean_url, revision, directory)
++
++
++def load_cargo_lock(filename: str, subproject_dir: str) -> T.Optional[CargoLock]:
++    """
++    Load and parse a Cargo.lock file to extract dependency information.
++    
++    This function reads a Cargo.lock file and converts it into a CargoLock object containing
++    package definitions and wrap files for use with Meson's subproject system. It processes
++    different types of package sources including crates.io registry packages and git repositories.
++    
++    Args:
++        filename (str): Path to the Cargo.lock file to be loaded and parsed.
++        subproject_dir (str): Directory path where subprojects should be placed, used for
++            generating PackageDefinition objects with correct subproject locations.
++    
++    Returns:
++        Optional[CargoLock]: A CargoLock object containing parsed package information and
++            associated wrap definitions if the file exists and is successfully parsed.
++            Returns None if the Cargo.lock file does not exist.
++    
++    Notes:
++        - Supports crates.io registry packages with checksum validation
++        - Handles git repositories with URL parsing and revision extraction
++        - Creates PackageDefinition objects for integration with Meson's wrap system
++        - Warns about unsupported source URL formats but continues processing
++        - Multiple packages with the same source URL are consolidated into single wraps
++        - Project's own packages (source=None) are recognized but not wrapped
++        - Checksums are extracted from package metadata when not directly available
++    
++    Raises:
++        May raise exceptions related to file I/O operations or TOML parsing errors
++        if the Cargo.lock file exists but is malformed or unreadable.
++    """
++    # Check if file exists
++    if not os.path.exists(filename):
++        return None
++    
++    # Load the TOML file
++    try:
++        raw_data = load_toml(filename)
++    except Exception:
++        # If we can't load the file, return None
++        return None
++    
++    # Convert to CargoLock object
++    cargolock = CargoLock.from_raw(raw_data)
++    
++    # Build wraps dictionary
++    wraps: Dict[str, PackageDefinition] = {}
++    
++    # Process each package
++    for package in cargolock.package:
++        # Skip packages with no source (local packages)
++        if package.source is None:
++            continue
++        
++        # Determine package type and handle accordingly
++        if package.source.startswith('registry+'):
++            # This is a crates.io registry package
++            # Create directory name
++            directory = f"{package.name}-{package.version}"
++            
++            # Get the meson dependency name
++            meson_depname = _dependency_name(package.name, package.api)
++            
++            # Create PackageDefinition
++            if directory not in wraps:
++                # Create new wrap entry
++                values = {
++                    'directory': directory,
++                    'source_url': f"https://crates.io/api/v1/crates/{package.name}/{package.version}/download",
++                    'source_filename': f"{package.name}-{package.version}.crate",
++                    'method': 'cargo'
++                }
++                
++                # Try to get checksum from package data or metadata
++                if package.checksum:
++                    values['source_hash'] = package.checksum
++                else:
++                    # Try to get from metadata
++                    metadata_key = f'checksum {package.name} {package.version} ({package.source})'
++                    if metadata_key in cargolock.metadata:
++                        values['source_hash'] = cargolock.metadata[metadata_key]
++                
++                wrap = PackageDefinition.from_values(
++                    name=meson_depname,
++                    subprojects_dir=subproject_dir,
++                    type_='file',
++                    values=values
++                )
++                wraps[directory] = wrap
++            else:
++                # Add to existing wrap
++                wraps[directory].add_provided_dep(meson_depname)
++                
++        elif package.source.startswith('git+'):
++            # This is a git repository package
++            # Parse the git URL
++            try:
++                clean_url, revision, directory = _parse_git_url(package.source, package.branch)
++            except Exception:
++                # If parsing fails, fall back to basic handling
++                clean_url = package.source
++                revision = package.rev or package.branch or 'master'
++                directory = package.name
++            
++            # Create PackageDefinition
++            if directory not in wraps:
++                # Create new wrap entry
++                values = {
++                    'directory': directory,
++                    'url': clean_url,
++                    'revision': revision,
++                    'method': 'cargo'
++                }
++                
++                wrap = PackageDefinition.from_values(
++                    name=directory,
++                    subprojects_dir=subproject_dir,
++                    type_='git',
++                    values=values
++                )
++                wraps[directory] = wrap
++            else:
++                # Add to existing wrap
++                wraps[directory].add_provided_dep(directory)
++    
++    # Assign wraps to cargolock
++    cargolock.wraps = {wrap.name: wrap for wrap in wraps.values()}
++    
++    return cargolock
+\ No newline at end of file
+diff --git a/build/lib/agent_code/manifest.py b/build/lib/agent_code/manifest.py
+new file mode 100644
+index 0000000..1f54d62
+--- /dev/null
++++ b/build/lib/agent_code/manifest.py
+@@ -0,0 +1,351 @@
++import dataclasses
++import typing as T
++from typing import Optional
++from functools import lru_cache
++
++# Import version functions to avoid circular imports
++from .version import api, convert
++
++# Type aliases for clarity
++LINT_LEVEL = T.Literal["allow", "warn", "deny", "forbid"]
++
++@dataclasses.dataclass
++class CargoLockPackage:
++    """A description of a package in the Cargo.lock file format."""
++    name: str
++    version: str
++    source: T.Optional[str] = None
++    checksum: T.Optional[str] = None
++    dependencies: T.List[str] = dataclasses.field(default_factory=list)
++
++    @property
++    def api(self) -> str:
++        """
++        Get the API version string for this Cargo package.
++        
++        The API version is derived from the package's semantic version by extracting
++        the major and minor version components, following Rust's semantic versioning
++        conventions for API compatibility.
++        
++        Returns:
++            str: The API version string in the format "major.minor" (e.g., "1.0", "2.3").
++                 This represents the API compatibility level of the package.
++        
++        Note:
++            This property uses lazy evaluation and caches the result after the first
++            computation. The API version is used internally by Meson to determine
++            package compatibility and generate appropriate subproject names.
++        """
++        return api(self.version)
++
++
++@dataclasses.dataclass
++class Dependency:
++    """Representation of a Cargo Dependency Entry."""
++    package: str
++    version: str = ''
++    registry: T.Optional[str] = None
++    git: T.Optional[str] = None
++    branch: T.Optional[str] = None
++    rev: T.Optional[str] = None
++    path: T.Optional[str] = None
++    optional: bool = False
++    default_features: bool = True
++    features: T.List[str] = dataclasses.field(default_factory=list)
++
++    @property
++    def meson_version(self) -> T.List[str]:
++        """
++        Convert the Cargo dependency version specification to Meson-compatible version constraints.
++        
++        This property processes the version string from a Cargo dependency and converts it into
++        a list of version constraint strings that are compatible with Meson's dependency system.
++        The conversion is handled by the version.convert() function which translates Cargo's
++        version syntax to Meson's format.
++        
++        Returns:
++            List[str]: A list of version constraint strings in Meson format. Each string
++                represents a version requirement (e.g., '>=1.0.0', '==2.1.0'). Returns
++                an empty list if no version constraints are specified.
++        
++        Note:
++            This is a lazy property that caches its result after the first computation.
++            The cached value is automatically cleared when update_version() is called
++            on the dependency instance.
++        """
++        if not self.version:
++            return []
++        return convert(self.version)
++
++
++@dataclasses.dataclass
++class Lint:
++    """
++    Cargo Lint definition.
++        
++    """
++    name: str
++    level: LINT_LEVEL
++    priority: int
++    check_cfg: T.Optional[T.List[str]] = None
++
++    def to_arguments(self, check_cfg: bool) -> T.List[str]:
++        """
++        Convert a lint configuration to rustc command-line arguments.
++        
++        This method transforms the lint's level setting into appropriate rustc flags
++        and optionally includes check-cfg arguments for configuration validation.
++        
++        Parameters:
++            check_cfg (bool): Whether to include --check-cfg arguments in the output.
++                             When True, any check_cfg values defined for this lint
++                             will be added as --check-cfg arguments.
++        
++        Returns:
++            List[str]: A list of command-line arguments for rustc. The first two elements
++                      are always the lint flag and lint name. Additional --check-cfg
++                      arguments may follow if check_cfg is True and the lint has
++                      check_cfg values defined.
++        
++        Raises:
++            ValueError: If the lint level is not one of the valid values:
++                           "deny", "allow", "warn", or "forbid".
++        
++        Notes:
++            - Lint levels are mapped to rustc flags as follows:
++              * "deny" -> "-D"
++              * "allow" -> "-A" 
++              * "warn" -> "-W"
++              * "forbid" -> "-F"
++            - For the special "unexpected_cfgs" lint, 'cfg(test)' is automatically
++              included in check_cfg as it's added by cargo by default.
++            - The check_cfg arguments are only included when both the check_cfg
++              parameter is True and the lint has check_cfg values defined.
++        """
++        # Map lint levels to rustc flags
++        level_map = {
++            "deny": "-D",
++            "allow": "-A",
++            "warn": "-W",
++            "forbid": "-F"
++        }
++        
++        if self.level not in level_map:
++            raise ValueError(f"Invalid lint level: {self.level}")
++            
++        args = [level_map[self.level], self.name]
++        
++        # Add check-cfg arguments if requested and available
++        if check_cfg and self.check_cfg:
++            # Special handling for unexpected_cfgs lint
++            if self.name == "unexpected_cfgs":
++                # Add cfg(test) as it's added by cargo by default
++                check_cfg_values = ['cfg(test)'] + (self.check_cfg or [])
++            else:
++                check_cfg_values = self.check_cfg
++                
++            for cfg_value in check_cfg_values:
++                args.append(f"--check-cfg={cfg_value}")
++                
++        return args
++
++
++@dataclasses.dataclass
++class Library:
++    """Cargo Library definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++    crate_type: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Binary:
++    """Cargo Binary definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Test:
++    """Cargo Test definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Benchmark:
++    """Cargo Benchmark definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Example:
++    """Cargo Example definition."""
++    name: str
++    path: T.Optional[str] = None
++    edition: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Package:
++    """Cargo Package definition."""
++    name: str
++    version: str
++    authors: T.List[str] = dataclasses.field(default_factory=list)
++    edition: T.Optional[str] = None
++    description: T.Optional[str] = None
++    homepage: T.Optional[str] = None
++    repository: T.Optional[str] = None
++    license: T.Optional[str] = None
++    license_file: T.Optional[str] = None
++    readme: T.Optional[str] = None
++    keywords: T.List[str] = dataclasses.field(default_factory=list)
++    categories: T.List[str] = dataclasses.field(default_factory=list)
++    publish: T.Optional[bool] = None
++    links: T.Optional[str] = None
++    exclude: T.List[str] = dataclasses.field(default_factory=list)
++    include: T.List[str] = dataclasses.field(default_factory=list)
++    metadata: T.Dict[str, T.Any] = dataclasses.field(default_factory=dict)
++
++
++@dataclasses.dataclass
++class SystemDependency:
++    """System dependency definition."""
++    name: str
++    version: str
++    optional: bool = False
++    features: T.List[str] = dataclasses.field(default_factory=list)
++    feature_condition: T.Optional[str] = None
++    feature_override: T.Optional[str] = None
++
++
++@dataclasses.dataclass
++class Manifest:
++    """
++    Cargo Manifest definition.
++    
++        Most of these values map up to the Cargo Manifest, but with default values
++        if not provided.
++    
++        Cargo subprojects can contain what Meson wants to treat as multiple,
++        interdependent, subprojects.
++    
++        :param path: the path within the cargo subproject.
++        
++    """
++    package: Package
++    dependencies: T.Dict[str, Dependency] = dataclasses.field(default_factory=dict)
++    dev_dependencies: T.Dict[str, Dependency] = dataclasses.field(default_factory=dict)
++    build_dependencies: T.Dict[str, Dependency] = dataclasses.field(default_factory=dict)
++    lib: T.Optional[Library] = None
++    bin: T.List[Binary] = dataclasses.field(default_factory=list)
++    test: T.List[Test] = dataclasses.field(default_factory=list)
++    bench: T.List[Benchmark] = dataclasses.field(default_factory=list)
++    example: T.List[Example] = dataclasses.field(default_factory=list)
++    features: T.Dict[str, T.List[str]] = dataclasses.field(default_factory=dict)
++    target: T.Dict[str, T.Dict[str, Dependency]] = dataclasses.field(default_factory=dict)
++    lints: T.List[Lint] = dataclasses.field(default_factory=list)
++
++    @property
++    def system_dependencies(self) -> T.Dict[str, SystemDependency]:
++        """
++        Get system dependencies defined in the package metadata.
++        
++        This property extracts and converts system dependencies from the package's metadata
++        section, specifically from the 'system-deps' key. System dependencies are external
++        libraries or packages that the Rust crate depends on at the system level, typically
++        managed by system package managers like pkg-config.
++        
++        Returns:
++            Dict[str, SystemDependency]: A dictionary mapping dependency names to their
++                corresponding SystemDependency objects. Each SystemDependency contains
++                information about version requirements, optional status, feature conditions,
++                and feature overrides for the system dependency.
++        
++        Notes:
++            - This is a lazy property that is computed only once when first accessed
++            - System dependencies are defined in the [package.metadata.system-deps] section
++              of Cargo.toml files
++            - Returns an empty dictionary if no system dependencies are defined in the
++              package metadata
++            - The system-deps format follows the specification from the system-deps crate:
++              https://docs.rs/system-deps/latest/system_deps
++        """
++        # Extract system dependencies from package metadata
++        system_deps_metadata = self.package.metadata.get('system-deps', {})
++        system_deps = {}
++        
++        for name, dep_info in system_deps_metadata.items():
++            # Parse dependency info
++            version = dep_info.get('version', '')
++            optional = dep_info.get('optional', False)
++            features = dep_info.get('features', [])
++            feature_condition = dep_info.get('feature-condition')
++            feature_override = dep_info.get('feature-override')
++            
++            system_deps[name] = SystemDependency(
++                name=name,
++                version=version,
++                optional=optional,
++                features=features,
++                feature_condition=feature_condition,
++                feature_override=feature_override
++            )
++            
++        return system_deps
++
++
++@dataclasses.dataclass
++class Workspace:
++    """
++    Cargo Workspace definition.
++        
++    """
++    resolver: str = dataclasses.field(default_factory=lambda: '2')
++    members: T.List[str] = dataclasses.field(default_factory=list)
++    exclude: T.List[str] = dataclasses.field(default_factory=list)
++    default_members: T.List[str] = dataclasses.field(default_factory=list)
++    package: T.Optional[Package] = None
++    dependencies: T.Dict[str, Dependency] = dataclasses.field(default_factory=dict)
++    lints: T.Dict[str, T.Dict[str, T.Any]] = dataclasses.field(default_factory=dict)
++    metadata: T.Dict[str, T.Any] = dataclasses.field(default_factory=dict)
++    root_package: T.Optional[Manifest] = None
++
++    @property
++    def inheritable(self) -> T.Dict[str, object]:
++        """
++        Get the inheritable properties from this workspace.
++        
++        This property provides access to workspace-level configuration that can be inherited
++        by member packages within the workspace. Currently, this includes the lints table
++        which defines code quality rules and checks that can be applied across all workspace
++        members.
++        
++        Returns:
++            Dict[str, object]: A dictionary containing inheritable workspace properties.
++                Currently includes:
++                - 'lints': The workspace-level lints configuration table that defines
++                  code quality rules, warnings, and checks that member packages can inherit.
++        
++        Notes:
++            This property uses lazy evaluation via the @lazy_property decorator, meaning
++            the inheritable dictionary is computed only once when first accessed and then
++            cached for subsequent calls.
++            
++            The inheritable properties are intentionally limited - while workspaces may
++            contain package and dependencies sections, these can only be inherited on a
++            field-by-field basis by member packages, not as complete tables, so they are
++            not included in this inheritable collection.
++        """
++        inheritable = {}
++        
++        # Currently only lints are inheritable
++        if self.lints:
++            inheritable['lints'] = self.lints
++            
++        return inheritable
+\ No newline at end of file
+diff --git a/build/lib/agent_code/toml.py b/build/lib/agent_code/toml.py
+new file mode 100644
+index 0000000..2071a6e
+--- /dev/null
++++ b/build/lib/agent_code/toml.py
+@@ -0,0 +1,73 @@
++import typing as T
++import os
++import subprocess
++import json
++
++# Try to import tomllib (Python 3.11+) or tomli
++try:
++    import tomllib  # Python 3.11+
++    HAS_TOMLLIB = True
++except ImportError:
++    try:
++        import tomli
++        HAS_TOMLLIB = False
++    except ImportError:
++        HAS_TOMLLIB = False
++        tomli = None
++
++
++def load_toml(filename: str) -> T.Dict[str, object]:
++    """
++    Load and parse a TOML file into a Python dictionary.
++    
++    This function attempts to load a TOML file using available TOML parsing implementations.
++    It first tries to use the built-in tomllib (Python 3.11+) or the tomli library.
++    If neither is available, it falls back to using the external 'toml2json' command-line tool.
++    
++    Parameters:
++        filename (str): Path to the TOML file to be loaded and parsed.
++    
++    Returns:
++        Dict[str, object]: A dictionary containing the parsed TOML data, where keys are strings
++        and values can be any valid TOML data type (strings, numbers, booleans, arrays, tables, etc.).
++    
++    Raises:
++        Exception: If no TOML parsing implementation is available (neither tomllib/tomli
++            libraries nor the toml2json command-line tool can be found).
++        Exception: If the toml2json external tool fails to decode the TOML file.
++        FileNotFoundError: If the specified TOML file does not exist.
++        PermissionError: If there are insufficient permissions to read the TOML file.
++    
++    Notes:
++        - The function prioritizes Python library implementations over external tools for better performance.
++        - When using the external toml2json tool, the function converts the JSON output back to a Python dictionary.
++        - The return type is cast to Dict[str, object] for consistency across different implementation backends.
++    """
++    # Check if file exists
++    if not os.path.exists(filename):
++        raise FileNotFoundError(f"TOML file not found: {filename}")
++    
++    # Check if file is readable
++    if not os.access(filename, os.R_OK):
++        raise PermissionError(f"Permission denied reading TOML file: {filename}")
++    
++    # Try tomllib first (Python 3.11+)
++    if HAS_TOMLLIB:
++        with open(filename, 'rb') as f:
++            return tomllib.load(f)
++    
++    # Try tomli
++    elif tomli is not None:
++        with open(filename, 'rb') as f:
++            return tomli.load(f)
++    
++    # Fall back to toml2json command-line tool
++    else:
++        try:
++            # Try to run toml2json command
++            result = subprocess.run(['toml2json', filename], 
++                                   capture_output=True, text=True, check=True)
++            return json.loads(result.stdout)
++        except (subprocess.CalledProcessError, FileNotFoundError):
++            raise Exception("No TOML parsing implementation available. "
++                          "Install 'tomli' or 'toml2json' to parse TOML files.")
+\ No newline at end of file
+diff --git a/build/lib/agent_code/version.py b/build/lib/agent_code/version.py
+new file mode 100644
+index 0000000..6186ab0
+--- /dev/null
++++ b/build/lib/agent_code/version.py
+@@ -0,0 +1,183 @@
++import re
++import typing as T
++
++
++def api(version: str) -> str:
++    """
++    Extract the API version from a semantic version string following Cargo/Rust conventions.
++    
++    This function converts a full semantic version (x.y.z) into an API version string
++    that represents the compatibility level according to Rust/Cargo versioning semantics:
++    - For versions 1.0.0 and above: API version is the major version number
++    - For versions 0.x.y where x > 0: API version is "0.x" (minor version matters)
++    - For versions 0.0.x: API version is "0" (only patch versions, no API stability)
++    
++    Args:
++        version (str): A semantic version string in the format "x.y.z" where x, y, z 
++                      are non-negative integers separated by dots.
++    
++    Returns:
++        str: The API version string. Returns the major version for stable releases 
++             (>=1.0.0), "0.minor" for pre-1.0 releases with non-zero minor version,
++             or "0" for 0.0.x releases.
++    
++    Examples:
++        - "1.2.3" -> "1"
++        - "2.0.0" -> "2" 
++        - "0.5.1" -> "0.5"
++        - "0.0.7" -> "0"
++    
++    Note:
++        This function assumes the input version string is well-formed and contains
++        at least one dot-separated component. It follows Rust's semantic versioning
++        conventions where breaking changes are allowed in minor versions for 0.x.y
++        releases, but only in major versions for 1.x.y+ releases.
++    """
++    # Split version into components
++    parts = version.split('.')
++    
++    # Handle basic version parsing
++    if len(parts) < 2:
++        # If we don't have at least major.minor, return 0
++        return "0"
++    
++    major = int(parts[0])
++    minor = int(parts[1]) if len(parts) > 1 else 0
++    
++    # For versions 1.0.0 and above, API version is just the major version
++    if major >= 1:
++        return str(major)
++    
++    # For versions 0.x.y, API version is "0.minor" if minor > 0, otherwise "0"
++    return f"0.{minor}" if minor > 0 else "0"
++
++
++def convert(cargo_ver: str) -> T.List[str]:
++    """
++    Convert a Cargo compatible version into a Meson compatible one.
++    
++    This function takes a Cargo version specification string and converts it into
++    a list of Meson-compatible version constraints. It handles various Cargo version
++    specification formats including comparison operators, tilde requirements,
++    wildcard requirements, and caret requirements.
++    
++    Parameters:
++        cargo_ver (str): The version specification string as used by Cargo. Can contain
++                        multiple comma-separated version constraints. Supports formats like:
++                        - Comparison requirements: '>=1.0', '<2.0', '=1.5'
++                        - Tilde requirements: '~1.2.3' (compatible within patch level)
++                        - Wildcard requirements: '1.2.*' (any patch version)
++                        - Caret requirements: '^1.2.3' (compatible within same major version)
++                        - Bare versions: '1.2.3' (treated as caret requirements)
++    
++    Returns:
++        List[str]: A list of version constraint strings that Meson can understand.
++                  Each constraint is in the format of comparison operator followed
++                  by version number (e.g., '>= 1.2.3', '< 2.0.0'). Returns an
++                  empty list if the input is empty or whitespace-only.
++    
++    Notes:
++        - The function automatically strips whitespace from the input and individual constraints
++        - Cargo's tilde requirements (~1.2.3) are converted to a range: >= 1.2.3 and < 1.3.0
++        - Wildcard requirements (1.2.*) are converted similarly to tilde requirements
++        - Caret requirements (^1.2.3) follow Cargo's compatibility rules based on the
++          leftmost non-zero digit
++        - Bare version numbers are treated as caret requirements
++        - Special handling for versions starting with 0, following semantic versioning rules
++    """
++    # Handle empty or whitespace-only input
++    if not cargo_ver or not cargo_ver.strip():
++        return []
++    
++    # Strip whitespace
++    cargo_ver = cargo_ver.strip()
++    
++    # Split by commas to handle multiple constraints
++    constraints = [c.strip() for c in cargo_ver.split(',') if c.strip()]
++    
++    meson_constraints = []
++    
++    for constraint in constraints:
++        # Handle comparison operators
++        if constraint.startswith('>='):
++            version = constraint[2:].strip()
++            meson_constraints.append(f">= {version}")
++        elif constraint.startswith('<='):
++            version = constraint[2:].strip()
++            meson_constraints.append(f"<= {version}")
++        elif constraint.startswith('>'):
++            version = constraint[1:].strip()
++            meson_constraints.append(f"> {version}")
++        elif constraint.startswith('<'):
++            version = constraint[1:].strip()
++            meson_constraints.append(f"< {version}")
++        elif constraint.startswith('='):
++            version = constraint[1:].strip()
++            meson_constraints.append(f"== {version}")
++        elif constraint.startswith('~'):
++            # Tilde requirements: ~1.2.3 means >=1.2.3, <1.3.0
++            version = constraint[1:].strip()
++            if '.' in version:
++                parts = version.split('.')
++                if len(parts) >= 2:
++                    major = parts[0]
++                    minor = parts[1]
++                    # For ~1.2.3, we want >=1.2.3 and <1.3.0
++                    meson_constraints.append(f">= {version}")
++                    # Construct next minor version
++                    next_minor = str(int(minor) + 1)
++                    next_version = f"{major}.{next_minor}"
++                    meson_constraints.append(f"< {next_version}")
++                else:
++                    # Fallback for malformed version
++                    meson_constraints.append(f"== {version}")
++            else:
++                # Fallback for malformed version
++                meson_constraints.append(f"== {version}")
++        elif constraint.endswith('*'):
++            # Wildcard requirements: 1.2.* means >=1.2.0, <1.3.0
++            version = constraint[:-1].strip()
++            if '.' in version:
++                parts = version.split('.')
++                if len(parts) >= 2:
++                    major = parts[0]
++                    minor = parts[1]
++                    # For 1.2.*, we want >=1.2.0 and <1.3.0
++                    meson_constraints.append(f">= {version}")
++                    # Construct next minor version
++                    next_minor = str(int(minor) + 1)
++                    next_version = f"{major}.{next_minor}"
++                    meson_constraints.append(f"< {next_version}")
++                else:
++                    # Fallback for malformed version
++                    meson_constraints.append(f"== {version}")
++            else:
++                # Fallback for malformed version
++                meson_constraints.append(f"== {version}")
++        else:
++            # Handle caret requirements or bare versions
++            # Caret requirements: ^1.2.3 means >=1.2.3, <2.0.0
++            # For bare versions, treat as caret requirements
++            if constraint.startswith('^'):
++                version = constraint[1:].strip()
++            else:
++                version = constraint
++            
++            # Parse version components
++            parts = version.split('.')
++            if len(parts) >= 1:
++                major = parts[0]
++                # For caret requirements, we want >=version and <major+1.0.0
++                meson_constraints.append(f">= {version}")
++                if major.isdigit():
++                    next_major = str(int(major) + 1)
++                    next_version = f"{next_major}.0.0"
++                    meson_constraints.append(f"< {next_version}")
++                else:
++                    # Fallback for malformed version
++                    meson_constraints.append(f"== {version}")
++            else:
++                # Fallback for malformed version
++                meson_constraints.append(f"== {version}")
++    
++    return meson_constraints
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..b2ab9e9
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,6 @@
++from setuptools import setup, find_packages
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file

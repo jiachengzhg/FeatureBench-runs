@@ -1,0 +1,122 @@
+2025-12-19 15:03:17,803 - INFO - ============================================================
+2025-12-19 15:03:17,803 - INFO - Starting evaluation for instance: astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1
+2025-12-19 15:03:17,803 - INFO - Level: 1
+2025-12-19 15:03:17,803 - INFO - Attempt: 1
+2025-12-19 15:03:17,803 - INFO - ============================================================
+2025-12-19 15:03:17,814 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 15:03:17,814 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_astropy-instance_493bb78b
+2025-12-19 15:03:17,816 - INFO - Image docker.io/libercoders/acebench-specs_astropy-instance_493bb78b found locally
+2025-12-19 15:03:17,816 - INFO - Creating container: ace-eval-astropy__astropy-b0db0daa-test_tiled_compression-a4fe298a-lv1-attempt-1
+2025-12-19 15:03:17,817 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 15:03:17,817 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 15:03:18,227 - INFO - Container ace-eval-astropy__astropy-b0db0daa-test_tiled_compression-a4fe298a-lv1-attempt-1 created successfully
+2025-12-19 15:03:18,227 - INFO - Starting Level 1 evaluation for astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1
+2025-12-19 15:03:18,227 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 15:03:18,667 - INFO - Restore project exit code: 0
+2025-12-19 15:03:18,668 - INFO - Output: 
+2025-12-19 15:03:18,668 - INFO - Step 2: Applying patch to mask files
+2025-12-19 15:03:18,681 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 15:03:18,829 - INFO - Mask patch apply exit code: 0
+2025-12-19 15:03:18,829 - INFO - Mask patch output: /tmp/mask_patch.diff:51: new blank line at EOF.
++
+/tmp/mask_patch.diff:1920: new blank line at EOF.
++
+/tmp/mask_patch.diff:2741: new blank line at EOF.
++
+/tmp/mask_patch.diff:2910: new blank line at EOF.
++
+/tmp/mask_patch.diff:3668: new blank line at EOF.
++
+warning: squelched 2 whitespace errors
+warning: 7 lines add whitespace errors.
+
+2025-12-19 15:03:18,829 - INFO - Successfully applied mask patch
+2025-12-19 15:03:18,829 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 15:03:18,842 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 15:03:18,843 - INFO - Deleting F2P test file: /testbed/astropy/io/fits/hdu/compressed/tests/test_tiled_compression.py
+2025-12-19 15:03:18,996 - INFO - Successfully deleted F2P test file: /testbed/astropy/io/fits/hdu/compressed/tests/test_tiled_compression.py
+2025-12-19 15:03:18,996 - INFO - Step 3: Reinitializing git repository
+2025-12-19 15:03:20,784 - INFO - Step 4: Applying agent patch
+2025-12-19 15:03:20,794 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 15:03:20,950 - INFO - Patch apply exit code: 0
+2025-12-19 15:03:20,950 - INFO - Patch output: /tmp/agent_patch.diff:14: trailing whitespace.
+    
+/tmp/agent_patch.diff:18: trailing whitespace.
+    
+/tmp/agent_patch.diff:23: trailing whitespace.
+    
+/tmp/agent_patch.diff:29: trailing whitespace.
+    
+/tmp/agent_patch.diff:35: trailing whitespace.
+    
+Checking patch astropy/io/fits/card.py...
+Checking patch astropy/io/fits/column.py...
+Checking patch astropy/io/fits/file.py...
+Checking patch astropy/io/fits/fitsrec.py...
+Checking patch astropy/io/fits/hdu/base.py...
+Checking patch astropy/io/fits/hdu/compressed/_codecs.py...
+Checking patch astropy/io/fits/hdu/image.py...
+Checking patch astropy/io/fits/header.py...
+Checking patch astropy/io/fits/util.py...
+Checking patch astropy/io/fits/verify.py...
+Checking patch astropy/io/fits/verify.py.backup...
+Applied patch astropy/io/fits/card.py cleanly.
+Applied patch astropy/io/fits/column.py cleanly.
+Applied patch astropy/io/fits/file.py cleanly.
+Applied patch astropy/io/fits/fitsrec.py cleanly.
+Applied patch astropy/io/fits/hdu/base.py cleanly.
+Applied patch astropy/io/fits/hdu/compressed/_codecs.py cleanly.
+Applied patch astropy/io/fits/hdu/image.py cleanly.
+Applied patch astropy/io/fits/header.py cleanly.
+Applied patch astropy/io/fits/util.py cleanly.
+Applied patch astropy/io/fits/verify.py cleanly.
+Applied patch astropy/io/fits/verify.py.backup cleanly.
+warning: squelched 442 whitespace errors
+warning: 446 lines applied after fixing whitespace errors.
+
+2025-12-19 15:03:20,950 - INFO - >>>>> Applied Patch
+2025-12-19 15:03:20,950 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 15:03:20,950 - INFO - F2P test path: /testbed/astropy/io/fits/hdu/compressed/tests/test_tiled_compression.py
+2025-12-19 15:03:21,102 - INFO - Delete F2P file exit code: 0
+2025-12-19 15:03:21,102 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 15:03:21,242 - INFO - Reverse apply exit code: 0
+2025-12-19 15:03:21,242 - INFO - Reverse apply output: 
+2025-12-19 15:03:21,242 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 15:03:21,243 - INFO - Step 6: Running tests
+2025-12-19 15:03:21,243 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 15:03:21,243 - INFO - Test timeout: 600s
+2025-12-19 15:03:21,243 - INFO - Running F2P test: /testbed/astropy/io/fits/hdu/compressed/tests/test_tiled_compression.py
+2025-12-19 15:03:22,857 - INFO - F2P test exit code: 4
+2025-12-19 15:03:22,857 - INFO - F2P output (truncated): ImportError while loading conftest '/testbed/astropy/io/fits/hdu/compressed/tests/conftest.py'.
+astropy/io/fits/__init__.py:74: in <module>
+    from . import card, column, convenience, hdu
+astropy/io/fits/card.py:12: in <module>
+    from .verify import VerifyError, VerifyWarning, _ErrList, _Verify
+E     File "/testbed/astropy/io/fits/verify.py", line 339
+E       element += 1
+E   IndentationError: unexpected indent
+
+2025-12-19 15:03:22,858 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1/attempt-1/test_output.txt
+2025-12-19 15:03:22,858 - INFO - Running 5 P2P tests
+2025-12-19 15:03:22,858 - INFO - Running P2P test: /testbed/astropy/timeseries/io/kepler.py
+2025-12-19 15:03:24,044 - INFO - P2P test /testbed/astropy/timeseries/io/kepler.py exit code: 1
+2025-12-19 15:03:24,044 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1/attempt-1/test_output_p2p_kepler.txt
+2025-12-19 15:03:24,044 - INFO - Running P2P test: /testbed/astropy/utils/masked/tests/test_dynamic_subclasses.py
+2025-12-19 15:03:24,940 - INFO - P2P test /testbed/astropy/utils/masked/tests/test_dynamic_subclasses.py exit code: 1
+2025-12-19 15:03:24,940 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1/attempt-1/test_output_p2p_test_dynamic_subclasses.txt
+2025-12-19 15:03:24,940 - INFO - Running P2P test: /testbed/astropy/tests/tests/test_run_tests.py
+2025-12-19 15:03:25,830 - INFO - P2P test /testbed/astropy/tests/tests/test_run_tests.py exit code: 1
+2025-12-19 15:03:25,831 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1/attempt-1/test_output_p2p_test_run_tests.txt
+2025-12-19 15:03:25,831 - INFO - Running P2P test: /testbed/astropy/cosmology/_src/default.py
+2025-12-19 15:03:26,729 - INFO - P2P test /testbed/astropy/cosmology/_src/default.py exit code: 1
+2025-12-19 15:03:26,729 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1/attempt-1/test_output_p2p_default.txt
+2025-12-19 15:03:26,729 - INFO - Running P2P test: /testbed/astropy/modeling/tests/test_spline.py
+2025-12-19 15:03:27,650 - INFO - P2P test /testbed/astropy/modeling/tests/test_spline.py exit code: 1
+2025-12-19 15:03:27,652 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1/attempt-1/test_output_p2p_test_spline.txt
+2025-12-19 15:03:27,652 - INFO - ============================================================
+2025-12-19 15:03:27,653 - INFO - Evaluation completed for astropy__astropy.b0db0daa.test_tiled_compression.a4fe298a.lv1
+2025-12-19 15:03:27,653 - INFO - Resolved: False
+2025-12-19 15:03:27,653 - INFO - F2P Pass rate: 0.0
+2025-12-19 15:03:27,653 - INFO - ============================================================
+2025-12-19 15:03:27,653 - INFO - Stopping and removing container
+2025-12-19 15:03:38,215 - INFO - Container removed successfully

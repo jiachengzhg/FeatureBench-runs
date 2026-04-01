@@ -1,0 +1,1304 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 170 items
+
+tests/tests_fabric/test_connector.py FFFFFFsFFFFFFFFssssssssssssFFsFFsFF [ 20%]
+FFFFFFFFFFFFFFFssFFFFFFFFsFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFsFFFFFFFF [ 62%]
+FFFFFFFFFFsFFFFFFFFFFFFFFFFsssssFFFFFFFFFFFFFFFFFFFFFsFsFFF.FFF          [100%]
+
+=================================== FAILURES ===================================
+____________________ test_accelerator_choice_tpu[tpu-auto] _____________________
+tests/tests_fabric/test_connector.py:84: in test_accelerator_choice_tpu
+    connector = _Connector(accelerator=accelerator, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________________ test_accelerator_choice_tpu[tpu-1] ______________________
+tests/tests_fabric/test_connector.py:84: in test_accelerator_choice_tpu
+    connector = _Connector(accelerator=accelerator, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________________ test_accelerator_choice_tpu[tpu-devices2] ___________________
+tests/tests_fabric/test_connector.py:84: in test_accelerator_choice_tpu
+    connector = _Connector(accelerator=accelerator, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________________ test_accelerator_choice_tpu[tpu-8] ______________________
+tests/tests_fabric/test_connector.py:84: in test_accelerator_choice_tpu
+    connector = _Connector(accelerator=accelerator, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________________ test_accelerator_choice_tpu[auto-1] ______________________
+tests/tests_fabric/test_connector.py:84: in test_accelerator_choice_tpu
+    connector = _Connector(accelerator=accelerator, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________________ test_accelerator_choice_tpu[auto-8] ______________________
+tests/tests_fabric/test_connector.py:84: in test_accelerator_choice_tpu
+    connector = _Connector(accelerator=accelerator, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_custom_cluster_environment_in_slurm_environment _____________
+tests/tests_fabric/test_connector.py:136: in test_custom_cluster_environment_in_slurm_environment
+    connector = _Connector(
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________________________ test_custom_accelerator ____________________________
+tests/tests_fabric/test_connector.py:201: in test_custom_accelerator
+    connector = _Connector(strategy=strategy, devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__ test_fallback_from_ddp_spawn_to_ddp_on_cluster[env_vars0-SLURMEnvironment] __
+tests/tests_fabric/test_connector.py:249: in test_fallback_from_ddp_spawn_to_ddp_on_cluster
+    connector = _Connector(strategy="ddp_spawn", accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___ test_fallback_from_ddp_spawn_to_ddp_on_cluster[env_vars1-LSFEnvironment] ___
+tests/tests_fabric/test_connector.py:249: in test_fallback_from_ddp_spawn_to_ddp_on_cluster
+    connector = _Connector(strategy="ddp_spawn", accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_interactive_incompatible_backend_error __________________
+tests/tests_fabric/test_connector.py:260: in test_interactive_incompatible_backend_error
+    _Connector(strategy="ddp", accelerator="gpu", devices=2)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________________ test_precision_and_precision_plugin_raises __________________
+tests/tests_fabric/test_connector.py:272: in test_precision_and_precision_plugin_raises
+    _Connector(precision="16-true", plugins=Precision())
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_interactive_compatible_dp_strategy_gpu __________________
+tests/tests_fabric/test_connector.py:279: in test_interactive_compatible_dp_strategy_gpu
+    connector = _Connector(strategy="dp", accelerator="gpu")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________________ test_interactive_compatible_strategy_ddp_fork _________________
+tests/tests_fabric/test_connector.py:286: in test_interactive_compatible_strategy_ddp_fork
+    connector = _Connector(strategy="ddp_fork", accelerator="cpu")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_strategy_choice_multi_node_gpu[1-ddp-DDPStrategy] ____________
+tests/tests_fabric/test_connector.py:320: in test_strategy_choice_multi_node_gpu
+    connector = _Connector(num_nodes=2, accelerator="gpu", strategy=strategy, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________ test_strategy_choice_multi_node_gpu[1-ddp_spawn-DDPStrategy] _________
+tests/tests_fabric/test_connector.py:320: in test_strategy_choice_multi_node_gpu
+    connector = _Connector(num_nodes=2, accelerator="gpu", strategy=strategy, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_strategy_choice_multi_node_gpu[2-ddp-DDPStrategy] ____________
+tests/tests_fabric/test_connector.py:320: in test_strategy_choice_multi_node_gpu
+    connector = _Connector(num_nodes=2, accelerator="gpu", strategy=strategy, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________ test_strategy_choice_multi_node_gpu[2-ddp_spawn-DDPStrategy] _________
+tests/tests_fabric/test_connector.py:320: in test_strategy_choice_multi_node_gpu
+    connector = _Connector(num_nodes=2, accelerator="gpu", strategy=strategy, devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________________ test_num_nodes_input_validation ________________________
+tests/tests_fabric/test_connector.py:326: in test_num_nodes_input_validation
+    _Connector(num_nodes=0)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_cuda_accelerator_can_not_run_on_system __________________
+tests/tests_fabric/test_connector.py:333: in test_cuda_accelerator_can_not_run_on_system
+    connector = _Connector(accelerator="cpu")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________________ test_tpu_accelerator_can_not_run_on_system __________________
+tests/tests_fabric/test_connector.py:348: in test_tpu_accelerator_can_not_run_on_system
+    _Connector(accelerator="tpu", devices=8)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_accelerator_invalid_type_devices[device_count0] _____________
+tests/tests_fabric/test_connector.py:355: in test_accelerator_invalid_type_devices
+    _ = _Connector(accelerator="gpu", devices=device_count)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_accelerator_invalid_type_devices[device_count1] _____________
+tests/tests_fabric/test_connector.py:355: in test_accelerator_invalid_type_devices
+    _ = _Connector(accelerator="gpu", devices=device_count)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_accelerator_invalid_type_devices[device_count2] _____________
+tests/tests_fabric/test_connector.py:355: in test_accelerator_invalid_type_devices
+    _ = _Connector(accelerator="gpu", devices=device_count)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_accelerator_invalid_type_devices[device_count3] _____________
+tests/tests_fabric/test_connector.py:355: in test_accelerator_invalid_type_devices
+    _ = _Connector(accelerator="gpu", devices=device_count)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_accelerator_invalid_type_devices[device_count4] _____________
+tests/tests_fabric/test_connector.py:355: in test_accelerator_invalid_type_devices
+    _ = _Connector(accelerator="gpu", devices=device_count)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________________________ test_accelerator_gpu _____________________________
+tests/tests_fabric/test_connector.py:360: in test_accelerator_gpu
+    connector = _Connector(accelerator="gpu", devices=1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_accelerator_cpu_with_devices[1-SingleDeviceStrategy] ___________
+tests/tests_fabric/test_connector.py:372: in test_accelerator_cpu_with_devices
+    connector = _Connector(accelerator="cpu", devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_accelerator_cpu_with_devices[5-DDPStrategy] _______________
+tests/tests_fabric/test_connector.py:372: in test_accelerator_cpu_with_devices
+    connector = _Connector(accelerator="cpu", devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_accelerator_gpu_with_devices[1-SingleDeviceStrategy] ___________
+tests/tests_fabric/test_connector.py:383: in test_accelerator_gpu_with_devices
+    connector = _Connector(accelerator="gpu", devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______ test_accelerator_gpu_with_devices[devices1-SingleDeviceStrategy] _______
+tests/tests_fabric/test_connector.py:383: in test_accelerator_gpu_with_devices
+    connector = _Connector(accelerator="gpu", devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_accelerator_gpu_with_devices[2-DDPStrategy] _______________
+tests/tests_fabric/test_connector.py:383: in test_accelerator_gpu_with_devices
+    connector = _Connector(accelerator="gpu", devices=devices)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________________ test_accelerator_auto_with_devices_gpu ____________________
+tests/tests_fabric/test_connector.py:391: in test_accelerator_auto_with_devices_gpu
+    connector = _Connector(accelerator="auto", devices=1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________________ test_set_devices_if_none_cpu _________________________
+tests/tests_fabric/test_connector.py:397: in test_set_devices_if_none_cpu
+    connector = _Connector(accelerator="cpu", devices=3)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_unsupported_strategy_types_on_cpu_and_fallback ______________
+tests/tests_fabric/test_connector.py:404: in test_unsupported_strategy_types_on_cpu_and_fallback
+    connector = _Connector(accelerator="cpu", strategy="dp", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/test_connector.py:403: in test_unsupported_strategy_types_on_cpu_and_fallback
+    with pytest.warns(UserWarning, match="is not supported on CPUs, hence setting `strategy='ddp"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+_______________________ test_invalid_accelerator_choice ________________________
+tests/tests_fabric/test_connector.py:417: in test_invalid_accelerator_choice
+    _Connector(accelerator="cocofruit")
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________________ test_invalid_strategy_choice[cocofruit] ____________________
+tests/tests_fabric/test_connector.py:423: in test_invalid_strategy_choice
+    _Connector(strategy=invalid_strategy)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_invalid_strategy_choice[invalid_strategy1] ________________
+tests/tests_fabric/test_connector.py:423: in test_invalid_strategy_choice
+    _Connector(strategy=invalid_strategy)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_strategy_choice_cpu_str[ddp_spawn-DDPStrategy] ______________
+tests/tests_fabric/test_connector.py:434: in test_strategy_choice_cpu_str
+    connector = _Connector(strategy=strategy, accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________________ test_strategy_choice_cpu_str[ddp-DDPStrategy] _________________
+tests/tests_fabric/test_connector.py:434: in test_strategy_choice_cpu_str
+    connector = _Connector(strategy=strategy, accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_strategy_choice_gpu_str[ddp_spawn-DDPStrategy] ______________
+tests/tests_fabric/test_connector.py:449: in test_strategy_choice_gpu_str
+    connector = _Connector(strategy=strategy, accelerator="gpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________________ test_strategy_choice_gpu_str[ddp-DDPStrategy] _________________
+tests/tests_fabric/test_connector.py:449: in test_strategy_choice_gpu_str
+    connector = _Connector(strategy=strategy, accelerator="gpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_strategy_choice_gpu_str[dp-DataParallelStrategy] _____________
+tests/tests_fabric/test_connector.py:449: in test_strategy_choice_gpu_str
+    connector = _Connector(strategy=strategy, accelerator="gpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________ test_device_type_when_strategy_instance_cpu_passed ______________
+tests/tests_fabric/test_connector.py:454: in test_device_type_when_strategy_instance_cpu_passed
+    connector = _Connector(strategy=DDPStrategy(), accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________ test_device_type_when_strategy_instance_gpu_passed ______________
+tests/tests_fabric/test_connector.py:461: in test_device_type_when_strategy_instance_gpu_passed
+    connector = _Connector(strategy=DDPStrategy(), accelerator="gpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________________ test_validate_precision_type[1] ________________________
+tests/tests_fabric/test_connector.py:469: in test_validate_precision_type
+    _Connector(precision=precision)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________________ test_validate_precision_type[12] _______________________
+tests/tests_fabric/test_connector.py:469: in test_validate_precision_type
+    _Connector(precision=precision)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________________ test_validate_precision_type[invalid] _____________________
+tests/tests_fabric/test_connector.py:469: in test_validate_precision_type
+    _Connector(precision=precision)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_precision_conversion[16-16-mixed-True0] _________________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/test_connector.py:493: in test_precision_conversion
+    with warn_context(
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+_________________ test_precision_conversion[16-16-mixed-True1] _________________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/test_connector.py:493: in test_precision_conversion
+    with warn_context(
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+______________ test_precision_conversion[16-mixed-16-mixed-False] ______________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_precision_conversion[bf16-bf16-mixed-True] ________________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/test_connector.py:493: in test_precision_conversion
+    with warn_context(
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+____________ test_precision_conversion[bf16-mixed-bf16-mixed-False] ____________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_precision_conversion[32-32-true-False0] _________________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_precision_conversion[32-32-true-False1] _________________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_precision_conversion[32-true-32-true-False] _______________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_precision_conversion[64-64-true-False0] _________________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_precision_conversion[64-64-true-False1] _________________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_precision_conversion[64-true-64-true-False] _______________
+tests/tests_fabric/test_connector.py:500: in test_precision_conversion
+    connector = _Connector(precision=precision, accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________________ test_multi_device_default_strategy ______________________
+tests/tests_fabric/test_connector.py:506: in test_multi_device_default_strategy
+    connector = _Connector(strategy="auto", accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________________ test_strategy_choice_ddp_spawn_cpu ______________________
+tests/tests_fabric/test_connector.py:514: in test_strategy_choice_ddp_spawn_cpu
+    connector = _Connector(strategy="ddp_spawn", accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_strategy_choice_ddp_fork_in_interactive _________________
+tests/tests_fabric/test_connector.py:527: in test_strategy_choice_ddp_fork_in_interactive
+    connector = _Connector(accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________________ test_strategy_choice_ddp_fork_cpu _______________________
+tests/tests_fabric/test_connector.py:537: in test_strategy_choice_ddp_fork_cpu
+    connector = _Connector(strategy="ddp_fork", accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________________________ test_strategy_choice_ddp ___________________________
+tests/tests_fabric/test_connector.py:549: in test_strategy_choice_ddp
+    connector = _Connector(strategy="ddp", accelerator="gpu", devices=1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________________________ test_strategy_choice_ddp_spawn ________________________
+tests/tests_fabric/test_connector.py:559: in test_strategy_choice_ddp_spawn
+    connector = _Connector(strategy="ddp_spawn", accelerator="gpu", devices=1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______ test_strategy_choice_ddp_slurm[auto-some_name-SLURMEnvironment] ________
+tests/tests_fabric/test_connector.py:586: in test_strategy_choice_ddp_slurm
+    connector = _Connector(strategy=strategy, accelerator="cuda", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________ test_strategy_choice_ddp_slurm[auto-bash-LightningEnvironment] ________
+tests/tests_fabric/test_connector.py:586: in test_strategy_choice_ddp_slurm
+    connector = _Connector(strategy=strategy, accelerator="cuda", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________ test_strategy_choice_ddp_slurm[ddp-some_name-SLURMEnvironment] ________
+tests/tests_fabric/test_connector.py:586: in test_strategy_choice_ddp_slurm
+    connector = _Connector(strategy=strategy, accelerator="cuda", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________ test_strategy_choice_ddp_slurm[ddp-bash-LightningEnvironment] _________
+tests/tests_fabric/test_connector.py:586: in test_strategy_choice_ddp_slurm
+    connector = _Connector(strategy=strategy, accelerator="cuda", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____ test_strategy_choice_ddp_slurm[DDPStrategy-some_name-SLURMEnvironment] ____
+tests/tests_fabric/test_connector.py:586: in test_strategy_choice_ddp_slurm
+    connector = _Connector(strategy=strategy, accelerator="cuda", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____ test_strategy_choice_ddp_slurm[DDPStrategy-bash-LightningEnvironment] _____
+tests/tests_fabric/test_connector.py:586: in test_strategy_choice_ddp_slurm
+    connector = _Connector(strategy=strategy, accelerator="cuda", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________________ test_strategy_choice_ddp_torchelastic _____________________
+tests/tests_fabric/test_connector.py:607: in test_strategy_choice_ddp_torchelastic
+    connector = _Connector(accelerator="gpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________________ test_torchelastic_priority_over_slurm _____________________
+tests/tests_fabric/test_connector.py:630: in test_torchelastic_priority_over_slurm
+    assert SLURMEnvironment.detect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/plugins/environments/slurm.py:113: in detect
+    return _is_srun_used()
+           ^^^^^^^^^^^^^
+E   NameError: name '_is_srun_used' is not defined
+______________________ test_strategy_choice_ddp_kubeflow _______________________
+tests/tests_fabric/test_connector.py:649: in test_strategy_choice_ddp_kubeflow
+    connector = _Connector(accelerator="gpu", devices=2, plugins=KubeflowEnvironment())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________________ test_strategy_choice_ddp_cpu_kubeflow _____________________
+tests/tests_fabric/test_connector.py:668: in test_strategy_choice_ddp_cpu_kubeflow
+    connector = _Connector(accelerator="cpu", devices=2, plugins=KubeflowEnvironment())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________________ test_strategy_choice_ddp_cpu_slurm[auto] ___________________
+tests/tests_fabric/test_connector.py:690: in test_strategy_choice_ddp_cpu_slurm
+    connector = _Connector(strategy=strategy, accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________________ test_strategy_choice_ddp_cpu_slurm[ddp] ____________________
+tests/tests_fabric/test_connector.py:690: in test_strategy_choice_ddp_cpu_slurm
+    connector = _Connector(strategy=strategy, accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________________ test_strategy_choice_ddp_cpu_slurm[strategy2] _________________
+tests/tests_fabric/test_connector.py:690: in test_strategy_choice_ddp_cpu_slurm
+    connector = _Connector(strategy=strategy, accelerator="cpu", devices=2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________________ test_unsupported_tpu_choice __________________________
+tests/tests_fabric/test_connector.py:702: in test_unsupported_tpu_choice
+    _Connector(accelerator="tpu", precision="16-true", strategy="ddp")
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________ test_connector_with_tpu_accelerator_instance _________________
+tests/tests_fabric/test_connector.py:719: in test_connector_with_tpu_accelerator_instance
+    connector = _Connector(accelerator=accelerator, devices=1)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_ test_parallel_devices_in_strategy_conflict_with_accelerator[parallel_devices0-cuda] _
+tests/tests_fabric/test_connector.py:743: in test_parallel_devices_in_strategy_conflict_with_accelerator
+    _Connector(strategy=DDPStrategy(parallel_devices=parallel_devices), accelerator=accelerator)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_ test_parallel_devices_in_strategy_conflict_with_accelerator[parallel_devices1-tpu] _
+tests/tests_fabric/test_connector.py:743: in test_parallel_devices_in_strategy_conflict_with_accelerator
+    _Connector(strategy=DDPStrategy(parallel_devices=parallel_devices), accelerator=accelerator)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___ test_plugin_only_one_instance_for_one_type[plugins0-ClusterEnvironment] ____
+tests/tests_fabric/test_connector.py:759: in test_plugin_only_one_instance_for_one_type
+    _Connector(plugins=plugins)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______ test_plugin_only_one_instance_for_one_type[plugins1-CheckpointIO] _______
+tests/tests_fabric/test_connector.py:759: in test_plugin_only_one_instance_for_one_type
+    _Connector(plugins=plugins)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_ test_plugin_only_one_instance_for_one_type[plugins2-Precision, ClusterEnvironment] _
+tests/tests_fabric/test_connector.py:759: in test_plugin_only_one_instance_for_one_type
+    _Connector(plugins=plugins)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_passing_zero_and_empty_list_to_devices_flag[0_0-cpu] ___________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_passing_zero_and_empty_list_to_devices_flag[0_0-cuda] __________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_passing_zero_and_empty_list_to_devices_flag[0_0-mps] ___________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_passing_zero_and_empty_list_to_devices_flag[0_0-tpu] ___________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_passing_zero_and_empty_list_to_devices_flag[0_1-cpu] ___________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_passing_zero_and_empty_list_to_devices_flag[0_1-cuda] __________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_passing_zero_and_empty_list_to_devices_flag[0_1-mps] ___________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_passing_zero_and_empty_list_to_devices_flag[0_1-tpu] ___________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________ test_passing_zero_and_empty_list_to_devices_flag[devices2-cpu] ________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______ test_passing_zero_and_empty_list_to_devices_flag[devices2-cuda] ________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________ test_passing_zero_and_empty_list_to_devices_flag[devices2-mps] ________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________ test_passing_zero_and_empty_list_to_devices_flag[devices2-tpu] ________
+tests/tests_fabric/test_connector.py:766: in test_passing_zero_and_empty_list_to_devices_flag
+    _Connector(accelerator=accelerator, devices=devices)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_gpu_accelerator_backend_choice[cuda-CUDAAccelerator] ___________
+tests/tests_fabric/test_connector.py:777: in test_gpu_accelerator_backend_choice
+    connector = _Connector(accelerator="gpu")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________________ test_gpu_accelerator_backend_choice_cuda ___________________
+tests/tests_fabric/test_connector.py:785: in test_gpu_accelerator_backend_choice_cuda
+    connector = _Connector(accelerator="gpu")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________________ test_gpu_accelerator_backend_choice_mps ____________________
+/opt/miniconda3/envs/testbed/lib/python3.12/unittest/mock.py:1393: in patched
+    with self.decoration_helper(patched,
+/opt/miniconda3/envs/testbed/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/unittest/mock.py:1375: in decoration_helper
+    arg = exit_stack.enter_context(patching)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/contextlib.py:526: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/unittest/mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/unittest/mock.py:1437: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'lightning.fabric.accelerators.mps' from '/testbed/src/lightning/fabric/accelerators/mps.py'> does not have the attribute '_get_all_available_mps_gpus'
+_______________ test_gpu_accelerator_no_gpu_backend_found_error ________________
+tests/tests_fabric/test_connector.py:803: in test_gpu_accelerator_no_gpu_backend_found_error
+    _Connector(accelerator="gpu")
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_ddp_fork_on_unsupported_platform[ddp_fork] ________________
+tests/tests_fabric/test_connector.py:814: in test_ddp_fork_on_unsupported_platform
+    _Connector(strategy=strategy)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_ddp_fork_on_unsupported_platform[ddp_notebook] ______________
+tests/tests_fabric/test_connector.py:814: in test_ddp_fork_on_unsupported_platform
+    _Connector(strategy=strategy)
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_selection[64-true-auto-DoublePrecision] ____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_precision_selection[32-true-auto-Precision] _______________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_precision_selection[16-true-auto-HalfPrecision] _____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_selection[bf16-true-auto-HalfPrecision] ____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_selection[16-mixed-auto-MixedPrecision] ____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________ test_precision_selection[bf16-mixed-auto-MixedPrecision] ___________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_precision_selection[32-true-fsdp-FSDPPrecision] _____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________ test_precision_selection[16-true-fsdp-FSDPPrecision] _____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_selection[bf16-true-fsdp-FSDPPrecision] ____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_selection[16-mixed-fsdp-FSDPPrecision] _____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________ test_precision_selection[bf16-mixed-fsdp-FSDPPrecision] ____________
+tests/tests_fabric/test_connector.py:839: in test_precision_selection
+    connector = _Connector(precision=precision_str, strategy=strategy_str)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________________ test_precision_selection_16_on_cpu_warns ___________________
+tests/tests_fabric/test_connector.py:848: in test_precision_selection_16_on_cpu_warns
+    _Connector(accelerator="cpu", precision="16-mixed")
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+
+During handling of the above exception, another exception occurred:
+tests/tests_fabric/test_connector.py:844: in test_precision_selection_16_on_cpu_warns
+    with pytest.warns(
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+_________ test_precision_selection_amp_ddp[False-MixedPrecision-ddp-2] _________
+tests/tests_fabric/test_connector.py:868: in test_precision_selection_amp_ddp
+    connector = _Connector(
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______ test_precision_selection_amp_ddp[False-MixedPrecision-ddp_spawn-2] ______
+tests/tests_fabric/test_connector.py:868: in test_precision_selection_amp_ddp
+    connector = _Connector(
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________ test_precision_selection_amp_ddp[True-MyAMP-ddp-2] ______________
+tests/tests_fabric/test_connector.py:868: in test_precision_selection_amp_ddp
+    connector = _Connector(
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________ test_precision_selection_amp_ddp[True-MyAMP-ddp_spawn-2] ___________
+tests/tests_fabric/test_connector.py:868: in test_precision_selection_amp_ddp
+    connector = _Connector(
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_selection_model_parallel[32-true-False] ____________
+tests/tests_fabric/test_connector.py:887: in test_precision_selection_model_parallel
+    _Connector(precision=precision, strategy=ModelParallelStrategy(lambda x, _: x))
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_selection_model_parallel[16-true-False] ____________
+tests/tests_fabric/test_connector.py:887: in test_precision_selection_model_parallel
+    _Connector(precision=precision, strategy=ModelParallelStrategy(lambda x, _: x))
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________ test_precision_selection_model_parallel[bf16-true-False] ___________
+tests/tests_fabric/test_connector.py:887: in test_precision_selection_model_parallel
+    _Connector(precision=precision, strategy=ModelParallelStrategy(lambda x, _: x))
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_selection_model_parallel[16-mixed-True] ____________
+tests/tests_fabric/test_connector.py:887: in test_precision_selection_model_parallel
+    _Connector(precision=precision, strategy=ModelParallelStrategy(lambda x, _: x))
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________ test_precision_selection_model_parallel[bf16-mixed-False] ___________
+tests/tests_fabric/test_connector.py:887: in test_precision_selection_model_parallel
+    _Connector(precision=precision, strategy=ModelParallelStrategy(lambda x, _: x))
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________________ test_bitsandbytes_precision_cuda_required ___________________
+tests/tests_fabric/test_connector.py:894: in test_bitsandbytes_precision_cuda_required
+    _Connector(accelerator="cpu", plugins=BitsandbytesPrecision(mode="int8"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/plugins/precision/bitsandbytes.py:92: in __init__
+    "nf4": globals_["_NF4Linear"],
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: '_NF4Linear'
+_______ test_strategy_str_passed_being_case_insensitive[DDP-DDPStrategy] _______
+tests/tests_fabric/test_connector.py:900: in test_strategy_str_passed_being_case_insensitive
+    connector = _Connector(strategy=strategy)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______ test_strategy_str_passed_being_case_insensitive[Ddp-DDPStrategy] _______
+tests/tests_fabric/test_connector.py:900: in test_strategy_str_passed_being_case_insensitive
+    connector = _Connector(strategy=strategy)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_______________ test_precision_from_environment[None-Precision] ________________
+tests/tests_fabric/test_connector.py:921: in test_precision_from_environment
+    connector = _Connector(accelerator="cuda")  # need to use cuda, because AMP not available on CPU
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________ test_precision_from_environment[64-true-DoublePrecision] ___________
+tests/tests_fabric/test_connector.py:921: in test_precision_from_environment
+    connector = _Connector(accelerator="cuda")  # need to use cuda, because AMP not available on CPU
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+______________ test_precision_from_environment[32-true-Precision] ______________
+tests/tests_fabric/test_connector.py:921: in test_precision_from_environment
+    connector = _Connector(accelerator="cuda")  # need to use cuda, because AMP not available on CPU
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+____________ test_precision_from_environment[16-true-HalfPrecision] ____________
+tests/tests_fabric/test_connector.py:921: in test_precision_from_environment
+    connector = _Connector(accelerator="cuda")  # need to use cuda, because AMP not available on CPU
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+___________ test_precision_from_environment[16-mixed-MixedPrecision] ___________
+tests/tests_fabric/test_connector.py:921: in test_precision_from_environment
+    connector = _Connector(accelerator="cuda")  # need to use cuda, because AMP not available on CPU
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_ test_accelerator_strategy_from_environment[None-None-CPUAccelerator-SingleDeviceStrategy] _
+tests/tests_fabric/test_connector.py:947: in test_accelerator_strategy_from_environment
+    connector = _Connector(accelerator="cpu" if accelerator is None else "auto")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_ test_accelerator_strategy_from_environment[cpu-None-CPUAccelerator-SingleDeviceStrategy] _
+tests/tests_fabric/test_connector.py:947: in test_accelerator_strategy_from_environment
+    connector = _Connector(accelerator="cpu" if accelerator is None else "auto")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_ test_accelerator_strategy_from_environment[cpu-ddp-CPUAccelerator-DDPStrategy] _
+tests/tests_fabric/test_connector.py:947: in test_accelerator_strategy_from_environment
+    connector = _Connector(accelerator="cpu" if accelerator is None else "auto")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_ test_accelerator_strategy_from_environment[cuda-dp-CUDAAccelerator-DataParallelStrategy] _
+tests/tests_fabric/test_connector.py:947: in test_accelerator_strategy_from_environment
+    connector = _Connector(accelerator="cpu" if accelerator is None else "auto")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+________________________ test_devices_from_environment _________________________
+tests/tests_fabric/test_connector.py:956: in test_devices_from_environment
+    connector = _Connector(accelerator="cuda")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________________ test_arguments_from_environment_collision ___________________
+tests/tests_fabric/test_connector.py:968: in test_arguments_from_environment_collision
+    _Connector(accelerator="cuda")
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_________________________ test_fsdp_unsupported_on_cpu _________________________
+tests/tests_fabric/test_connector.py:1005: in test_fsdp_unsupported_on_cpu
+    _Connector(accelerator="cpu", strategy="fsdp")
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________________ test_connector_auto_selection[False] _____________________
+tests/tests_fabric/test_connector.py:1054: in test_connector_auto_selection
+    connector = _Connector()
+                ^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+_____________________ test_connector_auto_selection[True] ______________________
+tests/tests_fabric/test_connector.py:1054: in test_connector_auto_selection
+    connector = _Connector()
+                ^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+__________________ test_xla_fsdp_automatic_strategy_selection __________________
+tests/tests_fabric/test_connector.py:1133: in test_xla_fsdp_automatic_strategy_selection
+    connector = _Connector(accelerator="tpu", strategy="fsdp")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/connector.py:208: in __init__
+    self._parse_and_validate_arguments()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: '_Connector' object has no attribute '_parse_and_validate_arguments'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/tests_fabric/test_connector.py::test_connector_defaults_match_fabric_defaults
+SKIPPED [1] tests/tests_fabric/test_connector.py:94: Requires: [Standalone execution]
+SKIPPED [12] tests/tests_fabric/test_connector.py:290: Requires: [MPS]
+SKIPPED [2] tests/tests_fabric/test_connector.py:308: Requires: [Deepspeed]
+SKIPPED [2] tests/tests_fabric/test_connector.py:408: Requires: [MPS]
+SKIPPED [1] tests/tests_fabric/test_connector.py:438: Requires: [Deepspeed]
+SKIPPED [1] tests/tests_fabric/test_connector.py:728: Requires: [MPS]
+SKIPPED [1] tests/tests_fabric/test_connector.py:769: Requires: [MPS]
+SKIPPED [5] tests/tests_fabric/test_connector.py:817: Requires: [Deepspeed]
+SKIPPED [1] tests/tests_fabric/test_connector.py:925: Requires: [MPS]
+SKIPPED [1] tests/tests_fabric/test_connector.py:925: Requires: [Deepspeed]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_choice_tpu[tpu-auto]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_choice_tpu[tpu-1]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_choice_tpu[tpu-devices2]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_choice_tpu[tpu-8]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_choice_tpu[auto-1]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_choice_tpu[auto-8]
+FAILED tests/tests_fabric/test_connector.py::test_custom_cluster_environment_in_slurm_environment
+FAILED tests/tests_fabric/test_connector.py::test_custom_accelerator - Attrib...
+FAILED tests/tests_fabric/test_connector.py::test_fallback_from_ddp_spawn_to_ddp_on_cluster[env_vars0-SLURMEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_fallback_from_ddp_spawn_to_ddp_on_cluster[env_vars1-LSFEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_interactive_incompatible_backend_error
+FAILED tests/tests_fabric/test_connector.py::test_precision_and_precision_plugin_raises
+FAILED tests/tests_fabric/test_connector.py::test_interactive_compatible_dp_strategy_gpu
+FAILED tests/tests_fabric/test_connector.py::test_interactive_compatible_strategy_ddp_fork
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_multi_node_gpu[1-ddp-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_multi_node_gpu[1-ddp_spawn-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_multi_node_gpu[2-ddp-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_multi_node_gpu[2-ddp_spawn-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_num_nodes_input_validation
+FAILED tests/tests_fabric/test_connector.py::test_cuda_accelerator_can_not_run_on_system
+FAILED tests/tests_fabric/test_connector.py::test_tpu_accelerator_can_not_run_on_system
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_invalid_type_devices[device_count0]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_invalid_type_devices[device_count1]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_invalid_type_devices[device_count2]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_invalid_type_devices[device_count3]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_invalid_type_devices[device_count4]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_gpu - Attribute...
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_cpu_with_devices[1-SingleDeviceStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_cpu_with_devices[5-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_gpu_with_devices[1-SingleDeviceStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_gpu_with_devices[devices1-SingleDeviceStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_gpu_with_devices[2-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_auto_with_devices_gpu
+FAILED tests/tests_fabric/test_connector.py::test_set_devices_if_none_cpu - A...
+FAILED tests/tests_fabric/test_connector.py::test_unsupported_strategy_types_on_cpu_and_fallback
+FAILED tests/tests_fabric/test_connector.py::test_invalid_accelerator_choice
+FAILED tests/tests_fabric/test_connector.py::test_invalid_strategy_choice[cocofruit]
+FAILED tests/tests_fabric/test_connector.py::test_invalid_strategy_choice[invalid_strategy1]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_cpu_str[ddp_spawn-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_cpu_str[ddp-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_gpu_str[ddp_spawn-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_gpu_str[ddp-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_gpu_str[dp-DataParallelStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_device_type_when_strategy_instance_cpu_passed
+FAILED tests/tests_fabric/test_connector.py::test_device_type_when_strategy_instance_gpu_passed
+FAILED tests/tests_fabric/test_connector.py::test_validate_precision_type[1]
+FAILED tests/tests_fabric/test_connector.py::test_validate_precision_type[12]
+FAILED tests/tests_fabric/test_connector.py::test_validate_precision_type[invalid]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[16-16-mixed-True0]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[16-16-mixed-True1]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[16-mixed-16-mixed-False]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[bf16-bf16-mixed-True]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[bf16-mixed-bf16-mixed-False]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[32-32-true-False0]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[32-32-true-False1]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[32-true-32-true-False]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[64-64-true-False0]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[64-64-true-False1]
+FAILED tests/tests_fabric/test_connector.py::test_precision_conversion[64-true-64-true-False]
+FAILED tests/tests_fabric/test_connector.py::test_multi_device_default_strategy
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_spawn_cpu
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_fork_in_interactive
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_fork_cpu
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp - Attri...
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_spawn
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_slurm[auto-some_name-SLURMEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_slurm[auto-bash-LightningEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_slurm[ddp-some_name-SLURMEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_slurm[ddp-bash-LightningEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_slurm[DDPStrategy-some_name-SLURMEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_slurm[DDPStrategy-bash-LightningEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_torchelastic
+FAILED tests/tests_fabric/test_connector.py::test_torchelastic_priority_over_slurm
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_kubeflow
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_cpu_kubeflow
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_cpu_slurm[auto]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_cpu_slurm[ddp]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_choice_ddp_cpu_slurm[strategy2]
+FAILED tests/tests_fabric/test_connector.py::test_unsupported_tpu_choice - At...
+FAILED tests/tests_fabric/test_connector.py::test_connector_with_tpu_accelerator_instance
+FAILED tests/tests_fabric/test_connector.py::test_parallel_devices_in_strategy_conflict_with_accelerator[parallel_devices0-cuda]
+FAILED tests/tests_fabric/test_connector.py::test_parallel_devices_in_strategy_conflict_with_accelerator[parallel_devices1-tpu]
+FAILED tests/tests_fabric/test_connector.py::test_plugin_only_one_instance_for_one_type[plugins0-ClusterEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_plugin_only_one_instance_for_one_type[plugins1-CheckpointIO]
+FAILED tests/tests_fabric/test_connector.py::test_plugin_only_one_instance_for_one_type[plugins2-Precision, ClusterEnvironment]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[0_0-cpu]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[0_0-cuda]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[0_0-mps]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[0_0-tpu]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[0_1-cpu]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[0_1-cuda]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[0_1-mps]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[0_1-tpu]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[devices2-cpu]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[devices2-cuda]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[devices2-mps]
+FAILED tests/tests_fabric/test_connector.py::test_passing_zero_and_empty_list_to_devices_flag[devices2-tpu]
+FAILED tests/tests_fabric/test_connector.py::test_gpu_accelerator_backend_choice[cuda-CUDAAccelerator]
+FAILED tests/tests_fabric/test_connector.py::test_gpu_accelerator_backend_choice_cuda
+FAILED tests/tests_fabric/test_connector.py::test_gpu_accelerator_backend_choice_mps
+FAILED tests/tests_fabric/test_connector.py::test_gpu_accelerator_no_gpu_backend_found_error
+FAILED tests/tests_fabric/test_connector.py::test_ddp_fork_on_unsupported_platform[ddp_fork]
+FAILED tests/tests_fabric/test_connector.py::test_ddp_fork_on_unsupported_platform[ddp_notebook]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[64-true-auto-DoublePrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[32-true-auto-Precision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[16-true-auto-HalfPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[bf16-true-auto-HalfPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[16-mixed-auto-MixedPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[bf16-mixed-auto-MixedPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[32-true-fsdp-FSDPPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[16-true-fsdp-FSDPPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[bf16-true-fsdp-FSDPPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[16-mixed-fsdp-FSDPPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection[bf16-mixed-fsdp-FSDPPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_16_on_cpu_warns
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_amp_ddp[False-MixedPrecision-ddp-2]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_amp_ddp[False-MixedPrecision-ddp_spawn-2]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_amp_ddp[True-MyAMP-ddp-2]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_amp_ddp[True-MyAMP-ddp_spawn-2]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_model_parallel[32-true-False]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_model_parallel[16-true-False]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_model_parallel[bf16-true-False]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_model_parallel[16-mixed-True]
+FAILED tests/tests_fabric/test_connector.py::test_precision_selection_model_parallel[bf16-mixed-False]
+FAILED tests/tests_fabric/test_connector.py::test_bitsandbytes_precision_cuda_required
+FAILED tests/tests_fabric/test_connector.py::test_strategy_str_passed_being_case_insensitive[DDP-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_strategy_str_passed_being_case_insensitive[Ddp-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_precision_from_environment[None-Precision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_from_environment[64-true-DoublePrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_from_environment[32-true-Precision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_from_environment[16-true-HalfPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_precision_from_environment[16-mixed-MixedPrecision]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_strategy_from_environment[None-None-CPUAccelerator-SingleDeviceStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_strategy_from_environment[cpu-None-CPUAccelerator-SingleDeviceStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_strategy_from_environment[cpu-ddp-CPUAccelerator-DDPStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_accelerator_strategy_from_environment[cuda-dp-CUDAAccelerator-DataParallelStrategy]
+FAILED tests/tests_fabric/test_connector.py::test_devices_from_environment - ...
+FAILED tests/tests_fabric/test_connector.py::test_arguments_from_environment_collision
+FAILED tests/tests_fabric/test_connector.py::test_fsdp_unsupported_on_cpu - A...
+FAILED tests/tests_fabric/test_connector.py::test_connector_auto_selection[False]
+FAILED tests/tests_fabric/test_connector.py::test_connector_auto_selection[True]
+FAILED tests/tests_fabric/test_connector.py::test_xla_fsdp_automatic_strategy_selection
+================== 142 failed, 1 passed, 27 skipped in 4.83s ===================

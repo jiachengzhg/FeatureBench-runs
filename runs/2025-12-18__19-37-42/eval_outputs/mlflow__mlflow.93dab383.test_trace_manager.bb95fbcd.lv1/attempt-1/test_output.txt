@@ -1,0 +1,237 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+tests/tracing/test_trace_manager.py::test_aggregator_singleton FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 10%]
+tests/tracing/test_trace_manager.py::test_add_spans FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 20%]
+tests/tracing/test_trace_manager.py::test_add_and_pop_span_thread_safety FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 30%]
+tests/tracing/test_trace_manager.py::test_traces_buffer_expires_after_ttl FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 40%]
+tests/tracing/test_trace_manager.py::test_traces_buffer_expires_and_log_when_timeout_is_set FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 50%]
+tests/tracing/test_trace_manager.py::test_traces_buffer_max_size_limit FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 60%]
+tests/tracing/test_trace_manager.py::test_get_span_from_id FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 70%]
+tests/tracing/test_trace_manager.py::test_get_root_span_id FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 80%]
+tests/tracing/test_trace_manager.py::test_register_prompt FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [ 90%]
+tests/tracing/test_trace_manager.py::test_register_prompt_thread_safety FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_aggregator_singleton ___________________________
+tests/tracing/test_trace_manager.py:15: in test_aggregator_singleton
+    obj1 = InMemoryTraceManager.get_instance()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa082568250>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa082568250>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+________________________________ test_add_spans ________________________________
+tests/tracing/test_trace_manager.py:21: in test_add_spans
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa08254d710>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa08254d710>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________ test_add_and_pop_span_thread_safety ______________________
+tests/tracing/test_trace_manager.py:79: in test_add_and_pop_span_thread_safety
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa0824e9810>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa0824e9810>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________ test_traces_buffer_expires_after_ttl _____________________
+tests/tracing/test_trace_manager.py:111: in test_traces_buffer_expires_after_ttl
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa08255bed0>
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa08252f510>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa08252f510>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+____________ test_traces_buffer_expires_and_log_when_timeout_is_set ____________
+tests/tracing/test_trace_manager.py:135: in test_traces_buffer_expires_and_log_when_timeout_is_set
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa082516b10>
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa082515610>
+mlflow/tracing/trace_manager.py:87: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa082515610>
+        timeout_seconds = 1
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+______________________ test_traces_buffer_max_size_limit _______________________
+tests/tracing/test_trace_manager.py:157: in test_traces_buffer_max_size_limit
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0824d8ed0>
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa0824dbd50>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa0824dbd50>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+____________________________ test_get_span_from_id _____________________________
+tests/tracing/test_trace_manager.py:181: in test_get_span_from_id
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa08254db10>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa08254db10>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+____________________________ test_get_root_span_id _____________________________
+tests/tracing/test_trace_manager.py:203: in test_get_root_span_id
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa0825a4390>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa0825a4390>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________________ test_register_prompt _____________________________
+tests/tracing/test_trace_manager.py:223: in test_register_prompt
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        prompt_version = PromptVersion(name=test_prompt, version=1, template=Test template)
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa0824cf890>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa0824cf890>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+______________________ test_register_prompt_thread_safety ______________________
+tests/tracing/test_trace_manager.py:254: in test_register_prompt_thread_safety
+    trace_manager = InMemoryTraceManager.get_instance()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/tracing/trace_manager.py:128: in get_instance
+    cls._instance = cls()
+                    ^^^^^
+        cls        = <class 'mlflow.tracing.trace_manager.InMemoryTraceManager'>
+mlflow/tracing/trace_manager.py:70: in __init__
+    self._initialize_cache()
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa082698190>
+mlflow/tracing/trace_manager.py:101: in _initialize_cache
+    maxsize=MLFLOW_TRACE_BUFFER_MAX_SIZE.get(),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'MLFLOW_TRACE_BUFFER_MAX_SIZE' is not defined
+        self       = <mlflow.tracing.trace_manager.InMemoryTraceManager object at 0x7fa082698190>
+        timeout_seconds = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:03:48 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+0.02s call     tests/tracing/test_trace_manager.py::test_register_prompt
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/tracing/test_trace_manager.py::test_aggregator_singleton' 'tests/tracing/test_trace_manager.py::test_add_spans' 'tests/tracing/test_trace_manager.py::test_add_and_pop_span_thread_safety' 'tests/tracing/test_trace_manager.py::test_traces_buffer_expires_after_ttl' 'tests/tracing/test_trace_manager.py::test_traces_buffer_expires_and_log_when_timeout_is_set' 'tests/tracing/test_trace_manager.py::test_traces_buffer_max_size_limit' 'tests/tracing/test_trace_manager.py::test_get_span_from_id' 'tests/tracing/test_trace_manager.py::test_get_root_span_id' 'tests/tracing/test_trace_manager.py::test_register_prompt' 'tests/tracing/test_trace_manager.py::test_register_prompt_thread_safety'
+
+=========================== short test summary info ============================
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_aggregator_singleton
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_add_spans
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_add_and_pop_span_thread_safety
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_traces_buffer_expires_after_ttl
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_traces_buffer_expires_and_log_when_timeout_is_set
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_traces_buffer_max_size_limit
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_get_span_from_id
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_get_root_span_id
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_register_prompt
+FAILED | MEM 114.2/944.8 GB | DISK 12487.2/19842.4 GB tests/tracing/test_trace_manager.py::test_register_prompt_thread_safety
+============================== 10 failed in 0.28s ==============================

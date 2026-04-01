@@ -1,0 +1,928 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+
+Running tests with Astropy version 8.0.0.dev49+gb0db0daac.
+Running tests in /testbed/astropy/io/fits/hdu/compressed/tests/test_compression_failures.py.
+
+Date: 2025-12-19T07:02:11
+
+Platform: Linux-5.15.0-163-generic-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python3.11
+
+Full Python Version: 
+3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]
+
+encodings: sys: utf-8, locale: utf-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 2.3.3
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.1.5
+Cython: not available
+Scikit-image: not available
+asdf-astropy: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, remotedata-0.4.1, doctestplus-1.5.0, filter-subpackage-0.2.0, astropy-header-0.2.2, astropy-0.11.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, hypothesis-6.147.0, arraydiff-0.6.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 36 items
+
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py .FFFFF [ 16%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                           [100%]
+
+=================================== FAILURES ===================================
+____________ TestCompressionFunction.test_unknown_compression_type _____________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:21: in test_unknown_compression_type
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________________ TestCompressionFunction.test_zbitpix_unknown _________________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:31: in test_zbitpix_unknown
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+____________________ TestCompressionFunction.test_data_none ____________________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:41: in test_data_none
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+__________________ TestCompressionFunction.test_invalid_tform __________________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:52: in test_invalid_tform
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________________ TestCompressionFunction.test_invalid_zdither _________________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:62: in test_invalid_zdither
+    hdu = fits.CompImageHDU(np.ones((10, 10)), quantize_method=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________ TestCompressionFunction.test_header_missing_keyword[ZNAXIS] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:72: in test_header_missing_keyword
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________ TestCompressionFunction.test_header_missing_keyword[ZBITPIX] _________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:72: in test_header_missing_keyword
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+________ TestCompressionFunction.test_header_value_int_overflow[ZNAXIS] ________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:83: in test_header_value_int_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+________ TestCompressionFunction.test_header_value_int_overflow[ZVAL1] _________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:83: in test_header_value_int_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+________ TestCompressionFunction.test_header_value_int_overflow[ZVAL2] _________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:83: in test_header_value_int_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+________ TestCompressionFunction.test_header_value_int_overflow[ZBLANK] ________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:83: in test_header_value_int_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+________ TestCompressionFunction.test_header_value_int_overflow[BLANK] _________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:83: in test_header_value_int_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_______ TestCompressionFunction.test_header_value_long_overflow[ZTILE1] ________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:93: in test_header_value_long_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_______ TestCompressionFunction.test_header_value_long_overflow[ZNAXIS1] _______
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:93: in test_header_value_long_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_____ TestCompressionFunction.test_header_value_longlong_overflow[NAXIS1] ______
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:103: in test_header_value_longlong_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_____ TestCompressionFunction.test_header_value_longlong_overflow[NAXIS2] ______
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:103: in test_header_value_longlong_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_____ TestCompressionFunction.test_header_value_longlong_overflow[TNULL1] ______
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:103: in test_header_value_longlong_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_____ TestCompressionFunction.test_header_value_longlong_overflow[PCOUNT] ______
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:103: in test_header_value_longlong_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+______ TestCompressionFunction.test_header_value_longlong_overflow[THEAP] ______
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:103: in test_header_value_longlong_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_______ TestCompressionFunction.test_header_value_float_overflow[ZVAL3] ________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:113: in test_header_value_float_overflow
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+__________ TestCompressionFunction.test_header_value_negative[NAXIS1] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:123: in test_header_value_negative
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+__________ TestCompressionFunction.test_header_value_negative[NAXIS2] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:123: in test_header_value_negative
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________ TestCompressionFunction.test_header_value_negative[TFIELDS] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:123: in test_header_value_negative
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+__________ TestCompressionFunction.test_header_value_negative[PCOUNT] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:123: in test_header_value_negative
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+__ TestCompressionFunction.test_header_value_exceeds_custom_limit[ZNAXIS-999] __
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:134: in test_header_value_exceeds_custom_limit
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_ TestCompressionFunction.test_header_value_exceeds_custom_limit[TFIELDS-999] __
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:134: in test_header_value_exceeds_custom_limit
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________ TestCompressionFunction.test_header_value_no_string[TTYPE1] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:147: in test_header_value_no_string
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________ TestCompressionFunction.test_header_value_no_string[TFORM1] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:147: in test_header_value_no_string
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+________ TestCompressionFunction.test_header_value_no_string[ZCMPTYPE] _________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:147: in test_header_value_no_string
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________ TestCompressionFunction.test_header_value_no_string[ZNAME1] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:147: in test_header_value_no_string
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+________ TestCompressionFunction.test_header_value_no_string[ZQUANTIZ] _________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:147: in test_header_value_no_string
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________ TestCompressionFunction.test_header_value_no_double[TZERO1] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:157: in test_header_value_no_double
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_________ TestCompressionFunction.test_header_value_no_double[TSCAL1] __________
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:157: in test_header_value_no_double
+    hdu = fits.CompImageHDU(np.ones((10, 10)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+____ TestCompressionFunction.test_header_value_no_double_int_image[ZSCALE] _____
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:167: in test_header_value_no_double_int_image
+    hdu = fits.CompImageHDU(np.ones((10, 10), dtype=np.int32))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+_____ TestCompressionFunction.test_header_value_no_double_int_image[ZZERO] _____
+astropy/io/fits/hdu/compressed/tests/test_compression_failures.py:167: in test_header_value_no_double_int_image
+    hdu = fits.CompImageHDU(np.ones((10, 10), dtype=np.int32))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:328: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:1242: in __init__
+    super().__init__(
+astropy/io/fits/hdu/image.py:150: in __init__
+    self.data = data
+    ^^^^^^^^^
+astropy/utils/decorators.py:960: in __set__
+    ret = self.fset(obj, val)
+          ^^^^^^^^^^^^^^^^^^^
+astropy/io/fits/hdu/compressed/compressed.py:500: in data
+    ImageHDU.data.fset(self, data)
+astropy/io/fits/hdu/image.py:296: in data
+    self.update_header()
+astropy/io/fits/hdu/image.py:382: in update_header
+    self._update_pseudo_int_scale_keywords()
+astropy/io/fits/hdu/image.py:422: in _update_pseudo_int_scale_keywords
+    if self._has_data and self._standard and _is_pseudo_integer(self.data.dtype):
+                                             ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_is_pseudo_integer' is not defined
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_wrong_argument_number
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_unknown_compression_type
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_zbitpix_unknown
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_data_none
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_invalid_tform
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_invalid_zdither
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_missing_keyword[ZNAXIS]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_missing_keyword[ZBITPIX]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_int_overflow[ZNAXIS]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_int_overflow[ZVAL1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_int_overflow[ZVAL2]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_int_overflow[ZBLANK]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_int_overflow[BLANK]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_long_overflow[ZTILE1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_long_overflow[ZNAXIS1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_longlong_overflow[NAXIS1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_longlong_overflow[NAXIS2]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_longlong_overflow[TNULL1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_longlong_overflow[PCOUNT]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_longlong_overflow[THEAP]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_float_overflow[ZVAL3]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_negative[NAXIS1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_negative[NAXIS2]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_negative[TFIELDS]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_negative[PCOUNT]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_exceeds_custom_limit[ZNAXIS-999]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_exceeds_custom_limit[TFIELDS-999]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_string[TTYPE1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_string[TFORM1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_string[ZCMPTYPE]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_string[ZNAME1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_string[ZQUANTIZ]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_double[TZERO1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_double[TSCAL1]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_double_int_image[ZSCALE]
+FAILED astropy/io/fits/hdu/compressed/tests/test_compression_failures.py::TestCompressionFunction::test_header_value_no_double_int_image[ZZERO]
+========================= 35 failed, 1 passed in 2.10s =========================

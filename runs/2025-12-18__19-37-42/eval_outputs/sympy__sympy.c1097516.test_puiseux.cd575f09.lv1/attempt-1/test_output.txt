@@ -1,0 +1,215 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-8.4.2, pluggy-1.6.0
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, doctestplus-1.5.0, xdist-3.8.0, split-0.10.0, hypothesis-6.147.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 12 items
+
+sympy/polys/tests/test_puiseux.py FFFFFFFFFFFF                           [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_puiseux_ring _______________________________
+sympy/polys/tests/test_puiseux.py:14: in test_puiseux_ring
+    R, px = puiseux_ring('x', QQ)
+            ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+_________________________ test_puiseux_ring_attributes _________________________
+sympy/polys/tests/test_puiseux.py:31: in test_puiseux_ring_attributes
+    R2, px2, py2 = puiseux_ring('x, y', QQ)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:261: in __init__
+    self.poly_ring = poly_ring(symbols, domain)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:102: in ring
+    _ring = PolyRing(symbols, domain, order)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:290: in __new__
+    symbols = tuple(_parse_symbols(symbols))
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:237: in _parse_symbols
+    raise GeneratorsError(
+E   sympy.polys.polyerrors.GeneratorsError: expected a string, Symbol or expression or a non-empty sequence of strings, Symbols or expressions
+__________________________ test_puiseux_ring_methods ___________________________
+sympy/polys/tests/test_puiseux.py:45: in test_puiseux_ring_methods
+    R2, px2, py2 = puiseux_ring('x, y', QQ)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:261: in __init__
+    self.poly_ring = poly_ring(symbols, domain)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:102: in ring
+    _ring = PolyRing(symbols, domain, order)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:290: in __new__
+    symbols = tuple(_parse_symbols(symbols))
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:237: in _parse_symbols
+    raise GeneratorsError(
+E   sympy.polys.polyerrors.GeneratorsError: expected a string, Symbol or expression or a non-empty sequence of strings, Symbols or expressions
+______________________________ test_puiseux_poly _______________________________
+sympy/polys/tests/test_puiseux.py:65: in test_puiseux_poly
+    R2, px2 = puiseux_ring('x', QQ)
+              ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+_______________________ test_puiseux_poly_normalization ________________________
+sympy/polys/tests/test_puiseux.py:77: in test_puiseux_poly_normalization
+    R, x = puiseux_ring('x', QQ)
+           ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+___________________________ test_puiseux_poly_monoms ___________________________
+sympy/polys/tests/test_puiseux.py:89: in test_puiseux_poly_monoms
+    R, x = puiseux_ring('x', QQ)
+           ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+____________________________ test_puiseux_poly_repr ____________________________
+sympy/polys/tests/test_puiseux.py:105: in test_puiseux_poly_repr
+    R, x = puiseux_ring('x', QQ)
+           ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+___________________________ test_puiseux_poly_unify ____________________________
+sympy/polys/tests/test_puiseux.py:115: in test_puiseux_poly_unify
+    R, x = puiseux_ring('x', QQ)
+           ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+____________________________ test_puiseux_poly_arit ____________________________
+sympy/polys/tests/test_puiseux.py:133: in test_puiseux_poly_arit
+    _, x = puiseux_ring('x', QQ)
+           ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+____________________________ test_puiseux_poly_div _____________________________
+sympy/polys/tests/test_puiseux.py:163: in test_puiseux_poly_div
+    R, x = puiseux_ring('x', QQ)
+           ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+____________________________ test_puiseux_poly_pow _____________________________
+sympy/polys/tests/test_puiseux.py:180: in test_puiseux_poly_pow
+    R, x = puiseux_ring('x', QQ)
+           ^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in __init__
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:262: in <genexpr>
+    self.gens = tuple(self.poly_ring.gen(i) for i in range(self.ngens))
+                      ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'gen'
+____________________________ test_puiseux_poly_diff ____________________________
+sympy/polys/tests/test_puiseux.py:199: in test_puiseux_poly_diff
+    _, x, y = puiseux_ring('x, y', QQ)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:1861: in puiseux_ring
+    ring = PuiseuxRing(symbols, domain)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/puiseux.py:261: in __init__
+    self.poly_ring = poly_ring(symbols, domain)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:102: in ring
+    _ring = PolyRing(symbols, domain, order)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:290: in __new__
+    symbols = tuple(_parse_symbols(symbols))
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+sympy/polys/rings.py:237: in _parse_symbols
+    raise GeneratorsError(
+E   sympy.polys.polyerrors.GeneratorsError: expected a string, Symbol or expression or a non-empty sequence of strings, Symbols or expressions
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_ring - AttributeError:...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_ring_attributes - symp...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_ring_methods - sympy.p...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly - AttributeError:...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_normalization - A...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_monoms - Attribut...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_repr - AttributeE...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_unify - Attribute...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_arit - AttributeE...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_div - AttributeEr...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_pow - AttributeEr...
+FAILED sympy/polys/tests/test_puiseux.py::test_puiseux_poly_diff - sympy.poly...
+============================== 12 failed in 0.80s ==============================

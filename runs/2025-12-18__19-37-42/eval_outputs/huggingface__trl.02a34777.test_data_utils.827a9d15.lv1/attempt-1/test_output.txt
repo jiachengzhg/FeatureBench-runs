@@ -1,0 +1,2291 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, datadir-1.8.0, anyio-4.11.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 352 items
+
+tests/test_data_utils.py ...............................FFFFFFFFFFFFFFFF [ 13%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 33%]
+FFFFFFFFFFFFFF......FFFFFF......FFFFFF......FFFFFF......FFFFFF......FFFF [ 54%]
+FF......FFFFFF......FFFFFF......FFFFFF......FFFFFF......FFFFFF......FFFF [ 74%]
+FF......FFFFFF......FFFFFF......FFFFFF......FFFFFF......FFFFFFFFFFFF.... [ 95%]
+....FFFFFF.......                                                        [100%]
+
+=================================== FAILURES ===================================
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([5, 255000, 255006, 11214, 5341, 1801, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example2] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example3] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([5, 255000, 255006, 11214, 5341, 1801, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example5] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([193, 193, 7932, 37, 1634, 2460, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example2] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example3] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([193, 193, 7932, 37, 1634, 2460, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example5] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([2, 106, 1645, 108, 1841, 2881, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example2] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example3] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([2, 106, 1645, 108, 1841, 2881, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example5] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([2, 106, 1645, 108, 1841, 2881, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example2] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example3] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([2, 106, 1645, 108, 1841, 2881, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example5] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([1, 733, 16289, 28793, 1824, 3181, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example2] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example3] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([1, 733, 16289, 28793, 1824, 3181, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example5] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([1, 733, 16289, 28793, 1824, 3181, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example2] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example3] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([1, 733, 16289, 28793, 1824, 3181, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example5] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example0] _
+tests/test_data_utils.py:514: in test_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example1] _
+tests/test_data_utils.py:500: in test_apply_chat_template
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example2] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example3] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example4] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example5] _
+tests/test_data_utils.py:509: in test_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([5, 255000, 255006, 11214, 5341, 1801, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example2] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example3] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([5, 255000, 255006, 11214, 5341, 1801, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example5] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([100278, 9125, 198, 2675, 527, 6078, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([0, 128803, 3085, 3605, 344, 270, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([193, 193, 7932, 37, 1634, 2460, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example2] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example3] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([193, 193, 7932, 37, 1634, 2460, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example5] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([2, 106, 1645, 108, 1841, 2881, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example2] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example3] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([2, 106, 1645, 108, 1841, 2881, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example5] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([2, 106, 1645, 108, 1841, 2881, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example2] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example3] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([2, 106, 1645, 108, 1841, 2881, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example5] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:1: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([200006, 17360, 200008, 3575, 553, 17554, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 9125, 128007, 271, 38766, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([128000, 128006, 882, 128007, 271, 3923, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([1, 733, 16289, 28793, 1824, 3181, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example2] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example3] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([1, 733, 16289, 28793, 1824, 3181, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example5] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([1, 733, 16289, 28793, 1824, 3181, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example2] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example3] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1061: in apply_chat_template
+    formatted_chosen = tokenizer.apply_chat_template(chosen, tools=tools, **template_kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([1, 733, 16289, 28793, 1824, 3181, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example5] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1047: in apply_chat_template
+    formatted_completion = tokenizer.apply_chat_template(completion, tools=tools, **template_kwargs)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/tokenization_utils_base.py:1666: in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:539: in render_jinja_template
+    rendered_chat = compiled_template.render(
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:1295: in render
+    self.environment.handle_exception()
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/environment.py:942: in handle_exception
+    raise rewrite_traceback_stack(source=source)
+<template>:11: in top-level template code
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/jinja2/sandbox.py:401: in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py:447: in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+E   jinja2.exceptions.TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([32010, 1724, 2927, 338, 278, 14744, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 8948, 198, 2610, 525, 1207, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example0] _
+tests/test_data_utils.py:541: in test_maybe_apply_chat_template
+    assert isinstance(result["text"], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example1] _
+tests/test_data_utils.py:527: in test_maybe_apply_chat_template
+    result = maybe_apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1300: in maybe_apply_chat_template
+    return apply_chat_template(example, tokenizer, tools, **template_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example2] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example3] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example4] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+_ TestApplyChatTemplate.test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example5] _
+tests/test_data_utils.py:536: in test_maybe_apply_chat_template
+    assert isinstance(result[key], str)
+E   assert False
+E    +  where False = isinstance([151644, 872, 198, 3838, 1894, 374, ...], str)
+___ TestApplyChatTemplate.test_apply_chat_template_with_chat_template_kwargs ___
+tests/test_data_utils.py:557: in test_apply_chat_template_with_chat_template_kwargs
+    result = apply_chat_template(example, tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt', 'chat_template_kwargs']"
+__________ TestApplyChatTemplate.test_apply_chat_template_with_tools ___________
+tests/test_data_utils.py:592: in test_apply_chat_template_with_tools
+    result_with_tools = apply_chat_template(test_case, tokenizer, tools=[get_current_temperature])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_____________ TestApplyChatTemplateHarmony.test_language_modeling ______________
+tests/test_data_utils.py:634: in test_language_modeling
+    assert output["text"] == expected
+E   AssertionError: assert [200006, 17360, 200008, 3575, 553, 59116, ...] == '<|start|>system<|message|>You are HuggingGPT.\nKnowledge cutoff: 2024-06\nCurrent date: 2025-12-19\n\nReasoning: low\...essage|>The user asks the color of the sky...<|end|><|start|>assistant<|channel|>final<|message|>It is blue.<|return|>'
+________________ TestApplyChatTemplateHarmony.test_prompt_only _________________
+tests/test_data_utils.py:643: in test_prompt_only
+    output = apply_chat_template(
+trl/data_utils.py:1096: in apply_chat_template
+    raise KeyError(f"Unsupported dataset format in example: {list(example.keys())}")
+E   KeyError: "Unsupported dataset format in example: ['prompt']"
+_____________ TestApplyChatTemplateHarmony.test_prompt_completion ______________
+tests/test_data_utils.py:698: in test_prompt_completion
+    assert output["prompt"] == expected_prompt
+E   AssertionError: assert [200006, 17360, 200008, 3575, 553, 59116, ...] == '<|start|>system<|message|>You are HuggingGPT.\nKnowledge cutoff: 2024-06\nCurrent date: 2025-12-19\n\nReasoning: low\...ons\n\nRespond in a friendly manner.\n\n<|end|><|start|>user<|message|>What color is the sky?<|end|><|start|>assistant'
+_________________ TestApplyChatTemplateHarmony.test_preference _________________
+tests/test_data_utils.py:737: in test_preference
+    assert output["prompt"] == expected_prompt
+E   AssertionError: assert [200006, 17360, 200008, 3575, 553, 59116, ...] == '<|start|>system<|message|>You are HuggingGPT.\nKnowledge cutoff: 2024-06\nCurrent date: 2025-12-19\n\nReasoning: low\...ons\n\nRespond in a friendly manner.\n\n<|end|><|start|>user<|message|>What color is the sky?<|end|><|start|>assistant'
+______ TestApplyChatTemplateHarmony.test_preference_with_implicit_prompt _______
+tests/test_data_utils.py:789: in test_preference_with_implicit_prompt
+    assert output["chosen"] == expected_chosen
+E   AssertionError: assert [200006, 17360, 200008, 3575, 553, 59116, ...] == '<|start|>system<|message|>You are HuggingGPT.\nKnowledge cutoff: 2024-06\nCurrent date: 2025-12-19\n\nReasoning: low\...essage|>The user asks the color of the sky...<|end|><|start|>assistant<|channel|>final<|message|>It is blue.<|return|>'
+____________ TestApplyChatTemplateHarmony.test_unpaired_preference _____________
+tests/test_data_utils.py:825: in test_unpaired_preference
+    assert output["prompt"] == expected_prompt
+E   AssertionError: assert [200006, 17360, 200008, 3575, 553, 59116, ...] == '<|start|>system<|message|>You are HuggingGPT.\nKnowledge cutoff: 2024-06\nCurrent date: 2025-12-19\n\nReasoning: low\...ons\n\nRespond in a friendly manner.\n\n<|end|><|start|>user<|message|>What color is the sky?<|end|><|start|>assistant'
+__________ TestUnpairPreferenceDataset.test_unpair_preference_dataset __________
+tests/test_data_utils.py:850: in test_unpair_preference_dataset
+    assert unpaired_dataset.to_dict() == self.unpaired_dataset.to_dict(), (
+E   AssertionError: The paired dataset should be converted to unpaired.
+E   assert {'completion'...'The sun is']} == {'completion'...'The sun is']}
+E     
+E     Differing items:
+E     {'label': [True, False, True, False]} != {'label': [True, True, False, False]}
+E     {'prompt': ['The sky is', 'The sky is', 'The sun is', 'The sun is']} != {'prompt': ['The sky is', 'The sun is', 'The sky is', 'The sun is']}
+E     {'completion': [' blue.', ' green.', ' in the sky.', ' in the sea.']} != {'completion': [' blue.', ' in the sky.', ' green.', ' in the sea.']}
+E     Use -v to get more diff
+_______ TestUnpairPreferenceDataset.test_unpair_preference_dataset_dict ________
+tests/test_data_utils.py:858: in test_unpair_preference_dataset_dict
+    assert unpaired_dataset_dict["abc"].to_dict() == self.unpaired_dataset.to_dict(), (
+E   AssertionError: The paired dataset should be converted to unpaired.
+E   assert {'completion'...'The sun is']} == {'completion'...'The sun is']}
+E     
+E     Differing items:
+E     {'label': [True, False, True, False]} != {'label': [True, True, False, False]}
+E     {'prompt': ['The sky is', 'The sky is', 'The sun is', 'The sun is']} != {'prompt': ['The sky is', 'The sun is', 'The sky is', 'The sun is']}
+E     {'completion': [' blue.', ' green.', ' in the sky.', ' in the sea.']} != {'completion': [' blue.', ' in the sky.', ' green.', ' in the sea.']}
+E     Use -v to get more diff
+_______ TestUnpairPreferenceDataset.test_maybe_unpair_preference_dataset _______
+tests/test_data_utils.py:865: in test_maybe_unpair_preference_dataset
+    assert unpaired_dataset.to_dict() == self.unpaired_dataset.to_dict(), (
+E   AssertionError: The paired dataset should be converted to unpaired.
+E   assert {'completion'...'The sun is']} == {'completion'...'The sun is']}
+E     
+E     Differing items:
+E     {'label': [True, False, True, False]} != {'label': [True, True, False, False]}
+E     {'prompt': ['The sky is', 'The sky is', 'The sun is', 'The sun is']} != {'prompt': ['The sky is', 'The sun is', 'The sky is', 'The sun is']}
+E     {'completion': [' blue.', ' green.', ' in the sky.', ' in the sea.']} != {'completion': [' blue.', ' in the sky.', ' green.', ' in the sea.']}
+E     Use -v to get more diff
+____ TestUnpairPreferenceDataset.test_maybe_unpair_preference_dataset_dict _____
+tests/test_data_utils.py:873: in test_maybe_unpair_preference_dataset_dict
+    assert unpaired_dataset_dict["abc"].to_dict() == self.unpaired_dataset.to_dict(), (
+E   AssertionError: The paired dataset should be converted to unpaired.
+E   assert {'completion'...'The sun is']} == {'completion'...'The sun is']}
+E     
+E     Differing items:
+E     {'label': [True, False, True, False]} != {'label': [True, True, False, False]}
+E     {'prompt': ['The sky is', 'The sky is', 'The sun is', 'The sun is']} != {'prompt': ['The sky is', 'The sun is', 'The sky is', 'The sun is']}
+E     {'completion': [' blue.', ' green.', ' in the sky.', ' in the sea.']} != {'completion': [' blue.', ' in the sky.', ' green.', ' in the sea.']}
+E     Use -v to get more diff
+___________________ TestPackDatasetWrapped.test_with_dataset ___________________
+tests/test_data_utils.py:980: in test_with_dataset
+    dataset = pack_dataset(dataset, seq_length, strategy="wrapped")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1591: in pack_dataset
+    table = dataset.to_arrow()
+            ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Dataset' object has no attribute 'to_arrow'
+______________ TestPackDatasetWrapped.test_with_iterable_dataset _______________
+tests/test_data_utils.py:994: in test_with_iterable_dataset
+    dataset = pack_dataset(dataset, seq_length, strategy="wrapped")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1591: in pack_dataset
+    table = dataset.to_arrow()
+            ^^^^^^^^^^^^^^^^
+E   AttributeError: 'IterableDataset' object has no attribute 'to_arrow'
+________________________ TestPackDatasetBfd.test_simple ________________________
+tests/test_data_utils.py:1012: in test_simple
+    dataset = pack_dataset(dataset, seq_length, strategy="bfd")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1591: in pack_dataset
+    table = dataset.to_arrow()
+            ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Dataset' object has no attribute 'to_arrow'
+________________ TestPackDatasetBfd.test_with_iterable_dataset _________________
+tests/test_data_utils.py:1027: in test_with_iterable_dataset
+    dataset = pack_dataset(dataset, seq_length, strategy="bfd")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1591: in pack_dataset
+    table = dataset.to_arrow()
+            ^^^^^^^^^^^^^^^^
+E   AttributeError: 'IterableDataset' object has no attribute 'to_arrow'
+___________________ TestPackDatasetBfd.test_with_truncation ____________________
+tests/test_data_utils.py:1043: in test_with_truncation
+    dataset = pack_dataset(dataset, seq_length, strategy="bfd")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1591: in pack_dataset
+    table = dataset.to_arrow()
+            ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Dataset' object has no attribute 'to_arrow'
+_________________ TestPackDatasetBfd.test_with_non_power_of_2 __________________
+tests/test_data_utils.py:1058: in test_with_non_power_of_2
+    dataset = pack_dataset(dataset, seq_length, strategy="bfd")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+trl/data_utils.py:1591: in pack_dataset
+    table = dataset.to_arrow()
+            ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Dataset' object has no attribute 'to_arrow'
+=============================== warnings summary ===============================
+tests/testing_utils.py:35
+  /testbed/tests/testing_utils.py:35: UserWarning: You are importing from 'trl.experimental'. APIs here are unstable and may change or be removed without notice. Silence this warning by setting environment variable TRL_EXPERIMENTAL_SILENCE=1.
+    from trl.experimental.judges import BaseBinaryJudge, BasePairwiseJudge
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+____________________ TestTruncateExamples.test_with_dataset ____________________
+----------------------------- Captured stderr call -----------------------------
+Map:   0%|          | 0/3 [00:00<?, ? examples/s]Map: 100%|██████████| 3/3 [00:00<00:00, 1080.63 examples/s]
+_________________ TestTruncateExamples.test_with_extra_column __________________
+----------------------------- Captured stderr call -----------------------------
+Map:   0%|          | 0/3 [00:00<?, ? examples/s]Map: 100%|██████████| 3/3 [00:00<00:00, 1178.62 examples/s]
+=========================== short test summary info ============================
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessages::test_basic_user_assistant_conversation
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessages::test_first_user_message_gets_image
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessages::test_multiple_images
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessages::test_system_message_transformation
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessages::test_already_prepared_messages_unchanged
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessages::test_mixed_prepared_and_unprepared_messages
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessagesVLLM::test_single_image_conversion
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessagesVLLM::test_mixed_content_conversion
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessagesVLLM::test_no_images
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessagesVLLM::test_multiple_messages
+PASSED tests/test_data_utils.py::TestPrepareMultimodalMessagesVLLM::test_deepcopy_integrity
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example0]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example1]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example2]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example3]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example4]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example5]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example6]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example7]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example8]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example9]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example10]
+PASSED tests/test_data_utils.py::TestIsConversational::test_conversational[example11]
+PASSED tests/test_data_utils.py::TestIsConversational::test_non_conversational[example0]
+PASSED tests/test_data_utils.py::TestIsConversational::test_non_conversational[example1]
+PASSED tests/test_data_utils.py::TestIsConversational::test_non_conversational[example2]
+PASSED tests/test_data_utils.py::TestIsConversational::test_non_conversational[example3]
+PASSED tests/test_data_utils.py::TestIsConversational::test_non_conversational[example4]
+PASSED tests/test_data_utils.py::TestIsConversationalFromValue::test_positive_1
+PASSED tests/test_data_utils.py::TestIsConversationalFromValue::test_negative_1
+PASSED tests/test_data_utils.py::TestIsConversationalFromValue::test_negative_2
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example11]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example6]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example7]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example8]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example9]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example10]
+PASSED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example11]
+PASSED tests/test_data_utils.py::TestUnpairPreferenceDataset::test_maybe_unpair_preference_dataset_already_paired
+PASSED tests/test_data_utils.py::TestUnpairPreferenceDataset::test_maybe_unpair_preference_dataset_dict_already_paired
+PASSED tests/test_data_utils.py::TestExtractPrompt::test_extract_prompt_conversational
+PASSED tests/test_data_utils.py::TestExtractPrompt::test_maybe_extract_prompt_conversational
+PASSED tests/test_data_utils.py::TestExtractPrompt::test_maybe_extract_prompt_conversational_already_explicit
+PASSED tests/test_data_utils.py::TestExtractPrompt::test_extract_prompt_standard
+PASSED tests/test_data_utils.py::TestExtractPrompt::test_maybe_extract_prompt_standard
+PASSED tests/test_data_utils.py::TestExtractPrompt::test_maybe_extract_prompt_standard_already_explicit
+PASSED tests/test_data_utils.py::TestTruncateExamples::test_with_dataset
+PASSED tests/test_data_utils.py::TestTruncateExamples::test_with_iterable_dataset
+PASSED tests/test_data_utils.py::TestTruncateExamples::test_with_extra_column
+PASSED tests/test_data_utils.py::TestMaybeConvertToChatML::test_with_conversations_key
+PASSED tests/test_data_utils.py::TestMaybeConvertToChatML::test_without_conversations_key
+PASSED tests/test_data_utils.py::TestMaybeConvertToChatML::test_not_conversional
+PASSED tests/test_data_utils.py::TestMaybeConvertToChatML::test_already_chatml
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-CohereForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DbrxForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-DeepseekV3ForCausalLM-0528-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-FalconMambaForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Gemma2ForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GemmaForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-GptOssForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.1-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3.2-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-LlamaForCausalLM-3-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.1-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-MistralForCausalLM-0.2-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Phi3ForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen2ForCausalLM-2.5-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example0]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example1]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example2]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example3]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example4]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_maybe_apply_chat_template[trl-internal-testing/tiny-Qwen3ForCausalLM-example5]
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template_with_chat_template_kwargs
+FAILED tests/test_data_utils.py::TestApplyChatTemplate::test_apply_chat_template_with_tools
+FAILED tests/test_data_utils.py::TestApplyChatTemplateHarmony::test_language_modeling
+FAILED tests/test_data_utils.py::TestApplyChatTemplateHarmony::test_prompt_only
+FAILED tests/test_data_utils.py::TestApplyChatTemplateHarmony::test_prompt_completion
+FAILED tests/test_data_utils.py::TestApplyChatTemplateHarmony::test_preference
+FAILED tests/test_data_utils.py::TestApplyChatTemplateHarmony::test_preference_with_implicit_prompt
+FAILED tests/test_data_utils.py::TestApplyChatTemplateHarmony::test_unpaired_preference
+FAILED tests/test_data_utils.py::TestUnpairPreferenceDataset::test_unpair_preference_dataset
+FAILED tests/test_data_utils.py::TestUnpairPreferenceDataset::test_unpair_preference_dataset_dict
+FAILED tests/test_data_utils.py::TestUnpairPreferenceDataset::test_maybe_unpair_preference_dataset
+FAILED tests/test_data_utils.py::TestUnpairPreferenceDataset::test_maybe_unpair_preference_dataset_dict
+FAILED tests/test_data_utils.py::TestPackDatasetWrapped::test_with_dataset - ...
+FAILED tests/test_data_utils.py::TestPackDatasetWrapped::test_with_iterable_dataset
+FAILED tests/test_data_utils.py::TestPackDatasetBfd::test_simple - AttributeE...
+FAILED tests/test_data_utils.py::TestPackDatasetBfd::test_with_iterable_dataset
+FAILED tests/test_data_utils.py::TestPackDatasetBfd::test_with_truncation - A...
+FAILED tests/test_data_utils.py::TestPackDatasetBfd::test_with_non_power_of_2
+============ 210 failed, 142 passed, 1 warning in 524.56s (0:08:44) ============

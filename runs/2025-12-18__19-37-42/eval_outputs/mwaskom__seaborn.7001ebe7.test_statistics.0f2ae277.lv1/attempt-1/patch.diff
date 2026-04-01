@@ -1,0 +1,369 @@
+diff --git a/seaborn/_statistics.py b/seaborn/_statistics.py
+index 3aeaf7f..e9d40de 100644
+--- a/seaborn/_statistics.py
++++ b/seaborn/_statistics.py
+@@ -194,6 +194,175 @@ class KDE:
+         else:
+             return self._eval_bivariate(x1, x2, weights)
+ 
++    def _fit(self, data, weights=None):
++        """Fit a Gaussian KDE to the data and return the fitted object."""
++        # For univariate data, ensure it's passed as 1D or (1, n) shaped array
++        if isinstance(data, np.ndarray) and data.ndim == 1:
++            # Already 1D, pass as-is
++            pass
++        elif isinstance(data, list) and len(data) == 1:
++            # Single array in a list - convert to proper shape
++            data = np.asarray(data[0])
++            if data.ndim == 1:
++                data = data.reshape(1, -1)
++        elif isinstance(data, list) and len(data) == 2:
++            # Two arrays - concatenate along axis 0
++            data = np.vstack([np.asarray(data[0]), np.asarray(data[1])])
++        # For other cases, pass as-is
++        
++        # Create the KDE object with the specified parameters
++        kde = gaussian_kde(data, bw_method=self.bw_method, weights=weights)
++        # Adjust the bandwidth by the bw_adjust factor
++        kde.set_bandwidth(kde.factor * self.bw_adjust)
++        return kde
++
++    def define_support(self, x1, x2=None, weights=None, cache=True):
++        """
++        Create the evaluation grid for a given data set.
++        
++        This method generates the grid of points where the kernel density estimate will be
++        evaluated. For univariate data, it returns a 1D array of evaluation points. For
++        bivariate data, it returns a tuple of two 1D arrays representing the grid points
++        for each dimension.
++        
++        Parameters
++        ----------
++        x1 : array-like
++            First variable data points. For univariate KDE, this is the only data variable.
++            For bivariate KDE, this represents the first dimension.
++        x2 : array-like, optional
++            Second variable data points for bivariate KDE. If None (default), performs
++            univariate density estimation using only x1.
++        weights : array-like, optional
++            Weights for each data point. If None (default), all points are weighted equally.
++            Must have the same length as x1 (and x2 if provided).
++        cache : bool, default True
++            If True, stores the computed support grid in the instance's `support` attribute
++            for reuse in subsequent evaluations. If False, computes and returns the grid
++            without caching.
++        
++        Returns
++        -------
++        support : ndarray or tuple of ndarray
++            For univariate data (x2 is None): 1D array of evaluation points with length
++            equal to `gridsize`.
++            For bivariate data: tuple of two 1D arrays (grid1, grid2), each with length
++            equal to `gridsize`, representing the evaluation grid for each dimension.
++        
++        Notes
++        -----
++        The evaluation grid extends beyond the data range by a factor determined by the
++        `cut` parameter multiplied by the estimated bandwidth. The grid is clipped to
++        the bounds specified by the `clip` parameter if provided.
++        
++        For bivariate data, if `clip` is a single pair or scalar, it is applied to both
++        dimensions. Otherwise, `clip` should be a pair of pairs specifying bounds for
++        each dimension separately.
++        
++        The bandwidth is estimated by fitting a Gaussian KDE to the input data, which
++        may be computationally expensive for large datasets since this method performs
++        the full KDE fitting process.
++        """
++        import numpy as np
++        
++        # Convert inputs to numpy arrays
++        x1 = np.asarray(x1)
++        if x2 is not None:
++            x2 = np.asarray(x2)
++            
++        # Fit a KDE to get the bandwidth
++        kde = self._fit([x1, x2] if x2 is not None else x1, weights)
++        
++        # Extract bandwidth
++        if x2 is None:
++            # Univariate case - the covariance is a 2D array (1,1) but we want the scalar
++            bandwidth = np.sqrt(kde.covariance[0, 0])
++        else:
++            # Bivariate case
++            bandwidth = np.sqrt(np.diag(kde.covariance))
++            
++        # Handle clip parameter
++        clip = self.clip
++        if clip is None:
++            clip = (None, None)
++            
++        # Compute grid boundaries
++        if x2 is None:
++            # Univariate case
++            x1_min, x1_max = x1.min(), x1.max()
++            if clip[0] is None:
++                lower_bound = x1_min - bandwidth * self.cut
++            else:
++                lower_bound = max(x1_min - bandwidth * self.cut, clip[0])
++                
++            if clip[1] is None:
++                upper_bound = x1_max + bandwidth * self.cut
++            else:
++                upper_bound = min(x1_max + bandwidth * self.cut, clip[1])
++                
++            # Generate grid - ensure it's 1D
++            support = np.linspace(lower_bound, upper_bound, self.gridsize).flatten()
++        else:
++            # Bivariate case
++            x1_min, x1_max = x1.min(), x1.max()
++            x2_min, x2_max = x2.min(), x2.max()
++            
++            # Handle clip for bivariate case
++            if isinstance(clip, (list, tuple)) and len(clip) == 2:
++                if clip[0] is None:
++                    lower_bound_1 = x1_min - bandwidth[0] * self.cut
++                elif np.isscalar(clip[0]):
++                    lower_bound_1 = max(x1_min - bandwidth[0] * self.cut, clip[0])
++                else:
++                    lower_bound_1 = max(x1_min - bandwidth[0] * self.cut, clip[0][0])
++                    
++                if clip[1] is None:
++                    upper_bound_1 = x1_max + bandwidth[0] * self.cut
++                elif np.isscalar(clip[1]):
++                    upper_bound_1 = min(x1_max + bandwidth[0] * self.cut, clip[1])
++                else:
++                    upper_bound_1 = min(x1_max + bandwidth[0] * self.cut, clip[1][1])
++                    
++                if clip[0] is None:
++                    lower_bound_2 = x2_min - bandwidth[1] * self.cut
++                elif np.isscalar(clip[0]):
++                    lower_bound_2 = max(x2_min - bandwidth[1] * self.cut, clip[0])
++                else:
++                    lower_bound_2 = max(x2_min - bandwidth[1] * self.cut, clip[0][0])
++                    
++                if clip[1] is None:
++                    upper_bound_2 = x2_max + bandwidth[1] * self.cut
++                elif np.isscalar(clip[1]):
++                    upper_bound_2 = min(x2_max + bandwidth[1] * self.cut, clip[1])
++                else:
++                    upper_bound_2 = min(x2_max + bandwidth[1] * self.cut, clip[1][1])
++            else:
++                # Same clip for both dimensions
++                if clip[0] is None:
++                    lower_bound_1 = x1_min - bandwidth[0] * self.cut
++                    lower_bound_2 = x2_min - bandwidth[1] * self.cut
++                else:
++                    lower_bound_1 = max(x1_min - bandwidth[0] * self.cut, clip[0])
++                    lower_bound_2 = max(x2_min - bandwidth[1] * self.cut, clip[0])
++                    
++                if clip[1] is None:
++                    upper_bound_1 = x1_max + bandwidth[0] * self.cut
++                    upper_bound_2 = x2_max + bandwidth[1] * self.cut
++                else:
++                    upper_bound_1 = min(x1_max + bandwidth[0] * self.cut, clip[1])
++                    upper_bound_2 = min(x2_max + bandwidth[1] * self.cut, clip[1])
++            
++            # Generate grids
++            grid1 = np.linspace(lower_bound_1, upper_bound_1, self.gridsize)
++            grid2 = np.linspace(lower_bound_2, upper_bound_2, self.gridsize)
++            support = (grid1, grid2)
++            
++        # Cache the result if requested
++        if cache:
++            self.support = support
++            
++        return support
++
+ 
+ # Note: we no longer use this for univariate histograms in histplot,
+ # preferring _stats.Hist. We'll deprecate this once we have a bivariate Stat class.
+@@ -252,7 +421,188 @@ class Histogram:
+ 
+         self.bin_kws = None
+ 
++    def define_bin_params(self, x1, x2=None, weights=None, cache=True):
++        """
++        Given data, return numpy.histogram parameters to define bins.
++        
++        This method analyzes the input data and returns a dictionary of parameters
++        that can be passed directly to numpy.histogram or numpy.histogram2d to define
++        the bin structure for histogram computation.
++        
++        Parameters
++        ----------
++        x1 : array-like
++            Primary data array for which to define bins. For univariate histograms,
++            this is the only data array needed.
++        x2 : array-like, optional
++            Secondary data array for bivariate histograms. If provided, the method
++            will return parameters suitable for numpy.histogram2d. Default is None.
++        weights : array-like, optional
++            Weights associated with the data points. Used in bin edge calculation
++            when bins parameter is a string method name. Default is None.
++        cache : bool, optional
++            If True, cache the computed bin parameters in the instance's bin_kws
++            attribute for reuse in subsequent calls. Default is True.
++        
++        Returns
++        -------
++        dict
++            Dictionary containing bin parameters for numpy histogram functions.
++            For univariate data, contains either:
++            - {'bins': int, 'range': tuple} when bins was specified as string/number
++            - {'bins': array} when bins was specified as explicit edges
++            For bivariate data, contains:
++            - {'bins': tuple} where tuple contains (x1_edges, x2_edges)
++        
++        Notes
++        -----
++        The method handles both univariate and bivariate cases automatically based
++        on whether x2 is provided. For bivariate histograms, bin parameters can be
++        specified either as shared values (applied to both dimensions) or as
++        dimension-specific tuples/lists.
++        
++        The discrete parameter, when True, automatically sets bin edges to cover
++        integer values with 0.5 offsets. The binwidth parameter takes precedence
++        over the bins parameter when both are specified.
++        """
++        import numpy as np
++        
++        # Convert inputs to numpy arrays
++        x1 = np.asarray(x1)
++        if x2 is not None:
++            x2 = np.asarray(x2)
++            
++        # Handle discrete parameter
++        if self.discrete:
++            if x2 is None:
++                # For univariate, adjust bins and range for discrete data
++                if self.binwidth is None:
++                    # Use the range of data to determine binwidth
++                    x1_min, x1_max = x1.min(), x1.max()
++                    # Set binwidth to 1 for discrete data
++                    self.binwidth = 1
++                    # Adjust range to include integer values
++                    if self.binrange is None:
++                        self.binrange = (x1_min - 0.5, x1_max + 0.5)
++                else:
++                    # If binwidth is specified, adjust range accordingly
++                    if self.binrange is None:
++                        x1_min, x1_max = x1.min(), x1.max()
++                        self.binrange = (x1_min - 0.5, x1_max + 0.5)
++            else:
++                # For bivariate discrete data
++                if isinstance(self.discrete, (list, tuple)):
++                    discrete_x1, discrete_x2 = self.discrete
++                else:
++                    discrete_x1 = discrete_x2 = self.discrete
++                    
++                if discrete_x1:
++                    x1_min, x1_max = x1.min(), x1.max()
++                    if self.binrange is None or isinstance(self.binrange[0], (int, float)):
++                        self.binrange = [(x1_min - 0.5, x1_max + 0.5), self.binrange[1] if self.binrange and len(self.binrange) > 1 else None]
++                    else:
++                        self.binrange = [x1_min - 0.5, x1_max + 0.5]
++                        
++                if discrete_x2:
++                    x2_min, x2_max = x2.min(), x2.max()
++                    if self.binrange is None or isinstance(self.binrange[1], (int, float)):
++                        self.binrange = [self.binrange[0] if self.binrange and len(self.binrange) > 0 else None, (x2_min - 0.5, x2_max + 0.5)]
++                    else:
++                        self.binrange = [self.binrange[0] if self.binrange and len(self.binrange) > 0 else None, x2_min - 0.5, x2_max + 0.5]
++
++        # Handle binwidth parameter
++        if self.binwidth is not None:
++            if x2 is None:
++                # Univariate case
++                if self.binrange is None:
++                    x1_min, x1_max = x1.min(), x1.max()
++                    self.binrange = (x1_min, x1_max)
++                    
++                # Calculate number of bins
++                if self.binrange is not None:
++                    range_width = self.binrange[1] - self.binrange[0]
++                    n_bins = int(np.ceil(range_width / self.binwidth))
++                else:
++                    x1_min, x1_max = x1.min(), x1.max()
++                    range_width = x1_max - x1_min
++                    n_bins = int(np.ceil(range_width / self.binwidth))
++                
++                # Set bins to number of bins
++                bins = n_bins
++            else:
++                # Bivariate case
++                if self.binwidth is not None and not isinstance(self.binwidth, (list, tuple)):
++                    # Apply same binwidth to both dimensions
++                    binwidth_x1 = binwidth_x2 = self.binwidth
++                else:
++                    binwidth_x1, binwidth_x2 = self.binwidth
++                    
++                if self.binrange is None:
++                    x1_min, x1_max = x1.min(), x1.max()
++                    x2_min, x2_max = x2.min(), x2.max()
++                    self.binrange = ((x1_min, x1_max), (x2_min, x2_max))
++                    
++                # Calculate number of bins for each dimension
++                if self.binrange is not None:
++                    range_width_x1 = self.binrange[0][1] - self.binrange[0][0]
++                    range_width_x2 = self.binrange[1][1] - self.binrange[1][0]
++                    n_bins_x1 = int(np.ceil(range_width_x1 / binwidth_x1))
++                    n_bins_x2 = int(np.ceil(range_width_x2 / binwidth_x2))
++                else:
++                    x1_min, x1_max = x1.min(), x1.max()
++                    x2_min, x2_max = x2.min(), x2.max()
++                    range_width_x1 = x1_max - x1_min
++                    range_width_x2 = x2_max - x2_min
++                    n_bins_x1 = int(np.ceil(range_width_x1 / binwidth_x1))
++                    n_bins_x2 = int(np.ceil(range_width_x2 / binwidth_x2))
++                
++                bins = (n_bins_x1, n_bins_x2)
++        else:
++            # Use the bins parameter directly
++            bins = self.bins
++            
++        # Handle binrange parameter
++        if self.binrange is not None:
++            if x2 is None:
++                # Univariate case
++                range_param = self.binrange
++            else:
++                # Bivariate case
++                if isinstance(self.binrange[0], (list, tuple)) and len(self.binrange[0]) == 2:
++                    range_param = self.binrange
++                else:
++                    range_param = (self.binrange, self.binrange)
++        else:
++            range_param = None
++
++        # Prepare the result dictionary
++        if x2 is None:
++            # Univariate case
++            if isinstance(bins, (int, float)):
++                result = {'bins': bins}
++                if range_param is not None:
++                    result['range'] = range_param
++            else:
++                # bins is an array of edges
++                result = {'bins': bins}
++        else:
++            # Bivariate case
++            if isinstance(bins, (tuple, list)) and len(bins) == 2:
++                # bins is a tuple of (n_bins_x1, n_bins_x2)
++                result = {'bins': bins}
++                if range_param is not None:
++                    result['range'] = range_param
++            else:
++                # bins is a single value or array, apply to both dimensions
++                result = {'bins': bins}
++                if range_param is not None:
++                    result['range'] = range_param
++
++        # Cache the result if requested
++        if cache:
++            self.bin_kws = result.copy()
+ 
++        return result
+ 
+ 
+ 

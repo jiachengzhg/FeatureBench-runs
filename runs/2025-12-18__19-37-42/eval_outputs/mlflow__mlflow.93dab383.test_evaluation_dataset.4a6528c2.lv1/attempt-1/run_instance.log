@@ -1,0 +1,99 @@
+2025-12-19 14:04:20,927 - INFO - ============================================================
+2025-12-19 14:04:20,927 - INFO - Starting evaluation for instance: mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1
+2025-12-19 14:04:20,927 - INFO - Level: 1
+2025-12-19 14:04:20,927 - INFO - Attempt: 1
+2025-12-19 14:04:20,927 - INFO - ============================================================
+2025-12-19 14:04:20,935 - INFO - Docker runtime config: shm_size=4g, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:04:20,935 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e
+2025-12-19 14:04:20,937 - INFO - Image docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e found locally
+2025-12-19 14:04:20,937 - INFO - Creating container: ace-eval-mlflow__mlflow-93dab383-test_evaluation_dataset-4a6528c2-lv1-attempt-1
+2025-12-19 14:04:20,938 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:04:20,938 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:04:20,938 - INFO - Using shared memory size: 4g
+2025-12-19 14:04:21,387 - INFO - Container ace-eval-mlflow__mlflow-93dab383-test_evaluation_dataset-4a6528c2-lv1-attempt-1 created successfully
+2025-12-19 14:04:21,388 - INFO - Starting Level 1 evaluation for mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1
+2025-12-19 14:04:21,388 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:04:23,337 - INFO - Restore project exit code: 0
+2025-12-19 14:04:23,337 - INFO - Output: 
+2025-12-19 14:04:23,337 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:04:23,345 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:04:23,545 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:04:23,545 - INFO - Mask patch output: /tmp/mask_patch.diff:790: new blank line at EOF.
++
+/tmp/mask_patch.diff:1840: new blank line at EOF.
++
+/tmp/mask_patch.diff:2057: new blank line at EOF.
++
+warning: 3 lines add whitespace errors.
+
+2025-12-19 14:04:23,545 - INFO - Successfully applied mask patch
+2025-12-19 14:04:23,545 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:04:23,557 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:04:23,557 - INFO - Deleting F2P test file: /testbed/tests/entities/test_evaluation_dataset.py
+2025-12-19 14:04:23,710 - INFO - Successfully deleted F2P test file: /testbed/tests/entities/test_evaluation_dataset.py
+2025-12-19 14:04:23,711 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:04:55,664 - INFO - Step 4: Applying agent patch
+2025-12-19 14:04:55,674 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:04:55,838 - INFO - Patch apply exit code: 0
+2025-12-19 14:04:55,838 - INFO - Patch output: /tmp/agent_patch.diff:42: trailing whitespace.
+        
+/tmp/agent_patch.diff:46: trailing whitespace.
+        
+/tmp/agent_patch.diff:51: trailing whitespace.
+        
+/tmp/agent_patch.diff:73: trailing whitespace.
+        
+/tmp/agent_patch.diff:76: trailing whitespace.
+        
+Checking patch mlflow/data/dataset.py...
+Applied patch mlflow/data/dataset.py cleanly.
+warning: squelched 1 whitespace error
+warning: 6 lines applied after fixing whitespace errors.
+
+2025-12-19 14:04:55,838 - INFO - >>>>> Applied Patch
+2025-12-19 14:04:55,838 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:04:55,838 - INFO - F2P test path: /testbed/tests/entities/test_evaluation_dataset.py
+2025-12-19 14:04:55,985 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:04:55,985 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:04:56,163 - INFO - Reverse apply exit code: 0
+2025-12-19 14:04:56,163 - INFO - Reverse apply output: 
+2025-12-19 14:04:56,163 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:04:56,163 - INFO - Step 6: Running tests
+2025-12-19 14:04:56,163 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:04:56,163 - INFO - Test timeout: 1200s
+2025-12-19 14:04:56,163 - INFO - Running F2P test: /testbed/tests/entities/test_evaluation_dataset.py
+2025-12-19 14:04:59,496 - INFO - F2P test exit code: 1
+2025-12-19 14:04:59,497 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_d
+2025-12-19 14:04:59,497 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1/attempt-1/test_output.txt
+2025-12-19 14:04:59,497 - INFO - Running 5 P2P tests
+2025-12-19 14:04:59,497 - INFO - Running P2P test: /testbed/tests/store/model_registry/test_rest_store.py
+2025-12-19 14:05:02,835 - INFO - P2P test /testbed/tests/store/model_registry/test_rest_store.py exit code: 0
+2025-12-19 14:05:02,835 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1/attempt-1/test_output_p2p_test_rest_store.txt
+2025-12-19 14:05:02,835 - INFO - Running P2P test: /testbed/tests/utils/test_unity_catalog_oss_utils.py
+2025-12-19 14:05:04,797 - INFO - P2P test /testbed/tests/utils/test_unity_catalog_oss_utils.py exit code: 0
+2025-12-19 14:05:04,797 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1/attempt-1/test_output_p2p_test_unity_catalog_oss_utils.txt
+2025-12-19 14:05:04,797 - INFO - Running P2P test: /testbed/tests/tracing/utils/test_truncation.py
+2025-12-19 14:05:06,844 - INFO - P2P test /testbed/tests/tracing/utils/test_truncation.py exit code: 0
+2025-12-19 14:05:06,844 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1/attempt-1/test_output_p2p_test_truncation.txt
+2025-12-19 14:05:06,844 - INFO - Running P2P test: /testbed/tests/telemetry/test_events.py
+2025-12-19 14:05:08,968 - INFO - P2P test /testbed/tests/telemetry/test_events.py exit code: 0
+2025-12-19 14:05:08,969 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1/attempt-1/test_output_p2p_test_events.txt
+2025-12-19 14:05:08,969 - INFO - Running P2P test: /testbed/tests/entities/test_dataset.py
+2025-12-19 14:05:11,000 - INFO - P2P test /testbed/tests/entities/test_dataset.py exit code: 0
+2025-12-19 14:05:11,000 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1/attempt-1/test_output_p2p_test_dataset.txt
+2025-12-19 14:05:11,004 - INFO - ============================================================
+2025-12-19 14:05:11,004 - INFO - Evaluation completed for mlflow__mlflow.93dab383.test_evaluation_dataset.4a6528c2.lv1
+2025-12-19 14:05:11,004 - INFO - Resolved: False
+2025-12-19 14:05:11,004 - INFO - F2P Pass rate: 0.3684
+2025-12-19 14:05:11,004 - INFO - ============================================================
+2025-12-19 14:05:11,004 - INFO - Stopping and removing container
+2025-12-19 14:05:22,624 - INFO - Container removed successfully

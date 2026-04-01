@@ -1,0 +1,333 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..61fa239
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,8 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/constraint.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..69f15d8
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,7 @@
++"""
++Agent code for type constraint equality and hashing implementation.
++"""
++
++from .constraint import Constraint
++
++__all__ = ['Constraint']
+\ No newline at end of file
+diff --git a/agent_code/constraint.py b/agent_code/constraint.py
+new file mode 100644
+index 0000000..53f0637
+--- /dev/null
++++ b/agent_code/constraint.py
+@@ -0,0 +1,82 @@
++"""
++Type constraint implementation for static type checking.
++"""
++
++from typing import Any, Tuple
++
++
++class Constraint:
++    """
++    A representation of a type constraint.
++    
++        It can be either T <: type or T :> type (T is a type variable).
++        
++    """
++    
++    # Operation constants
++    SUBTYPE_OF = 0
++    SUPERTYPE_OF = 1
++    
++    def __init__(self, type_var: Any, op: int, target: Any):
++        """
++        Initialize a constraint.
++        
++        Args:
++            type_var: The type variable involved in the constraint
++            op: The operation (SUBTYPE_OF or SUPERTYPE_OF)
++            target: The target type for the constraint
++        """
++        self.type_var = type_var
++        self.op = op
++        self.target = target
++    
++    def __eq__(self, other: object) -> bool:
++        """
++        Check equality between two Constraint objects.
++        
++        Two constraints are considered equal if they have the same type variable ID,
++        the same operation (SUBTYPE_OF or SUPERTYPE_OF), and the same target type.
++        
++        Parameters:
++            other: The object to compare against. Can be any type, but only Constraint
++                   objects can be equal to this constraint.
++        
++        Returns:
++            bool: True if the other object is a Constraint with identical type_var,
++                  op, and target attributes; False otherwise.
++        
++        Notes:
++            This method implements structural equality based on the constraint's core
++            attributes. It uses isinstance() to ensure type safety and returns False
++            for non-Constraint objects. The comparison uses tuple equality to check
++            all three key attributes simultaneously.
++        """
++        if not isinstance(other, Constraint):
++            return False
++        
++        return (self.type_var == other.type_var and 
++                self.op == other.op and 
++                self.target == other.target)
++    
++    def __hash__(self) -> int:
++        """
++        Generate a hash value for the constraint.
++        
++        The hash is computed based on the constraint's core attributes to ensure
++        consistency with equality semantics. This allows constraints to be used
++        effectively in sets and as dictionary keys.
++        
++        Returns:
++            int: A hash value representing this constraint.
++        """
++        return hash((self.type_var, self.op, self.target))
++    
++    def __repr__(self) -> str:
++        """
++        String representation of the constraint.
++        
++        Returns:
++            str: A readable representation of the constraint.
++        """
++        op_str = "<:" if self.op == Constraint.SUBTYPE_OF else ":>"
++        return f"Constraint({self.type_var} {op_str} {self.target})"
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..69f15d8
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,7 @@
++"""
++Agent code for type constraint equality and hashing implementation.
++"""
++
++from .constraint import Constraint
++
++__all__ = ['Constraint']
+\ No newline at end of file
+diff --git a/build/lib/agent_code/constraint.py b/build/lib/agent_code/constraint.py
+new file mode 100644
+index 0000000..53f0637
+--- /dev/null
++++ b/build/lib/agent_code/constraint.py
+@@ -0,0 +1,82 @@
++"""
++Type constraint implementation for static type checking.
++"""
++
++from typing import Any, Tuple
++
++
++class Constraint:
++    """
++    A representation of a type constraint.
++    
++        It can be either T <: type or T :> type (T is a type variable).
++        
++    """
++    
++    # Operation constants
++    SUBTYPE_OF = 0
++    SUPERTYPE_OF = 1
++    
++    def __init__(self, type_var: Any, op: int, target: Any):
++        """
++        Initialize a constraint.
++        
++        Args:
++            type_var: The type variable involved in the constraint
++            op: The operation (SUBTYPE_OF or SUPERTYPE_OF)
++            target: The target type for the constraint
++        """
++        self.type_var = type_var
++        self.op = op
++        self.target = target
++    
++    def __eq__(self, other: object) -> bool:
++        """
++        Check equality between two Constraint objects.
++        
++        Two constraints are considered equal if they have the same type variable ID,
++        the same operation (SUBTYPE_OF or SUPERTYPE_OF), and the same target type.
++        
++        Parameters:
++            other: The object to compare against. Can be any type, but only Constraint
++                   objects can be equal to this constraint.
++        
++        Returns:
++            bool: True if the other object is a Constraint with identical type_var,
++                  op, and target attributes; False otherwise.
++        
++        Notes:
++            This method implements structural equality based on the constraint's core
++            attributes. It uses isinstance() to ensure type safety and returns False
++            for non-Constraint objects. The comparison uses tuple equality to check
++            all three key attributes simultaneously.
++        """
++        if not isinstance(other, Constraint):
++            return False
++        
++        return (self.type_var == other.type_var and 
++                self.op == other.op and 
++                self.target == other.target)
++    
++    def __hash__(self) -> int:
++        """
++        Generate a hash value for the constraint.
++        
++        The hash is computed based on the constraint's core attributes to ensure
++        consistency with equality semantics. This allows constraints to be used
++        effectively in sets and as dictionary keys.
++        
++        Returns:
++            int: A hash value representing this constraint.
++        """
++        return hash((self.type_var, self.op, self.target))
++    
++    def __repr__(self) -> str:
++        """
++        String representation of the constraint.
++        
++        Returns:
++            str: A readable representation of the constraint.
++        """
++        op_str = "<:" if self.op == Constraint.SUBTYPE_OF else ":>"
++        return f"Constraint({self.type_var} {op_str} {self.target})"
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..b2ab9e9
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,6 @@
++from setuptools import setup, find_packages
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file
+diff --git a/test_constraint.py b/test_constraint.py
+new file mode 100644
+index 0000000..c2d3db3
+--- /dev/null
++++ b/test_constraint.py
+@@ -0,0 +1,69 @@
++#!/usr/bin/env python3
++"""
++Test script for the constraint implementation.
++"""
++
++from agent_code.constraint import Constraint
++
++def test_constraint_equality():
++    """Test constraint equality functionality."""
++    # Create equivalent constraints
++    c1 = Constraint("T1", Constraint.SUBTYPE_OF, "int")
++    c2 = Constraint("T1", Constraint.SUBTYPE_OF, "int")
++    c3 = Constraint("T2", Constraint.SUBTYPE_OF, "int")
++    c4 = Constraint("T1", Constraint.SUPERTYPE_OF, "int")
++    c5 = Constraint("T1", Constraint.SUBTYPE_OF, "str")
++    
++    # Test equality
++    assert c1 == c2, "Equal constraints should be equal"
++    assert c1 != c3, "Constraints with different type vars should not be equal"
++    assert c1 != c4, "Constraints with different ops should not be equal"
++    assert c1 != c5, "Constraints with different targets should not be equal"
++    
++    # Test with non-constraint objects
++    assert c1 != "not a constraint", "Constraint should not equal string"
++    assert c1 != 42, "Constraint should not equal integer"
++    
++    print("All equality tests passed!")
++
++def test_constraint_hashing():
++    """Test constraint hashing functionality."""
++    # Create equivalent constraints
++    c1 = Constraint("T1", Constraint.SUBTYPE_OF, "int")
++    c2 = Constraint("T1", Constraint.SUBTYPE_OF, "int")
++    c3 = Constraint("T2", Constraint.SUBTYPE_OF, "int")
++    
++    # Test hash consistency
++    assert hash(c1) == hash(c2), "Equal constraints should have equal hashes"
++    
++    # Test that different constraints have different hashes (likely, but not guaranteed)
++    # We mainly care about consistency
++    hash_set = set()
++    hash_set.add(c1)
++    hash_set.add(c2)
++    assert len(hash_set) == 1, "Equal constraints should produce same hash"
++    
++    # Test with set operations
++    constraint_set = {c1, c2, c3}
++    assert len(constraint_set) == 2, "Set should deduplicate equal constraints"
++    
++    print("All hashing tests passed!")
++
++def test_constraint_representation():
++    """Test constraint string representation."""
++    c1 = Constraint("T1", Constraint.SUBTYPE_OF, "int")
++    c2 = Constraint("T2", Constraint.SUPERTYPE_OF, "str")
++    
++    repr1 = repr(c1)
++    repr2 = repr(c2)
++    
++    assert "T1 <: int" in repr1
++    assert "T2 :> str" in repr2
++    
++    print("All representation tests passed!")
++
++if __name__ == "__main__":
++    test_constraint_equality()
++    test_constraint_hashing()
++    test_constraint_representation()
++    print("All tests passed!")
+\ No newline at end of file

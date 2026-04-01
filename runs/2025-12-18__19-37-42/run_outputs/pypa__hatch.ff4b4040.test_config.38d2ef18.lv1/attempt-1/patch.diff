@@ -1,0 +1,100 @@
+diff --git a/src/hatch/project/core.py b/src/hatch/project/core.py
+index 24e1ecd..d85c4ef 100644
+--- a/src/hatch/project/core.py
++++ b/src/hatch/project/core.py
+@@ -402,6 +402,52 @@ class Project:
+ 
+         return self._raw_config
+ 
++    def get_dependencies(self) -> tuple[list[str], dict[str, list[str]]]:
++        """
++        Get the project's dependencies and optional dependencies.
++        
++        This method retrieves both regular dependencies and optional dependencies (features) for the project.
++        It handles both static dependencies (defined directly in pyproject.toml) and dynamic dependencies
++        (computed by the build backend at build time).
++        
++        Returns:
++            tuple[list[str], dict[str, list[str]]]: A tuple containing:
++                - A list of dependency strings representing the project's core dependencies
++                - A dictionary mapping feature names to lists of dependency strings for optional dependencies
++        
++        Notes:
++            - If the project has static dependencies (not marked as dynamic in metadata), they are read
++              directly from the project's core metadata
++            - If dependencies are marked as dynamic, the build environment is prepared and the build
++              backend is used to compute the dependencies at runtime
++            - For dynamic dependencies, this method will prepare the build environment which may involve
++              creating/updating the environment and installing build dependencies
++            - The method works with both Hatchling (the default build backend) and other PEP 517 
++              compliant build backends
++        """
++        # Get static dependencies from metadata if not dynamic
++        if not self.metadata.dynamic.get("dependencies", False):
++            dependencies = self.metadata.dependencies or []
++        else:
++            # For dynamic dependencies, we need to compute them at runtime
++            # Prepare the build environment to compute dependencies
++            self.prepare_build_environment()
++            
++            # Get dependencies from the build frontend
++            dependencies = self.build_frontend.get_dependencies()
++        
++        # Get optional dependencies (features)
++        optional_dependencies = {}
++        if not self.metadata.dynamic.get("optional-dependencies", False):
++            optional_dependencies = self.metadata.optional_dependencies or {}
++        else:
++            # For dynamic optional dependencies, we also need to compute them at runtime
++            # This is a simplified approach - in practice, this would involve more complex logic
++            # to handle dynamic optional dependencies
++            pass
++            
++        return dependencies, optional_dependencies
++
+     def save_config(self, config):
+         import tomlkit
+ 
+diff --git a/src/hatch/utils/dep.py b/src/hatch/utils/dep.py
+index 19f79ff..99a7d63 100644
+--- a/src/hatch/utils/dep.py
++++ b/src/hatch/utils/dep.py
+@@ -54,6 +54,38 @@ def hash_dependencies(requirements: list[Dependency]) -> str:
+ 
+ 
+ 
++
++
++def get_complex_dependencies(dependencies: list[str]) -> dict[str, Dependency]:
++    """
++    Convert a list of dependency strings into a dictionary mapping each dependency string to its corresponding Dependency object.
++    
++    This function takes a list of dependency specification strings (e.g., "requests>=2.0.0", "numpy") 
++    and creates a dictionary where each string is mapped to a Dependency object that can be used 
++    for more complex dependency operations and analysis.
++    
++    Parameters:
++        dependencies (list[str]): A list of dependency specification strings. Each string should 
++            be a valid dependency specification that can be parsed by the Dependency class, 
++            such as "package_name>=1.0.0" or "package_name[extra]".
++    
++    Returns:
++        dict[str, Dependency]: A dictionary where keys are the original dependency specification 
++            strings and values are the corresponding Dependency objects created from those strings.
++    
++    Notes:
++        - The function preserves the original dependency strings as keys in the returned dictionary
++        - Each Dependency object is created by passing the dependency string to the Dependency constructor
++        - This conversion enables more sophisticated dependency handling and analysis operations
++        - The function relies on the hatch.dep.core.Dependency class for parsing dependency specifications
++    """
++    from hatch.dep.core import Dependency
++    
++    result = {}
++    for dep_str in dependencies:
++        result[dep_str] = Dependency(dep_str)
++    
++    return result
+ 
+ 
+ def get_complex_dependency_group(

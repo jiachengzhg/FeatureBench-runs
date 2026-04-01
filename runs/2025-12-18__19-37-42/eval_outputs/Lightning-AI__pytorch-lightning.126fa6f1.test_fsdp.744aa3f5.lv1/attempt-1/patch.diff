@@ -1,0 +1,108 @@
+diff --git a/src/lightning/fabric/strategies/fsdp.py b/src/lightning/fabric/strategies/fsdp.py
+index 3ffdc40..c1262b0 100644
+--- a/src/lightning/fabric/strategies/fsdp.py
++++ b/src/lightning/fabric/strategies/fsdp.py
+@@ -67,6 +67,19 @@ from lightning.fabric.utilities.rank_zero import rank_zero_deprecation, rank_zer
+ from lightning.fabric.utilities.seed import reset_seed
+ from lightning.fabric.utilities.types import _PATH, _Stateful
+ 
++# Import FSDP APIs needed for state dict management
++try:
++    from torch.distributed.fsdp.api import (
++        FullOptimStateDictConfig,
++        FullStateDictConfig,
++        StateDictType,
++    )
++except ImportError:
++    # Fallback for older PyTorch versions
++    FullOptimStateDictConfig = None
++    FullStateDictConfig = None
++    StateDictType = None
++
+ if TYPE_CHECKING:
+     from torch.distributed.device_mesh import DeviceMesh
+     from torch.distributed.fsdp.fully_sharded_data_parallel import CPUOffload, MixedPrecision, ShardingStrategy
+@@ -874,6 +887,83 @@ def _get_sharded_state_dict_context(module: Module) -> Generator[None, None, Non
+ 
+ 
+ 
++
++
++def _get_full_state_dict_context(module: Module, world_size: int, rank0_only: bool = True) -> Generator[None, None, None]:
++    """
++    Create a context manager for handling full state dict operations in FSDP.
++    
++    This function sets up the appropriate context for collecting full (non-sharded) state dictionaries
++    from FSDP modules, which assembles the complete model and optimizer states on specified ranks.
++    
++    Parameters:
++        module (Module): The FSDP-wrapped PyTorch module for which to create the state dict context.
++        world_size (int): The total number of processes in the distributed training setup.
++        rank0_only (bool, optional): Whether to only materialize the full state dict on rank 0.
++            If True, only rank 0 will have the complete state dict while other ranks get empty
++            state dicts. If False, all ranks will receive the full state dict. Defaults to True.
++    
++    Returns:
++        Generator[None, None, None]: A context manager that configures FSDP to use full state dict
++            mode with the specified settings. When entered, it sets up FullStateDictConfig and
++            FullOptimStateDictConfig with CPU offloading enabled.
++    
++    Important Notes:
++        - This context manager temporarily changes the FSDP state dict type to FULL_STATE_DICT
++        - Both model and optimizer state dicts are configured to be offloaded to CPU to reduce
++          GPU memory usage during state dict collection
++        - The context automatically restores the previous state dict configuration when exited
++        - This is typically used during checkpoint saving/loading operations where full state
++          dicts are required
++        - When rank0_only=True, significant memory savings can be achieved as only one rank
++          holds the complete state
++    """
++    if FullStateDictConfig is None or FullOptimStateDictConfig is None or StateDictType is None:
++        # Fallback for older PyTorch versions
++        yield
++        return
++    
++    from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
++    
++    # Configure the state dict types for full state dict collection
++    full_state_dict_config = FullStateDictConfig(offload_to_cpu=True, rank0_only=rank0_only)
++    full_optim_state_dict_config = FullOptimStateDictConfig(offload_to_cpu=True, rank0_only=rank0_only)
++    
++    # Set up the context manager
++    state_dict_type_context = FSDP.state_dict_type(
++        module=module,
++        state_dict_type=StateDictType.FULL_STATE_DICT,
++        state_dict_config=full_state_dict_config,
++        optim_state_dict_config=full_optim_state_dict_config,
++    )
++    
++    with state_dict_type_context:
++        yield
++
++
++def _is_sharded_checkpoint(path: Path) -> bool:
++    """
++    Check if a given path points to a sharded checkpoint directory.
++    
++    This function performs a heuristic check to determine whether the provided path
++    represents a directory containing FSDP checkpoint shards. A sharded checkpoint
++    is identified by being a directory that contains the metadata file.
++    
++    Parameters:
++        path (Path): The filesystem path to check. Should be a Path object pointing
++            to a potential checkpoint location.
++    
++    Returns:
++        bool: True if the path points to a directory containing a sharded checkpoint
++            (i.e., the path is a directory and contains the metadata file), False otherwise.
++    
++    Notes:
++        This is a heuristic check that relies on the presence of the metadata file
++        (_METADATA_FILENAME) within a directory to identify sharded checkpoints.
++        The function does not validate the actual contents or structure of the
++        checkpoint files beyond checking for the metadata file's existence.
++    """
++    return path.is_dir() and (path / _METADATA_FILENAME).exists()
+ 
+ 
+ def _distributed_checkpoint_load(module_state: dict[str, Any], path: Path) -> None:

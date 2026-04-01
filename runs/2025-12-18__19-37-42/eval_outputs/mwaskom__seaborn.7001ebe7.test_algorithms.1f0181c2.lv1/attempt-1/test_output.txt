@@ -1,0 +1,88 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 13 items
+
+tests/test_algorithms.py ...FF.F..FF.F                                   [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_bootstrap_multiarg ____________________________
+TypeError: only length-1 arrays can be converted to Python scalars
+
+The above exception was the direct cause of the following exception:
+tests/test_algorithms.py:52: in test_bootstrap_multiarg
+    out_actual = algo.bootstrap(x, y, n_boot=2, func=f)
+seaborn/algorithms.py:202: in bootstrap
+    boot_dist[i] = func_obj(*sampled_arrays)
+E   ValueError: setting an array element with a sequence.
+_____________________________ test_bootstrap_axis ______________________________
+TypeError: only length-1 arrays can be converted to Python scalars
+
+The above exception was the direct cause of the following exception:
+tests/test_algorithms.py:65: in test_bootstrap_axis
+    out_axis = algo.bootstrap(x, n_boot=n_boot, axis=0)
+seaborn/algorithms.py:200: in bootstrap
+    boot_dist[i] = func_obj(*sampled_arrays, axis=axis)
+E   ValueError: setting an array element with a sequence.
+______________________________ test_bootstrap_ols ______________________________
+TypeError: only length-1 arrays can be converted to Python scalars
+
+The above exception was the direct cause of the following exception:
+tests/test_algorithms.py:90: in test_bootstrap_ols
+    w_boot_noisy = algo.bootstrap(X, y_noisy,
+seaborn/algorithms.py:202: in bootstrap
+    boot_dist[i] = func_obj(*sampled_arrays)
+E   ValueError: setting an array element with a sequence.
+__________________________ test_bootstrap_string_func __________________________
+tests/test_algorithms.py:135: in test_bootstrap_string_func
+    algo.bootstrap(x, func="not_a_method_name")
+seaborn/algorithms.py:135: in bootstrap
+    raise ValueError(f"Function '{func}' not found in numpy namespace")
+E   ValueError: Function 'not_a_method_name' not found in numpy namespace
+________________________ test_bootstrap_reproducibility ________________________
+tests/test_algorithms.py:146: in test_bootstrap_reproducibility
+    boots1 = algo.bootstrap(data, seed=random_state1)
+seaborn/algorithms.py:127: in bootstrap
+    rng = np.random.default_rng(seed)
+numpy/random/_generator.pyx:5088: in numpy.random._generator.default_rng
+    ???
+_pcg64.pyx:123: in numpy.random._pcg64.PCG64.__init__
+    ???
+bit_generator.pyx:535: in numpy.random.bit_generator.BitGenerator.__init__
+    ???
+bit_generator.pyx:307: in numpy.random.bit_generator.SeedSequence.__init__
+    ???
+E   TypeError: SeedSequence expects int or sequence of ints for entropy not RandomState(MT19937)
+__________________________ test_nanaware_func_warning __________________________
+tests/test_algorithms.py:170: in test_nanaware_func_warning
+    with pytest.warns(UserWarning, match="Data contain nans but"):
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) matching the regex were emitted.
+E    Regex: Data contain nans but
+E    Emitted warnings: [ UserWarning("Data contains NaN values but no nan-aware version of 'ptp' is available in numpy. Using standard function which may produce unexpected results.")].
+=============================== warnings summary ===============================
+tests/test_algorithms.py::test_nanaware_func_warning
+  /testbed/tests/test_algorithms.py:171: UserWarning: Data contains NaN values but no nan-aware version of 'ptp' is available in numpy. Using standard function which may produce unexpected results.
+    boots = algo.bootstrap(x, func="ptp")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_algorithms.py::test_bootstrap
+PASSED tests/test_algorithms.py::test_bootstrap_length
+PASSED tests/test_algorithms.py::test_bootstrap_range
+PASSED tests/test_algorithms.py::test_bootstrap_seed
+PASSED tests/test_algorithms.py::test_bootstrap_units
+PASSED tests/test_algorithms.py::test_bootstrap_arglength
+PASSED tests/test_algorithms.py::test_nanaware_func_auto
+FAILED tests/test_algorithms.py::test_bootstrap_multiarg - ValueError: settin...
+FAILED tests/test_algorithms.py::test_bootstrap_axis - ValueError: setting an...
+FAILED tests/test_algorithms.py::test_bootstrap_ols - ValueError: setting an ...
+FAILED tests/test_algorithms.py::test_bootstrap_string_func - ValueError: Fun...
+FAILED tests/test_algorithms.py::test_bootstrap_reproducibility - TypeError: ...
+FAILED tests/test_algorithms.py::test_nanaware_func_warning - Failed: DID NOT...
+==================== 6 failed, 7 passed, 1 warning in 5.31s ====================

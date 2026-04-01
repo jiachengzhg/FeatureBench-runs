@@ -1,0 +1,722 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+
+Running tests with Astropy version 8.0.0.dev49+gb0db0daac.
+Running tests in /testbed/astropy/io/votable/tests/test_table.py.
+
+Date: 2025-12-19T07:03:12
+
+Platform: Linux-5.15.0-163-generic-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python3.11
+
+Full Python Version: 
+3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]
+
+encodings: sys: utf-8, locale: utf-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 2.3.3
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.1.5
+Cython: not available
+Scikit-image: not available
+asdf-astropy: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, remotedata-0.4.1, doctestplus-1.5.0, filter-subpackage-0.2.0, astropy-header-0.2.2, astropy-0.11.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, hypothesis-6.147.0, arraydiff-0.6.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 47 items
+
+astropy/io/votable/tests/test_table.py FFFFFFFFFFFssssFFFFFFF.FFValidation report for /testbed/astropy/io/votable/tests/data/valid_votable.xml
+
+astropy.io.votable found no violations.
+
+.FFFFFFF [ 70%]
+F..FFValidation report for /testbed/astropy/io/votable/tests/data/valid_votable.xml
+
+astropy.io.votable found no violations.
+
+..FFF.FF.                                                           [100%]
+
+=================================== FAILURES ===================================
+__________________________________ test_table __________________________________
+astropy/io/votable/tests/test_table.py:65: in test_table
+    votable = parse(get_pkg_data_filename("data/regression.xml"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4403: in _add_param
+    param = Param(self, config=config, pos=pos, **data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1816: in __init__
+    Field.__init__(
+astropy/io/votable/tree.py:1435: in __init__
+    self._setup(config, pos)
+astropy/io/votable/tree.py:1853: in _setup
+    self.value = self._value
+    ^^^^^^^^^^
+astropy/io/votable/tree.py:1847: in value
+    self._value = self.converter.parse(value, self._config, self._pos)[0]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:731: in parse
+    return _make_masked_array(result, result_mask), False
+           ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_make_masked_array' is not defined
+__________________________ test_read_from_tilde_path ___________________________
+astropy/io/votable/tests/test_table.py:125: in test_read_from_tilde_path
+    votable = parse(path)
+              ^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4403: in _add_param
+    param = Param(self, config=config, pos=pos, **data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1816: in __init__
+    Field.__init__(
+astropy/io/votable/tree.py:1435: in __init__
+    self._setup(config, pos)
+astropy/io/votable/tree.py:1853: in _setup
+    self.value = self._value
+    ^^^^^^^^^^
+astropy/io/votable/tree.py:1847: in value
+    self._value = self.converter.parse(value, self._config, self._pos)[0]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:731: in parse
+    return _make_masked_array(result, result_mask), False
+           ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_make_masked_array' is not defined
+______________________ test_read_through_table_interface _______________________
+astropy/io/votable/tests/test_table.py:133: in test_read_through_table_interface
+    t = Table.read(fd, format="votable", table_id="main_table")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/registry/core.py:221: in read
+    data = reader(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/connect.py:88: in read_table_votable
+    input = parse(input, table_id=table_id, verify=verify, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4403: in _add_param
+    param = Param(self, config=config, pos=pos, **data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1816: in __init__
+    Field.__init__(
+astropy/io/votable/tree.py:1435: in __init__
+    self._setup(config, pos)
+astropy/io/votable/tree.py:1853: in _setup
+    self.value = self._value
+    ^^^^^^^^^^
+astropy/io/votable/tree.py:1847: in value
+    self._value = self.converter.parse(value, self._config, self._pos)[0]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:731: in parse
+    return _make_masked_array(result, result_mask), False
+           ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_make_masked_array' is not defined
+______________________ test_read_through_table_interface2 ______________________
+astropy/io/votable/tests/test_table.py:156: in test_read_through_table_interface2
+    t = Table.read(fd, format="votable", table_id="last_table")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/registry/core.py:221: in read
+    data = reader(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/connect.py:88: in read_table_votable
+    input = parse(input, table_id=table_id, verify=verify, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4403: in _add_param
+    param = Param(self, config=config, pos=pos, **data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1816: in __init__
+    Field.__init__(
+astropy/io/votable/tree.py:1435: in __init__
+    self._setup(config, pos)
+astropy/io/votable/tree.py:1853: in _setup
+    self.value = self._value
+    ^^^^^^^^^^
+astropy/io/votable/tree.py:1847: in value
+    self._value = self.converter.parse(value, self._config, self._pos)[0]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:731: in parse
+    return _make_masked_array(result, result_mask), False
+           ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_make_masked_array' is not defined
+___________________ test_pass_kwargs_through_table_interface ___________________
+astropy/io/votable/tests/test_table.py:165: in test_pass_kwargs_through_table_interface
+    assert t["Flux1"].unit == u.Unit("erg / (Angstrom cm2 s)")
+           ^^^^^^^^^^
+astropy/table/table.py:2105: in __getitem__
+    return self.columns[item]
+           ^^^^^^^^^^^^^^^^^^
+astropy/table/table.py:267: in __getitem__
+    return OrderedDict.__getitem__(self, item)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'Flux1'
+_____________________________ test_names_over_ids ______________________________
+astropy/io/votable/tests/test_table.py:170: in test_names_over_ids
+    votable = parse(fd)
+              ^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4131: in _add_link
+    link = Link(config=config, pos=pos, **data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:693: in __init__
+    self.href = href
+    ^^^^^^^^^
+astropy/io/votable/tree.py:750: in href
+    xmlutil.check_anyuri(href, self._config, self._pos)
+astropy/io/votable/xmlutil.py:86: in check_anyuri
+    if uri is not None and not xml_check.check_anyuri(uri):
+                               ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_anyuri'
+______________________________ test_explicit_ids _______________________________
+astropy/io/votable/tests/test_table.py:197: in test_explicit_ids
+    votable = parse(fd)
+              ^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4131: in _add_link
+    link = Link(config=config, pos=pos, **data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:693: in __init__
+    self.href = href
+    ^^^^^^^^^
+astropy/io/votable/tree.py:750: in href
+    xmlutil.check_anyuri(href, self._config, self._pos)
+astropy/io/votable/xmlutil.py:86: in check_anyuri
+    if uri is not None and not xml_check.check_anyuri(uri):
+                               ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_anyuri'
+_____________________ test_table_read_with_unnamed_tables ______________________
+astropy/io/votable/tests/test_table.py:227: in test_table_read_with_unnamed_tables
+    t = Table.read(fd, format="votable")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/table/connect.py:62: in __call__
+    out = self.registry.read(cls, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/registry/core.py:221: in read
+    data = reader(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/connect.py:88: in read_table_votable
+    input = parse(input, table_id=table_id, verify=verify, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4131: in _add_link
+    link = Link(config=config, pos=pos, **data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:693: in __init__
+    self.href = href
+    ^^^^^^^^^
+astropy/io/votable/tree.py:750: in href
+    xmlutil.check_anyuri(href, self._config, self._pos)
+astropy/io/votable/xmlutil.py:86: in check_anyuri
+    if uri is not None and not xml_check.check_anyuri(uri):
+                               ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_anyuri'
+___________________________ test_votable_path_object ___________________________
+astropy/io/votable/tests/test_table.py:237: in test_votable_path_object
+    table = parse(fpath).get_first_table().to_table()
+            ^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4131: in _add_link
+    link = Link(config=config, pos=pos, **data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:693: in __init__
+    self.href = href
+    ^^^^^^^^^
+astropy/io/votable/tree.py:750: in href
+    xmlutil.check_anyuri(href, self._config, self._pos)
+astropy/io/votable/xmlutil.py:86: in check_anyuri
+    if uri is not None and not xml_check.check_anyuri(uri):
+                               ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'astropy.utils.xml.check' has no attribute 'check_anyuri'
+_________________________ test_from_table_without_mask _________________________
+astropy/io/votable/tests/test_table.py:246: in test_from_table_without_mask
+    t.add_column(c)
+astropy/table/table.py:4496: in add_column
+    from .mixins import is_mixin
+E   ImportError: cannot import name 'is_mixin' from 'astropy.table.mixins' (/testbed/astropy/table/mixins/__init__.py)
+____________________________ test_write_with_format ____________________________
+astropy/io/votable/tests/test_table.py:254: in test_write_with_format
+    t.add_column(c)
+astropy/table/table.py:4496: in add_column
+    from .mixins import is_mixin
+E   ImportError: cannot import name 'is_mixin' from 'astropy.table.mixins' (/testbed/astropy/table/mixins/__init__.py)
+____________________________ test_write_jybeam_unit ____________________________
+astropy/io/votable/tests/test_table.py:370: in test_write_jybeam_unit
+    t.write(filename, format="votable", overwrite=True)
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:386: in write
+    return writer(data, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/connect.py:173: in write_table_votable
+    table_file = from_table(input, table_id=table_id)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:372: in from_table
+    return tree.VOTableFile.from_table(table, table_id=table_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4854: in from_table
+    votable = TableElement.from_table(votable_file, table)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:3563: in from_table
+    new_table.add_field(Field.from_table_column(votable, column))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1768: in from_table_column
+    result = converters.table_column_to_votable_datatype(column)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:1628: in table_column_to_votable_datatype
+    result = numpy_to_votable_dtype(column.dtype, column.shape[1:])
+             ^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'numpy_to_votable_dtype' is not defined
+_____________________________ test_write_overwrite _____________________________
+astropy/io/votable/tests/test_table.py:397: in test_write_overwrite
+    t.write(filename, format="votable")
+astropy/table/connect.py:130: in __call__
+    self.registry.write(instance, *args, **kwargs)
+astropy/io/registry/core.py:386: in write
+    return writer(data, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/connect.py:173: in write_table_votable
+    table_file = from_table(input, table_id=table_id)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:372: in from_table
+    return tree.VOTableFile.from_table(table, table_id=table_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4854: in from_table
+    votable = TableElement.from_table(votable_file, table)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:3563: in from_table
+    new_table.add_field(Field.from_table_column(votable, column))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1768: in from_table_column
+    result = converters.table_column_to_votable_datatype(column)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:1628: in table_column_to_votable_datatype
+    result = numpy_to_votable_dtype(column.dtype, column.shape[1:])
+             ^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'numpy_to_votable_dtype' is not defined
+____________________________ test_write_tilde_path _____________________________
+astropy/io/votable/tests/test_table.py:407: in test_write_tilde_path
+    t["a"] = [1, 2, 3]
+    ^^^^^^
+astropy/table/table.py:2140: in __setitem__
+    self.add_column(value, name=item, copy=True)
+astropy/table/table.py:4496: in add_column
+    from .mixins import is_mixin
+E   ImportError: cannot import name 'is_mixin' from 'astropy.table.mixins' (/testbed/astropy/table/mixins/__init__.py)
+_____________________________ test_writeto[plain] ______________________________
+astropy/io/votable/tests/test_table.py:430: in test_writeto
+    t["a"] = [1, 2, 3]
+    ^^^^^^
+astropy/table/table.py:2140: in __setitem__
+    self.add_column(value, name=item, copy=True)
+astropy/table/table.py:4496: in add_column
+    from .mixins import is_mixin
+E   ImportError: cannot import name 'is_mixin' from 'astropy.table.mixins' (/testbed/astropy/table/mixins/__init__.py)
+_____________________________ test_writeto[tilde] ______________________________
+astropy/io/votable/tests/test_table.py:430: in test_writeto
+    t["a"] = [1, 2, 3]
+    ^^^^^^
+astropy/table/table.py:2140: in __setitem__
+    self.add_column(value, name=item, copy=True)
+astropy/table/table.py:4496: in add_column
+    from .mixins import is_mixin
+E   ImportError: cannot import name 'is_mixin' from 'astropy.table.mixins' (/testbed/astropy/table/mixins/__init__.py)
+_______________________________ test_empty_table _______________________________
+astropy/io/votable/tests/test_table.py:447: in test_empty_table
+    table = votable.get_first_table()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'VOTableFile' object has no attribute 'get_first_table'
+________________________ test_no_field_not_empty_table _________________________
+astropy/io/votable/tests/test_table.py:453: in test_no_field_not_empty_table
+    table = votable.get_first_table()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'VOTableFile' object has no attribute 'get_first_table'
+_________________________ test_binary2_masked_strings __________________________
+astropy/io/votable/tests/test_table.py:471: in test_binary2_masked_strings
+    votable = parse(get_pkg_data_filename("data/binary2_masked_strings.xml"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4098: in _add_table
+    table.parse(iterator, config)
+astropy/io/votable/tree.py:2937: in parse
+    self.array = self._parse_binary(
+                 ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TableElement' object has no attribute '_parse_binary'
+_________________________ test_validate_output_invalid _________________________
+astropy/io/votable/tests/test_table.py:490: in test_validate_output_invalid
+    validate_out = validate(invalid_votable_filepath, output=None)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:285: in validate
+    votable = parse(content_buffer, verify="warn", filename=filename)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4403: in _add_param
+    param = Param(self, config=config, pos=pos, **data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:1816: in __init__
+    Field.__init__(
+astropy/io/votable/tree.py:1435: in __init__
+    self._setup(config, pos)
+astropy/io/votable/tree.py:1853: in _setup
+    self.value = self._value
+    ^^^^^^^^^^
+astropy/io/votable/tree.py:1847: in value
+    self._value = self.converter.parse(value, self._config, self._pos)[0]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:731: in parse
+    return _make_masked_array(result, result_mask), False
+           ^^^^^^^^^^^^^^^^^^
+E   NameError: name '_make_masked_array' is not defined
+____________________ test_binary2_single_bounded_char_array ____________________
+astropy/io/votable/tests/test_table.py:529: in test_binary2_single_bounded_char_array
+    votable = parse(get_pkg_data_filename("data/binary2_variable_length_char.xml"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4098: in _add_table
+    table.parse(iterator, config)
+astropy/io/votable/tree.py:2937: in parse
+    self.array = self._parse_binary(
+                 ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TableElement' object has no attribute '_parse_binary'
+__________________ test_binary2_bounded_variable_length_char ___________________
+astropy/io/votable/tests/test_table.py:592: in test_binary2_bounded_variable_length_char
+    table2 = votable2.get_first_table()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'VOTableFile' object has no attribute 'get_first_table'
+_____________ test_binary2_bounded_variable_length_char_edge_cases _____________
+astropy/io/votable/tests/test_table.py:639: in test_binary2_bounded_variable_length_char_edge_cases
+    votable.to_xml(bio)
+astropy/io/votable/tree.py:4641: in to_xml
+    element.to_xml(w, **kwargs)
+astropy/io/votable/tree.py:4198: in to_xml
+    elm.to_xml(w, **kwargs)
+astropy/io/votable/tree.py:3385: in to_xml
+    self._write_binary(2, w, **kwargs)
+    ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TableElement' object has no attribute '_write_binary'
+_____________________ test_binary2_char_fields_vizier_data _____________________
+astropy/io/votable/tests/test_table.py:665: in test_binary2_char_fields_vizier_data
+    votable = parse(sample_file)
+              ^^^^^^^^^^^^^^^^^^
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4098: in _add_table
+    table.parse(iterator, config)
+astropy/io/votable/tree.py:2874: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:2791: in _register_field
+    field.parse(iterator, config)
+astropy/io/votable/tree.py:1696: in parse
+    self._setup(config, pos)
+astropy/io/votable/tree.py:1478: in _setup
+    self.converter = converters.get_converter(self, config, pos)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:1456: in get_converter
+    converter = cls(field, config, pos)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:846: in __init__
+    Numeric.__init__(self, field, config, pos)
+astropy/io/votable/converters.py:823: in __init__
+    self.is_null = self._is_null
+                   ^^^^^^^^^^^^^
+E   AttributeError: 'Float' object has no attribute '_is_null'
+_________________________ test_char_bounds_validation __________________________
+astropy/io/votable/tests/test_table.py:711: in test_char_bounds_validation
+    result = converter._binoutput_var(long_string, False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:410: in _binoutput_var
+    return self._write_length(len(value)) + value
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Char' object has no attribute '_write_length'
+______________________ test_binary2_bounded_char_warnings ______________________
+astropy/io/votable/tests/test_table.py:745: in test_binary2_bounded_char_warnings
+    votable.to_xml(bio)
+astropy/io/votable/tree.py:4641: in to_xml
+    element.to_xml(w, **kwargs)
+astropy/io/votable/tree.py:4198: in to_xml
+    elm.to_xml(w, **kwargs)
+astropy/io/votable/tree.py:3385: in to_xml
+    self._write_binary(2, w, **kwargs)
+    ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TableElement' object has no attribute '_write_binary'
+______________________ test_binary2_bounded_unichar_valid ______________________
+astropy/io/votable/tests/test_table.py:795: in test_binary2_bounded_unichar_valid
+    table2 = votable2.get_first_table()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'VOTableFile' object has no attribute 'get_first_table'
+________________________ test_unichar_bounds_validation ________________________
+astropy/io/votable/tests/test_table.py:837: in test_unichar_bounds_validation
+    result = converter._binoutput_var(long_string, False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:522: in _binoutput_var
+    vo_warn(W46, ("unicodeChar", self.arraysize), self._config, self._pos)
+                                                  ^^^^^^^^^^^^
+E   AttributeError: 'UnicodeChar' object has no attribute '_config'
+
+During handling of the above exception, another exception occurred:
+astropy/io/votable/tests/test_table.py:836: in test_unichar_bounds_validation
+    with pytest.warns(W46) as record:
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.io.votable.exceptions.W46'>,) were emitted.
+E    Emitted warnings: [].
+________________________ test_char_exceeding_arraysize _________________________
+astropy/io/votable/tests/test_table.py:913: in test_char_exceeding_arraysize
+    result, mask = converter._binparse_var(mock_read)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:383: in _binparse_var
+    length = self._parse_length(read)
+             ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Char' object has no attribute '_parse_length'
+
+During handling of the above exception, another exception occurred:
+astropy/io/votable/tests/test_table.py:912: in test_char_exceeding_arraysize
+    with pytest.warns(W46) as record:
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.io.votable.exceptions.W46'>,) were emitted.
+E    Emitted warnings: [].
+_______________ test_unicodechar_binparse_var_exceeds_arraysize ________________
+astropy/io/votable/tests/test_table.py:943: in test_unicodechar_binparse_var_exceeds_arraysize
+    result, mask = converter.binparse(mock_read)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/converters.py:579: in _binparse_var
+    vo_warn(W46, ("unicodeChar", self.arraysize), self._config, self._pos)
+                                                  ^^^^^^^^^^^^
+E   AttributeError: 'UnicodeChar' object has no attribute '_config'
+
+During handling of the above exception, another exception occurred:
+astropy/io/votable/tests/test_table.py:942: in test_unicodechar_binparse_var_exceeds_arraysize
+    with pytest.warns(W46) as record:
+E   Failed: DID NOT WARN. No warnings of type (<class 'astropy.io.votable.exceptions.W46'>,) were emitted.
+E    Emitted warnings: [].
+________________________ TestVerifyOptions.test_default ________________________
+astropy/io/votable/tests/test_table.py:965: in test_default
+    parse(get_pkg_data_filename("data/gemini.xml"))
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4108: in _add_group
+    group.parse(iterator, config)
+astropy/io/votable/tree.py:2426: in parse
+    "FIELDref": self._add_fieldref,
+                ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute '_add_fieldref'
+_____________________ TestVerifyOptions.test_verify_ignore _____________________
+astropy/io/votable/tests/test_table.py:970: in test_verify_ignore
+    parse(get_pkg_data_filename("data/gemini.xml"), verify="ignore")
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4108: in _add_group
+    group.parse(iterator, config)
+astropy/io/votable/tree.py:2426: in parse
+    "FIELDref": self._add_fieldref,
+                ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute '_add_fieldref'
+______________________ TestVerifyOptions.test_verify_warn ______________________
+astropy/io/votable/tests/test_table.py:974: in test_verify_warn
+    parse(get_pkg_data_filename("data/gemini.xml"), verify="warn")
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4108: in _add_group
+    group.parse(iterator, config)
+astropy/io/votable/tree.py:2426: in parse
+    "FIELDref": self._add_fieldref,
+                ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute '_add_fieldref'
+__________________ TestVerifyOptions.test_conf_verify_ignore ___________________
+astropy/io/votable/tests/test_table.py:985: in test_conf_verify_ignore
+    parse(get_pkg_data_filename("data/gemini.xml"))
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4108: in _add_group
+    group.parse(iterator, config)
+astropy/io/votable/tree.py:2426: in parse
+    "FIELDref": self._add_fieldref,
+                ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute '_add_fieldref'
+___________________ TestVerifyOptions.test_conf_verify_warn ____________________
+astropy/io/votable/tests/test_table.py:990: in test_conf_verify_warn
+    parse(get_pkg_data_filename("data/gemini.xml"))
+astropy/io/votable/table.py:164: in parse
+    return tree.VOTableFile(config=config, pos=(1, 1)).parse(iterator, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/io/votable/tree.py:4546: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4410: in _add_resource
+    resource.parse(self, iterator, config)
+astropy/io/votable/tree.py:4156: in parse
+    tag_mapping.get(tag, self._add_unknown_tag)(
+astropy/io/votable/tree.py:4108: in _add_group
+    group.parse(iterator, config)
+astropy/io/votable/tree.py:2426: in parse
+    "FIELDref": self._add_fieldref,
+                ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute '_add_fieldref'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED astropy/io/votable/tests/test_table.py::test_no_field_not_empty_table_exception
+PASSED astropy/io/votable/tests/test_table.py::test_validate_output_valid
+PASSED astropy/io/votable/tests/test_table.py::test_char_invalid_arraysize_raises_e01
+PASSED astropy/io/votable/tests/test_table.py::test_unicodechar_invalid_arraysize_raises_e01
+PASSED astropy/io/votable/tests/test_table.py::test_validate_tilde_path
+PASSED astropy/io/votable/tests/test_table.py::test_is_votable_tilde_path
+PASSED astropy/io/votable/tests/test_table.py::TestVerifyOptions::test_verify_exception
+PASSED astropy/io/votable/tests/test_table.py::TestVerifyOptions::test_conf_verify_exception
+SKIPPED [2] astropy/io/votable/tests/test_table.py:271: requires pyarrow
+SKIPPED [2] astropy/io/votable/tests/test_table.py:335: requires pyarrow
+FAILED astropy/io/votable/tests/test_table.py::test_table - NameError: name '...
+FAILED astropy/io/votable/tests/test_table.py::test_read_from_tilde_path - Na...
+FAILED astropy/io/votable/tests/test_table.py::test_read_through_table_interface
+FAILED astropy/io/votable/tests/test_table.py::test_read_through_table_interface2
+FAILED astropy/io/votable/tests/test_table.py::test_pass_kwargs_through_table_interface
+FAILED astropy/io/votable/tests/test_table.py::test_names_over_ids - Attribut...
+FAILED astropy/io/votable/tests/test_table.py::test_explicit_ids - AttributeE...
+FAILED astropy/io/votable/tests/test_table.py::test_table_read_with_unnamed_tables
+FAILED astropy/io/votable/tests/test_table.py::test_votable_path_object - Att...
+FAILED astropy/io/votable/tests/test_table.py::test_from_table_without_mask
+FAILED astropy/io/votable/tests/test_table.py::test_write_with_format - Impor...
+FAILED astropy/io/votable/tests/test_table.py::test_write_jybeam_unit - NameE...
+FAILED astropy/io/votable/tests/test_table.py::test_write_overwrite - NameErr...
+FAILED astropy/io/votable/tests/test_table.py::test_write_tilde_path - Import...
+FAILED astropy/io/votable/tests/test_table.py::test_writeto[plain] - ImportEr...
+FAILED astropy/io/votable/tests/test_table.py::test_writeto[tilde] - ImportEr...
+FAILED astropy/io/votable/tests/test_table.py::test_empty_table - AttributeEr...
+FAILED astropy/io/votable/tests/test_table.py::test_no_field_not_empty_table
+FAILED astropy/io/votable/tests/test_table.py::test_binary2_masked_strings - ...
+FAILED astropy/io/votable/tests/test_table.py::test_validate_output_invalid
+FAILED astropy/io/votable/tests/test_table.py::test_binary2_single_bounded_char_array
+FAILED astropy/io/votable/tests/test_table.py::test_binary2_bounded_variable_length_char
+FAILED astropy/io/votable/tests/test_table.py::test_binary2_bounded_variable_length_char_edge_cases
+FAILED astropy/io/votable/tests/test_table.py::test_binary2_char_fields_vizier_data
+FAILED astropy/io/votable/tests/test_table.py::test_char_bounds_validation - ...
+FAILED astropy/io/votable/tests/test_table.py::test_binary2_bounded_char_warnings
+FAILED astropy/io/votable/tests/test_table.py::test_binary2_bounded_unichar_valid
+FAILED astropy/io/votable/tests/test_table.py::test_unichar_bounds_validation
+FAILED astropy/io/votable/tests/test_table.py::test_char_exceeding_arraysize
+FAILED astropy/io/votable/tests/test_table.py::test_unicodechar_binparse_var_exceeds_arraysize
+FAILED astropy/io/votable/tests/test_table.py::TestVerifyOptions::test_default
+FAILED astropy/io/votable/tests/test_table.py::TestVerifyOptions::test_verify_ignore
+FAILED astropy/io/votable/tests/test_table.py::TestVerifyOptions::test_verify_warn
+FAILED astropy/io/votable/tests/test_table.py::TestVerifyOptions::test_conf_verify_ignore
+FAILED astropy/io/votable/tests/test_table.py::TestVerifyOptions::test_conf_verify_warn
+=================== 35 failed, 8 passed, 4 skipped in 4.01s ====================

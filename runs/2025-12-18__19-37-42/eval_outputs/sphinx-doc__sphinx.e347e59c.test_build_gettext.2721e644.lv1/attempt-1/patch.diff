@@ -1,0 +1,146 @@
+diff --git a/sphinx/builders/gettext.py b/sphinx/builders/gettext.py
+index f55c629..29a12c0 100644
+--- a/sphinx/builders/gettext.py
++++ b/sphinx/builders/gettext.py
+@@ -95,6 +95,52 @@ def __iter__(self) -> Iterator[Message]:
+     def messages(self) -> list[str]:
+         return list(self.metadata)
+ 
++    def add(self, msg: str, origin: Element | MsgOrigin) -> None:
++        """
++        Add a translatable message to the catalog.
++        
++        This method registers a translatable message string along with its source location
++        and unique identifier for later extraction into gettext-style message catalogs.
++        
++        Parameters
++        ----------
++        msg : str
++            The translatable message text to be added to the catalog. This is typically
++            extracted from documentation content that needs to be translated.
++        origin : Element | MsgOrigin
++            The source origin of the message, which can be either a docutils Element
++            node or a MsgOrigin object. Must have 'uid', 'source', and 'line' attributes
++            to provide location information for the message.
++        
++        Returns
++        -------
++        None
++            This method does not return any value.
++        
++        Notes
++        -----
++        - If the origin object does not have a 'uid' attribute, the message will be
++          silently ignored and not added to the catalog. This typically occurs with
++          replicated nodes like todo items that don't require translation.
++        - The method extracts source file path, line number, and unique identifier
++          from the origin to track where each message comes from.
++        - If the origin.line is None, it defaults to -1 to indicate an unknown line number.
++        - Multiple occurrences of the same message text will be stored with all their
++          respective location metadata.
++        """
++        # Ignore messages without uid (e.g. replicated nodes like todo items)
++        if not hasattr(origin, 'uid'):
++            return
++            
++        source = getattr(origin, 'source', '')
++        line = getattr(origin, 'line', -1)
++        if line is None:
++            line = -1
++        uid = getattr(origin, 'uid', '')
++        
++        if msg not in self.metadata:
++            self.metadata[msg] = []
++        self.metadata[msg].append((source, line, uid))
+ 
+ class MsgOrigin:
+     """Origin holder for Catalog message origin."""
+@@ -361,4 +407,85 @@ def setup(app: Sphinx) -> ExtensionMetadata:
+         'version': 'builtin',
+         'parallel_read_safe': True,
+         'parallel_write_safe': True,
+-    }
+\ No newline at end of file
++    }
++
++
++class GettextRenderer(SphinxRenderer):
++    def __init__(self, template_path: Sequence[str | os.PathLike[str]] | None = None, outdir: str | os.PathLike[str] | None = None) -> None:
++        """
++        Initialize a GettextRenderer instance for rendering gettext template files.
++        
++        The GettextRenderer is a specialized template renderer that extends SphinxRenderer
++        to handle gettext (.pot) file generation. It sets up template paths, configures
++        escape filters for proper gettext formatting, and provides context for rendering
++        message catalog templates.
++        
++        Parameters
++        ----------
++        template_path : Sequence[str | os.PathLike[str]] | None, optional
++            A sequence of directory paths where template files are located.
++            If None, uses the default template path from Sphinx's package directory.
++            The default template path is always appended to ensure fallback templates
++            are available. Default is None.
++        outdir : str | os.PathLike[str] | None, optional
++            The output directory path where generated files will be written.
++            Used by the render method to calculate relative paths in templates.
++            Default is None.
++        
++        Notes
++        -----
++        - The renderer automatically configures escape filters ('e' and 'escape') that
++          properly format strings for gettext files by escaping backslashes, quotes,
++          and converting newlines to gettext continuation format.
++        - Template paths are processed in order, with the default Sphinx template path
++          always added as a fallback.
++        - The outdir parameter is stored for use in the render method's relpath context
++          function, which calculates canonical relative paths from the output directory.
++        """
++        if template_path is None:
++            template_path = (DEFAULT_TEMPLATE_PATH,)
++        else:
++            # Ensure the default template path is always available
++            template_path = (*template_path, DEFAULT_TEMPLATE_PATH)
++            
++        super().__init__(template_path)
++        self.outdir = outdir
++        
++        # Configure escape filters for gettext compatibility
++        self.env.filters['e'] = self._escape_for_gettext
++        self.env.filters['escape'] = self._escape_for_gettext
++
++    def _escape_for_gettext(self, text: str) -> str:
++        """Escape text for gettext format."""
++        # Escape backslashes, quotes, and convert newlines to gettext continuation format
++        escaped = text.replace('\\', '\\\\').replace('"', '\\"')
++        # Convert newlines to \n format for gettext
++        escaped = escaped.replace('\n', '\\n')
++        return escaped
++
++    def render(self, template: str, context: dict[str, Any]) -> str:
++        """
++        Render a template with the given context, injecting relpath function.
++        
++        This overrides the parent render method to inject a relpath function into
++        the template context before rendering, ensuring templates can call relpath()
++        to compute canonical relative paths from the output directory.
++        
++        Parameters
++        ----------
++        template : str
++            The name of the template file to render.
++        context : dict[str, Any]
++            The context dictionary to pass to the template engine.
++            
++        Returns
++        -------
++        str
++            The rendered template content as a string.
++        """
++        # Inject relpath function into context
++        if self.outdir is not None:
++            context = context.copy()  # Don't modify the original context
++            context['relpath'] = lambda x: canon_path(relpath(x, self.outdir))
++        
++        return super().render(template, context)
+\ No newline at end of file

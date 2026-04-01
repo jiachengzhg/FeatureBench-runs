@@ -1,0 +1,312 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+
+Running tests with Astropy version 8.0.0.dev49+gb0db0daac.
+Running tests in /testbed/astropy/visualization/tests/test_basic_rgb.py.
+
+Date: 2025-12-19T07:02:59
+
+Platform: Linux-5.15.0-163-generic-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python3.11
+
+Full Python Version: 
+3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]
+
+encodings: sys: utf-8, locale: utf-8, filesystem: utf-8
+byteorder: little
+float info: dig: 15, mant_dig: 15
+
+Package versions: 
+Numpy: 2.3.3
+Scipy: not available
+Matplotlib: not available
+h5py: not available
+Pandas: not available
+PyERFA: 2.0.1.5
+Cython: not available
+Scikit-image: not available
+asdf-astropy: not available
+pyarrow: not available
+
+Using Astropy options: remote_data: none.
+
+CI: undefined
+ARCH_ON_CI: undefined
+IS_CRON: undefined
+
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, remotedata-0.4.1, doctestplus-1.5.0, filter-subpackage-0.2.0, astropy-header-0.2.2, astropy-0.11.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, hypothesis-6.147.0, arraydiff-0.6.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 19 items
+
+astropy/visualization/tests/test_basic_rgb.py FFFFFFFFFFssFFFFFFF        [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_image_mapping ______________________________
+astropy/visualization/tests/test_basic_rgb.py:83: in test_image_mapping
+    rgb_image = map_.make_rgb_image(IMAGER, IMAGEG, IMAGEB, output_dtype=np.float64)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:373: in make_rgb_image
+    stretched = self.stretch(normalized)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/stretch.py:147: in __call__
+    values = _prepare(values, clip=clip, out=out)
+             ^^^^^^^^
+E   NameError: name '_prepare' is not defined
+_________________________________ test_linear __________________________________
+astropy/visualization/tests/test_basic_rgb.py:104: in test_linear
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:373: in make_rgb_image
+    stretched = self.stretch(normalized)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/stretch.py:147: in __call__
+    values = _prepare(values, clip=clip, out=out)
+             ^^^^^^^^
+E   NameError: name '_prepare' is not defined
+___________________________________ test_log ___________________________________
+astropy/visualization/tests/test_basic_rgb.py:130: in test_log
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:373: in make_rgb_image
+    stretched = self.stretch(normalized)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/stretch.py:591: in __call__
+    values = _prepare(values, clip=clip, out=out)
+             ^^^^^^^^
+E   NameError: name '_prepare' is not defined
+__________________________________ test_int8 ___________________________________
+astropy/visualization/tests/test_basic_rgb.py:157: in test_int8
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:373: in make_rgb_image
+    stretched = self.stretch(normalized)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/stretch.py:591: in __call__
+    values = _prepare(values, clip=clip, out=out)
+             ^^^^^^^^
+E   NameError: name '_prepare' is not defined
+_________________________________ test_float64 _________________________________
+astropy/visualization/tests/test_basic_rgb.py:175: in test_float64
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:373: in make_rgb_image
+    stretched = self.stretch(normalized)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/stretch.py:591: in __call__
+    values = _prepare(values, clip=clip, out=out)
+             ^^^^^^^^
+E   NameError: name '_prepare' is not defined
+_____________________________ test_linear_min_max ______________________________
+astropy/visualization/tests/test_basic_rgb.py:190: in test_linear_min_max
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:360: in make_rgb_image
+    vmin, vmax = interval.get_limits(image)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/interval.py:154: in get_limits
+    values = self._process_values(values)
+             ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ManualInterval' object has no attribute '_process_values'
+_______________________________ test_log_min_max _______________________________
+astropy/visualization/tests/test_basic_rgb.py:213: in test_log_min_max
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:360: in make_rgb_image
+    vmin, vmax = interval.get_limits(image)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/interval.py:154: in get_limits
+    values = self._process_values(values)
+             ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ManualInterval' object has no attribute '_process_values'
+___________________________ test_log_scalar_interval ___________________________
+astropy/visualization/tests/test_basic_rgb.py:237: in test_log_scalar_interval
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:373: in make_rgb_image
+    stretched = self.stretch(normalized)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/stretch.py:591: in __call__
+    values = _prepare(values, clip=clip, out=out)
+             ^^^^^^^^
+E   NameError: name '_prepare' is not defined
+________________________________ test_linear_bw ________________________________
+astropy/visualization/tests/test_basic_rgb.py:261: in test_linear_bw
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:373: in make_rgb_image
+    stretched = self.stretch(normalized)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/stretch.py:147: in __call__
+    values = _prepare(values, clip=clip, out=out)
+             ^^^^^^^^
+E   NameError: name '_prepare' is not defined
+_________________________________ test_log_bw __________________________________
+astropy/visualization/tests/test_basic_rgb.py:284: in test_log_bw
+    rgb_image = basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:373: in make_rgb_image
+    stretched = self.stretch(normalized)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/stretch.py:591: in __call__
+    values = _prepare(values, clip=clip, out=out)
+             ^^^^^^^^
+E   NameError: name '_prepare' is not defined
+________________________ test_different_shapes_asserts _________________________
+astropy/visualization/tests/test_basic_rgb.py:346: in test_different_shapes_asserts
+    basic_rgb.make_rgb(image_r, IMAGEG, IMAGEB, stretch=LogStretch(a=SCALEA))
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:351: in make_rgb_image
+    raise ValueError("All input images must have the same shape")
+E   ValueError: All input images must have the same shape
+
+During handling of the above exception, another exception occurred:
+astropy/visualization/tests/test_basic_rgb.py:343: in test_different_shapes_asserts
+    with pytest.raises(ValueError, match=r"shapes must match"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'shapes must match'
+E     Actual message: 'All input images must have the same shape'
+________________________ test_incorrect_interval_length ________________________
+astropy/visualization/tests/test_basic_rgb.py:353: in test_incorrect_interval_length
+    basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:209: in make_rgb
+    map_ = RGBImageMapping(interval=interval, stretch=stretch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:296: in __init__
+    self.interval = _expand_interval(interval, 3)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:238: in _expand_interval
+    raise ValueError(f"If interval is array-like, it must contain exactly {n} elements.")
+E   ValueError: If interval is array-like, it must contain exactly 3 elements.
+
+During handling of the above exception, another exception occurred:
+astropy/visualization/tests/test_basic_rgb.py:351: in test_incorrect_interval_length
+    with pytest.raises(ValueError, match=r"3 instances for interval."):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: '3 instances for interval.'
+E     Actual message: 'If interval is array-like, it must contain exactly 3 elements.'
+_______________________ test_invalid_output_dtype[bool] ________________________
+astropy/visualization/tests/test_basic_rgb.py:369: in test_invalid_output_dtype
+    basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:348: in make_rgb_image
+    raise ValueError(f"output_dtype must be one of {_OUTPUT_IMAGE_FORMATS}")
+E   ValueError: output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]
+
+During handling of the above exception, another exception occurred:
+astropy/visualization/tests/test_basic_rgb.py:368: in test_invalid_output_dtype
+    with pytest.raises(ValueError, match=r"'output_dtype' must be one"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'output_dtype' must be one"
+E     Actual message: "output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]"
+_______________________ test_invalid_output_dtype[str0] ________________________
+astropy/visualization/tests/test_basic_rgb.py:369: in test_invalid_output_dtype
+    basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:348: in make_rgb_image
+    raise ValueError(f"output_dtype must be one of {_OUTPUT_IMAGE_FORMATS}")
+E   ValueError: output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]
+
+During handling of the above exception, another exception occurred:
+astropy/visualization/tests/test_basic_rgb.py:368: in test_invalid_output_dtype
+    with pytest.raises(ValueError, match=r"'output_dtype' must be one"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'output_dtype' must be one"
+E     Actual message: "output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]"
+_______________________ test_invalid_output_dtype[int64] _______________________
+astropy/visualization/tests/test_basic_rgb.py:369: in test_invalid_output_dtype
+    basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:348: in make_rgb_image
+    raise ValueError(f"output_dtype must be one of {_OUTPUT_IMAGE_FORMATS}")
+E   ValueError: output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]
+
+During handling of the above exception, another exception occurred:
+astropy/visualization/tests/test_basic_rgb.py:368: in test_invalid_output_dtype
+    with pytest.raises(ValueError, match=r"'output_dtype' must be one"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'output_dtype' must be one"
+E     Actual message: "output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]"
+____________________ test_invalid_output_dtype[complex128] _____________________
+astropy/visualization/tests/test_basic_rgb.py:369: in test_invalid_output_dtype
+    basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:348: in make_rgb_image
+    raise ValueError(f"output_dtype must be one of {_OUTPUT_IMAGE_FORMATS}")
+E   ValueError: output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]
+
+During handling of the above exception, another exception occurred:
+astropy/visualization/tests/test_basic_rgb.py:368: in test_invalid_output_dtype
+    with pytest.raises(ValueError, match=r"'output_dtype' must be one"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'output_dtype' must be one"
+E     Actual message: "output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]"
+_______________________ test_invalid_output_dtype[str1] ________________________
+astropy/visualization/tests/test_basic_rgb.py:369: in test_invalid_output_dtype
+    basic_rgb.make_rgb(
+astropy/visualization/basic_rgb.py:210: in make_rgb
+    rgb = map_.make_rgb_image(image_r, image_g, image_b, output_dtype=output_dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+astropy/visualization/basic_rgb.py:348: in make_rgb_image
+    raise ValueError(f"output_dtype must be one of {_OUTPUT_IMAGE_FORMATS}")
+E   ValueError: output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]
+
+During handling of the above exception, another exception occurred:
+astropy/visualization/tests/test_basic_rgb.py:368: in test_invalid_output_dtype
+    with pytest.raises(ValueError, match=r"'output_dtype' must be one"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'output_dtype' must be one"
+E     Actual message: "output_dtype must be one of [<class 'float'>, <class 'numpy.float64'>, <class 'numpy.uint8'>]"
+=========================== short test summary info ============================
+SKIPPED [1] astropy/visualization/tests/test_basic_rgb.py:306: requires matplotlib
+SKIPPED [1] astropy/visualization/tests/test_basic_rgb.py:327: requires matplotlib
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_image_mapping - Na...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_linear - NameError...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_log - NameError: n...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_int8 - NameError: ...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_float64 - NameErro...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_linear_min_max - A...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_log_min_max - Attr...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_log_scalar_interval
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_linear_bw - NameEr...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_log_bw - NameError...
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_different_shapes_asserts
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_incorrect_interval_length
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_invalid_output_dtype[bool]
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_invalid_output_dtype[str0]
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_invalid_output_dtype[int64]
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_invalid_output_dtype[complex128]
+FAILED astropy/visualization/tests/test_basic_rgb.py::test_invalid_output_dtype[str1]
+======================== 17 failed, 2 skipped in 0.33s =========================

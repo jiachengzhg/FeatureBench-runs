@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 2 items
+
+tests/tests_pytorch/plugins/precision/test_amp_integration.py ..         [100%]
+
+==================================== PASSES ====================================
+_______________________ test_amp_fused_optimizer_parity ________________________
+----------------------------- Captured stderr call -----------------------------
+Seed set to 1234
+Using 16bit Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+You are using a CUDA device ('NVIDIA L20') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3]
+`Trainer.fit` stopped: `max_steps=5` reached.
+Seed set to 1234
+Using 16bit Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3]
+`Trainer.fit` stopped: `max_steps=5` reached.
+___________________ test_skip_training_step_with_grad_scaler ___________________
+----------------------------- Captured stderr call -----------------------------
+You are running in `Trainer(barebones=True)` mode. All features that may impact raw speed have been disabled to facilitate analyzing the Trainer overhead. Specifically, the following features are deactivated:
+ - Checkpointing: `Trainer(enable_checkpointing=True)`
+ - Progress bar: `Trainer(enable_progress_bar=True)`
+ - Model summary: `Trainer(enable_model_summary=True)`
+ - Logging: `Trainer(logger=True)`, `Trainer(log_every_n_steps>0)`, `LightningModule.log(...)`, `LightningModule.log_dict(...)`
+ - Sanity checking: `Trainer(num_sanity_val_steps>0)`
+ - Development run: `Trainer(fast_dev_run=True)`
+ - Anomaly detection: `Trainer(detect_anomaly=True)`
+ - Profiling: `Trainer(profiler=...)`
+Using 16bit Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+`Trainer(barebones=True)` started running. The progress bar is disabled so you might want to manually print the progress in your model.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3]
+`Trainer.fit` stopped: `max_steps=5` reached.
+=========================== short test summary info ============================
+PASSED tests/tests_pytorch/plugins/precision/test_amp_integration.py::test_amp_fused_optimizer_parity
+PASSED tests/tests_pytorch/plugins/precision/test_amp_integration.py::test_skip_training_step_with_grad_scaler
+======================== 2 passed, 5 warnings in 0.74s =========================

@@ -1,0 +1,211 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 14 items
+
+tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_with_metadata PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [  7%]
+tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_without_metadata PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 14%]
+tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_malformed FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 21%]
+tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_empty_metadata PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 28%]
+tests/ai_commands/test_ai_command_utils.py::test_list_commands_all FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 35%]
+tests/ai_commands/test_ai_command_utils.py::test_list_commands_with_namespace_filter FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 42%]
+tests/ai_commands/test_ai_command_utils.py::test_get_command_success FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 50%]
+tests/ai_commands/test_ai_command_utils.py::test_get_command_not_found FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 57%]
+tests/ai_commands/test_ai_command_utils.py::test_list_commands_empty_directory PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 64%]
+tests/ai_commands/test_ai_command_utils.py::test_list_commands_nonexistent_directory PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 71%]
+tests/ai_commands/test_ai_command_utils.py::test_list_commands_with_invalid_files FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 78%]
+tests/ai_commands/test_ai_command_utils.py::test_list_commands_sorted PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 85%]
+tests/ai_commands/test_ai_command_utils.py::test_get_command_body FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [ 92%]
+tests/ai_commands/test_ai_command_utils.py::test_get_command_body_not_found FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_parse_frontmatter_malformed _______________________
+tests/ai_commands/test_ai_command_utils.py:45: in test_parse_frontmatter_malformed
+    assert body == content
+E   AssertionError: assert 'Body content' == '---\ninvalid...nBody content'
+E     
+E     - ---
+E     - invalid: yaml: [
+E     - ---
+E       Body content
+        body       = 'Body content'
+        content    = '---\ninvalid: yaml: [\n---\nBody content'
+        metadata   = {}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+____________________________ test_list_commands_all ____________________________
+tests/ai_commands/test_ai_command_utils.py:87: in test_list_commands_all
+    assert len(commands) == 2
+E   assert 0 == 2
+E    +  where 0 = len([])
+        another_cmd = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_all0/commands/ml/train.md')
+        another_dir = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_all0/commands/ml')
+        commands   = []
+        genai_dir  = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_all0/commands/genai')
+        mock_path  = <MagicMock name='Path' id='140552505934288'>
+        test_cmd   = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_all0/commands/genai/test.md')
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_all0')
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_list_commands_with_namespace_filter ___________________
+tests/ai_commands/test_ai_command_utils.py:128: in test_list_commands_with_namespace_filter
+    assert len(genai_commands) == 2
+E   assert 0 == 2
+E    +  where 0 = len([])
+        cmd1       = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_namesp0/commands/genai/analyze.md')
+        cmd2       = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_namesp0/commands/genai/evaluate.md')
+        cmd3       = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_namesp0/commands/ml/train.md')
+        genai_commands = []
+        genai_dir  = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_namesp0/commands/genai')
+        ml_dir     = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_namesp0/commands/ml')
+        mock_path  = <MagicMock name='Path' id='140552507700496'>
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_namesp0')
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+___________________________ test_get_command_success ___________________________
+tests/ai_commands/test_ai_command_utils.py:150: in test_get_command_success
+    content = agent_code.get_command("genai/analyze")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        genai_dir  = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_success0/commands/genai')
+        mock_path  = <MagicMock name='Path' id='140552507338832'>
+        test_cmd   = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_success0/commands/genai/analyze.md')
+        test_content = '---\nnamespace: genai\ndescription: Test command\n---\n\n# Test Command\nThis is the full content.'
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_success0')
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/command_manager.py:108: in get_command
+    raise FileNotFoundError(f"Command file not found: {key}")
+E   FileNotFoundError: Command file not found: genai/analyze
+        commands_dir = PosixPath('/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/commands')
+        file_path  = PosixPath('/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/commands/genai/analyze.md')
+        key        = 'genai/analyze'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_get_command_not_found __________________________
+tests/ai_commands/test_ai_command_utils.py:163: in test_get_command_not_found
+    agent_code.get_command("nonexistent/command")
+        commands_dir = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_not_found0/commands')
+        mock_path  = <MagicMock name='Path' id='140552507171728'>
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_not_found0')
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/command_manager.py:108: in get_command
+    raise FileNotFoundError(f"Command file not found: {key}")
+E   FileNotFoundError: Command file not found: nonexistent/command
+        commands_dir = PosixPath('/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/commands')
+        file_path  = PosixPath('/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/commands/nonexistent/command.md')
+        key        = 'nonexistent/command'
+
+During handling of the above exception, another exception occurred:
+tests/ai_commands/test_ai_command_utils.py:162: in test_get_command_not_found
+    with pytest.raises(FileNotFoundError, match="Command 'nonexistent/command' not found"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "Command 'nonexistent/command' not found"
+E     Actual message: 'Command file not found: nonexistent/command'
+        commands_dir = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_not_found0/commands')
+        mock_path  = <MagicMock name='Path' id='140552507171728'>
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_not_found0')
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_list_commands_with_invalid_files _____________________
+tests/ai_commands/test_ai_command_utils.py:218: in test_list_commands_with_invalid_files
+    assert len(commands) >= 1
+E   assert 0 >= 1
+E    +  where 0 = len([])
+        commands   = []
+        genai_dir  = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_invali0/commands/genai')
+        invalid_cmd = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_invali0/commands/genai/invalid.md')
+        mock_path  = <MagicMock name='Path' id='140552507533520'>
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_invali0')
+        valid_cmd  = PosixPath('/tmp/pytest-of-root/pytest-0/test_list_commands_with_invali0/commands/genai/valid.md')
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+____________________________ test_get_command_body _____________________________
+tests/ai_commands/test_ai_command_utils.py:263: in test_get_command_body
+    body = agent_code.get_command_body("genai/analyze")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        content_no_frontmatter = '# Simple Command\nThis is just markdown content.'
+        content_with_frontmatter = '---\nnamespace: genai\ndescription: Test command\n---\n\n# Test Command\nThis is the body content.'
+        genai_dir  = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_body0/commands/genai')
+        mock_path  = <MagicMock name='Path' id='140552507656656'>
+        simple_cmd = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_body0/commands/genai/simple.md')
+        test_cmd   = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_body0/commands/genai/analyze.md')
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_body0')
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/command_manager.py:139: in get_command_body
+    content = get_command(key)
+              ^^^^^^^^^^^^^^^^
+        key        = 'genai/analyze'
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/command_manager.py:108: in get_command
+    raise FileNotFoundError(f"Command file not found: {key}")
+E   FileNotFoundError: Command file not found: genai/analyze
+        commands_dir = PosixPath('/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/commands')
+        file_path  = PosixPath('/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/commands/genai/analyze.md')
+        key        = 'genai/analyze'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+_______________________ test_get_command_body_not_found ________________________
+tests/ai_commands/test_ai_command_utils.py:285: in test_get_command_body_not_found
+    agent_code.get_command_body("nonexistent/command")
+        commands_dir = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_body_not_foun0/commands')
+        mock_path  = <MagicMock name='Path' id='140552506110288'>
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_body_not_foun0')
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/command_manager.py:139: in get_command_body
+    content = get_command(key)
+              ^^^^^^^^^^^^^^^^
+        key        = 'nonexistent/command'
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/agent_code/command_manager.py:108: in get_command
+    raise FileNotFoundError(f"Command file not found: {key}")
+E   FileNotFoundError: Command file not found: nonexistent/command
+        commands_dir = PosixPath('/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/commands')
+        file_path  = PosixPath('/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/commands/nonexistent/command.md')
+        key        = 'nonexistent/command'
+
+During handling of the above exception, another exception occurred:
+tests/ai_commands/test_ai_command_utils.py:284: in test_get_command_body_not_found
+    with pytest.raises(FileNotFoundError, match="Command 'nonexistent/command' not found"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "Command 'nonexistent/command' not found"
+E     Actual message: 'Command file not found: nonexistent/command'
+        commands_dir = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_body_not_foun0/commands')
+        mock_path  = <MagicMock name='Path' id='140552506110288'>
+        tmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_get_command_body_not_foun0')
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:54 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:54:55 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_malformed' 'tests/ai_commands/test_ai_command_utils.py::test_list_commands_all' 'tests/ai_commands/test_ai_command_utils.py::test_list_commands_with_namespace_filter' 'tests/ai_commands/test_ai_command_utils.py::test_get_command_success' 'tests/ai_commands/test_ai_command_utils.py::test_get_command_not_found' 'tests/ai_commands/test_ai_command_utils.py::test_list_commands_with_invalid_files' 'tests/ai_commands/test_ai_command_utils.py::test_get_command_body' 'tests/ai_commands/test_ai_command_utils.py::test_get_command_body_not_found'
+
+=========================== short test summary info ============================
+PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_with_metadata
+PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_without_metadata
+PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_empty_metadata
+PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_list_commands_empty_directory
+PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_list_commands_nonexistent_directory
+PASSED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_list_commands_sorted
+FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_parse_frontmatter_malformed
+FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_list_commands_all
+FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_list_commands_with_namespace_filter
+FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_get_command_success
+FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_get_command_not_found
+FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_list_commands_with_invalid_files
+FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_get_command_body
+FAILED | MEM 103.5/944.8 GB | DISK 12483.0/19842.4 GB tests/ai_commands/test_ai_command_utils.py::test_get_command_body_not_found
+========================= 8 failed, 6 passed in 0.22s ==========================

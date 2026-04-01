@@ -1,0 +1,255 @@
+diff --git a/sphinx/ext/intersphinx/_load.py b/sphinx/ext/intersphinx/_load.py
+index 076da60..4626206 100644
+--- a/sphinx/ext/intersphinx/_load.py
++++ b/sphinx/ext/intersphinx/_load.py
+@@ -215,6 +215,16 @@ class _InvConfig:
+     tls_cacerts: str | dict[str, str] | None
+     user_agent: str
+ 
++    @classmethod
++    def from_config(cls, config) -> '_InvConfig':
++        return cls(
++            intersphinx_cache_limit=config.intersphinx_cache_limit,
++            intersphinx_timeout=config.intersphinx_timeout,
++            tls_verify=config.tls_verify,
++            tls_cacerts=config.tls_cacerts,
++            user_agent=config.user_agent,
++        )
++
+ 
+ 
+ 
+@@ -468,4 +478,108 @@ def _strip_basic_auth(url: str) -> str:
+     # swap out 'user[:pass]@hostname' for 'hostname'
+     if '@' in frags[1]:
+         frags[1] = frags[1].split('@')[1]
+-    return urlunsplit(frags)
+\ No newline at end of file
++    return urlunsplit(frags)
++
++
++def load_mappings(app: Sphinx) -> None:
++    """
++    Load all intersphinx mappings into the environment.
++    
++    This function processes the normalized intersphinx mappings from the application
++    configuration, fetches inventory data from remote or local sources, and updates
++    the environment's inventory cache. It handles concurrent fetching of multiple
++    inventories and manages cache expiration based on configuration settings.
++    
++    The function performs the following operations:
++    1. Creates intersphinx project objects from the normalized mapping configuration
++    2. Cleans up stale cache entries that are no longer in the current mapping
++    3. Fetches inventory data concurrently using a thread pool executor
++    4. Updates the environment's inventory adapters with the fetched data
++    5. Merges inventories in a consistent order to handle duplicate entries
++    
++    Parameters
++    ----------
++    app : Sphinx
++        The Sphinx application instance containing the configuration and environment.
++        The app must have a valid `config.intersphinx_mapping` attribute with
++        normalized intersphinx mapping data, and an `env` attribute for accessing
++        the build environment.
++    
++    Raises
++    ------
++    ConfigError
++        If an invalid intersphinx_mapping entry is encountered after normalization,
++        indicating a programming error in the validation process.
++    
++    Notes
++    -----
++    - The intersphinx mappings are expected to be already normalized by the
++      `validate_intersphinx_mapping` function before calling this function.
++    - Inventory fetching is performed concurrently using ThreadPoolExecutor for
++      improved performance when dealing with multiple remote inventories.
++    - Cache entries are sorted by name and expiry time to ensure consistent
++      behavior when duplicate values exist across different inventories.
++    - The function automatically handles cache cleanup, removing entries that
++      are no longer referenced in the current configuration.
++    - Local inventory files are always re-read, while remote inventories respect
++      the cache expiration settings.
++    """
++    # Get the normalized intersphinx mapping
++    mapping = app.config.intersphinx_mapping
++    
++    # Create project objects from the normalized mapping
++    projects = [
++        _IntersphinxProject.from_mapping(name, value)
++        for name, value in mapping.items()
++    ]
++    
++    # Get current cache entries
++    cache = app.env.intersphinx_cache
++    now = int(time.time())
++    
++    # Clean up stale cache entries that are no longer in the current mapping
++    current_uris = {project.target_uri for project in projects}
++    stale_keys = [key for key in cache.keys() if key not in current_uris]
++    for key in stale_keys:
++        del cache[key]
++    
++    # Prepare cache for merging
++    cache_entries = []
++    updated = False
++    
++    # Fetch inventory data concurrently
++    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
++        futures = []
++        for project in projects:
++            future = executor.submit(
++                _fetch_inventory_group,
++                project=project,
++                cache=cache,
++                now=now,
++                config=_InvConfig.from_config(app.config),
++                srcdir=app.srcdir,
++                cache_dir=app.cache_dir,
++            )
++            futures.append((project, future))
++        
++        # Collect results
++        for project, future in futures:
++            try:
++                result = future.result(timeout=app.config.intersphinx_timeout)
++                updated = updated or result
++            except Exception:
++                # If any fetch fails, we still continue with others
++                pass
++    
++    # Sort cache entries by name and expiry time for consistent ordering
++    cache_entries = list(cache.values())
++    cache_entries.sort(key=itemgetter(0, 1))  # Sort by name (index 0) and expiry time (index 1)
++    
++    # Clear inventories if any inventory was updated
++    if updated:
++        app.env.inventories.clear()
++    
++    # Merge inventories into the environment
++    for name, timestamp, data in cache_entries:
++        adapter = InventoryAdapter(data)
++        app.env.intersphinx_inventory[name] = adapter
+\ No newline at end of file
+diff --git a/sphinx/ext/napoleon/docstring.py b/sphinx/ext/napoleon/docstring.py
+index efa1736..0d3b8e7 100644
+--- a/sphinx/ext/napoleon/docstring.py
++++ b/sphinx/ext/napoleon/docstring.py
+@@ -254,6 +254,77 @@ def _convert_type_spec_obj(obj: str, translations: dict[str, str]) -> str:
+     return f':py:class:`{translation}`'
+ 
+ 
++def _token_type(token: str, debug_location: str | None = None) -> str:
++    """
++    Determine the type classification of a token in a type specification string.
++    
++    This function analyzes a given token and classifies it into one of several categories
++    used for docstring type specification parsing. The classification helps determine
++    how the token should be formatted when converting docstrings to reStructuredText.
++    
++    Parameters
++    ----------
++    token : str
++        The token string to classify. This can be any substring extracted from a
++        type specification, including literals, object names, delimiters, or control keywords.
++    debug_location : str or None, optional
++        Optional location information used for logging warnings when malformed tokens
++        are detected. If provided, warnings will include this location context.
++        Default is None.
++    
++    Returns
++    -------
++    str
++        The token type classification. Possible return values are:
++        
++        - 'literal': For numeric values, quoted strings, or set notation (braces)
++        - 'delimiter': For tokens that start or end with whitespace
++        - 'control': For special keywords like 'optional' or 'default'
++        - 'reference': For cross-reference patterns matching Sphinx syntax
++        - 'obj': For object names and other unclassified tokens
++    
++    Important Notes
++    ---------------
++    - Numeric detection uses Python's complex() function to catch all numeric types
++    - Malformed string literals or brace sets trigger warnings but are still classified as 'literal'
++    - The function supports both single and double quoted strings
++    - Cross-references are detected using regex patterns for Sphinx-style references
++    - Control keywords 'optional' and 'default' receive special classification
++    - Warnings are logged through Sphinx's logging system when debug_location is provided
++    """
++    # Check for control keywords
++    if token.lower() in ('optional', 'default'):
++        return 'control'
++    
++    # Check for literals (numeric values, quoted strings, or set notation)
++    try:
++        # Try to parse as a number
++        complex(token)
++        return 'literal'
++    except ValueError:
++        pass
++    
++    # Check for quoted strings
++    if (token.startswith('"') and token.endswith('"')) or \
++       (token.startswith("'") and token.endswith("'")):
++        return 'literal'
++    
++    # Check for set notation (braces)
++    if token.startswith('{') and token.endswith('}'):
++        return 'literal'
++    
++    # Check for delimiters (whitespace at start or end)
++    if token.startswith(' ') or token.endswith(' '):
++        return 'delimiter'
++    
++    # Check for cross-references
++    if _xref_regex.match(token) is not None:
++        return 'reference'
++    
++    # Everything else is considered an object name
++    return 'obj'
++
++
+ class GoogleDocstring:
+     """Convert Google style docstrings to reStructuredText.
+ 
+@@ -1106,6 +1177,39 @@ def _lookup_annotation(self, _name: str) -> str:
+         # No annotation found
+         return ''
+ 
++    def __str__(self) -> str:
++        """
++        Return the parsed docstring in reStructuredText format.
++        
++        This method converts the parsed Google-style docstring into a single string
++        with lines joined by newline characters, suitable for use in Sphinx
++        documentation generation.
++        
++        Returns
++        -------
++        str
++            The complete parsed docstring formatted as reStructuredText, with all
++            sections (parameters, returns, raises, etc.) converted to appropriate
++            Sphinx directives and markup.
++        
++        Notes
++        -----
++        This method is automatically called when the GoogleDocstring object is
++        converted to a string (e.g., when using str() or print()). The returned
++        string contains the fully processed docstring with:
++        
++        - Parameter sections converted to :param: and :type: directives
++        - Return sections converted to :returns: and :rtype: directives  
++        - Exception sections converted to :raises: directives
++        - Notes, examples, and other sections converted to appropriate markup
++        - Proper indentation and formatting for reStructuredText
++        
++        The output format depends on the configuration settings provided during
++        initialization, such as napoleon_use_param, napoleon_use_rtype, and
++        other Napoleon configuration options.
++        """
++        return '\n'.join(self._parsed_lines)
++
+ 
+ class NumpyDocstring(GoogleDocstring):
+     """Convert NumPy style docstrings to reStructuredText.

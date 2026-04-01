@@ -1,0 +1,99 @@
+2025-12-19 14:11:05,894 - INFO - ============================================================
+2025-12-19 14:11:05,894 - INFO - Starting evaluation for instance: mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1
+2025-12-19 14:11:05,894 - INFO - Level: 1
+2025-12-19 14:11:05,894 - INFO - Attempt: 1
+2025-12-19 14:11:05,894 - INFO - ============================================================
+2025-12-19 14:11:05,904 - INFO - Docker runtime config: shm_size=4g, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:11:05,904 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e
+2025-12-19 14:11:05,906 - INFO - Image docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e found locally
+2025-12-19 14:11:05,906 - INFO - Creating container: ace-eval-mlflow__mlflow-93dab383-test_databricks-cbc54e8c-lv1-attempt-1
+2025-12-19 14:11:05,907 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:11:05,907 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:11:05,907 - INFO - Using shared memory size: 4g
+2025-12-19 14:11:06,355 - INFO - Container ace-eval-mlflow__mlflow-93dab383-test_databricks-cbc54e8c-lv1-attempt-1 created successfully
+2025-12-19 14:11:06,355 - INFO - Starting Level 1 evaluation for mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1
+2025-12-19 14:11:06,355 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:11:08,177 - INFO - Restore project exit code: 0
+2025-12-19 14:11:08,177 - INFO - Output: 
+2025-12-19 14:11:08,177 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:11:08,188 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:11:08,357 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:11:08,357 - INFO - Mask patch output: /tmp/mask_patch.diff:459: new blank line at EOF.
++
+/tmp/mask_patch.diff:503: new blank line at EOF.
++
+warning: 2 lines add whitespace errors.
+
+2025-12-19 14:11:08,357 - INFO - Successfully applied mask patch
+2025-12-19 14:11:08,357 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:11:08,367 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:11:08,367 - INFO - Deleting F2P test file: /testbed/tests/deployments/databricks/test_databricks.py
+2025-12-19 14:11:08,523 - INFO - Successfully deleted F2P test file: /testbed/tests/deployments/databricks/test_databricks.py
+2025-12-19 14:11:08,524 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:11:41,397 - INFO - Step 4: Applying agent patch
+2025-12-19 14:11:41,406 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:11:41,573 - INFO - Patch apply exit code: 0
+2025-12-19 14:11:41,573 - INFO - Patch output: /tmp/agent_patch.diff:22: trailing whitespace.
+    
+/tmp/agent_patch.diff:27: trailing whitespace.
+    
+/tmp/agent_patch.diff:29: trailing whitespace.
+        BaseDeploymentClient or None: A deployment client instance for the specified target that 
+/tmp/agent_patch.diff:30: trailing whitespace.
+            provides methods for creating, updating, deleting, and managing model deployments. 
+/tmp/agent_patch.diff:32: trailing whitespace.
+    
+Checking patch mlflow/deployments/interface.py...
+Checking patch mlflow/utils/rest_utils.py...
+Applied patch mlflow/deployments/interface.py cleanly.
+Applied patch mlflow/utils/rest_utils.py cleanly.
+warning: squelched 28 whitespace errors
+warning: 32 lines applied after fixing whitespace errors.
+
+2025-12-19 14:11:41,573 - INFO - >>>>> Applied Patch
+2025-12-19 14:11:41,573 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:11:41,574 - INFO - F2P test path: /testbed/tests/deployments/databricks/test_databricks.py
+2025-12-19 14:11:41,726 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:11:41,726 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:11:41,864 - INFO - Reverse apply exit code: 0
+2025-12-19 14:11:41,865 - INFO - Reverse apply output: 
+2025-12-19 14:11:41,865 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:11:41,865 - INFO - Step 6: Running tests
+2025-12-19 14:11:41,865 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:11:41,865 - INFO - Test timeout: 1200s
+2025-12-19 14:11:41,865 - INFO - Running F2P test: /testbed/tests/deployments/databricks/test_databricks.py
+2025-12-19 14:11:44,862 - INFO - F2P test exit code: 2
+2025-12-19 14:11:44,862 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_d
+2025-12-19 14:11:44,862 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1/attempt-1/test_output.txt
+2025-12-19 14:11:44,862 - INFO - Running 5 P2P tests
+2025-12-19 14:11:44,862 - INFO - Running P2P test: /testbed/tests/tracing/utils/test_processor.py
+2025-12-19 14:11:52,616 - INFO - P2P test /testbed/tests/tracing/utils/test_processor.py exit code: 0
+2025-12-19 14:11:52,616 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1/attempt-1/test_output_p2p_test_processor.txt
+2025-12-19 14:11:52,616 - INFO - Running P2P test: /testbed/tests/test_flavors.py
+2025-12-19 14:11:54,755 - INFO - P2P test /testbed/tests/test_flavors.py exit code: 0
+2025-12-19 14:11:54,755 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1/attempt-1/test_output_p2p_test_flavors.txt
+2025-12-19 14:11:54,755 - INFO - Running P2P test: /testbed/tests/genai/judges/test_judge_tool_list_spans.py
+2025-12-19 14:11:57,546 - INFO - P2P test /testbed/tests/genai/judges/test_judge_tool_list_spans.py exit code: 0
+2025-12-19 14:11:57,546 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1/attempt-1/test_output_p2p_test_judge_tool_list_spans.txt
+2025-12-19 14:11:57,546 - INFO - Running P2P test: /testbed/tests/store/artifact/test_databricks_run_artifact_repo.py
+2025-12-19 14:12:00,814 - INFO - P2P test /testbed/tests/store/artifact/test_databricks_run_artifact_repo.py exit code: 0
+2025-12-19 14:12:00,816 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1/attempt-1/test_output_p2p_test_databricks_run_artifact_repo.txt
+2025-12-19 14:12:00,816 - INFO - Running P2P test: /testbed/tests/tracing/test_databricks.py
+2025-12-19 14:12:03,029 - INFO - P2P test /testbed/tests/tracing/test_databricks.py exit code: 0
+2025-12-19 14:12:03,029 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1/attempt-1/test_output_p2p_test_databricks.txt
+2025-12-19 14:12:03,030 - INFO - ============================================================
+2025-12-19 14:12:03,030 - INFO - Evaluation completed for mlflow__mlflow.93dab383.test_databricks.cbc54e8c.lv1
+2025-12-19 14:12:03,030 - INFO - Resolved: False
+2025-12-19 14:12:03,030 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:12:03,030 - INFO - ============================================================
+2025-12-19 14:12:03,030 - INFO - Stopping and removing container
+2025-12-19 14:12:14,788 - INFO - Container removed successfully

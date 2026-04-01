@@ -1,0 +1,102 @@
+2025-12-19 14:30:59,372 - INFO - ============================================================
+2025-12-19 14:30:59,372 - INFO - Starting evaluation for instance: scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1
+2025-12-19 14:30:59,372 - INFO - Level: 1
+2025-12-19 14:30:59,372 - INFO - Attempt: 1
+2025-12-19 14:30:59,372 - INFO - ============================================================
+2025-12-19 14:30:59,380 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:30:59,380 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_scikit_learn-instance_d734ea34
+2025-12-19 14:30:59,383 - INFO - Image docker.io/libercoders/acebench-specs_scikit_learn-instance_d734ea34 found locally
+2025-12-19 14:30:59,383 - INFO - Creating container: ace-eval-scikit-learn__scikit-learn-5741bac9-test_arff_parser-ecde431a-lv1-attempt-1
+2025-12-19 14:30:59,385 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:30:59,385 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:30:59,847 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:30:59,847 - INFO - Container ace-eval-scikit-learn__scikit-learn-5741bac9-test_arff_parser-ecde431a-lv1-attempt-1 created successfully
+2025-12-19 14:30:59,847 - INFO - Starting Level 1 evaluation for scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1
+2025-12-19 14:30:59,847 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:31:00,590 - INFO - Restore project exit code: 0
+2025-12-19 14:31:00,590 - INFO - Output: 
+2025-12-19 14:31:00,590 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:31:00,598 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:31:00,744 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:31:00,744 - INFO - Mask patch output: /tmp/mask_patch.diff:165: new blank line at EOF.
++
+/tmp/mask_patch.diff:978: new blank line at EOF.
++
+/tmp/mask_patch.diff:1043: new blank line at EOF.
++
+warning: 3 lines add whitespace errors.
+
+2025-12-19 14:31:00,744 - INFO - Successfully applied mask patch
+2025-12-19 14:31:00,745 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:31:00,755 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:31:00,755 - INFO - Deleting F2P test file: /testbed/sklearn/datasets/tests/test_arff_parser.py
+2025-12-19 14:31:00,887 - INFO - Successfully deleted F2P test file: /testbed/sklearn/datasets/tests/test_arff_parser.py
+2025-12-19 14:31:00,887 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:31:02,614 - INFO - Step 4: Applying agent patch
+2025-12-19 14:31:02,625 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:31:02,787 - INFO - Patch apply exit code: 0
+2025-12-19 14:31:02,788 - INFO - Patch output: /tmp/agent_patch.diff:65: trailing whitespace.
+    
+/tmp/agent_patch.diff:70: trailing whitespace.
+    
+/tmp/agent_patch.diff:75: trailing whitespace.
+    
+/tmp/agent_patch.diff:79: trailing whitespace.
+    
+/tmp/agent_patch.diff:84: trailing whitespace.
+    
+Checking patch sklearn/datasets/_arff_parser.py...
+Applied patch sklearn/datasets/_arff_parser.py cleanly.
+warning: squelched 23 whitespace errors
+warning: 28 lines applied after fixing whitespace errors.
+
+2025-12-19 14:31:02,788 - INFO - >>>>> Applied Patch
+2025-12-19 14:31:02,788 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:31:02,788 - INFO - F2P test path: /testbed/sklearn/datasets/tests/test_arff_parser.py
+2025-12-19 14:31:02,944 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:31:02,944 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:31:03,120 - INFO - Reverse apply exit code: 0
+2025-12-19 14:31:03,120 - INFO - Reverse apply output: 
+2025-12-19 14:31:03,120 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:31:03,120 - INFO - Step 6: Running tests
+2025-12-19 14:31:03,120 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:31:03,120 - INFO - Test timeout: 1200s
+2025-12-19 14:31:03,120 - INFO - Running F2P test: /testbed/sklearn/datasets/tests/test_arff_parser.py
+2025-12-19 14:31:38,600 - INFO - F2P test exit code: 2
+2025-12-19 14:31:38,600 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_________ ERROR collecting sklearn/datasets/tests/test_arff_parser.py __________
+ImportError 
+2025-12-19 14:31:38,600 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1/attempt-1/test_output.txt
+2025-12-19 14:31:38,600 - INFO - Running 5 P2P tests
+2025-12-19 14:31:38,600 - INFO - Running P2P test: /testbed/sklearn/preprocessing/tests/test_function_transformer.py
+2025-12-19 14:31:40,629 - INFO - P2P test /testbed/sklearn/preprocessing/tests/test_function_transformer.py exit code: 0
+2025-12-19 14:31:40,630 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1/attempt-1/test_output_p2p_test_function_transformer.txt
+2025-12-19 14:31:40,630 - INFO - Running P2P test: /testbed/sklearn/preprocessing/tests/test_encoders.py
+2025-12-19 14:31:43,358 - INFO - P2P test /testbed/sklearn/preprocessing/tests/test_encoders.py exit code: 0
+2025-12-19 14:31:43,359 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1/attempt-1/test_output_p2p_test_encoders.txt
+2025-12-19 14:31:43,359 - INFO - Running P2P test: /testbed/sklearn/utils/tests/test_unique.py
+2025-12-19 14:31:45,203 - INFO - P2P test /testbed/sklearn/utils/tests/test_unique.py exit code: 0
+2025-12-19 14:31:45,203 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1/attempt-1/test_output_p2p_test_unique.txt
+2025-12-19 14:31:45,203 - INFO - Running P2P test: /testbed/sklearn/utils/tests/test_arpack.py
+2025-12-19 14:31:47,309 - INFO - P2P test /testbed/sklearn/utils/tests/test_arpack.py exit code: 0
+2025-12-19 14:31:47,309 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1/attempt-1/test_output_p2p_test_arpack.txt
+2025-12-19 14:31:47,309 - INFO - Running P2P test: /testbed/sklearn/utils/tests/test_pprint.py
+2025-12-19 14:31:49,716 - INFO - P2P test /testbed/sklearn/utils/tests/test_pprint.py exit code: 0
+2025-12-19 14:31:49,716 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1/attempt-1/test_output_p2p_test_pprint.txt
+2025-12-19 14:31:49,722 - INFO - ============================================================
+2025-12-19 14:31:49,722 - INFO - Evaluation completed for scikit-learn__scikit-learn.5741bac9.test_arff_parser.ecde431a.lv1
+2025-12-19 14:31:49,722 - INFO - Resolved: False
+2025-12-19 14:31:49,722 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:31:49,722 - INFO - ============================================================
+2025-12-19 14:31:49,722 - INFO - Stopping and removing container
+2025-12-19 14:32:00,513 - INFO - Container removed successfully

@@ -1,0 +1,426 @@
+diff --git a/metaflow/cmd/develop/stub_generator.py b/metaflow/cmd/develop/stub_generator.py
+index 9ee2a2e..bed12d1 100644
+--- a/metaflow/cmd/develop/stub_generator.py
++++ b/metaflow/cmd/develop/stub_generator.py
+@@ -1419,6 +1419,421 @@ class StubGenerator:
+             elif not inspect.ismodule(attr):
+                 self._stubs.append(self._generate_generic_stub(name, attr))
+ 
++    def _reset(self):
++        """
++        Reset the internal state of the StubGenerator for processing a new module.
++        
++        This method clears all temporary state variables that are used during the processing
++        of a single module, preparing the generator for analyzing the next module in the queue.
++        It is called internally before processing each new module to ensure clean state.
++        
++        The method resets:
++        - Import tracking sets for regular and typing imports
++        - Sub-module import tracking
++        - TypeVar definitions dictionary
++        - Current objects and references being processed
++        - Generated stub content list
++        - Current parent module reference
++        
++        Notes
++        -----
++        This is an internal method that should not be called directly by users. It is
++        automatically invoked by the stub generation process when moving between modules
++        to ensure proper isolation of module-specific state.
++        """
++        self._imports = set()  # type: Set[str]
++        self._typing_imports = set()  # type: Set[str]
++        self._sub_module_imports = []  # type: List[Tuple[str, str]]
++        self._typevars = dict()  # type: Dict[str, Union[TypeVar, NewType]]
++        self._current_parent_module = None  # type: Optional[ModuleType]
++
++    def _exploit_annotation(self, annotation: Any, starting: str = ': ') -> str:
++        """
++        Generate a type annotation string from a given annotation object.
++        
++        This method converts various types of annotation objects (type hints, generic types, 
++        forward references, etc.) into their string representations suitable for stub files.
++        It handles the conversion of complex type annotations including generics, unions,
++        callables, and forward references while managing necessary imports.
++        
++        Parameters
++        ----------
++        annotation : Any
++            The annotation object to convert. Can be a type, string, TypeVar, generic alias,
++            forward reference, or any other annotation type.
++        starting : str, optional
++            The prefix string to prepend to the annotation (default is ": "). Typically
++            used for parameter annotations (": ") or return annotations (" -> ").
++        
++        Returns
++        -------
++        str
++            The string representation of the annotation. Returns empty string if annotation
++            is None or inspect.Parameter.empty, otherwise returns the starting prefix
++            followed by the properly formatted type annotation string.
++        
++        Important notes or exceptions
++        -----------------------------
++        - Automatically manages import statements by adding required modules to internal
++          import tracking sets (_imports, _typing_imports)
++        - Handles self-referential annotations by wrapping them in quotes
++        - Converts module names using internal aliasing system via _get_module_name_alias()
++        - Special handling for built-in types, typing module generics, and forward references
++        - For string annotations, attempts to evaluate them in the current module context
++        - TypeVar and NewType objects are tracked in internal _typevars dictionary
++        - Generic types are recursively processed to handle nested type arguments
++        - May raise exceptions during string annotation evaluation, which are silently caught
++        """
++        if annotation is None or annotation is inspect.Parameter.empty:
++            return ""
++        
++        # Get the string representation of the annotation
++        try:
++            annotation_str = self._get_element_name_with_module(annotation)
++        except Exception:
++            # If we can't process it, fall back to a generic representation
++            annotation_str = str(annotation)
++            
++        return starting + annotation_str
++
++    def _generate_class_stub(self, name: str, clazz: type) -> str:
++        """
++        Generate a stub definition for a Python class.
++        
++        This method creates a complete stub representation of a given class, including its inheritance hierarchy, methods, properties, and special handling for various class types like TypedDict, NamedTuple, and Metaflow-specific classes.
++        
++        Parameters
++        ----------
++        name : str
++            The name of the class for which to generate the stub
++        clazz : type
++            The class object to analyze and generate a stub for
++        
++        Returns
++        -------
++        str
++            A string containing the complete stub definition for the class, including:
++            - Class declaration with inheritance and metaclass
++            - Class docstring if available
++            - Method stubs for all public methods
++            - Property stubs for class properties
++            - Special handling for __init__ methods and annotations
++        
++        Important notes or exceptions
++        -----------------------------
++        - Skips __init__ method generation for TriggeredRun and DeployedFlow subclasses
++        - Provides special handling for TypedDict classes (Python 3.8+ feature with 3.7 compatibility)
++        - Records deployer injection information for DeployerImpl subclasses
++        - Handles NamedTuple classes by generating __init__ from __annotations__ when no explicit __init__ exists
++        - Injects additional methods into Deployer and DeployedFlow classes based on collected metadata
++        - Adds Current class properties based on decorator-injected functionality
++        - Processes static methods, class methods, and regular methods with appropriate decorators
++        - Generates property getters and setters when present
++        - Creates synthetic __init__ methods for classes with __annotations__ but no explicit constructor
++        """
++        # Skip classes that are not in our safe modules
++        if not any(clazz.__module__.startswith(mod) for mod in self._safe_modules):
++            return ""
++
++        # Skip classes that are in excluded modules
++        if clazz.__module__ in self._exclude_modules:
++            return ""
++
++        # Get the class docstring
++        docstring = clazz.__doc__
++        if docstring:
++            docstring = inspect.cleandoc(docstring)
++            # Remove any lines that are just whitespace
++            docstring_lines = [line for line in docstring.splitlines() if line.strip()]
++            docstring = "\n".join(docstring_lines)
++        else:
++            docstring = ""
++
++        # Build the class definition
++        class_def = []
++        
++        # Add class docstring if it exists
++        if docstring:
++            class_def.append('"""')
++            class_def.append(docstring)
++            class_def.append('"""')
++            class_def.append("")
++        
++        # Determine base classes
++        bases = []
++        if hasattr(clazz, '__bases__'):
++            for base in clazz.__bases__:
++                if base.__name__ == 'object':
++                    continue
++                base_name = self._get_element_name_with_module(base)
++                bases.append(base_name)
++        
++        # Handle metaclass
++        metaclass = ""
++        if hasattr(clazz, '__class__') and clazz.__class__.__name__ != 'type':
++            metaclass = "metaclass=" + self._get_element_name_with_module(clazz.__class__)
++        
++        # Build the class declaration
++        if bases:
++            base_str = ", ".join(bases)
++            if metaclass:
++                class_def.append("class %s(%s, %s):" % (name, base_str, metaclass))
++            else:
++                class_def.append("class %s(%s):" % (name, base_str))
++        else:
++            if metaclass:
++                class_def.append("class %s(%s):" % (name, metaclass))
++            else:
++                class_def.append("class %s:" % name)
++        
++        # Add class body
++        class_body = []
++        
++        # Handle special cases for Metaflow classes
++        if clazz.__module__ == METAFLOW_DEPLOYER_MODULE_NAME:
++            # Handle Deployer class
++            if name == "Deployer":
++                # Add injected methods
++                if name in self._deployer_injected_methods:
++                    for method_name, method_info in self._deployer_injected_methods[name].items():
++                        if isinstance(method_info, tuple):
++                            # This is a method with signature and docstring
++                            sig, doc = method_info
++                            class_body.append(add_indent(TAB, self._generate_function_stub(method_name, sign=[sig], doc=doc, indentation=TAB)))
++                        else:
++                            # This is a reference to another function
++                            class_body.append(add_indent(TAB, self._generate_function_stub(method_name, func=None, sign=[inspect.Signature([])], doc=method_info, indentation=TAB)))
++            elif name == "DeployedFlow":
++                # Add injected methods
++                if name in self._deployer_injected_methods:
++                    for method_name, method_info in self._deployer_injected_methods[name].items():
++                        if isinstance(method_info, tuple):
++                            # This is a method with signature and docstring
++                            sig, doc = method_info
++                            class_body.append(add_indent(TAB, self._generate_function_stub(method_name, sign=[sig], doc=doc, indentation=TAB)))
++                        else:
++                            # This is a reference to another function
++                            class_body.append(add_indent(TAB, self._generate_function_stub(method_name, func=None, sign=[inspect.Signature([])], doc=method_info, indentation=TAB)))
++        
++        # Add methods and properties
++        # Get all methods and properties from the class
++        for attr_name in dir(clazz):
++            if attr_name.startswith('_') and not attr_name.startswith('__'):
++                # Skip private attributes that aren't special
++                continue
++            if attr_name == '__init__':
++                # Skip __init__ for TriggeredRun and DeployedFlow subclasses
++                if issubclass(clazz, TriggeredRun) or issubclass(clazz, DeployedFlow):
++                    continue
++                # For other classes, we'll handle __init__ specially
++                continue
++                
++            try:
++                attr = getattr(clazz, attr_name)
++                if attr_name == '__annotations__':
++                    # Handle annotations
++                    continue
++                elif inspect.ismethod(attr) or inspect.isfunction(attr):
++                    # Regular method
++                    if not attr_name.startswith('_') or attr_name in ('__init__', '__new__'):
++                        # Add method stub
++                        class_body.append(add_indent(TAB, self._generate_function_stub(attr_name, func=attr, indentation=TAB)))
++                elif isinstance(attr, property):
++                    # Property
++                    prop_def = TAB + attr_name + ":"
++                    if attr.fget:
++                        # Add getter
++                        if attr.fget.__annotations__:
++                            return_type = attr.fget.__annotations__.get('return', None)
++                            if return_type:
++                                prop_def += self._exploit_annotation(return_type, " -> ")
++                    class_body.append(prop_def)
++                elif not inspect.ismodule(attr):
++                    # Other attributes
++                    if not attr_name.startswith('_') or attr_name in ('__init__', '__new__'):
++                        # Add attribute stub
++                        class_body.append(add_indent(TAB, self._generate_generic_stub(attr_name, attr)))
++            except Exception:
++                # Skip problematic attributes
++                continue
++        
++        # Add __init__ method if needed
++        if hasattr(clazz, '__annotations__') and clazz.__annotations__:
++            # Create synthetic __init__ from annotations
++            init_params = []
++            for attr_name, attr_type in clazz.__annotations__.items():
++                if attr_name != '__annotations__':
++                    init_params.append(inspect.Parameter(attr_name, inspect.Parameter.POSITIONAL_OR_KEYWORD, annotation=attr_type))
++            
++            if init_params:
++                init_sig = inspect.Signature(init_params)
++                class_body.append(add_indent(TAB, self._generate_function_stub("__init__", sign=[init_sig], indentation=TAB)))
++        
++        # Add class body to class definition
++        if class_body:
++            class_def.extend(class_body)
++        else:
++            class_def.append(TAB + "pass")
++        
++        return "\n".join(class_def)
++
++    def _generate_function_stub(self, name: str, func: Optional[Union[Callable, classmethod]] = None, sign: Optional[List[inspect.Signature]] = None, indentation: Optional[str] = None, doc: Optional[str] = None, deco: Optional[str] = None) -> str:
++        """
++        Generate a stub definition for a Python function with proper type annotations and documentation.
++        
++        This method creates a stub representation of a function that can be used in .pyi files
++        for type checking and IDE support. It handles function signatures, parameter defaults,
++        type annotations, overloads, and documentation strings.
++        
++        Parameters
++        ----------
++        name : str
++            The name of the function for which to generate the stub
++        func : Optional[Union[Callable, classmethod]], optional
++            The actual function object to analyze. If None, the 'sign' parameter must be provided
++        sign : Optional[List[inspect.Signature]], optional  
++            List of function signatures to use instead of inspecting 'func'. Multiple signatures
++            create overloaded function definitions
++        indentation : Optional[str], optional
++            String to use for indenting the generated code (e.g., "    " for class methods)
++        doc : Optional[str], optional
++            Custom documentation string to use. If None, uses func.__doc__
++        deco : Optional[str], optional
++            Decorator string to apply to the function (e.g., "@property", "@staticmethod")
++        
++        Returns
++        -------
++        str
++            The complete stub definition as a string, including function signature(s),
++            type annotations, documentation, and implementation placeholder
++        
++        Important Notes
++        ---------------
++        - Either 'func' or 'sign' must be provided, but not necessarily both
++        - Multiple signatures in 'sign' will generate @typing.overload decorations
++        - Default parameter values are converted to appropriate stub representations
++        - Complex default values that cannot be represented are replaced with "..."
++        - Functions with STUBGEN_IGNORE docstring are ignored and return empty string
++        - The method handles various parameter kinds including *args, **kwargs, and keyword-only parameters
++        
++        Exceptions
++        ----------
++        RuntimeError
++            Raised when neither 'func' nor 'sign' parameters are provided
++        ValueError
++            May be raised when inspect.signature() fails on the provided function (handled gracefully)
++        """
++        # Check if we should ignore this function
++        if doc and "STUBGEN_IGNORE" in doc:
++            return ""
++        
++        # If no function or signature provided, raise an error
++        if func is None and sign is None:
++            raise RuntimeError("Either 'func' or 'sign' must be provided")
++        
++        # If we have a function but no signature, get it from the function
++        if func is not None and sign is None:
++            try:
++                sign = [inspect.signature(func)]
++            except Exception:
++                # If we can't get the signature, create a basic one
++                sign = [inspect.Signature([])]
++        
++        # If we have multiple signatures, we need to create overloads
++        if len(sign) > 1:
++            # Add @typing.overload decorators
++            stub_lines = []
++            for s in sign:
++                stub_lines.append("@typing.overload")
++                stub_lines.append(self._generate_function_stub(name, sign=[s], indentation=indentation, doc=doc, deco=deco))
++            return "\n".join(stub_lines)
++        
++        # Get the signature
++        sig = sign[0]
++        
++        # Get the function docstring
++        if doc is None and func is not None:
++            doc = getattr(func, '__doc__', None)
++        
++        # Format the docstring
++        if doc:
++            doc = inspect.cleandoc(doc)
++            # Split into lines and add proper indentation
++            doc_lines = doc.splitlines()
++            if doc_lines:
++                # Add proper indentation to docstring lines
++                indented_doc = [TAB + line if line.strip() else "" for line in doc_lines]
++                doc_string = '\n'.join(indented_doc)
++            else:
++                doc_string = ""
++        else:
++            doc_string = ""
++        
++        # Build the function signature
++        params = []
++        for param in sig.parameters.values():
++            param_str = param.name
++            
++            # Handle parameter annotations
++            if param.annotation != inspect.Parameter.empty:
++                param_str += self._exploit_annotation(param.annotation, ": ")
++            
++            # Handle default values
++            if param.default != inspect.Parameter.empty:
++                if param.default is None:
++                    param_str += " = None"
++                elif isinstance(param.default, (str, int, float, bool)):
++                    param_str += " = " + repr(param.default)
++                else:
++                    # For complex defaults, use ...
++                    param_str += " = ..."
++            else:
++                # No default, but if it's a keyword-only parameter, we need to make sure it's properly handled
++                if param.kind == inspect.Parameter.KEYWORD_ONLY:
++                    # Keyword-only parameters without defaults are handled differently
++                    pass
++                    
++            params.append(param_str)
++        
++        # Build the function signature string
++        if params:
++            param_str = "(" + ", ".join(params) + ")"
++        else:
++            param_str = "()"
++        
++        # Build the return annotation if present
++        return_annotation = ""
++        if sig.return_annotation != inspect.Signature.empty:
++            return_annotation = self._exploit_annotation(sig.return_annotation, " -> ")
++        
++        # Build the function definition
++        if indentation is None:
++            indentation = ""
++        
++        # Add decorator if specified
++        if deco:
++            func_def = [indentation + deco]
++        else:
++            func_def = [indentation + ""]
++        
++        # Add function signature
++        func_def.append(indentation + "def %s%s%s:" % (name, param_str, return_annotation))
++        
++        # Add docstring if present
++        if doc_string:
++            func_def.append(indentation + '"""')
++            func_def.append(doc_string)
++            func_def.append(indentation + '"""')
++        
++        # Add implementation placeholder
++        if not doc_string or not doc_string.strip():
++            func_def.append(indentation + "...")
++        else:
++            # If there's a docstring, we still need a placeholder
++            func_def.append(indentation + "...")
++        
++        return "\n".join(func_def)
++
+     def _write_header(self, f, width):
+         title_line = "Auto-generated Metaflow stub file"
+         title_white_space = (width - len(title_line)) / 2

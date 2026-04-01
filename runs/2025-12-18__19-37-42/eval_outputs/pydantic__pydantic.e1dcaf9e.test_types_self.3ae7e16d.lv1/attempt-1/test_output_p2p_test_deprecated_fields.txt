@@ -1,0 +1,512 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.12
+codspeed: 4.2.0 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=True warmup_iterations=100000)
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, run-parallel-0.7.1, examples-0.0.18, mock-3.15.1, Faker-38.0.0, codspeed-4.2.0, benchmark-5.2.3, pretty-1.3.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 12 items
+Collected 0 items to run in parallel
+
+tests/test_deprecated_fields.py::test_deprecated_fields FAILED           [  8%] [  8%]
+tests/test_deprecated_fields.py:8 test_deprecated_fields - TypeError…
+tests/test_deprecated_fields.py::test_deprecated_fields_deprecated_class FAILED [ 16%] [ 16%]
+tests/test_deprecated_fields.py:35 test_deprecated_fields_deprecated_class
+tests/test_deprecated_fields.py::test_deprecated_fields_field_validator PASSED [ 25%]
+tests/test_deprecated_fields.py::test_deprecated_fields_model_validator PASSED [ 33%]
+tests/test_deprecated_fields.py::test_deprecated_fields_validate_assignment PASSED [ 41%]
+tests/test_deprecated_fields.py::test_computed_field_deprecated FAILED   [ 50%] [ 50%]
+tests/test_deprecated_fields.py:105 test_computed_field_deprecated
+tests/test_deprecated_fields.py::test_computed_field_deprecated_deprecated_class FAILED [ 58%] [ 58%]
+tests/test_deprecated_fields.py:160 test_computed_field_deprecated_deprecated_class
+tests/test_deprecated_fields.py::test_deprecated_with_boolean FAILED     [ 66%] [ 66%]
+tests/test_deprecated_fields.py:204 test_deprecated_with_boolean
+tests/test_deprecated_fields.py::test_computed_field_deprecated_class_access PASSED [ 75%]
+tests/test_deprecated_fields.py::test_computed_field_deprecated_subclass PASSED [ 83%]
+tests/test_deprecated_fields.py::test_deprecated_field_forward_annotation PASSED [ 91%]
+tests/test_deprecated_fields.py::test_deprecated_field_with_assignment PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_deprecated_fields ____________________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc5316db860>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'list_schema'. Did you mean: 'dict_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_deprecated_fields():
+        class Model(BaseModel):
+            a: Annotated[int, Field(deprecated='')]
+            b: Annotated[int, Field(deprecated='This is deprecated')]
+            c: Annotated[int, Field(deprecated=None)]
+    
+>       assert Model.model_json_schema() == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+            'properties': {
+                'a': {'deprecated': True, 'title': 'A', 'type': 'integer'},
+                'b': {'deprecated': True, 'title': 'B', 'type': 'integer'},
+                'c': {'title': 'C', 'type': 'integer'},
+            },
+            'required': ['a', 'b', 'c'],
+            'title': 'Model',
+            'type': 'object',
+        }
+
+tests/test_deprecated_fields.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:666: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc5316db860>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='list' (expected: GenerateJsonSchema.list_schema)
+
+pydantic/json_schema.py:344: TypeError
+___________________ test_deprecated_fields_deprecated_class ____________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc530f37ad0>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'list_schema'. Did you mean: 'dict_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_deprecated_fields_deprecated_class():
+        class Model(BaseModel):
+            a: Annotated[int, deprecated('')]
+            b: Annotated[int, deprecated('This is deprecated')] = 1
+            c: Annotated[int, Field(deprecated=deprecated('This is deprecated'))] = 1
+    
+>       assert Model.model_json_schema() == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+            'properties': {
+                'a': {'deprecated': True, 'title': 'A', 'type': 'integer'},
+                'b': {'default': 1, 'deprecated': True, 'title': 'B', 'type': 'integer'},
+                'c': {'default': 1, 'deprecated': True, 'title': 'C', 'type': 'integer'},
+            },
+            'required': ['a'],
+            'title': 'Model',
+            'type': 'object',
+        }
+
+tests/test_deprecated_fields.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:666: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc530f37ad0>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='list' (expected: GenerateJsonSchema.list_schema)
+
+pydantic/json_schema.py:344: TypeError
+________________________ test_computed_field_deprecated ________________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc530f37620>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'list_schema'. Did you mean: 'dict_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_computed_field_deprecated():
+        class Model(BaseModel):
+            @computed_field
+            @property
+            @deprecated('This is deprecated')
+            def p1(self) -> int:
+                return 1
+    
+            @computed_field(deprecated='This is deprecated')
+            @property
+            @deprecated('This is deprecated (this message is overridden)')
+            def p2(self) -> int:
+                return 1
+    
+            @computed_field(deprecated='')
+            @property
+            def p3(self) -> int:
+                return 1
+    
+            @computed_field(deprecated='This is deprecated')
+            @property
+            def p4(self) -> int:
+                return 1
+    
+            @computed_field
+            @deprecated('This is deprecated')
+            def p5(self) -> int:
+                return 1
+    
+>       assert Model.model_json_schema(mode='serialization') == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'properties': {
+                'p1': {'deprecated': True, 'readOnly': True, 'title': 'P1', 'type': 'integer'},
+                'p2': {'deprecated': True, 'readOnly': True, 'title': 'P2', 'type': 'integer'},
+                'p3': {'deprecated': True, 'readOnly': True, 'title': 'P3', 'type': 'integer'},
+                'p4': {'deprecated': True, 'readOnly': True, 'title': 'P4', 'type': 'integer'},
+                'p5': {'deprecated': True, 'readOnly': True, 'title': 'P5', 'type': 'integer'},
+            },
+            'required': ['p1', 'p2', 'p3', 'p4', 'p5'],
+            'title': 'Model',
+            'type': 'object',
+        }
+
+tests/test_deprecated_fields.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:666: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc530f37620>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='list' (expected: GenerateJsonSchema.list_schema)
+
+pydantic/json_schema.py:344: TypeError
+_______________ test_computed_field_deprecated_deprecated_class ________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc531917b30>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'list_schema'. Did you mean: 'dict_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_computed_field_deprecated_deprecated_class():
+        class Model(BaseModel):
+            @computed_field(deprecated=deprecated('This is deprecated'))
+            @property
+            def p1(self) -> int:
+                return 1
+    
+            @computed_field(deprecated=True)
+            @property
+            def p2(self) -> int:
+                return 2
+    
+            @computed_field(deprecated='This is a deprecated string')
+            @property
+            def p3(self) -> int:
+                return 3
+    
+>       assert Model.model_json_schema(mode='serialization') == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'properties': {
+                'p1': {'deprecated': True, 'readOnly': True, 'title': 'P1', 'type': 'integer'},
+                'p2': {'deprecated': True, 'readOnly': True, 'title': 'P2', 'type': 'integer'},
+                'p3': {'deprecated': True, 'readOnly': True, 'title': 'P3', 'type': 'integer'},
+            },
+            'required': ['p1', 'p2', 'p3'],
+            'title': 'Model',
+            'type': 'object',
+        }
+
+tests/test_deprecated_fields.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:666: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc531917b30>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='list' (expected: GenerateJsonSchema.list_schema)
+
+pydantic/json_schema.py:344: TypeError
+_________________________ test_deprecated_with_boolean _________________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc530d83950>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'list_schema'. Did you mean: 'dict_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_deprecated_with_boolean() -> None:
+        class Model(BaseModel):
+            a: Annotated[int, Field(deprecated=True)]
+            b: Annotated[int, Field(deprecated=False)]
+    
+>       assert Model.model_json_schema() == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+            'properties': {
+                'a': {'deprecated': True, 'title': 'A', 'type': 'integer'},
+                'b': {'title': 'B', 'type': 'integer'},
+            },
+            'required': ['a', 'b'],
+            'title': 'Model',
+            'type': 'object',
+        }
+
+tests/test_deprecated_fields.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:666: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fc530d83950>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='list' (expected: GenerateJsonSchema.list_schema)
+
+pydantic/json_schema.py:344: TypeError
+==================================== PASSES ====================================
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃                ┃               ┃  Function      ┃              ┃             ┃
+┃  File          ┃  Function     ┃  Line          ┃  Error Line  ┃  Error      ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│  tests/test_…  │  test_depre…  │  9             │  15          │  TypeError  │
+│  tests/test_…  │  test_depre…  │  36            │  42          │  TypeError  │
+│  tests/test_…  │  test_compu…  │  106           │  135         │  TypeError  │
+│  tests/test_…  │  test_compu…  │  161           │  178         │  TypeError  │
+│  tests/test_…  │  test_depre…  │  205           │  210         │  TypeError  │
+└────────────────┴───────────────┴────────────────┴──────────────┴─────────────┘
+Results (0.49s):
+         5 failed
+         7 passed

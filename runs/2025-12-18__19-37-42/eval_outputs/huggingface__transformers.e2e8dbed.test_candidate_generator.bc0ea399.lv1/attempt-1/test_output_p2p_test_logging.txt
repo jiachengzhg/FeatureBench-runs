@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 6 items
+
+tests/utils/test_logging.py::HfArgumentParserTest::test_advisory_warnings PASSED [ 16%]
+tests/utils/test_logging.py::HfArgumentParserTest::test_env_invalid_override 
+-------------------------------- live log call ---------------------------------
+WARNING  root:logging.py:64 Unknown option TRANSFORMERS_VERBOSITY=super-error, has to be one of: detail, debug, info, warning, error, critical
+PASSED                                                                   [ 33%]
+tests/utils/test_logging.py::HfArgumentParserTest::test_env_override PASSED [ 50%]
+tests/utils/test_logging.py::HfArgumentParserTest::test_integration PASSED [ 66%]
+tests/utils/test_logging.py::HfArgumentParserTest::test_set_level PASSED [ 83%]
+tests/utils/test_logging.py::test_set_progress_bar_enabled PASSED        [100%]
+
+==================================== PASSES ====================================
+_________________ HfArgumentParserTest.test_advisory_warnings __________________
+----------------------------- Captured stderr call -----------------------------
+Testing 1, 2, 3
+________________ HfArgumentParserTest.test_env_invalid_override ________________
+------------------------------ Captured log call -------------------------------
+WARNING  root:logging.py:64 Unknown option TRANSFORMERS_VERBOSITY=super-error, has to be one of: detail, debug, info, warning, error, critical
+____________________ HfArgumentParserTest.test_integration _____________________
+----------------------------- Captured stderr call -----------------------------
+Testing 1, 2, 3
+Testing 1, 2, 3
+=========================== short test summary info ============================
+PASSED tests/utils/test_logging.py::HfArgumentParserTest::test_advisory_warnings
+PASSED tests/utils/test_logging.py::HfArgumentParserTest::test_env_invalid_override
+PASSED tests/utils/test_logging.py::HfArgumentParserTest::test_env_override
+PASSED tests/utils/test_logging.py::HfArgumentParserTest::test_integration
+PASSED tests/utils/test_logging.py::HfArgumentParserTest::test_set_level
+PASSED tests/utils/test_logging.py::test_set_progress_bar_enabled
+============================== 6 passed in 0.08s ===============================

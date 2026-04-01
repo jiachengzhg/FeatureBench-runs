@@ -1,0 +1,303 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 23 items
+
+tests/entities/test_trace.py::test_json_deserialization FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [  4%]
+tests/entities/test_trace.py::test_trace_serialize_pydantic_model PASSED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [  8%]
+tests/entities/test_trace.py::test_trace_serialize_langchain_base_message SKIPPED [ 13%]
+tests/entities/test_trace.py::test_trace_to_from_dict_and_json FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 17%]
+tests/entities/test_trace.py::test_trace_pandas_dataframe_columns FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 21%]
+tests/entities/test_trace.py::test_search_spans[None-None-expected0] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 26%]
+tests/entities/test_trace.py::test_search_spans[CHAIN-None-expected1] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 30%]
+tests/entities/test_trace.py::test_search_spans[None-add_two-expected2] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 34%]
+tests/entities/test_trace.py::test_search_spans[None-add.*-expected3] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 39%]
+tests/entities/test_trace.py::test_search_spans[None-^add-expected4] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 43%]
+tests/entities/test_trace.py::test_search_spans[None-_two$-expected5] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 47%]
+tests/entities/test_trace.py::test_search_spans[None-.*ONE-expected6] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 52%]
+tests/entities/test_trace.py::test_search_spans[TOOL-multiply_by_two-expected7] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 56%]
+tests/entities/test_trace.py::test_search_spans[AGENT-None-expected8] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 60%]
+tests/entities/test_trace.py::test_search_spans[None-non_existent-expected9] FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 65%]
+tests/entities/test_trace.py::test_search_spans_raise_for_invalid_param_type FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 69%]
+tests/entities/test_trace.py::test_from_v2_dict FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 73%]
+tests/entities/test_trace.py::test_request_response_smart_truncation FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 78%]
+tests/entities/test_trace.py::test_request_response_smart_truncation_non_chat_format FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 82%]
+tests/entities/test_trace.py::test_request_response_custom_truncation FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 86%]
+tests/entities/test_trace.py::test_search_assessments PASSED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 91%]
+tests/entities/test_trace.py::test_trace_to_and_from_proto FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [ 95%]
+tests/entities/test_trace.py::test_trace_from_dict_load_old_trace FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_json_deserialization ___________________________
+tests/entities/test_trace.py:69: in test_json_deserialization
+    model = _test_model(datetime_now)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+        datetime_now = datetime.datetime(2025, 12, 19, 6, 7, 20, 41079)
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7fea235ad0>
+tests/entities/test_trace.py:41: in _test_model
+    class TestModel:
+        datetime   = datetime.datetime(2025, 12, 19, 6, 7, 20, 41079)
+tests/entities/test_trace.py:42: in TestModel
+    @mlflow.trace()
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        __module__ = 'tests.entities.test_trace'
+        __qualname__ = '_test_model.<locals>.TestModel'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+_______________________ test_trace_to_from_dict_and_json _______________________
+tests/entities/test_trace.py:219: in test_trace_to_from_dict_and_json
+    model = _test_model()
+            ^^^^^^^^^^^^^
+tests/entities/test_trace.py:41: in _test_model
+    class TestModel:
+        datetime   = datetime.datetime(2025, 12, 19, 6, 7, 20, 22457)
+tests/entities/test_trace.py:42: in TestModel
+    @mlflow.trace()
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        __module__ = 'tests.entities.test_trace'
+        __qualname__ = '_test_model.<locals>.TestModel'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________ test_trace_pandas_dataframe_columns ______________________
+tests/entities/test_trace.py:264: in test_trace_pandas_dataframe_columns
+    assert Trace.pandas_dataframe_columns() == list(t.to_pandas_dataframe_row())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t          = Trace(trace_id=a)
+mlflow/entities/trace.py:122: in to_pandas_dataframe_row
+    "trace": self.to_json(),  # json string to be compatible with Spark DataFrame
+             ^^^^^^^^^^^^^^
+        self       = Trace(trace_id=a)
+mlflow/entities/trace.py:50: in to_json
+    return json.dumps(self.to_dict(), cls=TraceJSONEncoder, indent=2 if pretty else None)
+                      ^^^^^^^^^^^^^^
+        TraceJSONEncoder = <class 'mlflow.tracing.utils.TraceJSONEncoder'>
+        pretty     = False
+        self       = Trace(trace_id=a)
+mlflow/entities/trace.py:45: in to_dict
+    return {"info": self.info.to_dict(), "data": self.data.to_dict()}
+                    ^^^^^^^^^^^^^^^^^^^
+        self       = Trace(trace_id=a)
+mlflow/entities/trace_info.py:60: in to_dict
+    res = MessageToDict(self.to_proto(), preserving_proto_field_name=True)
+                        ^^^^^^^^^^^^^^^
+        self       = TraceInfo(trace_id='a', trace_location=TraceLocation(type=<TraceLocationType.MLFLOW_EXPERIMENT: 'MLFLOW_EXPERIMENT'>, ...nt_request_id=None, execution_duration=1, trace_metadata={'mlflow.trace_schema.version': '3'}, tags={}, assessments=[])
+mlflow/entities/trace_info.py:121: in to_proto
+    trace_metadata=_truncate_request_metadata(self.trace_metadata),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_truncate_request_metadata' is not defined
+        execution_duration = nanos: 1000000
+
+        request_time = 
+        self       = TraceInfo(trace_id='a', trace_location=TraceLocation(type=<TraceLocationType.MLFLOW_EXPERIMENT: 'MLFLOW_EXPERIMENT'>, ...nt_request_id=None, execution_duration=1, trace_metadata={'mlflow.trace_schema.version': '3'}, tags={}, assessments=[])
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_search_spans[None-None-expected0] ____________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = ['run', 'add_one', 'add_one', 'add_two', 'multiply_by_two']
+        name       = None
+        span_type  = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_search_spans[CHAIN-None-expected1] ____________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = ['run']
+        name       = None
+        span_type  = 'CHAIN'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+__________________ test_search_spans[None-add_two-expected2] ___________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = ['add_two']
+        name       = 'add_two'
+        span_type  = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_search_spans[None-add.*-expected3] ____________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = ['add_one', 'add_one', 'add_two']
+        name       = re.compile('add.*')
+        span_type  = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_search_spans[None-^add-expected4] ____________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = ['add_one', 'add_one', 'add_two']
+        name       = re.compile('^add')
+        span_type  = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_search_spans[None-_two$-expected5] ____________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = ['add_two', 'multiply_by_two']
+        name       = re.compile('_two$')
+        span_type  = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_search_spans[None-.*ONE-expected6] ____________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = ['add_one', 'add_one']
+        name       = re.compile('.*ONE', re.IGNORECASE)
+        span_type  = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+______________ test_search_spans[TOOL-multiply_by_two-expected7] _______________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = ['multiply_by_two']
+        name       = 'multiply_by_two'
+        span_type  = 'TOOL'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_search_spans[AGENT-None-expected8] ____________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = []
+        name       = None
+        span_type  = 'AGENT'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+________________ test_search_spans[None-non_existent-expected9] ________________
+tests/entities/test_trace.py:289: in test_search_spans
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+        expected   = []
+        name       = 'non_existent'
+        span_type  = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+________________ test_search_spans_raise_for_invalid_param_type ________________
+tests/entities/test_trace.py:317: in test_search_spans_raise_for_invalid_param_type
+    @mlflow.trace(span_type=SpanType.CHAIN)
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+______________________________ test_from_v2_dict _______________________________
+tests/entities/test_trace.py:332: in test_from_v2_dict
+    trace = Trace.from_dict(V2_TRACE_DICT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/entities/trace.py:65: in from_dict
+    data=TraceData.from_dict(data),
+         ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'TraceData' has no attribute 'from_dict'
+        cls        = <class 'mlflow.entities.trace.Trace'>
+        data       = {'request': '{"x": 2, "y": 5}', 'response': '8', 'spans': [{'attributes': {'mlflow.spanFunctionName': '"predict"', 'ml... {'span_id': '6fc32f36ef591f60', 'trace_id': '63076d0c1b90f1df0970f897dc428bd6'}, 'end_time': 400, 'events': [], ...}]}
+        info       = {'assessments': [], 'execution_time_ms': 200, 'experiment_id': '0', 'request_id': '58f4e27101304034b15c512b603bf1b2', ...}
+        trace_dict = {'data': {'request': '{"x": 2, "y": 5}', 'response': '8', 'spans': [{'attributes': {'mlflow.spanFunctionName': '"predi...sessments': [], 'execution_time_ms': 200, 'experiment_id': '0', 'request_id': '58f4e27101304034b15c512b603bf1b2', ...}}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_request_response_smart_truncation ____________________
+tests/entities/test_trace.py:347: in test_request_response_smart_truncation
+    @mlflow.trace
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+____________ test_request_response_smart_truncation_non_chat_format ____________
+tests/entities/test_trace.py:367: in test_request_response_smart_truncation_non_chat_format
+    @mlflow.trace
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_request_response_custom_truncation ____________________
+tests/entities/test_trace.py:384: in test_request_response_custom_truncation
+    @mlflow.trace
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_trace_to_and_from_proto _________________________
+tests/entities/test_trace.py:464: in test_trace_to_and_from_proto
+    @mlflow.trace
+     ^^^^^^^^^^^^
+E   AttributeError: module 'mlflow' has no attribute 'trace'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________ test_trace_from_dict_load_old_trace ______________________
+tests/entities/test_trace.py:537: in test_trace_from_dict_load_old_trace
+    trace = Trace.from_dict(trace_dict)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        trace_dict = {'data': {'spans': [{'attributes': {'mlflow.spanInputs': '"abc"', 'mlflow.spanOutputs': '"def"', 'mlflow.spanType': '"...ion_ms': 60, 'request_preview': '"abc"', 'request_time': '2025-10-22T04:14:54.524Z', 'response_preview': '"def"', ...}}
+mlflow/entities/trace.py:65: in from_dict
+    data=TraceData.from_dict(data),
+         ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'TraceData' has no attribute 'from_dict'
+        cls        = <class 'mlflow.entities.trace.Trace'>
+        data       = {'spans': [{'attributes': {'mlflow.spanInputs': '"abc"', 'mlflow.spanOutputs': '"def"', 'mlflow.spanType': '"UNKNOWN"'...c265ffdcf9299b36f6dccc"', ...}, 'end_time_unix_nano': 1761106494584860000, 'name': 'test', 'parent_span_id': '', ...}]}
+        info       = {'execution_duration_ms': 60, 'request_preview': '"abc"', 'request_time': '2025-10-22T04:14:54.524Z', 'response_preview': '"def"', ...}
+        trace_dict = {'data': {'spans': [{'attributes': {'mlflow.spanInputs': '"abc"', 'mlflow.spanOutputs': '"def"', 'mlflow.spanType': '"...ion_ms': 60, 'request_preview': '"abc"', 'request_time': '2025-10-22T04:14:54.524Z', 'response_preview': '"def"', ...}}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:07:20 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+0.01s setup    tests/entities/test_trace.py::test_json_deserialization
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/entities/test_trace.py::test_json_deserialization' 'tests/entities/test_trace.py::test_trace_to_from_dict_and_json' 'tests/entities/test_trace.py::test_trace_pandas_dataframe_columns' 'tests/entities/test_trace.py::test_search_spans[None-None-expected0]' 'tests/entities/test_trace.py::test_search_spans[CHAIN-None-expected1]' 'tests/entities/test_trace.py::test_search_spans[None-add_two-expected2]' 'tests/entities/test_trace.py::test_search_spans[None-add.*-expected3]' 'tests/entities/test_trace.py::test_search_spans[None-^add-expected4]' 'tests/entities/test_trace.py::test_search_spans[None-_two$-expected5]' 'tests/entities/test_trace.py::test_search_spans[None-.*ONE-expected6]' 'tests/entities/test_trace.py::test_search_spans[TOOL-multiply_by_two-expected7]' 'tests/entities/test_trace.py::test_search_spans[AGENT-None-expected8]' 'tests/entities/test_trace.py::test_search_spans[None-non_existent-expected9]' 'tests/entities/test_trace.py::test_search_spans_raise_for_invalid_param_type' 'tests/entities/test_trace.py::test_from_v2_dict' 'tests/entities/test_trace.py::test_request_response_smart_truncation' 'tests/entities/test_trace.py::test_request_response_smart_truncation_non_chat_format' 'tests/entities/test_trace.py::test_request_response_custom_truncation' 'tests/entities/test_trace.py::test_trace_to_and_from_proto' 'tests/entities/test_trace.py::test_trace_from_dict_load_old_trace'
+
+=========================== short test summary info ============================
+PASSED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_trace_serialize_pydantic_model
+PASSED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_assessments
+SKIPPED [1] tests/entities/test_trace.py:175: langchain is not installed
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_json_deserialization
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_trace_to_from_dict_and_json
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_trace_pandas_dataframe_columns
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[None-None-expected0]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[CHAIN-None-expected1]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[None-add_two-expected2]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[None-add.*-expected3]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[None-^add-expected4]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[None-_two$-expected5]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[None-.*ONE-expected6]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[TOOL-multiply_by_two-expected7]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[AGENT-None-expected8]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans[None-non_existent-expected9]
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_search_spans_raise_for_invalid_param_type
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_from_v2_dict
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_request_response_smart_truncation
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_request_response_smart_truncation_non_chat_format
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_request_response_custom_truncation
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_trace_to_and_from_proto
+FAILED | MEM 99.0/944.8 GB | DISK 12485.8/19842.4 GB tests/entities/test_trace.py::test_trace_from_dict_load_old_trace
+=================== 20 failed, 2 passed, 1 skipped in 0.46s ====================

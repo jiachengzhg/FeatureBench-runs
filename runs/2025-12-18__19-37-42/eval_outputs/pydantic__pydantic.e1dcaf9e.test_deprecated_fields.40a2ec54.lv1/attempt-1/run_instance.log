@@ -1,0 +1,92 @@
+2025-12-19 14:22:27,573 - INFO - ============================================================
+2025-12-19 14:22:27,573 - INFO - Starting evaluation for instance: pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1
+2025-12-19 14:22:27,573 - INFO - Level: 1
+2025-12-19 14:22:27,573 - INFO - Attempt: 1
+2025-12-19 14:22:27,573 - INFO - ============================================================
+2025-12-19 14:22:27,580 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:22:27,580 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_pydantic-instance_78693714
+2025-12-19 14:22:27,582 - INFO - Image docker.io/libercoders/acebench-specs_pydantic-instance_78693714 found locally
+2025-12-19 14:22:27,582 - INFO - Creating container: ace-eval-pydantic__pydantic-e1dcaf9e-test_deprecated_fields-40a2ec54-lv1-attempt-1
+2025-12-19 14:22:27,583 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:22:27,583 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:22:28,016 - INFO - Container ace-eval-pydantic__pydantic-e1dcaf9e-test_deprecated_fields-40a2ec54-lv1-attempt-1 created successfully
+2025-12-19 14:22:28,016 - INFO - Starting Level 1 evaluation for pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1
+2025-12-19 14:22:28,016 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:22:28,457 - INFO - Restore project exit code: 0
+2025-12-19 14:22:28,457 - INFO - Output: 
+2025-12-19 14:22:28,457 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:22:28,469 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:22:28,617 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:22:28,617 - INFO - Mask patch output: 
+2025-12-19 14:22:28,617 - INFO - Successfully applied mask patch
+2025-12-19 14:22:28,617 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:22:28,626 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:22:28,626 - INFO - Deleting F2P test file: /testbed/tests/test_deprecated_fields.py
+2025-12-19 14:22:28,774 - INFO - Successfully deleted F2P test file: /testbed/tests/test_deprecated_fields.py
+2025-12-19 14:22:28,774 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:22:30,064 - INFO - Step 4: Applying agent patch
+2025-12-19 14:22:30,086 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:22:30,260 - INFO - Patch apply exit code: 0
+2025-12-19 14:22:30,260 - INFO - Patch output: /tmp/agent_patch.diff:17: trailing whitespace.
+    
+/tmp/agent_patch.diff:19: trailing whitespace.
+    If it is, the object is returned as-is. Otherwise, the function wraps the object in a 
+/tmp/agent_patch.diff:21: trailing whitespace.
+    
+/tmp/agent_patch.diff:22: trailing whitespace.
+    This is commonly used in Pydantic to ensure that computed field functions and other 
+/tmp/agent_patch.diff:24: trailing whitespace.
+    
+Checking patch pydantic/_internal/_decorators.py...
+Checking patch pydantic/_internal/_model_construction.py...
+Checking patch pydantic/fields.py...
+Applied patch pydantic/_internal/_decorators.py cleanly.
+Applied patch pydantic/_internal/_model_construction.py cleanly.
+Applied patch pydantic/fields.py cleanly.
+warning: squelched 24 whitespace errors
+warning: 29 lines applied after fixing whitespace errors.
+
+2025-12-19 14:22:30,260 - INFO - >>>>> Applied Patch
+2025-12-19 14:22:30,260 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:22:30,260 - INFO - F2P test path: /testbed/tests/test_deprecated_fields.py
+2025-12-19 14:22:30,395 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:22:30,395 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:22:30,536 - INFO - Reverse apply exit code: 0
+2025-12-19 14:22:30,536 - INFO - Reverse apply output: 
+2025-12-19 14:22:30,536 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:22:30,536 - INFO - Step 6: Running tests
+2025-12-19 14:22:30,536 - INFO - Test command: pytest -rA -v --color=no --timeout=10
+2025-12-19 14:22:30,536 - INFO - Test timeout: 600s
+2025-12-19 14:22:30,536 - INFO - Running F2P test: /testbed/tests/test_deprecated_fields.py
+2025-12-19 14:22:32,714 - INFO - F2P test exit code: 1
+2025-12-19 14:22:32,714 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.12
+codspeed: 4.2.0 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=True warmup_iterations=100000)
+rootdir: /testbed
+confi
+2025-12-19 14:22:32,714 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1/attempt-1/test_output.txt
+2025-12-19 14:22:32,714 - INFO - Running 5 P2P tests
+2025-12-19 14:22:32,714 - INFO - Running P2P test: /testbed/tests/test_typing.py
+2025-12-19 14:22:33,829 - INFO - P2P test /testbed/tests/test_typing.py exit code: 0
+2025-12-19 14:22:33,830 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1/attempt-1/test_output_p2p_test_typing.txt
+2025-12-19 14:22:33,830 - INFO - Running P2P test: /testbed/tests/test_missing_sentinel.py
+2025-12-19 14:22:35,199 - INFO - P2P test /testbed/tests/test_missing_sentinel.py exit code: 1
+2025-12-19 14:22:35,199 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1/attempt-1/test_output_p2p_test_missing_sentinel.txt
+2025-12-19 14:22:35,199 - INFO - Running P2P test: /testbed/tests/test_strict.py
+2025-12-19 14:22:36,458 - INFO - P2P test /testbed/tests/test_strict.py exit code: 0
+2025-12-19 14:22:36,459 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1/attempt-1/test_output_p2p_test_strict.txt
+2025-12-19 14:22:36,459 - INFO - Running P2P test: /testbed/tests/test_model_validator.py
+2025-12-19 14:22:37,712 - INFO - P2P test /testbed/tests/test_model_validator.py exit code: 0
+2025-12-19 14:22:37,712 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1/attempt-1/test_output_p2p_test_model_validator.txt
+2025-12-19 14:22:37,712 - INFO - Running P2P test: /testbed/tests/test_serialize_as_any.py
+2025-12-19 14:22:38,940 - INFO - P2P test /testbed/tests/test_serialize_as_any.py exit code: 0
+2025-12-19 14:22:38,940 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1/attempt-1/test_output_p2p_test_serialize_as_any.txt
+2025-12-19 14:22:38,941 - INFO - ============================================================
+2025-12-19 14:22:38,941 - INFO - Evaluation completed for pydantic__pydantic.e1dcaf9e.test_deprecated_fields.40a2ec54.lv1
+2025-12-19 14:22:38,941 - INFO - Resolved: False
+2025-12-19 14:22:38,941 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:22:38,941 - INFO - ============================================================
+2025-12-19 14:22:38,941 - INFO - Stopping and removing container
+2025-12-19 14:22:49,345 - INFO - Container removed successfully

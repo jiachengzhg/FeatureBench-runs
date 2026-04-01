@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, datadir-1.8.0, anyio-4.11.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 90 items
+
+tests/test_utils.py .................................................... [ 57%]
+......................................                                   [100%]
+
+=============================== warnings summary ===============================
+tests/testing_utils.py:35
+  /testbed/tests/testing_utils.py:35: UserWarning: You are importing from 'trl.experimental'. APIs here are unstable and may change or be removed without notice. Silence this warning by setting environment variable TRL_EXPERIMENTAL_SILENCE=1.
+    from trl.experimental.judges import BaseBinaryJudge, BasePairwiseJudge
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________________ TestBatchGeneration.test_mini_batch_generation ________________
+----------------------------- Captured stderr call -----------------------------
+`generation_config` default values have been modified to match model-specific defaults: {'top_p': 0.8, 'repetition_penalty': 1.05, 'bos_token_id': 151643, 'eos_token_id': [151645, 151643]}. If this is not desired, please set these values explicitly.
+_______________ TestComputeAccuracy.test_rewards_comparison_task _______________
+------------------------------ Captured log call -------------------------------
+WARNING  trl.trainer.utils:utils.py:604 There are 1 out of 3 instances where the predictions for both options are equal. These instances are ignored in the accuracy computation.
+=========================== short test summary info ============================
+PASSED tests/test_utils.py::TestPad::test_pad_1_dim_left
+PASSED tests/test_utils.py::TestPad::test_pad_1_dim_right
+PASSED tests/test_utils.py::TestPad::test_pad_2_dim_left
+PASSED tests/test_utils.py::TestPad::test_pad_2_dim_right
+PASSED tests/test_utils.py::TestPad::test_pad_2_dim_right_multidim
+PASSED tests/test_utils.py::TestPad::test_pad_to_multiple_of_1
+PASSED tests/test_utils.py::TestPad::test_pad_to_multiple_of_2
+PASSED tests/test_utils.py::TestPad::test_pad_to_multiple_of_side_left
+PASSED tests/test_utils.py::TestPad::test_pad_to_multiple_of_no_extra_padding
+PASSED tests/test_utils.py::TestGetPEFTConfig::test_create_peft_config_use_peft_false
+PASSED tests/test_utils.py::TestGetPEFTConfig::test_create_peft_config_use_peft_true
+PASSED tests/test_utils.py::TestGenerateModelCard::test_full
+PASSED tests/test_utils.py::TestGenerateModelCard::test_val_none
+PASSED tests/test_utils.py::TestDataCollatorForChatML::test_data_collator_for_chatml
+PASSED tests/test_utils.py::TestBatchGeneration::test_mini_batch_generation
+PASSED tests/test_utils.py::TestBatchGeneration::test_single_batch_generation
+PASSED tests/test_utils.py::TestComputeAccuracy::test_token_classification_task
+PASSED tests/test_utils.py::TestComputeAccuracy::test_token_classification_task_with_ignored_tokens_0
+PASSED tests/test_utils.py::TestComputeAccuracy::test_token_classification_task_with_ignored_tokens_1
+PASSED tests/test_utils.py::TestComputeAccuracy::test_rewards_comparison_task
+PASSED tests/test_utils.py::TestFlushLeft::test_basic_case
+PASSED tests/test_utils.py::TestFlushLeft::test_single_row
+PASSED tests/test_utils.py::TestFlushLeft::test_no_shift_needed
+PASSED tests/test_utils.py::TestFlushLeft::test_no_tensors
+PASSED tests/test_utils.py::TestFlushRight::test_basic_case
+PASSED tests/test_utils.py::TestFlushRight::test_single_row
+PASSED tests/test_utils.py::TestFlushRight::test_no_shift_needed
+PASSED tests/test_utils.py::TestFlushRight::test_no_tensors
+PASSED tests/test_utils.py::TestRepeatRandomSampler::test_sampler
+PASSED tests/test_utils.py::TestRepeatRandomSampler::test_sampler_no_shuffle
+PASSED tests/test_utils.py::TestRepeatRandomSampler::test_sampler_no_repeat
+PASSED tests/test_utils.py::TestRepeatRandomSampler::test_sampler_with_batch_size
+PASSED tests/test_utils.py::TestRepeatRandomSampler::test_sampler_with_batch_size_and_drop
+PASSED tests/test_utils.py::TestRepeatRandomSampler::test_sampler_with_mini_repeat_count_and_batch_size_1
+PASSED tests/test_utils.py::TestRepeatRandomSampler::test_sampler_with_mini_repeat_count_and_batch_size_2
+PASSED tests/test_utils.py::TestRepeatRandomSampler::test_sampler_with_mini_repeat_count_and_batch_size_3
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype0-1-shape0]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype0-1-shape1]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype0-1-shape2]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype0-1-shape3]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype0-16-shape0]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype0-16-shape1]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype0-16-shape2]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype0-16-shape3]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype1-1-shape0]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype1-1-shape1]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype1-1-shape2]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype1-1-shape3]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype1-16-shape0]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype1-16-shape1]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype1-16-shape2]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype1-16-shape3]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype2-1-shape0]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype2-1-shape1]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype2-1-shape2]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype2-1-shape3]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype2-16-shape0]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype2-16-shape1]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype2-16-shape2]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype2-16-shape3]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype3-1-shape0]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype3-1-shape1]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype3-1-shape2]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype3-1-shape3]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype3-16-shape0]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype3-16-shape1]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype3-16-shape2]
+PASSED tests/test_utils.py::TestEntropyFromLogits::test_entropy_from_logits_2_dims[dtype3-16-shape3]
+PASSED tests/test_utils.py::TestPrintPromptCompletionsSample::test_print_output
+PASSED tests/test_utils.py::TestPrintPromptCompletionsSample::test_num_samples
+PASSED tests/test_utils.py::TestPrintPromptCompletionsSample::test_print_messages
+PASSED tests/test_utils.py::TestPrintPromptCompletionsSample::test_print_messages_with_tools
+PASSED tests/test_utils.py::TestSelectiveLogSoftmax::test_selective_log_softmax[dtype0]
+PASSED tests/test_utils.py::TestSelectiveLogSoftmax::test_selective_log_softmax[dtype1]
+PASSED tests/test_utils.py::TestSelectiveLogSoftmax::test_selective_log_softmax[dtype2]
+PASSED tests/test_utils.py::TestSelectiveLogSoftmax::test_selective_log_softmax[dtype3]
+PASSED tests/test_utils.py::TestShuffleSequenceDict::test_shuffle_preserves_shape
+PASSED tests/test_utils.py::TestShuffleSequenceDict::test_shuffle_consistent_across_tensors
+PASSED tests/test_utils.py::TestShuffleSequenceDict::test_none_tensor_remains_none
+PASSED tests/test_utils.py::TestShuffleSequenceDict::test_shuffle_with_list
+PASSED tests/test_utils.py::TestSplitTensorDict::test_split_equal_chunks
+PASSED tests/test_utils.py::TestSplitTensorDict::test_with_none_tensor
+PASSED tests/test_utils.py::TestSplitTensorDict::test_with_scalar
+PASSED tests/test_utils.py::TestSplitPixelValuesByGrid::test_split_correctly_0
+PASSED tests/test_utils.py::TestSplitPixelValuesByGrid::test_split_correctly_1
+PASSED tests/test_utils.py::TestSplitPixelValuesByGrid::test_missing_keys
+PASSED tests/test_utils.py::TestSplitPixelValuesByGrid::test_mismatched_length
+PASSED tests/test_utils.py::TestSplitPixelValuesByGrid::test_multi_images
+PASSED tests/test_utils.py::TestUnsplitPixelValuesByGrid::test_unsplit_correctly
+PASSED tests/test_utils.py::TestUnsplitPixelValuesByGrid::test_no_op_if_not_list
+======================== 90 passed, 1 warning in 40.57s ========================

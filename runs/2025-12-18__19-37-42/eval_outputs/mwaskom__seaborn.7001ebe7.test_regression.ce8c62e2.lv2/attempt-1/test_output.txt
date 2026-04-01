@@ -1,0 +1,285 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 61 items
+
+tests/test_regression.py FFFFFF.F..FFFFFFssFFFFssFF.FFFFF.ssssFFFFFF.FFF [ 77%]
+FFFFFFFFFsFFFF                                                           [100%]
+
+=================================== FAILURES ===================================
+____________ TestLinearPlotter.test_establish_variables_from_frame _____________
+tests/test_regression.py:40: in test_establish_variables_from_frame
+    pdt.assert_series_equal(p.x, self.df.x)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/_testing/asserters.py:167: in _check_isinstance
+    raise AssertionError(
+E   AssertionError: Series Expected type <class 'pandas.core.series.Series'>, found <class 'numpy.ndarray'> instead
+____________ TestLinearPlotter.test_establish_variables_from_series ____________
+tests/test_regression.py:48: in test_establish_variables_from_series
+    pdt.assert_series_equal(p.x, self.df.x)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/_testing/asserters.py:167: in _check_isinstance
+    raise AssertionError(
+E   AssertionError: Series Expected type <class 'pandas.core.series.Series'>, found <class 'numpy.ndarray'> instead
+____________ TestLinearPlotter.test_establish_variables_from_array _____________
+tests/test_regression.py:60: in test_establish_variables_from_array
+    assert p.data is None
+E   AttributeError: '_LinearPlotter' object has no attribute 'data'
+____________ TestLinearPlotter.test_establish_variables_from_lists _____________
+tests/test_regression.py:70: in test_establish_variables_from_lists
+    assert p.data is None
+E   AttributeError: '_LinearPlotter' object has no attribute 'data'
+_____________ TestLinearPlotter.test_establish_variables_from_mix ______________
+tests/test_regression.py:76: in test_establish_variables_from_mix
+    pdt.assert_series_equal(p.x, self.df.x)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/_testing/asserters.py:167: in _check_isinstance
+    raise AssertionError(
+E   AssertionError: Series Expected type <class 'pandas.core.series.Series'>, found <class 'numpy.ndarray'> instead
+_____________ TestLinearPlotter.test_establish_variables_from_bad ______________
+tests/test_regression.py:83: in test_establish_variables_from_bad
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ TestRegressionPlotter.test_variables_from_frame ________________
+tests/test_regression.py:126: in test_variables_from_frame
+    pdt.assert_series_equal(p.x, self.df.x)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/pandas/_testing/asserters.py:167: in _check_isinstance
+    raise AssertionError(
+E   AssertionError: Series Expected type <class 'pandas.core.series.Series'>, found <class 'numpy.ndarray'> instead
+_______________ TestRegressionPlotter.test_variables_must_be_1d ________________
+tests/test_regression.py:153: in test_variables_must_be_1d
+    lm.agent_code._RegressionPlotter(array_2d, array_1d)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+______________________ TestRegressionPlotter.test_dropna _______________________
+tests/test_regression.py:162: in test_dropna
+    p = agent_code._RegressionPlotter("x", "y_na", data=self.df, dropna=False)
+E   TypeError: _RegressionPlotter.__init__() got an unexpected keyword argument 'dropna'
+_________________ TestRegressionPlotter.test_singleton[x0-y0] __________________
+tests/test_regression.py:170: in test_singleton
+    p = lm.agent_code._RegressionPlotter(x, y)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+_________________ TestRegressionPlotter.test_singleton[x1-y1] __________________
+tests/test_regression.py:170: in test_singleton
+    p = lm.agent_code._RegressionPlotter(x, y)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+_________________ TestRegressionPlotter.test_singleton[x2-y2] __________________
+tests/test_regression.py:170: in test_singleton
+    p = lm.agent_code._RegressionPlotter(x, y)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+________________________ TestRegressionPlotter.test_ci _________________________
+tests/test_regression.py:175: in test_ci
+    p = lm.agent_code._RegressionPlotter("x", "y", data=self.df, ci=95)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+_______ TestRegressionPlotter.test_statsmodels_missing_errors[logistic] ________
+tests/test_regression.py:219: in test_statsmodels_missing_errors
+    agent_code.regplot(long_df, x="x", y="y", **{option: True})
+E   AttributeError: module 'agent_code' has no attribute 'regplot'
+________ TestRegressionPlotter.test_statsmodels_missing_errors[robust] _________
+tests/test_regression.py:219: in test_statsmodels_missing_errors
+    agent_code.regplot(long_df, x="x", y="y", **{option: True})
+E   AttributeError: module 'agent_code' has no attribute 'regplot'
+________ TestRegressionPlotter.test_statsmodels_missing_errors[lowess] _________
+tests/test_regression.py:219: in test_statsmodels_missing_errors
+    agent_code.regplot(long_df, x="x", y="y", **{option: True})
+E   AttributeError: module 'agent_code' has no attribute 'regplot'
+___________________ TestRegressionPlotter.test_regress_logx ____________________
+tests/test_regression.py:226: in test_regress_logx
+    p = lm.agent_code._RegressionPlotter(x, y, n_boot=self.n_boot)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+______________ TestRegressionPlotter.test_regress_bootstrap_seed _______________
+tests/test_regression.py:273: in test_regress_bootstrap_seed
+    p1 = lm.agent_code._RegressionPlotter("x", "y", data=self.df,
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+___________________ TestRegressionPlotter.test_numeric_bins ____________________
+tests/test_regression.py:286: in test_numeric_bins
+    npt.assert_equal(len(bins), self.bins_numeric)
+E   AssertionError: 
+E   Items are not equal:
+E    ACTUAL: 2
+E    DESIRED: 3
+____________________ TestRegressionPlotter.test_bin_results ____________________
+tests/test_regression.py:297: in test_bin_results
+    p = lm.agent_code._RegressionPlotter(self.df.x, self.df.y)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+___________________ TestRegressionPlotter.test_scatter_data ____________________
+tests/test_regression.py:315: in test_scatter_data
+    x, y = p.scatter_data
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/_regression.py:996: in scatter_data
+    x += np.random.uniform(-self.x_jitter, self.x_jitter, len(x))
+E   numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'add' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+___________________ TestRegressionPlotter.test_estimate_data ___________________
+tests/test_regression.py:327: in test_estimate_data
+    p = lm.agent_code._RegressionPlotter(self.df.d, self.df.y, x_estimator=np.mean)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+___________________ TestRegressionPlotter.test_estimate_cis ____________________
+tests/test_regression.py:342: in test_estimate_cis
+    _, _, ci_big = p.estimate_data
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/_regression.py:569: in estimate_data
+    lower, upper = ci(bootstrap_dist, self.x_ci)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/_regression.py:94: in ci
+    alpha = 1 - level / 100
+E   TypeError: unsupported operand type(s) for /: 'str' and 'int'
+__________________ TestRegressionPlotter.test_estimate_units ___________________
+tests/test_regression.py:359: in test_estimate_units
+    p = lm.agent_code._RegressionPlotter("x", "y", data=self.df,
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+________________ TestRegressionPlotter.test_regression_options _________________
+tests/test_regression.py:438: in test_regression_options
+    lm.agent_code._RegressionPlotter("x", "y", data=self.df,
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+_________________ TestRegressionPlotter.test_regression_limits _________________
+tests/test_regression.py:449: in test_regression_limits
+    p = lm.agent_code._RegressionPlotter("x", "y", data=self.df)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+____________________ TestRegressionPlots.test_regplot_basic ____________________
+tests/test_regression.py:476: in test_regplot_basic
+    agent_code.regplot(x="x", y="y", data=self.df)
+E   AttributeError: module 'agent_code' has no attribute 'regplot'
+__________________ TestRegressionPlots.test_regplot_selective __________________
+tests/test_regression.py:487: in test_regplot_selective
+    ax = lm.agent_code.regplot(x="x", y="y", data=self.df, scatter=False, ax=ax)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+______________ TestRegressionPlots.test_regplot_scatter_kws_alpha ______________
+tests/test_regression.py:508: in test_regplot_scatter_kws_alpha
+    ax = agent_code.regplot(x="x", y="y", data=self.df,
+E   AttributeError: module 'agent_code' has no attribute 'regplot'
+___________________ TestRegressionPlots.test_regplot_binned ____________________
+tests/test_regression.py:541: in test_regplot_binned
+    ax = agent_code.regplot(x="x", y="y", data=self.df, x_bins=5)
+E   AttributeError: module 'agent_code' has no attribute 'regplot'
+____________________ TestRegressionPlots.test_lmplot_basic _____________________
+tests/test_regression.py:553: in test_lmplot_basic
+    g = agent_code.lmplot(x="x", y="y", data=self.df)
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+_____________________ TestRegressionPlots.test_lmplot_hue ______________________
+tests/test_regression.py:564: in test_lmplot_hue
+    g = agent_code.lmplot(x="x", y="y", data=self.df, hue="h")
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+___________________ TestRegressionPlots.test_lmplot_markers ____________________
+tests/test_regression.py:572: in test_lmplot_markers
+    g1 = agent_code.lmplot(x="x", y="y", data=self.df, hue="h", markers="s")
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+______________ TestRegressionPlots.test_lmplot_marker_linewidths _______________
+tests/test_regression.py:584: in test_lmplot_marker_linewidths
+    g = agent_code.lmplot(x="x", y="y", data=self.df, hue="h",
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+____________________ TestRegressionPlots.test_lmplot_facets ____________________
+tests/test_regression.py:591: in test_lmplot_facets
+    g = agent_code.lmplot(x="x", y="y", data=self.df, row="g", col="h")
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+_______________ TestRegressionPlots.test_lmplot_hue_col_nolegend _______________
+tests/test_regression.py:602: in test_lmplot_hue_col_nolegend
+    g = agent_code.lmplot(x="x", y="y", data=self.df, col="h", hue="h")
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+_________________ TestRegressionPlots.test_lmplot_scatter_kws __________________
+tests/test_regression.py:607: in test_lmplot_scatter_kws
+    g = agent_code.lmplot(x="x", y="y", hue="h", data=self.df, ci=None)
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+_____________ TestRegressionPlots.test_lmplot_facet_truncate[True] _____________
+tests/test_regression.py:617: in test_lmplot_facet_truncate
+    g = agent_code.lmplot(
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+____________ TestRegressionPlots.test_lmplot_facet_truncate[False] _____________
+tests/test_regression.py:617: in test_lmplot_facet_truncate
+    g = agent_code.lmplot(
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+____________________ TestRegressionPlots.test_lmplot_sharey ____________________
+tests/test_regression.py:636: in test_lmplot_sharey
+    g = lm.agent_code.lmplot(data=df, x="x", y="y", col="z", sharey=False)
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+
+During handling of the above exception, another exception occurred:
+tests/test_regression.py:635: in test_lmplot_sharey
+    with pytest.warns(UserWarning):
+E   Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
+E    Emitted warnings: [].
+__________________ TestRegressionPlots.test_lmplot_facet_kws ___________________
+tests/test_regression.py:644: in test_lmplot_facet_kws
+    g = agent_code.lmplot(
+E   AttributeError: module 'agent_code' has no attribute 'lmplot'
+______________________ TestRegressionPlots.test_residplot ______________________
+tests/test_regression.py:653: in test_residplot
+    ax = agent_code.residplot(x=x, y=y)
+E   AttributeError: module 'agent_code' has no attribute 'residplot'
+____ TestRegressionPlots.test_residplot_statsmodels_missing_errors[robust] _____
+tests/test_regression.py:674: in test_residplot_statsmodels_missing_errors
+    lm.agent_code.residplot(long_df, x="x", y="y", **{option: True})
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+____ TestRegressionPlots.test_residplot_statsmodels_missing_errors[lowess] _____
+tests/test_regression.py:674: in test_residplot_statsmodels_missing_errors
+    lm.agent_code.residplot(long_df, x="x", y="y", **{option: True})
+E   AttributeError: module 'seaborn.regression' has no attribute 'agent_code'
+_________________ TestRegressionPlots.test_three_point_colors __________________
+tests/test_regression.py:679: in test_three_point_colors
+    ax = agent_code.regplot(x=x, y=y, color=(1, 0, 0))
+E   AttributeError: module 'agent_code' has no attribute 'regplot'
+____________________ TestRegressionPlots.test_regplot_xlim _____________________
+tests/test_regression.py:688: in test_regplot_xlim
+    agent_code.regplot(x=x, y=y1, truncate=False)
+E   AttributeError: module 'agent_code' has no attribute 'regplot'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_regression.py::TestLinearPlotter::test_dropna
+PASSED tests/test_regression.py::TestRegressionPlotter::test_variables_from_series
+PASSED tests/test_regression.py::TestRegressionPlotter::test_variables_from_mix
+PASSED tests/test_regression.py::TestRegressionPlotter::test_provided_bins
+PASSED tests/test_regression.py::TestRegressionPlotter::test_partial
+PASSED tests/test_regression.py::TestRegressionPlots::test_lmplot_no_data
+SKIPPED [1] tests/test_regression.py:187: no statsmodels
+SKIPPED [1] tests/test_regression.py:201: no statsmodels
+SKIPPED [1] tests/test_regression.py:235: no statsmodels
+SKIPPED [1] tests/test_regression.py:252: no statsmodels
+SKIPPED [1] tests/test_regression.py:393: no statsmodels
+SKIPPED [1] tests/test_regression.py:402: no statsmodels
+SKIPPED [1] tests/test_regression.py:413: no statsmodels
+SKIPPED [1] tests/test_regression.py:426: no statsmodels
+SKIPPED [1] tests/test_regression.py:661: no statsmodels
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_frame
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_series
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_array
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_lists
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_mix
+FAILED tests/test_regression.py::TestLinearPlotter::test_establish_variables_from_bad
+FAILED tests/test_regression.py::TestRegressionPlotter::test_variables_from_frame
+FAILED tests/test_regression.py::TestRegressionPlotter::test_variables_must_be_1d
+FAILED tests/test_regression.py::TestRegressionPlotter::test_dropna - TypeErr...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_singleton[x0-y0]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_singleton[x1-y1]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_singleton[x2-y2]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_ci - AttributeEr...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_statsmodels_missing_errors[logistic]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_statsmodels_missing_errors[robust]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_statsmodels_missing_errors[lowess]
+FAILED tests/test_regression.py::TestRegressionPlotter::test_regress_logx - A...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_regress_bootstrap_seed
+FAILED tests/test_regression.py::TestRegressionPlotter::test_numeric_bins - A...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_bin_results - At...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_scatter_data - n...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_estimate_data - ...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_estimate_cis - T...
+FAILED tests/test_regression.py::TestRegressionPlotter::test_estimate_units
+FAILED tests/test_regression.py::TestRegressionPlotter::test_regression_options
+FAILED tests/test_regression.py::TestRegressionPlotter::test_regression_limits
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_basic - At...
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_selective
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_scatter_kws_alpha
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_binned - A...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_basic - Att...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_hue - Attri...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_markers - A...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_marker_linewidths
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_facets - At...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_hue_col_nolegend
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_scatter_kws
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_truncate[True]
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_truncate[False]
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_sharey - Fa...
+FAILED tests/test_regression.py::TestRegressionPlots::test_lmplot_facet_kws
+FAILED tests/test_regression.py::TestRegressionPlots::test_residplot - Attrib...
+FAILED tests/test_regression.py::TestRegressionPlots::test_residplot_statsmodels_missing_errors[robust]
+FAILED tests/test_regression.py::TestRegressionPlots::test_residplot_statsmodels_missing_errors[lowess]
+FAILED tests/test_regression.py::TestRegressionPlots::test_three_point_colors
+FAILED tests/test_regression.py::TestRegressionPlots::test_regplot_xlim - Att...
+=================== 46 failed, 6 passed, 9 skipped in 3.74s ====================

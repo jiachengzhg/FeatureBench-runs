@@ -1,0 +1,102 @@
+2025-12-19 15:02:53,819 - INFO - ============================================================
+2025-12-19 15:02:53,819 - INFO - Starting evaluation for instance: astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1
+2025-12-19 15:02:53,819 - INFO - Level: 1
+2025-12-19 15:02:53,819 - INFO - Attempt: 1
+2025-12-19 15:02:53,819 - INFO - ============================================================
+2025-12-19 15:02:53,828 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 15:02:53,828 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_astropy-instance_493bb78b
+2025-12-19 15:02:53,830 - INFO - Image docker.io/libercoders/acebench-specs_astropy-instance_493bb78b found locally
+2025-12-19 15:02:53,830 - INFO - Creating container: ace-eval-astropy__astropy-b0db0daa-test_basic_rgb-067e927c-lv1-attempt-1
+2025-12-19 15:02:53,832 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 15:02:53,832 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 15:02:54,261 - INFO - Container ace-eval-astropy__astropy-b0db0daa-test_basic_rgb-067e927c-lv1-attempt-1 created successfully
+2025-12-19 15:02:54,261 - INFO - Starting Level 1 evaluation for astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1
+2025-12-19 15:02:54,261 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 15:02:54,738 - INFO - Restore project exit code: 0
+2025-12-19 15:02:54,739 - INFO - Output: 
+2025-12-19 15:02:54,739 - INFO - Step 2: Applying patch to mask files
+2025-12-19 15:02:54,749 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 15:02:54,890 - INFO - Mask patch apply exit code: 0
+2025-12-19 15:02:54,891 - INFO - Mask patch output: /tmp/mask_patch.diff:372: new blank line at EOF.
++
+/tmp/mask_patch.diff:471: new blank line at EOF.
++
+warning: 2 lines add whitespace errors.
+
+2025-12-19 15:02:54,891 - INFO - Successfully applied mask patch
+2025-12-19 15:02:54,891 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 15:02:54,899 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 15:02:54,899 - INFO - Deleting F2P test file: /testbed/astropy/visualization/tests/test_basic_rgb.py
+2025-12-19 15:02:55,041 - INFO - Successfully deleted F2P test file: /testbed/astropy/visualization/tests/test_basic_rgb.py
+2025-12-19 15:02:55,041 - INFO - Step 3: Reinitializing git repository
+2025-12-19 15:02:56,929 - INFO - Step 4: Applying agent patch
+2025-12-19 15:02:56,940 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 15:02:57,106 - INFO - Patch apply exit code: 0
+2025-12-19 15:02:57,106 - INFO - Patch output: /tmp/agent_patch.diff:26: trailing whitespace.
+    
+/tmp/agent_patch.diff:33: trailing whitespace.
+        
+/tmp/agent_patch.diff:68: trailing whitespace.
+        
+/tmp/agent_patch.diff:73: trailing whitespace.
+        
+/tmp/agent_patch.diff:86: trailing whitespace.
+        
+Checking patch astropy/visualization/basic_rgb.py...
+Checking patch test_rgb_image.py...
+Applied patch astropy/visualization/basic_rgb.py cleanly.
+Applied patch test_rgb_image.py cleanly.
+warning: squelched 43 whitespace errors
+warning: 48 lines applied after fixing whitespace errors.
+
+2025-12-19 15:02:57,106 - INFO - >>>>> Applied Patch
+2025-12-19 15:02:57,106 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 15:02:57,106 - INFO - F2P test path: /testbed/astropy/visualization/tests/test_basic_rgb.py
+2025-12-19 15:02:57,240 - INFO - Delete F2P file exit code: 0
+2025-12-19 15:02:57,240 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 15:02:57,375 - INFO - Reverse apply exit code: 0
+2025-12-19 15:02:57,375 - INFO - Reverse apply output: 
+2025-12-19 15:02:57,375 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 15:02:57,375 - INFO - Step 6: Running tests
+2025-12-19 15:02:57,375 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 15:02:57,375 - INFO - Test timeout: 600s
+2025-12-19 15:02:57,375 - INFO - Running F2P test: /testbed/astropy/visualization/tests/test_basic_rgb.py
+2025-12-19 15:03:00,192 - INFO - F2P test exit code: 1
+2025-12-19 15:03:00,192 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+
+Running tests with Astropy version 8.0.0.dev49+gb0db0daac.
+Running tests in /testbed/astropy/visualization/tests/test_basic_rgb.py.
+
+Date: 2025-12-19T07:02:59
+
+Platform: Linux-5.15.0-163-generic-x86_64-with-glibc2.35
+
+Executable: /opt/miniconda3/envs/testbed/bin/python3.11
+
+Full Python Version: 
+3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:4
+2025-12-19 15:03:00,192 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1/attempt-1/test_output.txt
+2025-12-19 15:03:00,192 - INFO - Running 5 P2P tests
+2025-12-19 15:03:00,192 - INFO - Running P2P test: /testbed/astropy/coordinates/representation/cartesian.py
+2025-12-19 15:03:01,513 - INFO - P2P test /testbed/astropy/coordinates/representation/cartesian.py exit code: 0
+2025-12-19 15:03:01,514 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1/attempt-1/test_output_p2p_cartesian.txt
+2025-12-19 15:03:01,514 - INFO - Running P2P test: /testbed/astropy/io/ascii/tests/test_compressed.py
+2025-12-19 15:03:02,940 - INFO - P2P test /testbed/astropy/io/ascii/tests/test_compressed.py exit code: 0
+2025-12-19 15:03:02,940 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1/attempt-1/test_output_p2p_test_compressed.txt
+2025-12-19 15:03:02,940 - INFO - Running P2P test: /testbed/astropy/wcs/tests/test_prjprm.py
+2025-12-19 15:03:04,291 - INFO - P2P test /testbed/astropy/wcs/tests/test_prjprm.py exit code: 0
+2025-12-19 15:03:04,291 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1/attempt-1/test_output_p2p_test_prjprm.txt
+2025-12-19 15:03:04,291 - INFO - Running P2P test: /testbed/astropy/stats/tests/test_sigma_clipping.py
+2025-12-19 15:03:05,824 - INFO - P2P test /testbed/astropy/stats/tests/test_sigma_clipping.py exit code: 0
+2025-12-19 15:03:05,824 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1/attempt-1/test_output_p2p_test_sigma_clipping.txt
+2025-12-19 15:03:05,825 - INFO - Running P2P test: /testbed/astropy/io/ascii/tests/test_qdp.py
+2025-12-19 15:03:07,085 - INFO - P2P test /testbed/astropy/io/ascii/tests/test_qdp.py exit code: 0
+2025-12-19 15:03:07,085 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1/attempt-1/test_output_p2p_test_qdp.txt
+2025-12-19 15:03:07,086 - INFO - ============================================================
+2025-12-19 15:03:07,086 - INFO - Evaluation completed for astropy__astropy.b0db0daa.test_basic_rgb.067e927c.lv1
+2025-12-19 15:03:07,086 - INFO - Resolved: False
+2025-12-19 15:03:07,086 - INFO - F2P Pass rate: 0.0
+2025-12-19 15:03:07,086 - INFO - ============================================================
+2025-12-19 15:03:07,086 - INFO - Stopping and removing container
+2025-12-19 15:03:17,801 - INFO - Container removed successfully

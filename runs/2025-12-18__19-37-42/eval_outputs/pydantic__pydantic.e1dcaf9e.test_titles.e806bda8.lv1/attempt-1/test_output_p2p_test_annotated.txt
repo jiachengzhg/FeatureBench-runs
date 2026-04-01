@@ -1,0 +1,327 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.12
+codspeed: 4.2.0 (disabled, mode: walltime, callgraph: enabled, timer_resolution: 1.0ns)
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=True warmup_iterations=100000)
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, run-parallel-0.7.1, examples-0.0.18, mock-3.15.1, Faker-38.0.0, codspeed-4.2.0, benchmark-5.2.3, pretty-1.3.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 36 items
+Collected 0 items to run in parallel
+
+tests/test_annotated.py::test_annotated[<lambda>-5-FieldInfo(annotation=int, required=False, default=5, metadata=[Gt(gt=0)])0] PASSED [  2%]
+tests/test_annotated.py::test_annotated[<lambda>-5-FieldInfo(annotation=int, required=False, default=5, metadata=[Gt(gt=0)])1] PASSED [  5%]
+tests/test_annotated.py::test_annotated[<lambda>-value2-FieldInfo(annotation=int, required=False, default=5, metadata=[Gt(gt=0)])] PASSED [  8%]
+tests/test_annotated.py::test_annotated[<lambda>-value3-FieldInfo(annotation=int, required=False, default_factory=<lambda>, metadata=[Gt(gt=0)])] PASSED [ 11%]
+tests/test_annotated.py::test_annotated[<lambda>-value4-FieldInfo(annotation=int, required=False, default=5, metadata=[Gt(gt=0), Lt(lt=2)])] PASSED [ 13%]
+tests/test_annotated.py::test_annotated[<lambda>-value5-FieldInfo(annotation=int, required=True, metadata=[Gt(gt=0)])] PASSED [ 16%]
+tests/test_annotated.py::test_annotated[<lambda>-value6-FieldInfo(annotation=int, required=True, metadata=[Gt(gt=0)])] PASSED [ 19%]
+tests/test_annotated.py::test_annotated[<lambda>-value7-FieldInfo(annotation=int, required=True, metadata=[Gt(gt=0)])] PASSED [ 22%]
+tests/test_annotated.py::test_annotated[<lambda>-value8-FieldInfo(annotation=int, required=True, metadata=[Gt(gt=0)])] PASSED [ 25%]
+tests/test_annotated.py::test_annotated[<lambda>-5-FieldInfo(annotation=int, required=False, default=5, metadata=[Gt(gt=0), Lt(lt=2)])] PASSED [ 27%]
+tests/test_annotated.py::test_annotated[<lambda>-value10-FieldInfo(annotation=int, required=True, alias='foobar', alias_priority=2)] PASSED [ 30%]
+tests/test_annotated.py::test_annotated_allows_unknown[0] PASSED         [ 33%]
+tests/test_annotated.py::test_annotated_allows_unknown[foo] PASSED       [ 36%]
+tests/test_annotated.py::test_annotated_instance_exceptions[<lambda>-value0-empty_init_ctx0] PASSED [ 38%]
+tests/test_annotated.py::test_annotated_instance_exceptions[<lambda>-value1-empty_init_ctx1] PASSED [ 41%]
+tests/test_annotated.py::test_field_reuse PASSED                         [ 44%]
+tests/test_annotated.py::test_config_field_info FAILED                   [ 47%] [ 47%]
+tests/test_annotated.py:161 test_config_field_info - TypeError: No m…
+tests/test_annotated.py::test_annotated_alias PASSED                     [ 50%]
+tests/test_annotated.py::test_modify_get_schema_annotated PASSED         [ 52%]
+tests/test_annotated.py::test_get_pydantic_core_schema_source_type PASSED [ 55%]
+tests/test_annotated.py::test_merge_field_infos_type_adapter FAILED      [ 58%] [ 58%]
+tests/test_annotated.py:279 test_merge_field_infos_type_adapter
+tests/test_annotated.py::test_merge_field_infos_model FAILED             [ 61%] [ 61%]
+tests/test_annotated.py:311 test_merge_field_infos_model - TypeError…
+tests/test_annotated.py::test_model_dump_doesnt_dump_annotated_dunder PASSED [ 63%]
+tests/test_annotated.py::test_merge_field_infos_ordering PASSED          [ 66%]
+tests/test_annotated.py::test_validate_float_inf_nan_python PASSED       [ 69%]
+tests/test_annotated.py::test_predicate_success_python PASSED            [ 72%]
+tests/test_annotated.py::test_predicate_error_python PASSED              [ 75%]
+tests/test_annotated.py::test_not_operation_error_python PASSED          [ 77%]
+tests/test_annotated.py::test_annotated_field_info_not_lost_from_forwardref PASSED [ 80%]
+tests/test_annotated.py::test_annotated_private_field_with_default PASSED [ 83%]
+tests/test_annotated.py::test_min_length_field_info_not_lost PASSED      [ 86%]
+tests/test_annotated.py::test_tzinfo_validator_example_pattern PASSED    [ 88%]
+tests/test_annotated.py::test_utcoffset_validator_example_pattern PASSED [ 91%]
+tests/test_annotated.py::test_incompatible_metadata_error PASSED         [ 94%]
+tests/test_annotated.py::test_compatible_metadata_raises_correct_validation_error PASSED [ 97%]
+tests/test_annotated.py::test_decimal_constraints_after_annotation PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_config_field_info ____________________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fee1973b4d0>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'bool_schema'. Did you mean: 'call_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_config_field_info():
+        class Foo(BaseModel):
+            a: Annotated[int, Field(description='descr', json_schema_extra={'foobar': 'hello'})]
+    
+>       assert Foo.model_json_schema(by_alias=True)['properties'] == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'a': {'title': 'A', 'description': 'descr', 'foobar': 'hello', 'type': 'integer'},
+        }
+
+tests/test_annotated.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:576: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fee1973b4d0>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='bool' (expected: GenerateJsonSchema.bool_schema)
+
+pydantic/json_schema.py:344: TypeError
+_____________________ test_merge_field_infos_type_adapter ______________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fee1965ef00>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'bool_schema'. Did you mean: 'call_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_merge_field_infos_type_adapter() -> None:
+        ta = TypeAdapter(
+            Annotated[
+                int, Field(gt=0), Field(lt=100), Field(gt=1), Field(description='abc'), Field(3), Field(description=None)
+            ]
+        )
+    
+        default = ta.get_default_value()
+        assert default is not None
+        assert default.value == 3
+    
+        # insert_assert(ta.validate_python(2))
+        assert ta.validate_python(2) == 2
+    
+        with pytest.raises(ValidationError) as exc_info:
+            ta.validate_python(1)
+    
+        # insert_assert(exc_info.value.errors(include_url=False))
+        assert exc_info.value.errors(include_url=False) == [
+            {'type': 'greater_than', 'loc': (), 'msg': 'Input should be greater than 1', 'input': 1, 'ctx': {'gt': 1}}
+        ]
+    
+        # insert_assert(ta.json_schema())
+>       assert ta.json_schema() == {
+               ^^^^^^^^^^^^^^^^
+            'default': 3,
+            'description': 'abc',
+            'exclusiveMaximum': 100,
+            'exclusiveMinimum': 1,
+            'type': 'integer',
+        }
+
+tests/test_annotated.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/type_adapter.py:721: in json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fee1965ef00>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='bool' (expected: GenerateJsonSchema.bool_schema)
+
+pydantic/json_schema.py:344: TypeError
+_________________________ test_merge_field_infos_model _________________________
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fee19777e90>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+>               mapping[key] = getattr(self, method_name)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AttributeError: 'GenerateJsonSchema' object has no attribute 'bool_schema'. Did you mean: 'call_schema'?
+
+pydantic/json_schema.py:340: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+    def test_merge_field_infos_model() -> None:
+        class Model(BaseModel):
+            x: Annotated[
+                int, Field(gt=0), Field(lt=100), Field(gt=1), Field(description='abc'), Field(3), Field(description=None)
+            ] = Field(5)
+    
+        # insert_assert(Model.model_json_schema())
+>       assert Model.model_json_schema() == {
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+            'properties': {
+                'x': {'default': 5, 'exclusiveMaximum': 100, 'exclusiveMinimum': 1, 'title': 'X', 'type': 'integer'}
+            },
+            'title': 'Model',
+            'type': 'object',
+        }
+
+tests/test_annotated.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pydantic/main.py:576: in model_json_schema
+    return model_json_schema(
+pydantic/json_schema.py:2542: in model_json_schema
+    schema_generator_instance = schema_generator(
+pydantic/json_schema.py:299: in __init__
+    self._schema_type_to_method = self.build_schema_type_to_method()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pydantic.json_schema.GenerateJsonSchema object at 0x7fee19777e90>
+
+    def build_schema_type_to_method(
+        self,
+    ) -> dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]]:
+        """Builds a dictionary mapping fields to methods for generating JSON schemas.
+    
+        Returns:
+            A dictionary containing the mapping of `CoreSchemaOrFieldType` to a handler method.
+    
+        Raises:
+            TypeError: If no method has been defined for generating a JSON schema for a given pydantic core schema type.
+        """
+        mapping: dict[CoreSchemaOrFieldType, Callable[[CoreSchemaOrField], JsonSchemaValue]] = {}
+        core_schema_types: list[CoreSchemaOrFieldType] = list(get_literal_values(CoreSchemaOrFieldType))
+        for key in core_schema_types:
+            method_name = f'{key.replace("-", "_")}_schema'
+            try:
+                mapping[key] = getattr(self, method_name)
+            except AttributeError as e:  # pragma: no cover
+                if os.getenv('PYDANTIC_PRIVATE_ALLOW_UNHANDLED_SCHEMA_TYPES'):
+                    continue
+>               raise TypeError(
+                    f'No method for generating JsonSchema for core_schema.type={key!r} '
+                    f'(expected: {type(self).__name__}.{method_name})'
+                ) from e
+E               TypeError: No method for generating JsonSchema for core_schema.type='bool' (expected: GenerateJsonSchema.bool_schema)
+
+pydantic/json_schema.py:344: TypeError
+==================================== PASSES ====================================
+                              Summary of Failures                               
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃                ┃               ┃  Function      ┃              ┃             ┃
+┃  File          ┃  Function     ┃  Line          ┃  Error Line  ┃  Error      ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│  tests/test_…  │  test_confi…  │  162           │  166         │  TypeError  │
+│  tests/test_…  │  test_merge…  │  280           │  303         │  TypeError  │
+│  tests/test_…  │  test_merge…  │  312           │  319         │  TypeError  │
+└────────────────┴───────────────┴────────────────┴──────────────┴─────────────┘
+Results (0.47s):
+         3 failed
+        33 passed

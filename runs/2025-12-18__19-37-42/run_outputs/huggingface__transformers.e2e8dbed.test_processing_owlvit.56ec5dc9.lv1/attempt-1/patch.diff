@@ -1,0 +1,246 @@
+diff --git a/src/transformers/models/owlvit/image_processing_owlvit.py b/src/transformers/models/owlvit/image_processing_owlvit.py
+index 3668966..c5db10e 100644
+--- a/src/transformers/models/owlvit/image_processing_owlvit.py
++++ b/src/transformers/models/owlvit/image_processing_owlvit.py
+@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING, Optional, Union
+ import numpy as np
+ 
+ from ...image_processing_utils import BaseImageProcessor, BatchFeature, get_size_dict
+-from ...image_transforms import center_to_corners_format, rescale, resize, to_channel_dimension_format
++from ...image_transforms import rescale, resize, to_channel_dimension_format, normalize
+ 
+ 
+ 
+@@ -39,6 +39,7 @@ from ...image_utils import (
+     to_numpy_array,
+     valid_images,
+     validate_preprocess_arguments,
++    validate_kwargs,
+ )
+ from ...utils import TensorType, filter_out_non_signature_kwargs, is_torch_available, logging
+ from ...utils.import_utils import requires
+@@ -161,6 +162,224 @@ class OwlViTImageProcessor(BaseImageProcessor):
+ 
+     model_input_names = ["pixel_values"]
+ 
++    def __init__(
++        self,
++        do_resize: bool = True,
++        size: Optional[dict[str, int]] = None,
++        resample: PILImageResampling = PILImageResampling.BICUBIC,
++        do_center_crop: bool = False,
++        crop_size: Optional[dict[str, int]] = None,
++        do_rescale: bool = True,
++        rescale_factor: float = 1 / 255,
++        do_normalize: bool = True,
++        image_mean: Optional[Union[float, list[float]]] = None,
++        image_std: Optional[Union[float, list[float]]] = None,
++        **kwargs,
++    ) -> None:
++        super().__init__(**kwargs)
++        size = size if size is not None else {"height": 768, "width": 768}
++        size = get_size_dict(size, default_to_square=False)
++        crop_size = crop_size if crop_size is not None else {"height": 768, "width": 768}
++        crop_size = get_size_dict(crop_size, default_to_square=True, param_name="crop_size")
++
++        self.do_resize = do_resize
++        self.size = size
++        self.resample = resample
++        self.do_center_crop = do_center_crop
++        self.crop_size = crop_size
++        self.do_rescale = do_rescale
++        self.rescale_factor = rescale_factor
++        self.do_normalize = do_normalize
++        self.image_mean = image_mean if image_mean is not None else OPENAI_CLIP_MEAN
++        self.image_std = image_std if image_std is not None else OPENAI_CLIP_STD
++        self._valid_processor_keys = [
++            "images",
++            "do_resize",
++            "size",
++            "resample",
++            "do_center_crop",
++            "crop_size",
++            "do_rescale",
++            "rescale_factor",
++            "do_normalize",
++            "image_mean",
++            "image_std",
++            "return_tensors",
++            "data_format",
++            "input_data_format",
++        ]
++
++    @filter_out_non_signature_kwargs()
++    def preprocess(
++        self,
++        images: ImageInput,
++        do_resize: Optional[bool] = None,
++        size: Optional[dict[str, int]] = None,
++        resample: Optional[PILImageResampling] = None,
++        do_center_crop: Optional[bool] = None,
++        crop_size: Optional[dict[str, int]] = None,
++        do_rescale: Optional[bool] = None,
++        rescale_factor: Optional[float] = None,
++        do_normalize: Optional[bool] = None,
++        image_mean: Optional[Union[float, list[float]]] = None,
++        image_std: Optional[Union[float, list[float]]] = None,
++        return_tensors: Optional[Union[TensorType, str]] = None,
++        data_format: Union[str, ChannelDimension] = ChannelDimension.FIRST,
++        input_data_format: Optional[Union[str, ChannelDimension]] = None,
++    ) -> BatchFeature:
++        """
++        Prepares an image or batch of images for the OwlViT model by applying a series of preprocessing transformations.
++        
++        This method processes input images through a configurable pipeline that can include resizing, center cropping, 
++        rescaling pixel values, and normalization. The preprocessing steps are applied in a specific order to prepare 
++        images for the OwlViT object detection model.
++        
++        Args:
++            images (ImageInput): 
++                The image or batch of images to be prepared. Accepts PIL Images, numpy arrays, or torch tensors.
++                Expects pixel values in the range [0, 255] by default. If images have pixel values in [0, 1], 
++                set `do_rescale=False`.
++            do_resize (bool, optional, defaults to `self.do_resize`): 
++                Whether to resize the input images. If True, images will be resized according to the `size` parameter.
++            size (dict[str, int], optional, defaults to `self.size`): 
++                Target size for resizing. Dictionary containing 'height' and 'width' keys. Only effective when 
++                `do_resize=True`.
++            resample (PILImageResampling, optional, defaults to `self.resample`): 
++                Resampling filter used during resize operation. Only effective when `do_resize=True`.
++            do_center_crop (bool, optional, defaults to `self.do_center_crop`): 
++                Whether to center crop the images. If True, images will be center cropped to `crop_size`.
++            crop_size (dict[str, int], optional, defaults to `self.crop_size`): 
++                Target size for center cropping. Dictionary containing 'height' and 'width' keys. Only effective 
++                when `do_center_crop=True`.
++            do_rescale (bool, optional, defaults to `self.do_rescale`): 
++                Whether to rescale pixel values. If True, pixel values will be multiplied by `rescale_factor`.
++            rescale_factor (float, optional, defaults to `self.rescale_factor`): 
++                Factor used for rescaling pixel values. Typically 1/255 to convert from [0, 255] to [0, 1] range. 
++                Only effective when `do_rescale=True`.
++            do_normalize (bool, optional, defaults to `self.do_normalize`): 
++                Whether to normalize the images using mean and standard deviation values.
++            image_mean (Union[float, list[float]], optional, defaults to `self.image_mean`): 
++                Mean values for normalization, one per channel. Only effective when `do_normalize=True`.
++            image_std (Union[float, list[float]], optional, defaults to `self.image_std`): 
++                Standard deviation values for normalization, one per channel. Only effective when `do_normalize=True`.
++            return_tensors (Union[TensorType, str], optional): 
++                Format of the returned tensors. Options include:
++                - None: Returns list of numpy arrays
++                - 'pt' or TensorType.PYTORCH: Returns PyTorch tensors
++                - 'np' or TensorType.NUMPY: Returns numpy arrays
++            data_format (Union[str, ChannelDimension], optional, defaults to ChannelDimension.FIRST): 
++                Channel dimension format for output images. Can be 'channels_first' or 'channels_last'.
++            input_data_format (Union[str, ChannelDimension], optional): 
++                Channel dimension format of input images. If not specified, it will be automatically inferred.
++        
++        Returns:
++            BatchFeature: A BatchFeature object containing the preprocessed images under the 'pixel_values' key.
++            The images are formatted according to the specified `return_tensors` and `data_format` parameters.
++        
++        Raises:
++            ValueError: If input images are not valid (not PIL Images, numpy arrays, or torch tensors).
++        
++        Notes:
++            - Processing steps are applied in the following order: resize → center crop → rescale → normalize → format conversion
++            - If input images already have pixel values in [0, 1] range, set `do_rescale=False` to avoid double rescaling
++            - All images in a batch are assumed to have the same channel dimension format
++            - The method will issue a warning if it detects that already-scaled images are being rescaled again
++        """
++        do_resize = do_resize if do_resize is not None else self.do_resize
++        size = size if size is not None else self.size
++        resample = resample if resample is not None else self.resample
++        do_center_crop = do_center_crop if do_center_crop is not None else self.do_center_crop
++        crop_size = crop_size if crop_size is not None else self.crop_size
++        crop_size = get_size_dict(crop_size, param_name="crop_size", default_to_square=True)
++        do_rescale = do_rescale if do_rescale is not None else self.do_rescale
++        rescale_factor = rescale_factor if rescale_factor is not None else self.rescale_factor
++        do_normalize = do_normalize if do_normalize is not None else self.do_normalize
++        image_mean = image_mean if image_mean is not None else self.image_mean
++        image_std = image_std if image_std is not None else self.image_std
++
++        # Validate arguments
++        validate_kwargs(captured_kwargs=kwargs.keys(), valid_processor_keys=self._valid_processor_keys)
++        validate_preprocess_arguments(
++            do_rescale=do_rescale,
++            rescale_factor=rescale_factor,
++            do_normalize=do_normalize,
++            image_mean=image_mean,
++            image_std=image_std,
++            do_center_crop=do_center_crop,
++            crop_size=crop_size,
++            do_resize=do_resize,
++            size=size,
++            resample=resample,
++        )
++
++        # Fetch and validate images
++        images = self.fetch_images(images)
++        images = make_flat_list_of_images(images)
++
++        if not valid_images(images):
++            raise ValueError("Invalid image type. Must be of type PIL.Image.Image, numpy.ndarray, or torch.Tensor")
++
++        # All transformations expect numpy arrays.
++        images = [to_numpy_array(image) for image in images]
++
++        # Check if images are already scaled
++        if do_rescale and is_scaled_image(images[0]):
++            logger.warning_once(
++                "It looks like you are trying to rescale already rescaled images. If the input"
++                " images have pixel values between 0 and 1, set `do_rescale=False` to avoid rescaling them again."
++            )
++
++        if input_data_format is None:
++            # We assume that all images have the same channel dimension format.
++            input_data_format = infer_channel_dimension_format(images[0])
++
++        all_images = []
++        for image in images:
++            if do_resize:
++                image = resize(
++                    image=image,
++                    size=size,
++                    resample=resample,
++                    data_format=ChannelDimension.FIRST,
++                    input_data_format=input_data_format,
++                )
++
++            if do_center_crop:
++                image = self.center_crop(
++                    image=image,
++                    size=crop_size,
++                    data_format=ChannelDimension.FIRST,
++                    input_data_format=input_data_format,
++                )
++
++            if do_rescale:
++                image = rescale(
++                    image=image,
++                    scale=rescale_factor,
++                    data_format=ChannelDimension.FIRST,
++                    input_data_format=input_data_format,
++                )
++
++            if do_normalize:
++                image = normalize(
++                    image=image,
++                    mean=image_mean,
++                    std=image_std,
++                    data_format=ChannelDimension.FIRST,
++                    input_data_format=input_data_format,
++                )
++
++            all_images.append(image)
++            
++        # Convert to desired channel format
++        images = [
++            to_channel_dimension_format(image, data_format, input_channel_dim=input_data_format)
++            for image in all_images
++        ]
++
++        data = {"pixel_values": images}
++        return BatchFeature(data=data, tensor_type=return_tensors)
++
+ 
+ 
+ 

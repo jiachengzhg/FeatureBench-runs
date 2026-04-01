@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, rerunfailures-15.1, xdist-3.8.0, rich-0.2.0, order-1.3.0, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 12 items
+
+tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties PASSED [  8%]
+tests/utils/test_model_output.py::ModelOutputTester::test_export_serialization SKIPPED [ 16%]
+tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes PASSED [ 25%]
+tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices PASSED [ 33%]
+tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings PASSED [ 41%]
+tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict PASSED [ 50%]
+tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator PASSED [ 58%]
+tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes PASSED [ 66%]
+tests/utils/test_model_output.py::ModelOutputTester::test_set_keys PASSED [ 75%]
+tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree PASSED [ 83%]
+tests/utils/test_model_output.py::ModelOutputSubclassTester::test_direct_model_output PASSED [ 91%]
+tests/utils/test_model_output.py::ModelOutputSubclassTester::test_subclass_no_dataclass PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree
+  /testbed/tests/utils/test_model_output.py:138: FutureWarning: torch.utils._pytree._is_leaf is private and will be removed in a future release. Please use torch.utils._pytree.tree_is_leaf instead.
+    self.assertFalse(pytree._is_leaf(x))
+
+tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree
+  /testbed/tests/utils/test_model_output.py:141: FutureWarning: torch.utils._pytree._is_leaf is private and will be removed in a future release. Please use torch.utils._pytree.tree_is_leaf instead.
+    self.assertFalse(pytree._is_leaf(x))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_dict_like_properties
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_get_attributes
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_index_with_ints_and_slices
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_index_with_strings
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_dict
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_instantiate_from_iterator
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_set_attributes
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_set_keys
+PASSED tests/utils/test_model_output.py::ModelOutputTester::test_torch_pytree
+PASSED tests/utils/test_model_output.py::ModelOutputSubclassTester::test_direct_model_output
+PASSED tests/utils/test_model_output.py::ModelOutputSubclassTester::test_subclass_no_dataclass
+SKIPPED [1] tests/utils/test_model_output.py:159: CPU OOM
+================== 11 passed, 1 skipped, 2 warnings in 0.06s ===================

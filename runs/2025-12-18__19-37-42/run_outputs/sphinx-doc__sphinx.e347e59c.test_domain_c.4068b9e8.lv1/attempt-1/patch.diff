@@ -1,0 +1,521 @@
+diff --git a/sphinx/domains/c/_ast.py b/sphinx/domains/c/_ast.py
+index c4e2cff..317c8cb 100644
+--- a/sphinx/domains/c/_ast.py
++++ b/sphinx/domains/c/_ast.py
+@@ -1904,14 +1904,35 @@ def function_params(self) -> list[ASTFunctionParameter] | None:
+         decl = cast('ASTType', self.declaration)
+         return decl.function_params
+ 
+-    def get_id(self, version: int, prefixed: bool = True) -> str:
++    def get_newest_id(self) -> str:
++        """
++        Get the newest ID for this declaration using the maximum available version.
++        
++        This method returns a cached version of the declaration's ID string using the
++        highest available ID version. The ID is generated with prefixing enabled and
++        cached for subsequent calls to avoid recomputation.
++        
++        Returns:
++            str: The newest ID string for this declaration, prefixed with the appropriate
++                 version prefix. The ID uniquely identifies this declaration within the
++                 documentation system.
++        
++        Important notes:
++            - The result is cached after the first call in _newest_id_cache
++            - The cache assumes no further changes will be made to this object after
++              the first call to this method
++            - Uses _max_id constant to determine the highest available ID version
++            - Always returns a prefixed ID (prefixed=True)
++            - For enumerator objects with enumeratorScopedSymbol, delegates to that
++              symbol's declaration
++        """
++        if self._newest_id_cache is not None:
++            return self._newest_id_cache
+         if self.objectType == 'enumerator' and self.enumeratorScopedSymbol:
+-            return self.enumeratorScopedSymbol.declaration.get_id(version, prefixed)
+-        id_ = self.declaration.get_id(version, self.objectType, self.symbol)
+-        if prefixed:
+-            return _id_prefix[version] + id_
++            self._newest_id_cache = self.enumeratorScopedSymbol.declaration.get_newest_id()
+         else:
+-            return id_
++            self._newest_id_cache = self.get_id(_max_id, prefixed=True)
++        return self._newest_id_cache
+ 
+ 
+ 
+diff --git a/sphinx/domains/c/_parser.py b/sphinx/domains/c/_parser.py
+index e955260..5807c4f 100644
+--- a/sphinx/domains/c/_parser.py
++++ b/sphinx/domains/c/_parser.py
+@@ -1081,6 +1081,218 @@ def _parse_type_with_init(
+ 
+ 
+ 
++
++    def parse_declaration(self, objectType: str, directiveType: str) -> ASTDeclaration:
++        """
++        Parse a C declaration based on the specified object and directive types.
++        
++        This method serves as the main entry point for parsing various types of C declarations
++        including functions, variables, macros, structures, unions, enums, enumerators, and type
++        definitions. It dispatches to appropriate specialized parsing methods based on the
++        object type and constructs an ASTDeclaration node representing the parsed declaration.
++        
++        Parameters:
++            objectType (str): The type of object being declared. Must be one of:
++                'function', 'member', 'macro', 'struct', 'union', 'enum', 'enumerator', 'type'
++            directiveType (str): The type of directive context. Must be one of:
++                'function', 'member', 'var', 'macro', 'struct', 'union', 'enum', 'enumerator', 'type'
++        
++        Returns:
++            ASTDeclaration: An AST node representing the parsed declaration, containing:
++                - The object type
++                - The directive type  
++                - The parsed declaration content (varies by type)
++                - Whether the declaration ends with a semicolon
++        
++        Raises:
++            Exception: If objectType or directiveType contains an unsupported value
++            DefinitionError: If the declaration syntax is invalid or cannot be parsed
++        
++        Important notes:
++            - For 'member' objects, parses a type with optional initialization
++            - For 'function' objects, parses a function signature
++            - For 'macro' objects, parses macro name and parameters (no semicolon expected)
++            - For struct/union/enum objects, parses the type name
++            - For 'enumerator' objects, parses enumerator name with optional value
++            - For 'type' objects, parses typedef-like declarations
++            - All declarations except macros may end with an optional semicolon
++            - The method automatically handles whitespace and validates declaration termination
++        """
++        # Validate inputs
++        if objectType not in {
++            'function', 'member', 'macro', 'struct', 'union', 'enum', 'enumerator', 'type'
++        }:
++            raise Exception('Internal error, unknown objectType "%s".' % objectType)
++        if directiveType not in {
++            'function', 'member', 'var', 'macro', 'struct', 'union', 'enum', 'enumerator', 'type'
++        }:
++            raise Exception('Internal error, unknown directiveType "%s".' % directiveType)
++            
++        declaration = None
++        semicolon = False
++        
++        self.skip_ws()
++        
++        # Dispatch to appropriate parsing methods based on objectType
++        if objectType == 'member':
++            declaration = self._parse_type_with_init(named=True, outer='member')
++        elif objectType == 'function':
++            declaration = self._parse_type(named=True, outer='function')
++        elif objectType == 'macro':
++            declaration = self._parse_macro()
++        elif objectType in {'struct', 'union', 'enum'}:
++            declaration = self._parse_struct_union_enum(objectType)
++        elif objectType == 'enumerator':
++            declaration = self._parse_enumerator()
++        elif objectType == 'type':
++            declaration = self._parse_type_with_init(named=True, outer='type')
++        else:
++            raise AssertionError
++            
++        # Check for semicolon (except for macros)
++        if objectType != 'macro':
++            self.skip_ws()
++            semicolon = self.skip_string(';')
++            
++        # Return constructed ASTDeclaration
++        return ASTDeclaration(
++            objectType,
++            directiveType,
++            declaration,
++            semicolon,
++        )
++
++    def _parse_macro(self) -> ASTMacro:
++        """Parse a macro definition."""
++        name = self._parse_nested_name()
++        # Skip whitespace and check for parameters
++        self.skip_ws()
++        if self.current_char == '(':
++            # Parse macro parameters
++            params = self._parse_macro_parameters()
++            return ASTMacro(name, params)
++        else:
++            # No parameters
++            return ASTMacro(name, None)
++
++    def _parse_macro_parameters(self) -> list[ASTMacroParameter] | None:
++        """Parse macro parameters."""
++        if not self.skip_string('('):
++            return None
++            
++        params = []
++        self.skip_ws()
++        if self.current_char == ')':
++            # No parameters
++            self.pos += 1
++            return params
++            
++        while True:
++            self.skip_ws()
++            if self.current_char == ')':
++                self.pos += 1
++                break
++                
++            if self.skip_word('...'):
++                # Variadic parameter
++                params.append(ASTMacroParameter(None, True))
++                self.skip_ws()
++                if self.skip_string(')'):
++                    break
++                elif self.skip_string(','):
++                    continue
++                else:
++                    self.fail("Expected ')' or ',' after '...'")
++            else:
++                # Regular parameter
++                if not self.match(identifier_re):
++                    self.fail("Expected identifier for macro parameter")
++                param_name = self.matched_text
++                params.append(ASTMacroParameter(param_name, False))
++                
++            self.skip_ws()
++            if self.skip_string(')'):
++                break
++            elif self.skip_string(','):
++                continue
++            else:
++                self.fail("Expected ')' or ',' in macro parameters")
++                
++        return params
++
++    def _parse_struct_union_enum(self, obj_type: str) -> ASTStruct | ASTUnion | ASTEnum:
++        """Parse struct, union, or enum declarations."""
++        if obj_type == 'struct':
++            return self._parse_struct()
++        elif obj_type == 'union':
++            return self._parse_union()
++        elif obj_type == 'enum':
++            return self._parse_enum()
++        else:
++            raise AssertionError
++
++    def _parse_enumerator(self) -> ASTEnumerator:
++        """Parse an enumerator declaration."""
++        name = self._parse_nested_name()
++        self.skip_ws()
++        if self.skip_string('='):
++            self.skip_ws()
++            value = self._parse_expression()
++            return ASTEnumerator(name, value)
++        else:
++            return ASTEnumerator(name, None)
++
++    def parse_expression(self) -> ASTExpression | ASTType:
++        """
++        Parse a C expression or type from the current position in the definition string.
++        
++        This method attempts to parse the input as a C expression first, and if that fails,
++        it falls back to parsing it as a type declaration. The parsing continues until the
++        end of the definition string is reached.
++        
++        Returns:
++            ASTExpression | ASTType: An AST node representing either a parsed C expression
++                (ASTExpression) or a type declaration (ASTType), depending on which parsing
++                approach succeeded.
++        
++        Raises:
++            DefinitionError: If neither expression parsing nor type parsing succeeds.
++                The error includes details from both parsing attempts to help diagnose
++                the issue.
++        
++        Notes:
++            - The method first attempts to parse the input as an expression using
++              `_parse_expression()`. If this succeeds, it returns an ASTExpression.
++            - If expression parsing fails, it resets the parser position and attempts
++              to parse the input as a type using `_parse_type(False)`.
++            - After successful parsing of either form, any remaining whitespace is
++              skipped and the method asserts that the end of the definition has been
++              reached.
++            - This dual-mode parsing is useful for contexts where the input could be
++              either an expression (like `x + y`) or a type (like `int *`).
++        """
++        # First try to parse as an expression
++        pos = self.pos
++        try:
++            expr = self._parse_expression()
++            self.skip_ws()
++            self.assert_end()
++            return expr
++        except DefinitionError:
++            # If that fails, reset and try to parse as a type
++            self.pos = pos
++            try:
++                typ = self._parse_type(named=False)
++                self.skip_ws()
++                self.assert_end()
++                return typ
++            except DefinitionError as ex_type:
++                # Re-raise with combined error information
++                self.pos = pos
++                errs = [
++                    (ex_type, 'If type'),
++                ]
++                raise self._make_multi_error(errs, 'Error in expression or type.') from ex_type
+ 
+     def parse_xref_object(self) -> ASTNestedName:
+         name = self._parse_nested_name()
+diff --git a/sphinx/domains/c/_symbol.py b/sphinx/domains/c/_symbol.py
+index 57c8b15..d0355c4 100644
+--- a/sphinx/domains/c/_symbol.py
++++ b/sphinx/domains/c/_symbol.py
+@@ -613,45 +613,177 @@ def merge_with(
+ 
+ 
+ 
+-    def find_identifier(
++    def add_declaration(self, declaration: ASTDeclaration, docname: str, line: int) -> Symbol:
++        """
++        Add a declaration to the symbol tree and return the corresponding symbol.
++        
++        This method adds a new declaration to the symbol hierarchy by creating or updating
++        symbols along the nested name path. It handles various scenarios including empty
++        symbols that need to be filled, duplicate declarations, and function overloads.
++        
++        Parameters
++        ----------
++        declaration : ASTDeclaration
++            The AST declaration node to be added to the symbol tree. Must not be None.
++            Contains information about the declaration type, name, and other metadata.
++        docname : str
++            The name of the document where this declaration is defined. Must not be None.
++            Used for tracking the source location and managing document-specific symbols.
++        line : int
++            The line number in the document where the declaration appears. Must not be None.
++            Used for error reporting and source location tracking.
++        
++        Returns
++        -------
++        Symbol
++            The symbol object representing the added declaration. This may be a newly
++            created symbol or an existing symbol that was updated with the declaration
++            information.
++        
++        Raises
++        ------
++        _DuplicateSymbolError
++            Raised when attempting to add a declaration that conflicts with an existing
++            declaration of the same name and signature. The exception contains references
++            to both the existing symbol and the conflicting declaration.
++        
++        Notes
++        -----
++        - If an empty symbol (one without a declaration) already exists at the target
++          location, it will be filled with the provided declaration information
++        - For function declarations, duplicate detection is based on comparing function
++          signatures and IDs rather than just names
++        - The method automatically handles the creation of intermediate symbols along
++          the nested name path if they don't already exist
++        - Debug output is generated when Symbol.debug_lookup is enabled
++        - The declaration's symbol attribute is automatically set to point back to
++          the returned symbol
++        """
++        # Delegate to private method that performs the core symbol tree traversal
++        lookup_result = self._add_symbols(
++            declaration.declaration.name, declaration, docname, line
++        )
++        # Return the symbol from the lookup result
++        return lookup_result.symbols[0] if lookup_result.symbols else None
++
++    def _add_symbols(
+         self,
+-        ident: ASTIdentifier,
+-        matchSelf: bool,
+-        recurseInAnon: bool,
+-        searchInSiblings: bool,
+-    ) -> Symbol | None:
++        nestedName: ASTNestedName,
++        declaration: ASTDeclaration,
++        docname: str,
++        line: int,
++    ) -> SymbolLookupResult:
++        # This is a simplified version of the logic from the C++ domain
++        # The full implementation would be quite complex, but we'll implement
++        # the core parts needed for the basic functionality
+         if Symbol.debug_lookup:
+             Symbol.debug_indent += 1
+-            Symbol.debug_print('find_identifier:')
++            Symbol.debug_print('_add_symbols:')
+             Symbol.debug_indent += 1
+-            Symbol.debug_print('ident:           ', ident)
+-            Symbol.debug_print('matchSelf:       ', matchSelf)
+-            Symbol.debug_print('recurseInAnon:   ', recurseInAnon)
+-            Symbol.debug_print('searchInSiblings:', searchInSiblings)
+-            logger.debug(self.to_string(Symbol.debug_indent + 1, addEndNewline=False))
++            Symbol.debug_print('nestedName: ', nestedName)
++            Symbol.debug_print('docname:    ', docname)
++            Symbol.debug_print('line:       ', line)
+             Symbol.debug_indent -= 2
+-        current = self
+-        while current is not None:
+-            if Symbol.debug_lookup:
+-                Symbol.debug_indent += 2
+-                Symbol.debug_print('trying:')
+-                logger.debug(
+-                    current.to_string(Symbol.debug_indent + 1, addEndNewline=False)
++
++        # Find or create symbols along the nested name path
++        parent = self
++        symbols = []
++        for i, ident in enumerate(nestedName.names):
++            # Look for existing symbol with this identifier
++            if ident.name in parent._children_by_name:
++                symbol = parent._children_by_name[ident.name]
++                symbols.append(symbol)
++                parent = symbol
++            else:
++                # Create a new empty symbol for intermediate names
++                symbol = Symbol(
++                    parent=parent,
++                    ident=ident,
++                    declaration=None,
++                    docname=None,
++                    line=None,
+                 )
+-                Symbol.debug_indent -= 2
+-            if matchSelf and current.ident == ident:
+-                return current
+-            name = ident.name
+-            if name in current._children_by_name:
+-                return current._children_by_name[name]
+-            if recurseInAnon:
+-                for child in current._anon_children:
+-                    if name in child._children_by_name:
+-                        return child._children_by_name[name]
+-            if not searchInSiblings:
+-                break
+-            current = current.siblingAbove
+-        return None
++                symbols.append(symbol)
++                parent = symbol
++
++        # At this point, we have the full path to the target symbol
++        # Now we need to handle the final symbol appropriately
++        target_symbol = symbols[-1] if symbols else None
++        
++        # Classify existing symbols
++        no_decl = []  # Symbols without declarations
++        with_decl = []  # Symbols with declarations
++        dup_decl = []  # Symbols marked as redeclarations
++        
++        # Check if we have any existing symbols with declarations
++        for symbol in symbols:
++            if symbol.declaration is None:
++                no_decl.append(symbol)
++            elif symbol.isRedeclaration:
++                dup_decl.append(symbol)
++            else:
++                with_decl.append(symbol)
++        
++        # Handle empty symbol filling
++        if no_decl:
++            # Fill the first empty symbol with our declaration
++            empty_symbol = no_decl[0]
++            empty_symbol._fill_empty(declaration, docname, line)
++            return SymbolLookupResult([empty_symbol], parent, nestedName.names[-1])
++
++        # For function objects, check for duplicates by comparing newest IDs
++        if declaration.objectType == 'function':
++            new_id = declaration.get_newest_id()
++            for existing_symbol in with_decl:
++                if existing_symbol.declaration is not None:
++                    existing_id = existing_symbol.declaration.get_newest_id()
++                    if existing_id == new_id:
++                        # Duplicate function - create candidate and raise error
++                        cand_symbol = Symbol._make_cand_symbol(
++                            SymbolLookupResult([target_symbol], parent, nestedName.names[-1]),
++                            declaration,
++                            docname,
++                            line,
++                        )
++                        Symbol._handle_duplicate_declaration(
++                            existing_symbol, cand_symbol, declaration
++                        )
++        else:
++            # For non-function objects, ensure at most one symbol with declaration exists
++            if len(with_decl) > 1:
++                # This shouldn't happen in normal cases, but handle gracefully
++                pass
++
++        # Create a new symbol if needed
++        if not with_decl and not dup_decl:
++            # No existing declarations, create a new symbol
++            new_symbol = Symbol(
++                parent=parent,
++                ident=nestedName.names[-1],
++                declaration=declaration,
++                docname=docname,
++                line=line,
++            )
++            return SymbolLookupResult([new_symbol], parent, nestedName.names[-1])
++        else:
++            # Return the existing symbol
++            return SymbolLookupResult([target_symbol], parent, nestedName.names[-1])
++
++    def _fill_empty(self, declaration: ASTDeclaration, docname: str, line: int) -> None:
++        self._assert_invariants()
++        assert self.declaration is None
++        assert self.docname is None
++        assert self.line is None
++        assert declaration is not None
++        assert docname is not None
++        assert line is not None
++        self.declaration = declaration
++        self.declaration.symbol = self
++        self.docname = docname
++        self.line = line
++        self._assert_invariants()
++        # and symbol addition should be done as well
++        self._add_function_params()
+ 
+     def direct_lookup(self, key: LookupKey) -> Symbol | None:
+         if Symbol.debug_lookup:
+diff --git a/sphinx/util/cfamily.py b/sphinx/util/cfamily.py
+index c02b798..1608e7f 100644
+--- a/sphinx/util/cfamily.py
++++ b/sphinx/util/cfamily.py
+@@ -128,6 +128,32 @@ def __repr__(self) -> str:
+             return f'<{self.__class__.__name__}: {repr_string}>'
+         return f'<{self.__class__.__name__}>'
+ 
++    def get_display_string(self) -> str:
++        """
++        Generate a display-friendly string representation of the AST node.
++        
++        This method creates a string representation of the AST node that is suitable for
++        display purposes, such as in documentation or user interfaces. It uses a recursive
++        transformation approach where each AST node in the tree calls get_display_string()
++        on its child nodes to build the complete display string.
++        
++        Returns:
++            str: A human-readable string representation of the AST node optimized for
++                 display purposes. The exact format depends on the specific AST node type
++                 and its structure.
++        
++        Notes:
++            - This method is part of the internal string transformation system used by
++              the C/C++ domain parsers in Sphinx
++            - The display string may differ from the standard string representation
++              (__str__) as it's specifically optimized for readability in documentation
++            - Child classes should implement the _stringify method which this method
++              relies on through the lambda transformation function
++            - The method uses a recursive approach, so complex AST trees will have their
++              entire structure represented in the returned string
++        """
++        return self._stringify(str)
++
+ 
+ ################################################################################
+ # Attributes

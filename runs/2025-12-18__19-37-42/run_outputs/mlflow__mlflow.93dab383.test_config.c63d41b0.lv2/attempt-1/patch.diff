@@ -1,0 +1,722 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..d889f24
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,8 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code/config_manager.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..4623fe0
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,29 @@
++from pathlib import Path
++from typing import Any, Dict
++from dataclasses import dataclass
++
++# Import the main functions
++from .config_manager import (
++    get_env_var,
++    get_tracing_status,
++    load_claude_config,
++    save_claude_config
++)
++
++# Define the TracingStatus dataclass
++@dataclass
++class TracingStatus:
++    enabled: bool
++    tracking_uri: str | None
++    experiment_id: str | None
++    experiment_name: str | None
++    reason: str | None
++
++# Export the dataclass and functions
++__all__ = [
++    'get_env_var',
++    'get_tracing_status', 
++    'load_claude_config',
++    'save_claude_config',
++    'TracingStatus'
++]
+\ No newline at end of file
+diff --git a/agent_code/config_manager.py b/agent_code/config_manager.py
+new file mode 100644
+index 0000000..1389901
+--- /dev/null
++++ b/agent_code/config_manager.py
+@@ -0,0 +1,229 @@
++import json
++import os
++from pathlib import Path
++from typing import Any, Dict, Optional
++from dataclasses import dataclass
++
++# Constants
++MLFLOW_CLAUDE_TRACING_ENABLED = "MLFLOW_CLAUDE_TRACING_ENABLED"
++MLFLOW_TRACKING_URI = "MLFLOW_TRACKING_URI"
++MLFLOW_EXPERIMENT_ID = "MLFLOW_EXPERIMENT_ID"
++MLFLOW_EXPERIMENT_NAME = "MLFLOW_EXPERIMENT_NAME"
++
++
++@dataclass
++class TracingStatus:
++    enabled: bool
++    tracking_uri: str | None
++    experiment_id: str | None
++    experiment_name: str | None
++    reason: str | None
++
++
++def get_env_var(var_name: str, default: str = '') -> str:
++    """
++    Get environment variable from OS or Claude settings as fallback.
++    
++    This function implements a two-tier lookup strategy for environment variables:
++    1. First checks the operating system environment variables
++    2. If not found, falls back to checking Claude's settings.json file
++    
++    Args:
++        var_name (str): The name of the environment variable to retrieve
++        default (str, optional): Default value to return if the variable is not found
++            in either location. Defaults to empty string.
++    
++    Returns:
++        str: The value of the environment variable. Returns the OS environment value
++            if available, otherwise the value from Claude settings, or the default
++            value if not found in either location.
++    
++    Notes:
++        - OS environment variables take precedence over Claude settings
++        - Claude settings are read from '.claude/settings.json' in the current directory
++        - If the Claude settings file doesn't exist or cannot be read, the function
++          gracefully falls back to the default value
++        - Any exceptions during Claude settings file access are silently caught
++          and the default value is returned
++        - When reading environment variables from Claude settings as a fallback, the function must access the "environment" field within the settings JSON structure (i.e., config.get("environment", {})).
++        - The environment variables are stored as key-value pairs within this "environment" field, not at the root level of the settings JSON.
++    """
++    # First check OS environment variables
++    os_value = os.environ.get(var_name, '')
++    if os_value:
++        return os_value
++    
++    # If not found in OS env, check Claude settings
++    try:
++        settings_path = Path('.claude/settings.json')
++        if settings_path.exists():
++            with open(settings_path, 'r', encoding='utf-8') as f:
++                config = json.load(f)
++                # Access the environment field within the settings
++                env_vars = config.get("environment", {})
++                return env_vars.get(var_name, default)
++    except Exception:
++        # Silently catch any exceptions and return default
++        pass
++    
++    return default
++
++
++def get_tracing_status(settings_path: Path) -> TracingStatus:
++    """
++    Get current tracing status from Claude settings and environment configuration.
++    
++    This function examines the Claude settings file to determine whether MLflow tracing
++    is currently enabled and retrieves associated MLflow configuration parameters.
++    It checks for the presence of the MLFLOW_CLAUDE_TRACING_ENABLED environment
++    variable in the settings and extracts MLflow tracking URI, experiment ID, and
++    experiment name if available.
++    
++    Args:
++        settings_path (Path): Path to the Claude settings.json file that contains
++            the environment configuration and tracing settings.
++    
++    Returns:
++        TracingStatus: A dataclass instance containing:
++            - enabled (bool): True if tracing is enabled (MLFLOW_CLAUDE_TRACING_ENABLED="true")
++            - tracking_uri (str | None): MLflow tracking URI if configured
++            - experiment_id (str | None): MLflow experiment ID if configured
++            - experiment_name (str | None): MLflow experiment name if configured
++            - reason (str | None): Explanation when tracing is disabled (e.g., "No configuration found")
++    
++    Notes:
++        - If the settings file doesn't exist, returns TracingStatus with enabled=False
++          and reason="No configuration found"
++        - Tracing is considered enabled only when MLFLOW_CLAUDE_TRACING_ENABLED is
++          explicitly set to "true" in the environment section of the settings
++        - The function safely handles missing or malformed configuration files
++        - Environment variables are read from the "environment" field in the Claude settings
++        - The TracingStatus class must be defined as a dataclass with the following fields: enabled (bool), tracking_uri (str | None), experiment_id (str | None), experiment_name (str | None), and reason (str | None).
++        - The constant MLFLOW_CLAUDE_TRACING_ENABLED should be the string "MLFLOW_CLAUDE_TRACING_ENABLED".
++        - When reading MLflow-specific environment variables (MLFLOW_TRACKING_URI, MLFLOW_EXPERIMENT_ID, MLFLOW_EXPERIMENT_NAME) from the settings, use the exact string names: "MLFLOW_TRACKING_URI", "MLFLOW_EXPERIMENT_ID", and "MLFLOW_EXPERIMENT_NAME".
++    """
++    # Check if settings file exists
++    if not settings_path.exists():
++        return TracingStatus(
++            enabled=False,
++            tracking_uri=None,
++            experiment_id=None,
++            experiment_name=None,
++            reason="No configuration found"
++        )
++    
++    try:
++        with open(settings_path, 'r', encoding='utf-8') as f:
++            config = json.load(f)
++            
++        # Access the environment field within the settings
++        env_vars = config.get("environment", {})
++        
++        # Check if tracing is enabled
++        tracing_enabled = env_vars.get(MLFLOW_CLAUDE_TRACING_ENABLED, '').lower() == 'true'
++        
++        if not tracing_enabled:
++            return TracingStatus(
++                enabled=False,
++                tracking_uri=None,
++                experiment_id=None,
++                experiment_name=None,
++                reason="Tracing not enabled"
++            )
++        
++        # Extract MLflow configuration if tracing is enabled
++        tracking_uri = env_vars.get(MLFLOW_TRACKING_URI)
++        experiment_id = env_vars.get(MLFLOW_EXPERIMENT_ID)
++        experiment_name = env_vars.get(MLFLOW_EXPERIMENT_NAME)
++        
++        return TracingStatus(
++            enabled=True,
++            tracking_uri=tracking_uri,
++            experiment_id=experiment_id,
++            experiment_name=experiment_name,
++            reason=None
++        )
++        
++    except Exception:
++        # Handle malformed JSON or other errors gracefully
++        return TracingStatus(
++            enabled=False,
++            tracking_uri=None,
++            experiment_id=None,
++            experiment_name=None,
++            reason="Error reading configuration"
++        )
++
++
++def load_claude_config(settings_path: Path) -> dict[str, Any]:
++    """
++    Load existing Claude configuration from settings file.
++    
++    This function reads and parses a Claude settings.json file, returning the configuration
++    as a dictionary. It handles common file operation errors gracefully by returning an
++    empty dictionary when the file doesn't exist or contains invalid JSON.
++    
++    Args:
++        settings_path (Path): Path to the Claude settings.json file to load.
++    
++    Returns:
++        dict[str, Any]: Configuration dictionary containing the parsed JSON data from
++            the settings file. Returns an empty dictionary if the file doesn't exist,
++            cannot be read, or contains invalid JSON.
++    
++    Notes:
++        - The function uses UTF-8 encoding when reading the file
++        - JSON parsing errors and IO errors are silently handled by returning an empty dict
++        - The file is automatically closed after reading due to the context manager usage
++        - No validation is performed on the structure or content of the loaded configuration
++    """
++    try:
++        if not settings_path.exists():
++            return {}
++        
++        with open(settings_path, 'r', encoding='utf-8') as f:
++            return json.load(f)
++            
++    except (json.JSONDecodeError, IOError):
++        # Silently handle JSON decode errors and IO errors
++        return {}
++
++
++def save_claude_config(settings_path: Path, config: dict[str, Any]) -> None:
++    """
++    Save Claude configuration to settings file.
++    
++    This function writes the provided configuration dictionary to the specified Claude
++    settings file in JSON format. It ensures the parent directory structure exists
++    before writing the file.
++    
++    Args:
++        settings_path (Path): Path to the Claude settings.json file where the 
++            configuration will be saved. Parent directories will be created if 
++            they don't exist.
++        config (dict[str, Any]): Configuration dictionary containing the settings
++            to be saved. This will be serialized to JSON format with 2-space
++            indentation.
++    
++    Returns:
++        None
++    
++    Raises:
++        OSError: If there are permission issues or other I/O errors when creating
++            directories or writing the file.
++        TypeError: If the config dictionary contains objects that are not JSON
++            serializable.
++    
++    Notes:
++        - The function creates parent directories automatically using mkdir with
++          parents=True and exist_ok=True
++        - The JSON file is written with UTF-8 encoding and 2-space indentation
++          for readability
++        - Any existing file at the specified path will be overwritten
++    """
++    # Create parent directories if they don't exist
++    settings_path.parent.mkdir(parents=True, exist_ok=True)
++    
++    # Write the configuration to file
++    with open(settings_path, 'w', encoding='utf-8') as f:
++        json.dump(config, f, indent=2, ensure_ascii=False)
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..4623fe0
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,29 @@
++from pathlib import Path
++from typing import Any, Dict
++from dataclasses import dataclass
++
++# Import the main functions
++from .config_manager import (
++    get_env_var,
++    get_tracing_status,
++    load_claude_config,
++    save_claude_config
++)
++
++# Define the TracingStatus dataclass
++@dataclass
++class TracingStatus:
++    enabled: bool
++    tracking_uri: str | None
++    experiment_id: str | None
++    experiment_name: str | None
++    reason: str | None
++
++# Export the dataclass and functions
++__all__ = [
++    'get_env_var',
++    'get_tracing_status', 
++    'load_claude_config',
++    'save_claude_config',
++    'TracingStatus'
++]
+\ No newline at end of file
+diff --git a/build/lib/agent_code/config_manager.py b/build/lib/agent_code/config_manager.py
+new file mode 100644
+index 0000000..1389901
+--- /dev/null
++++ b/build/lib/agent_code/config_manager.py
+@@ -0,0 +1,229 @@
++import json
++import os
++from pathlib import Path
++from typing import Any, Dict, Optional
++from dataclasses import dataclass
++
++# Constants
++MLFLOW_CLAUDE_TRACING_ENABLED = "MLFLOW_CLAUDE_TRACING_ENABLED"
++MLFLOW_TRACKING_URI = "MLFLOW_TRACKING_URI"
++MLFLOW_EXPERIMENT_ID = "MLFLOW_EXPERIMENT_ID"
++MLFLOW_EXPERIMENT_NAME = "MLFLOW_EXPERIMENT_NAME"
++
++
++@dataclass
++class TracingStatus:
++    enabled: bool
++    tracking_uri: str | None
++    experiment_id: str | None
++    experiment_name: str | None
++    reason: str | None
++
++
++def get_env_var(var_name: str, default: str = '') -> str:
++    """
++    Get environment variable from OS or Claude settings as fallback.
++    
++    This function implements a two-tier lookup strategy for environment variables:
++    1. First checks the operating system environment variables
++    2. If not found, falls back to checking Claude's settings.json file
++    
++    Args:
++        var_name (str): The name of the environment variable to retrieve
++        default (str, optional): Default value to return if the variable is not found
++            in either location. Defaults to empty string.
++    
++    Returns:
++        str: The value of the environment variable. Returns the OS environment value
++            if available, otherwise the value from Claude settings, or the default
++            value if not found in either location.
++    
++    Notes:
++        - OS environment variables take precedence over Claude settings
++        - Claude settings are read from '.claude/settings.json' in the current directory
++        - If the Claude settings file doesn't exist or cannot be read, the function
++          gracefully falls back to the default value
++        - Any exceptions during Claude settings file access are silently caught
++          and the default value is returned
++        - When reading environment variables from Claude settings as a fallback, the function must access the "environment" field within the settings JSON structure (i.e., config.get("environment", {})).
++        - The environment variables are stored as key-value pairs within this "environment" field, not at the root level of the settings JSON.
++    """
++    # First check OS environment variables
++    os_value = os.environ.get(var_name, '')
++    if os_value:
++        return os_value
++    
++    # If not found in OS env, check Claude settings
++    try:
++        settings_path = Path('.claude/settings.json')
++        if settings_path.exists():
++            with open(settings_path, 'r', encoding='utf-8') as f:
++                config = json.load(f)
++                # Access the environment field within the settings
++                env_vars = config.get("environment", {})
++                return env_vars.get(var_name, default)
++    except Exception:
++        # Silently catch any exceptions and return default
++        pass
++    
++    return default
++
++
++def get_tracing_status(settings_path: Path) -> TracingStatus:
++    """
++    Get current tracing status from Claude settings and environment configuration.
++    
++    This function examines the Claude settings file to determine whether MLflow tracing
++    is currently enabled and retrieves associated MLflow configuration parameters.
++    It checks for the presence of the MLFLOW_CLAUDE_TRACING_ENABLED environment
++    variable in the settings and extracts MLflow tracking URI, experiment ID, and
++    experiment name if available.
++    
++    Args:
++        settings_path (Path): Path to the Claude settings.json file that contains
++            the environment configuration and tracing settings.
++    
++    Returns:
++        TracingStatus: A dataclass instance containing:
++            - enabled (bool): True if tracing is enabled (MLFLOW_CLAUDE_TRACING_ENABLED="true")
++            - tracking_uri (str | None): MLflow tracking URI if configured
++            - experiment_id (str | None): MLflow experiment ID if configured
++            - experiment_name (str | None): MLflow experiment name if configured
++            - reason (str | None): Explanation when tracing is disabled (e.g., "No configuration found")
++    
++    Notes:
++        - If the settings file doesn't exist, returns TracingStatus with enabled=False
++          and reason="No configuration found"
++        - Tracing is considered enabled only when MLFLOW_CLAUDE_TRACING_ENABLED is
++          explicitly set to "true" in the environment section of the settings
++        - The function safely handles missing or malformed configuration files
++        - Environment variables are read from the "environment" field in the Claude settings
++        - The TracingStatus class must be defined as a dataclass with the following fields: enabled (bool), tracking_uri (str | None), experiment_id (str | None), experiment_name (str | None), and reason (str | None).
++        - The constant MLFLOW_CLAUDE_TRACING_ENABLED should be the string "MLFLOW_CLAUDE_TRACING_ENABLED".
++        - When reading MLflow-specific environment variables (MLFLOW_TRACKING_URI, MLFLOW_EXPERIMENT_ID, MLFLOW_EXPERIMENT_NAME) from the settings, use the exact string names: "MLFLOW_TRACKING_URI", "MLFLOW_EXPERIMENT_ID", and "MLFLOW_EXPERIMENT_NAME".
++    """
++    # Check if settings file exists
++    if not settings_path.exists():
++        return TracingStatus(
++            enabled=False,
++            tracking_uri=None,
++            experiment_id=None,
++            experiment_name=None,
++            reason="No configuration found"
++        )
++    
++    try:
++        with open(settings_path, 'r', encoding='utf-8') as f:
++            config = json.load(f)
++            
++        # Access the environment field within the settings
++        env_vars = config.get("environment", {})
++        
++        # Check if tracing is enabled
++        tracing_enabled = env_vars.get(MLFLOW_CLAUDE_TRACING_ENABLED, '').lower() == 'true'
++        
++        if not tracing_enabled:
++            return TracingStatus(
++                enabled=False,
++                tracking_uri=None,
++                experiment_id=None,
++                experiment_name=None,
++                reason="Tracing not enabled"
++            )
++        
++        # Extract MLflow configuration if tracing is enabled
++        tracking_uri = env_vars.get(MLFLOW_TRACKING_URI)
++        experiment_id = env_vars.get(MLFLOW_EXPERIMENT_ID)
++        experiment_name = env_vars.get(MLFLOW_EXPERIMENT_NAME)
++        
++        return TracingStatus(
++            enabled=True,
++            tracking_uri=tracking_uri,
++            experiment_id=experiment_id,
++            experiment_name=experiment_name,
++            reason=None
++        )
++        
++    except Exception:
++        # Handle malformed JSON or other errors gracefully
++        return TracingStatus(
++            enabled=False,
++            tracking_uri=None,
++            experiment_id=None,
++            experiment_name=None,
++            reason="Error reading configuration"
++        )
++
++
++def load_claude_config(settings_path: Path) -> dict[str, Any]:
++    """
++    Load existing Claude configuration from settings file.
++    
++    This function reads and parses a Claude settings.json file, returning the configuration
++    as a dictionary. It handles common file operation errors gracefully by returning an
++    empty dictionary when the file doesn't exist or contains invalid JSON.
++    
++    Args:
++        settings_path (Path): Path to the Claude settings.json file to load.
++    
++    Returns:
++        dict[str, Any]: Configuration dictionary containing the parsed JSON data from
++            the settings file. Returns an empty dictionary if the file doesn't exist,
++            cannot be read, or contains invalid JSON.
++    
++    Notes:
++        - The function uses UTF-8 encoding when reading the file
++        - JSON parsing errors and IO errors are silently handled by returning an empty dict
++        - The file is automatically closed after reading due to the context manager usage
++        - No validation is performed on the structure or content of the loaded configuration
++    """
++    try:
++        if not settings_path.exists():
++            return {}
++        
++        with open(settings_path, 'r', encoding='utf-8') as f:
++            return json.load(f)
++            
++    except (json.JSONDecodeError, IOError):
++        # Silently handle JSON decode errors and IO errors
++        return {}
++
++
++def save_claude_config(settings_path: Path, config: dict[str, Any]) -> None:
++    """
++    Save Claude configuration to settings file.
++    
++    This function writes the provided configuration dictionary to the specified Claude
++    settings file in JSON format. It ensures the parent directory structure exists
++    before writing the file.
++    
++    Args:
++        settings_path (Path): Path to the Claude settings.json file where the 
++            configuration will be saved. Parent directories will be created if 
++            they don't exist.
++        config (dict[str, Any]): Configuration dictionary containing the settings
++            to be saved. This will be serialized to JSON format with 2-space
++            indentation.
++    
++    Returns:
++        None
++    
++    Raises:
++        OSError: If there are permission issues or other I/O errors when creating
++            directories or writing the file.
++        TypeError: If the config dictionary contains objects that are not JSON
++            serializable.
++    
++    Notes:
++        - The function creates parent directories automatically using mkdir with
++          parents=True and exist_ok=True
++        - The JSON file is written with UTF-8 encoding and 2-space indentation
++          for readability
++        - Any existing file at the specified path will be overwritten
++    """
++    # Create parent directories if they don't exist
++    settings_path.parent.mkdir(parents=True, exist_ok=True)
++    
++    # Write the configuration to file
++    with open(settings_path, 'w', encoding='utf-8') as f:
++        json.dump(config, f, indent=2, ensure_ascii=False)
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..b2ab9e9
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,6 @@
++from setuptools import setup, find_packages
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file
+diff --git a/test_config_manager.py b/test_config_manager.py
+new file mode 100644
+index 0000000..6bdd41a
+--- /dev/null
++++ b/test_config_manager.py
+@@ -0,0 +1,120 @@
++#!/usr/bin/env python3
++"""
++Test script for the configuration manager implementation.
++"""
++
++import json
++import tempfile
++import os
++from pathlib import Path
++from agent_code import (
++    get_env_var,
++    get_tracing_status,
++    load_claude_config,
++    save_claude_config,
++    TracingStatus
++)
++
++def test_get_env_var():
++    """Test get_env_var function."""
++    print("Testing get_env_var...")
++    
++    # Test with OS environment variable
++    os.environ['TEST_VAR'] = 'os_value'
++    assert get_env_var('TEST_VAR') == 'os_value'
++    del os.environ['TEST_VAR']
++    
++    # Test with default value
++    assert get_env_var('NONEXISTENT_VAR', 'default') == 'default'
++    
++    print("✓ get_env_var tests passed")
++
++
++def test_load_save_config():
++    """Test load_claude_config and save_claude_config functions."""
++    print("Testing load/save config...")
++    
++    # Create a temporary directory for testing
++    with tempfile.TemporaryDirectory() as tmpdir:
++        settings_path = Path(tmpdir) / 'settings.json'
++        
++        # Test saving config
++        test_config = {
++            "environment": {
++                "TEST_VAR": "test_value",
++                "ANOTHER_VAR": "another_value"
++            },
++            "other_setting": "some_value"
++        }
++        
++        save_claude_config(settings_path, test_config)
++        
++        # Test loading config
++        loaded_config = load_claude_config(settings_path)
++        assert loaded_config == test_config
++        
++        # Test loading non-existent config
++        nonexistent_path = Path(tmpdir) / 'nonexistent.json'
++        empty_config = load_claude_config(nonexistent_path)
++        assert empty_config == {}
++        
++        print("✓ load/save config tests passed")
++
++
++def test_get_tracing_status():
++    """Test get_tracing_status function."""
++    print("Testing get_tracing_status...")
++    
++    # Create a temporary directory for testing
++    with tempfile.TemporaryDirectory() as tmpdir:
++        settings_path = Path(tmpdir) / 'settings.json'
++        
++        # Test with no config file
++        status = get_tracing_status(settings_path)
++        assert status.enabled is False
++        assert status.reason == "No configuration found"
++        
++        # Test with config but tracing disabled
++        config_disabled = {
++            "environment": {
++                "MLFLOW_CLAUDE_TRACING_ENABLED": "false"
++            }
++        }
++        save_claude_config(settings_path, config_disabled)
++        status = get_tracing_status(settings_path)
++        assert status.enabled is False
++        assert status.reason == "Tracing not enabled"
++        
++        # Test with tracing enabled and full config
++        config_enabled = {
++            "environment": {
++                "MLFLOW_CLAUDE_TRACING_ENABLED": "true",
++                "MLFLOW_TRACKING_URI": "http://localhost:5000",
++                "MLFLOW_EXPERIMENT_ID": "123",
++                "MLFLOW_EXPERIMENT_NAME": "test_experiment"
++            }
++        }
++        save_claude_config(settings_path, config_enabled)
++        status = get_tracing_status(settings_path)
++        assert status.enabled is True
++        assert status.tracking_uri == "http://localhost:5000"
++        assert status.experiment_id == "123"
++        assert status.experiment_name == "test_experiment"
++        assert status.reason is None
++        
++        print("✓ get_tracing_status tests passed")
++
++
++def main():
++    """Run all tests."""
++    print("Running configuration manager tests...\n")
++    
++    test_get_env_var()
++    test_load_save_config()
++    test_get_tracing_status()
++    
++    print("\n✓ All tests passed!")
++
++
++if __name__ == "__main__":
++    main()
+\ No newline at end of file

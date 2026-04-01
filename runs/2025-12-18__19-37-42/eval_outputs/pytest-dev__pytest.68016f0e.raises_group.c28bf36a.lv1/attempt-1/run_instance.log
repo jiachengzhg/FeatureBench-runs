@@ -1,0 +1,99 @@
+2025-12-19 15:01:34,015 - INFO - ============================================================
+2025-12-19 15:01:34,016 - INFO - Starting evaluation for instance: pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1
+2025-12-19 15:01:34,016 - INFO - Level: 1
+2025-12-19 15:01:34,016 - INFO - Attempt: 1
+2025-12-19 15:01:34,016 - INFO - ============================================================
+2025-12-19 15:01:34,023 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 15:01:34,023 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_pytest-instance_2b74d6c4
+2025-12-19 15:01:34,025 - INFO - Image docker.io/libercoders/acebench-specs_pytest-instance_2b74d6c4 found locally
+2025-12-19 15:01:34,025 - INFO - Creating container: ace-eval-pytest-dev__pytest-68016f0e-raises_group-c28bf36a-lv1-attempt-1
+2025-12-19 15:01:34,025 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 15:01:34,026 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 15:01:34,593 - INFO - Container can access 4 GPU(s)
+2025-12-19 15:01:34,594 - INFO - Container ace-eval-pytest-dev__pytest-68016f0e-raises_group-c28bf36a-lv1-attempt-1 created successfully
+2025-12-19 15:01:34,594 - INFO - Starting Level 1 evaluation for pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1
+2025-12-19 15:01:34,594 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 15:01:35,064 - INFO - Restore project exit code: 0
+2025-12-19 15:01:35,064 - INFO - Output: 
+2025-12-19 15:01:35,064 - INFO - Step 2: Applying patch to mask files
+2025-12-19 15:01:35,075 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 15:01:35,215 - INFO - Mask patch apply exit code: 0
+2025-12-19 15:01:35,215 - INFO - Mask patch output: /tmp/mask_patch.diff:551: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 15:01:35,215 - INFO - Successfully applied mask patch
+2025-12-19 15:01:35,216 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 15:01:35,229 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 15:01:35,229 - INFO - Deleting F2P test file: /testbed/testing/python/raises_group.py
+2025-12-19 15:01:35,376 - INFO - Successfully deleted F2P test file: /testbed/testing/python/raises_group.py
+2025-12-19 15:01:35,376 - INFO - Step 3: Reinitializing git repository
+2025-12-19 15:01:36,588 - INFO - Step 4: Applying agent patch
+2025-12-19 15:01:36,596 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 15:01:36,758 - INFO - Patch apply exit code: 0
+2025-12-19 15:01:36,758 - INFO - Patch output: /tmp/agent_patch.diff:12: trailing whitespace.
+    
+/tmp/agent_patch.diff:15: trailing whitespace.
+    
+/tmp/agent_patch.diff:18: trailing whitespace.
+    
+/tmp/agent_patch.diff:21: trailing whitespace.
+    
+/tmp/agent_patch.diff:27: trailing whitespace.
+    
+Checking patch src/_pytest/raises.py...
+Applied patch src/_pytest/raises.py cleanly.
+warning: squelched 3 whitespace errors
+warning: 8 lines applied after fixing whitespace errors.
+
+2025-12-19 15:01:36,758 - INFO - >>>>> Applied Patch
+2025-12-19 15:01:36,758 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 15:01:36,758 - INFO - F2P test path: /testbed/testing/python/raises_group.py
+2025-12-19 15:01:36,910 - INFO - Delete F2P file exit code: 0
+2025-12-19 15:01:36,910 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 15:01:37,060 - INFO - Reverse apply exit code: 0
+2025-12-19 15:01:37,060 - INFO - Reverse apply output: 
+2025-12-19 15:01:37,060 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 15:01:37,060 - INFO - Step 6: Running tests
+2025-12-19 15:01:37,060 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 15:01:37,060 - INFO - Test timeout: 600s
+2025-12-19 15:01:37,061 - INFO - Running F2P test: /testbed/testing/python/raises_group.py
+2025-12-19 15:01:38,975 - INFO - F2P test exit code: 1
+2025-12-19 15:01:38,975 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-8.5.0.dev216+g68016f0ef, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, mock-3.15.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 29 items
+
+testing/python/raises_group.py FFFFFFFF.FFFFFFFFFFF....FF.F.             [100%]
+
+=================================== FAILURES ===================================
+______________
+2025-12-19 15:01:38,976 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1/attempt-1/test_output.txt
+2025-12-19 15:01:38,976 - INFO - Running 5 P2P tests
+2025-12-19 15:01:38,976 - INFO - Running P2P test: /testbed/testing/test_stepwise.py
+2025-12-19 15:01:42,162 - INFO - P2P test /testbed/testing/test_stepwise.py exit code: 0
+2025-12-19 15:01:42,162 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1/attempt-1/test_output_p2p_test_stepwise.txt
+2025-12-19 15:01:42,162 - INFO - Running P2P test: /testbed/testing/code/test_excinfo.py
+2025-12-19 15:01:47,210 - INFO - P2P test /testbed/testing/code/test_excinfo.py exit code: 0
+2025-12-19 15:01:47,210 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1/attempt-1/test_output_p2p_test_excinfo.txt
+2025-12-19 15:01:47,210 - INFO - Running P2P test: /testbed/testing/test_helpconfig.py
+2025-12-19 15:01:48,602 - INFO - P2P test /testbed/testing/test_helpconfig.py exit code: 0
+2025-12-19 15:01:48,602 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1/attempt-1/test_output_p2p_test_helpconfig.txt
+2025-12-19 15:01:48,602 - INFO - Running P2P test: /testbed/testing/python/collect.py
+2025-12-19 15:01:55,391 - INFO - P2P test /testbed/testing/python/collect.py exit code: 0
+2025-12-19 15:01:55,391 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1/attempt-1/test_output_p2p_collect.txt
+2025-12-19 15:01:55,392 - INFO - Running P2P test: /testbed/testing/test_link_resolve.py
+2025-12-19 15:01:56,011 - INFO - P2P test /testbed/testing/test_link_resolve.py exit code: 0
+2025-12-19 15:01:56,011 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1/attempt-1/test_output_p2p_test_link_resolve.txt
+2025-12-19 15:01:56,016 - INFO - ============================================================
+2025-12-19 15:01:56,016 - INFO - Evaluation completed for pytest-dev__pytest.68016f0e.raises_group.c28bf36a.lv1
+2025-12-19 15:01:56,016 - INFO - Resolved: False
+2025-12-19 15:01:56,016 - INFO - F2P Pass rate: 0.2414
+2025-12-19 15:01:56,016 - INFO - ============================================================
+2025-12-19 15:01:56,016 - INFO - Stopping and removing container
+2025-12-19 15:02:06,464 - INFO - Container removed successfully

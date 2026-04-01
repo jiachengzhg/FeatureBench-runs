@@ -1,0 +1,351 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 15 items
+
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_create_registered_model FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [  6%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_registered_model FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 13%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_registered_model FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 20%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_registered_model FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 26%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_create_model_version FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 33%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_model_version[0_0] FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 40%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_model_version[0_1] FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 46%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_model_version[0_0] FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 53%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_model_version[0_1] FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 60%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_model_version[0_0] FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 66%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_model_version[0_1] FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 73%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_search_registered_models FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 80%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_search_model_versions FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 86%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_artifact_repo_file_uri FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [ 93%]
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_artifact_repo_s3 FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_create_registered_model _________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:77: in test_create_registered_model
+    store.create_registered_model(name="catalog_1.schema_1.model_1", description=description)
+        description = 'best model ever'
+        mock_http  = <MagicMock name='http_request' id='140268866463056'>
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f8b190>
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:124: in create_registered_model
+    req_body = message_to_json(
+               ^^^^^^^^^^^^^^^
+E   NameError: name 'message_to_json' is not defined
+        catalog_name = 'catalog_1'
+        comment    = 'best model ever'
+        deployment_job_id = None
+        description = 'best model ever'
+        model_name = 'model_1'
+        name       = 'catalog_1.schema_1.model_1'
+        schema_name = 'schema_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f8b190>
+        tags       = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_update_registered_model _________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:94: in test_update_registered_model
+    store.update_registered_model(name="catalog_1.schema_1.model_1", description=description)
+        creds      = None
+        description = 'best model ever'
+        mock_http  = <MagicMock name='http_request' id='140268866304464'>
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f41910>
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:147: in update_registered_model
+    full_name = get_full_name_from_sc(name, None)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_full_name_from_sc' is not defined
+        deployment_job_id = None
+        description = 'best model ever'
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f41910>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_get_registered_model ___________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:109: in test_get_registered_model
+    store.get_registered_model(name=model_name)
+        creds      = None
+        mock_http  = <MagicMock name='http_request' id='140268865774800'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e21890>
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:237: in get_registered_model
+    full_name = get_full_name_from_sc(name, None)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_full_name_from_sc' is not defined
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e21890>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_delete_registered_model _________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:121: in test_delete_registered_model
+    store.delete_registered_model(name=model_name)
+        creds      = None
+        mock_http  = <MagicMock name='http_request' id='140268865507536'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3fe3ed0>
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:179: in delete_registered_model
+    full_name = get_full_name_from_sc(name, None)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_full_name_from_sc' is not defined
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3fe3ed0>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_create_model_version ___________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:148: in test_create_model_version
+    store.create_model_version(
+        creds      = None
+        mock_artifact_repo = <MagicMock name='_get_artifact_repo' id='140268865092880'>
+        mock_http  = <MagicMock name='http_request' id='140268865082128'>
+        mock_local_model_dir = <Mock id='140268865090512'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e4c410>
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:272: in create_model_version
+    req_body = message_to_json(
+               ^^^^^^^^^^^^^^^
+E   NameError: name 'message_to_json' is not defined
+        catalog_name = 'catalog_1'
+        description = 'description'
+        local_model_dir = '/mock/local/model/dir'
+        local_model_path = None
+        model_id   = None
+        model_name = 'model_1'
+        name       = 'catalog_1.schema_1.model_1'
+        run_id     = 'run_id'
+        run_link   = None
+        schema_name = 'schema_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e4c410>
+        source     = 'source'
+        tags       = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_get_model_version[0_0] __________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:163: in test_get_model_version
+    store.get_model_version(name=model_name, version=version)
+        creds      = None
+        mock_http  = <MagicMock name='http_request' id='140268867040016'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f06650>
+        version    = 0
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:354: in get_model_version
+    return get_model_version_from_uc_oss_proto(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_model_version_from_uc_oss_proto' is not defined
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f06650>
+        version    = 0
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_get_model_version[0_1] __________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:163: in test_get_model_version
+    store.get_model_version(name=model_name, version=version)
+        creds      = None
+        mock_http  = <MagicMock name='http_request' id='140268866376144'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f5e950>
+        version    = '0'
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:354: in get_model_version
+    return get_model_version_from_uc_oss_proto(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_model_version_from_uc_oss_proto' is not defined
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f5e950>
+        version    = '0'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_update_model_version[0_0] ________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:176: in test_update_model_version
+    store.update_model_version(name=model_name, version=version, description="new description")
+        creds      = None
+        mock_http  = <MagicMock name='http_request' id='140268865091088'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3fe3690>
+        version    = 0
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:300: in update_model_version
+    full_name = get_full_name_from_sc(name, None)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_full_name_from_sc' is not defined
+        description = 'new description'
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3fe3690>
+        version    = 0
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_update_model_version[0_1] ________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:176: in test_update_model_version
+    store.update_model_version(name=model_name, version=version, description="new description")
+        creds      = None
+        mock_http  = <MagicMock name='http_request' id='140268865417232'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f5ea10>
+        version    = '0'
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:300: in update_model_version
+    full_name = get_full_name_from_sc(name, None)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_full_name_from_sc' is not defined
+        description = 'new description'
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f5ea10>
+        version    = '0'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_delete_model_version[0_0] ________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:193: in test_delete_model_version
+    store.delete_model_version(name=model_name, version=version)
+        creds      = None
+        mock_http  = <MagicMock name='http_request' id='140268866501840'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3ea10d0>
+        version    = 0
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:324: in delete_model_version
+    full_name = get_full_name_from_sc(name, None)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_full_name_from_sc' is not defined
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3ea10d0>
+        version    = 0
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_delete_model_version[0_1] ________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:193: in test_delete_model_version
+    store.delete_model_version(name=model_name, version=version)
+        creds      = None
+        mock_http  = <MagicMock name='http_request' id='140268865069072'>
+        model_name = 'catalog_1.schema_1.model_1'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e776d0>
+        version    = '0'
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:324: in delete_model_version
+    full_name = get_full_name_from_sc(name, None)
+                ^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'get_full_name_from_sc' is not defined
+        name       = 'catalog_1.schema_1.model_1'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e776d0>
+        version    = '0'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_search_registered_models _________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:206: in test_search_registered_models
+    store.search_registered_models(
+        creds      = None
+        max_results = 10
+        mock_http  = <MagicMock name='http_request' id='140268865085520'>
+        page_token = 'page_token'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e6e410>
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:214: in search_registered_models
+    _require_arg_unspecified("filter_string", filter_string)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_require_arg_unspecified' is not defined
+        filter_string = None
+        max_results = 10
+        order_by   = None
+        page_token = 'page_token'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e6e410>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_search_model_versions __________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:227: in test_search_model_versions
+    store.search_model_versions(
+        creds      = None
+        filter_string = "name = 'catalog_1.schema_1.model_1'"
+        max_results = 10
+        mock_http  = <MagicMock name='http_request' id='140268865520656'>
+        page_token = 'page_token'
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f5ec90>
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:379: in search_model_versions
+    _require_arg_unspecified(arg_name="order_by", arg_value=order_by)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name '_require_arg_unspecified' is not defined
+        filter_string = "name = 'catalog_1.schema_1.model_1'"
+        max_results = 10
+        order_by   = None
+        page_token = 'page_token'
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3f5ec90>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+_______________________ test_get_artifact_repo_file_uri ________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:252: in test_get_artifact_repo_file_uri
+    result = store._get_artifact_repo(model_version_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        creds      = None
+        model_version_response = model_name: "model_1"
+catalog_name: "catalog_1"
+schema_name: "schema_1"
+source: "models:/catalog_1.schema_1.model_1/0"
+version: 0
+storage_location: "file:/mock/local/model/dir"
+
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e6ebd0>
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:413: in _get_artifact_repo
+    if is_file_uri(model_version.storage_location):
+       ^^^^^^^^^^^
+E   NameError: name 'is_file_uri' is not defined
+        model_version = model_name: "model_1"
+catalog_name: "catalog_1"
+schema_name: "schema_1"
+source: "models:/catalog_1.schema_1.model_1/0"
+version: 0
+storage_location: "file:/mock/local/model/dir"
+
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e6ebd0>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_get_artifact_repo_s3 ___________________________
+tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py:275: in test_get_artifact_repo_s3
+    result = store._get_artifact_repo(model_version_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        creds      = None
+        model_version_response = model_name: "model_1"
+catalog_name: "catalog_1"
+schema_name: "schema_1"
+source: "models:/catalog_1.schema_1.model_1/0"
+version: 0
+storage_location: "s3://my_bucket/my/file.txt"
+
+        store      = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e01c50>
+        temporary_creds = aws_temp_credentials {
+  access_key_id: "fake_key_id"
+  secret_access_key: "fake_secret_access_key"
+  session_token: "fake_session_token"
+}
+
+mlflow/store/_unity_catalog/registry/uc_oss_rest_store.py:413: in _get_artifact_repo
+    if is_file_uri(model_version.storage_location):
+       ^^^^^^^^^^^
+E   NameError: name 'is_file_uri' is not defined
+        model_version = model_name: "model_1"
+catalog_name: "catalog_1"
+schema_name: "schema_1"
+source: "models:/catalog_1.schema_1.model_1/0"
+version: 0
+storage_location: "s3://my_bucket/my/file.txt"
+
+        self       = <mlflow.store._unity_catalog.registry.uc_oss_rest_store.UnityCatalogOssStore object at 0x7f92e3e01c50>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:06:31 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_create_registered_model' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_registered_model' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_registered_model' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_registered_model' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_create_model_version' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_model_version[0_0]' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_model_version[0_1]' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_model_version[0_0]' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_model_version[0_1]' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_model_version[0_0]' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_model_version[0_1]' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_search_registered_models' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_search_model_versions' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_artifact_repo_file_uri' 'tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_artifact_repo_s3'
+
+=========================== short test summary info ============================
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_create_registered_model
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_registered_model
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_registered_model
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_registered_model
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_create_model_version
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_model_version[0_0]
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_model_version[0_1]
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_model_version[0_0]
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_update_model_version[0_1]
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_model_version[0_0]
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_delete_model_version[0_1]
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_search_registered_models
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_search_model_versions
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_artifact_repo_file_uri
+FAILED | MEM 97.5/944.8 GB | DISK 12486.7/19842.4 GB tests/store/_unity_catalog/model_registry/test_unity_catalog_oss_rest_store.py::test_get_artifact_repo_s3
+============================== 15 failed in 0.30s ==============================

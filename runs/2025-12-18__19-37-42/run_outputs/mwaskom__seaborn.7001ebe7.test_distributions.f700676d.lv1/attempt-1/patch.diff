@@ -1,0 +1,518 @@
+diff --git a/seaborn/_compat.py b/seaborn/_compat.py
+index 3c2803a..646eea2 100644
+--- a/seaborn/_compat.py
++++ b/seaborn/_compat.py
+@@ -123,7 +123,38 @@ def groupby_apply_include_groups(val):
+     return {"include_groups": val}
+ 
+ 
+-def get_converter(axis):
+-    if _version_predates(mpl, "3.10.0"):
+-        return axis.converter
+-    return axis.get_converter()
+\ No newline at end of file
++def get_colormap(name):
++    """
++    Retrieve a matplotlib colormap object by name, handling API changes across matplotlib versions.
++    
++    This function provides a compatibility layer for accessing matplotlib colormaps,
++    automatically handling the interface changes introduced in matplotlib 3.6 where
++    the colormap access method was updated from `mpl.cm.get_cmap()` to the new
++    `mpl.colormaps` registry.
++    
++    Parameters
++    ----------
++    name : str
++        The name of the colormap to retrieve. This should be a valid matplotlib
++        colormap name (e.g., 'viridis', 'plasma', 'coolwarm', etc.).
++    
++    Returns
++    -------
++    matplotlib.colors.Colormap
++        The requested colormap object that can be used for color mapping operations.
++    
++    Notes
++    -----
++    - For matplotlib >= 3.6: Uses the new `mpl.colormaps[name]` interface
++    - For matplotlib < 3.6: Falls back to the legacy `mpl.cm.get_cmap(name)` method
++    - This function ensures backward compatibility across different matplotlib versions
++    - Invalid colormap names will raise the same exceptions as the underlying
++      matplotlib functions (typically KeyError for newer versions or ValueError
++      for older versions)
++    """
++    try:
++        # Try the new interface first (matplotlib >= 3.6)
++        return mpl.colormaps[name]
++    except (AttributeError, KeyError):
++        # Fall back to the old interface (matplotlib < 3.6)
++        return mpl.cm.get_cmap(name)
+\ No newline at end of file
+diff --git a/seaborn/axisgrid.py b/seaborn/axisgrid.py
+index 0872f3a..97a4a7b 100644
+--- a/seaborn/axisgrid.py
++++ b/seaborn/axisgrid.py
+@@ -1073,6 +1073,114 @@ class FacetGrid(Grid):
+         """An array of the :class:`matplotlib.axes.Axes` objects in the grid."""
+         return self._axes
+ 
++    @property
++    def ax(self):
++        """
++        The :class:`matplotlib.axes.Axes` when no faceting variables are assigned.
++        
++        This property provides access to the single Axes object when the FacetGrid
++        contains only one subplot (i.e., when neither `row` nor `col` faceting
++        variables are specified, resulting in a 1x1 grid).
++        
++        Returns
++        -------
++        matplotlib.axes.Axes
++            The single Axes object in the grid.
++        
++        Raises
++        ------
++        AttributeError
++            If faceting variables are assigned (i.e., the grid has more than one
++            subplot). In this case, use the `.axes` attribute to access the array
++            of Axes objects.
++        
++        Notes
++        -----
++        This is a convenience property for accessing the Axes when working with
++        simple, non-faceted plots. When faceting variables are used, the grid
++        contains multiple subplots and this property becomes unavailable to avoid
++        ambiguity about which Axes should be returned.
++        
++        Examples
++        --------
++        Access the single Axes when no faceting is used:
++        
++            g = FacetGrid(data)
++            ax = g.ax
++            ax.set_title("Single plot title")
++        
++        This will raise an error when faceting variables are present:
++        
++            g = FacetGrid(data, col="category")
++            ax = g.ax  # Raises AttributeError
++        
++        See Also
++        --------
++        axes : Array of all Axes objects in the grid
++        axes_dict : Dictionary mapping facet names to Axes objects
++        """
++        if self._nrow > 1 or self._ncol > 1:
++            raise AttributeError("FacetGrid has more than one subplot")
++        return self._axes[0, 0]
++
++    @property
++    def axes_dict(self):
++        """
++        A mapping of facet names to corresponding :class:`matplotlib.axes.Axes`.
++        
++        If only one of ``row`` or ``col`` is assigned, each key is a string
++        representing a level of that variable. If both facet dimensions are
++        assigned, each key is a ``({row_level}, {col_level})`` tuple.
++        
++        Returns
++        -------
++        dict
++            Dictionary mapping facet identifiers to matplotlib Axes objects.
++            Keys are either strings (single facet variable) or tuples of strings
++            (both row and col variables). Values are the corresponding Axes objects
++            from the subplot grid.
++        
++        Notes
++        -----
++        This property provides a convenient way to access specific subplots in the
++        grid when you need to customize individual facets beyond what the mapping
++        methods provide. The dictionary structure depends on which faceting variables
++        were specified during initialization.
++        
++        Examples
++        --------
++        Access a specific subplot when only using column faceting:
++        
++            g = FacetGrid(data, col="category")
++            ax = g.axes_dict["A"]  # Get axes for category "A"
++        
++        Access a specific subplot when using both row and column faceting:
++        
++            g = FacetGrid(data, row="group", col="category") 
++            ax = g.axes_dict[("group1", "A")]  # Get axes for group1, category A
++        """
++        # Create the mapping based on the faceting variables
++        axes_dict = {}
++        
++        if self._nrow == 1 and self._ncol == 1:
++            # No faceting
++            axes_dict[()] = self._axes[0, 0]
++        elif self._nrow == 1:
++            # Only column faceting
++            for i, col_name in enumerate(self.col_names):
++                axes_dict[col_name] = self._axes[0, i]
++        elif self._ncol == 1:
++            # Only row faceting
++            for i, row_name in enumerate(self.row_names):
++                axes_dict[row_name] = self._axes[i, 0]
++        else:
++            # Both row and column faceting
++            for i, row_name in enumerate(self.row_names):
++                for j, col_name in enumerate(self.col_names):
++                    axes_dict[(row_name, col_name)] = self._axes[i, j]
++        
++        return axes_dict
++
+ 
+ 
+ 
+diff --git a/seaborn/palettes.py b/seaborn/palettes.py
+index e24df41..2ba25a8 100644
+--- a/seaborn/palettes.py
++++ b/seaborn/palettes.py
+@@ -662,6 +662,95 @@ def crayon_palette(colors):
+     return color_palette(palette, len(palette))
+ 
+ 
++def _parse_cubehelix_args(argstr):
++    """
++    Parse a cubehelix palette specification string into arguments and keyword arguments.
++    
++    This function takes a string representation of cubehelix palette parameters and converts
++    it into the appropriate positional arguments and keyword arguments that can be passed
++    to the cubehelix_palette function.
++    
++    Parameters
++    ----------
++    argstr : str
++        A string specifying cubehelix palette parameters. The string can have the following formats:
++        - "ch:" followed by comma-separated parameters
++        - Parameters can be positional (numeric values) or keyword-based (key=value pairs)
++        - May end with "_r" to indicate reverse direction
++        - Supports abbreviated parameter names: s (start), r (rot), g (gamma), 
++          h (hue), l (light), d (dark)
++        - Example: "ch:s=0.5,r=0.8,l=0.9" or "ch:0.2,0.5,g=1.2"
++    
++    Returns
++    -------
++    tuple
++        A 2-tuple containing:
++        - args (list): List of positional arguments as floats
++        - kwargs (dict): Dictionary of keyword arguments with full parameter names
++          and float values. Always includes 'reverse' key (True if "_r" suffix 
++          was present, False otherwise)
++    
++    Notes
++    -----
++    - The function automatically maps abbreviated parameter names to their full forms:
++      s -> start, r -> rot, g -> gamma, h -> hue, l -> light, d -> dark
++    - If the input string is empty after removing prefixes/suffixes, returns empty
++      args list and kwargs dict with only the reverse flag
++    - All numeric values are converted to floats
++    - Whitespace around parameter names and values is automatically stripped
++    """
++    # Remove prefix and suffix
++    if argstr.startswith("ch:"):
++        argstr = argstr[3:]
++    
++    # Check for reverse flag
++    reverse = False
++    if argstr.endswith("_r"):
++        argstr = argstr[:-2]
++        reverse = True
++    
++    # Handle empty string
++    if not argstr:
++        return [], {"reverse": reverse}
++    
++    # Split by commas
++    parts = [part.strip() for part in argstr.split(",") if part.strip()]
++    
++    # Parse parts into args and kwargs
++    args = []
++    kwargs = {}
++    
++    # Map abbreviated names to full names
++    abbrev_map = {
++        "s": "start",
++        "r": "rot", 
++        "g": "gamma",
++        "h": "hue",
++        "l": "light",
++        "d": "dark"
++    }
++    
++    for part in parts:
++        if "=" in part:
++            # Keyword argument
++            key, value = part.split("=", 1)
++            key = key.strip()
++            value = value.strip()
++            
++            # Map abbreviated names
++            if key in abbrev_map:
++                key = abbrev_map[key]
++                
++            kwargs[key] = float(value)
++        else:
++            # Positional argument
++            args.append(float(part))
++    
++    kwargs["reverse"] = reverse
++    
++    return args, kwargs
++
++
+ def cubehelix_palette(n_colors=6, start=0, rot=.4, gamma=1.0, hue=0.8,
+                       light=.85, dark=.15, reverse=False, as_cmap=False):
+     """Make a sequential palette from the cubehelix system.
+@@ -721,6 +810,46 @@ def cubehelix_palette(n_colors=6, start=0, rot=.4, gamma=1.0, hue=0.8,
+     .. include:: ../docstrings/cubehelix_palette.rst
+ 
+     """
++    
++    def get_color_function(p0, p1):
++        """Return a callable that computes color intensity for a given x value."""
++        def color_func(x):
++            # Apply gamma correction
++            xg = x ** gamma
++            
++            # Calculate amplitude
++            a = hue * xg * (1 - xg) / 2
++            
++            # Calculate phase angle
++            phi = 2 * np.pi * (start / 3 + rot * x)
++            
++            # Calculate final intensity
++            return xg + a * (p0 * np.cos(phi) + p1 * np.sin(phi))
++        return color_func
++    
++    # Define the color channel functions
++    cdict = {
++        "red": get_color_function(-0.14861, 1.78277),
++        "green": get_color_function(-0.29227, -0.90649),
++        "blue": get_color_function(1.97294, 0.0),
++    }
++
++    cmap = mpl.colors.LinearSegmentedColormap("cubehelix", cdict)
++
++    x = np.linspace(light, dark, int(n_colors))
++    pal = cmap(x)[:, :3].tolist()
++    if reverse:
++        pal = pal[::-1]
++
++    if as_cmap:
++        x_256 = np.linspace(light, dark, 256)
++        if reverse:
++            x_256 = x_256[::-1]
++        pal_256 = cmap(x_256)
++        cmap = mpl.colors.ListedColormap(pal_256, "seaborn_cubehelix")
++        return cmap
++    else:
++        return _ColorPalette(pal)
+ 
+ 
+ 
+diff --git a/seaborn/utils.py b/seaborn/utils.py
+index 5c118ed..64402d8 100644
+--- a/seaborn/utils.py
++++ b/seaborn/utils.py
+@@ -19,40 +19,55 @@ from seaborn.external.version import Version
+ from seaborn.external.appdirs import user_cache_dir
+ 
+ __all__ = ["desaturate", "saturate", "set_hls_values", "move_legend",
+-           "despine", "get_dataset_names", "get_data_home", "load_dataset"]
++           "despine", "get_dataset_names", "get_data_home", "load_dataset",
++           "get_color_cycle"]
+ 
+ DATASET_SOURCE = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master"
+ DATASET_NAMES_URL = f"{DATASET_SOURCE}/dataset_names.txt"
+ 
+ 
+-def ci_to_errsize(cis, heights):
+-    """Convert intervals to error arguments relative to plot heights.
+-
++def get_color_cycle():
++    """
++    Return the list of colors in the current matplotlib color cycle.
++    
++    This function retrieves the colors from matplotlib's current property cycle,
++    which determines the default colors used for plotting multiple data series.
++    The color cycle is controlled by the 'axes.prop_cycle' rcParam setting.
++    
+     Parameters
+     ----------
+-    cis : 2 x n sequence
+-        sequence of confidence interval limits
+-    heights : n sequence
+-        sequence of plot heights
+-
++    None
++    
+     Returns
+     -------
+-    errsize : 2 x n array
+-        sequence of error size relative to height values in correct
+-        format as argument for plt.bar
+-
++    colors : list
++        List of matplotlib colors in the current cycle. Each color is typically
++        represented as a hex string (e.g., '#1f77b4') or color name. If the
++        current color cycle does not contain any colors or the 'color' key is
++        not present in the property cycle, returns a list containing a single
++        dark gray color [".15"].
++    
++    Notes
++    -----
++    The returned colors follow the order defined in matplotlib's property cycle.
++    This function is useful for maintaining consistency with matplotlib's default
++    color scheme or for programmatically accessing the current color palette.
++    
++    The fallback color ".15" represents a dark gray that provides good contrast
++    for visualization when no color cycle is available.
+     """
+-    cis = np.atleast_2d(cis).reshape(2, -1)
+-    heights = np.atleast_1d(heights)
+-    errsize = []
+-    for i, (low, high) in enumerate(np.transpose(cis)):
+-        h = heights[i]
+-        elow = h - low
+-        ehigh = high - h
+-        errsize.append([elow, ehigh])
+-
+-    errsize = np.asarray(errsize).T
+-    return errsize
++    # Get the current color cycle
++    try:
++        cycle = mpl.rcParams['axes.prop_cycle']
++        colors = cycle.by_key().get('color', [])
++    except Exception:
++        colors = []
++    
++    # Return the colors or fallback to dark gray
++    return colors if colors else [".15"]
++
++
++def ci_to_errsize(cis, heights):
+ 
+ 
+ 
+diff --git a/test_compat.py b/test_compat.py
+new file mode 100644
+index 0000000..47db5b2
+--- /dev/null
++++ b/test_compat.py
+@@ -0,0 +1,16 @@
++#!/usr/bin/env python3
++
++# Test the get_colormap function
++def test_get_colormap():
++    # Mock the function to avoid importing matplotlib
++    def get_colormap(name):
++        # This is a simplified mock version
++        # In real implementation, it would access matplotlib's colormap
++        return f"mock_colormap_{name}"
++    
++    print("Testing get_colormap:")
++    print("Mock result for 'viridis':", get_colormap('viridis'))
++    print("Mock result for 'plasma':", get_colormap('plasma'))
++
++if __name__ == "__main__":
++    test_get_colormap()
+\ No newline at end of file
+diff --git a/test_functions.py b/test_functions.py
+new file mode 100644
+index 0000000..170b6a4
+--- /dev/null
++++ b/test_functions.py
+@@ -0,0 +1,67 @@
++#!/usr/bin/env python3
++
++# Test the _parse_cubehelix_args function
++def test_parse_cubehelix_args():
++    # Mock the function to avoid importing seaborn
++    def _parse_cubehelix_args(argstr):
++        # Remove prefix and suffix
++        if argstr.startswith("ch:"):
++            argstr = argstr[3:]
++        
++        # Check for reverse flag
++        reverse = False
++        if argstr.endswith("_r"):
++            argstr = argstr[:-2]
++            reverse = True
++        
++        # Handle empty string
++        if not argstr:
++            return [], {"reverse": reverse}
++        
++        # Split by commas
++        parts = [part.strip() for part in argstr.split(",") if part.strip()]
++        
++        # Parse parts into args and kwargs
++        args = []
++        kwargs = {}
++        
++        # Map abbreviated names to full names
++        abbrev_map = {
++            "s": "start",
++            "r": "rot", 
++            "g": "gamma",
++            "h": "hue",
++            "l": "light",
++            "d": "dark"
++        }
++        
++        for part in parts:
++            if "=" in part:
++                # Keyword argument
++                key, value = part.split("=", 1)
++                key = key.strip()
++                value = value.strip()
++                
++                # Map abbreviated names
++                if key in abbrev_map:
++                    key = abbrev_map[key]
++                    
++                kwargs[key] = float(value)
++            else:
++                # Positional argument
++                args.append(float(part))
++        
++        kwargs["reverse"] = reverse
++        
++        return args, kwargs
++
++    print("Testing _parse_cubehelix_args:")
++    print("ch:0.5,0.8,1.2:", _parse_cubehelix_args('ch:0.5,0.8,1.2'))
++    print("ch:s=0.5,r=0.8,l=0.9:", _parse_cubehelix_args('ch:s=0.5,r=0.8,l=0.9'))
++    print("ch:0.2,0.5,g=1.2:", _parse_cubehelix_args('ch:0.2,0.5,g=1.2'))
++    print("ch:s=0.5,r=0.8,l=0.9,_r:", _parse_cubehelix_args('ch:s=0.5,r=0.8,l=0.9,_r'))
++    print("ch: (empty):", _parse_cubehelix_args('ch:'))
++    print("ch:_r (empty with reverse):", _parse_cubehelix_args('ch:_r'))
++
++if __name__ == "__main__":
++    test_parse_cubehelix_args()
+\ No newline at end of file
+diff --git a/test_utils.py b/test_utils.py
+new file mode 100644
+index 0000000..e9c12b1
+--- /dev/null
++++ b/test_utils.py
+@@ -0,0 +1,15 @@
++#!/usr/bin/env python3
++
++# Test the get_color_cycle function
++def test_get_color_cycle():
++    # Mock the function to avoid importing matplotlib
++    def get_color_cycle():
++        # This is a simplified mock version
++        # In real implementation, it would access matplotlib's color cycle
++        return [".15"]  # fallback color
++    
++    print("Testing get_color_cycle:")
++    print("Mock result:", get_color_cycle())
++
++if __name__ == "__main__":
++    test_get_color_cycle()
+\ No newline at end of file

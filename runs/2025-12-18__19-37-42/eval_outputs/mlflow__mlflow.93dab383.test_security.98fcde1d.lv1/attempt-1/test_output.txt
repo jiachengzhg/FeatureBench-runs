@@ -1,0 +1,229 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 30 items
+
+tests/server/test_security.py::test_default_allowed_hosts FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [  3%]
+tests/server/test_security.py::test_custom_allowed_hosts PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [  6%]
+tests/server/test_security.py::test_dns_rebinding_protection[localhost-200-None] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 10%]
+tests/server/test_security.py::test_dns_rebinding_protection[127.0.0.1-200-None] PASSED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 13%]
+tests/server/test_security.py::test_dns_rebinding_protection[evil.attacker.com-403-Invalid Host header] PASSED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 16%]
+tests/server/test_security.py::test_cors_protection[POST-http://localhost:3000-http://localhost:3000] PASSED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 20%]
+tests/server/test_security.py::test_cors_protection[POST-http://evil.com-None] PASSED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 23%]
+tests/server/test_security.py::test_cors_protection[POST-None-None] PASSED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 26%]
+tests/server/test_security.py::test_cors_protection[GET-http://evil.com-None] PASSED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 30%]
+tests/server/test_security.py::test_insecure_cors_mode PASSED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 33%]
+tests/server/test_security.py::test_preflight_options_request[http://localhost:3000-http://localhost:3000] FAILED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 36%]
+tests/server/test_security.py::test_preflight_options_request[http://evil.com-None] FAILED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 40%]
+tests/server/test_security.py::test_security_headers PASSED | MEM 113.6/944.8 GB | DISK 12486.5/19842.4 GB [ 43%]
+tests/server/test_security.py::test_disable_security_middleware PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 46%]
+tests/server/test_security.py::test_x_frame_options_configuration FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 50%]
+tests/server/test_security.py::test_notebook_trace_renderer_skips_x_frame_options PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 53%]
+tests/server/test_security.py::test_wildcard_hosts PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 56%]
+tests/server/test_security.py::test_endpoint_security_bypass[/health-evil.com-200] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 60%]
+tests/server/test_security.py::test_endpoint_security_bypass[/test-evil.com-403] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 63%]
+tests/server/test_security.py::test_host_validation[192.168.1.1-True] FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 66%]
+tests/server/test_security.py::test_host_validation[10.0.0.1-True] FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 70%]
+tests/server/test_security.py::test_host_validation[172.16.0.1-True] FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 73%]
+tests/server/test_security.py::test_host_validation[127.0.0.1-True] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 76%]
+tests/server/test_security.py::test_host_validation[localhost-True] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 80%]
+tests/server/test_security.py::test_host_validation[[::1]-True] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 83%]
+tests/server/test_security.py::test_host_validation[192.168.1.1:8080-True] FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 86%]
+tests/server/test_security.py::test_host_validation[[::1]:8080-True] FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 90%]
+tests/server/test_security.py::test_host_validation[evil.com-False] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 93%]
+tests/server/test_security.py::test_environment_variable_configuration[MLFLOW_SERVER_CORS_ALLOWED_ORIGINS-http://app1.com,http://app2.com-expected_result0] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [ 96%]
+tests/server/test_security.py::test_environment_variable_configuration[MLFLOW_SERVER_ALLOWED_HOSTS-app1.com,app2.com:8080-expected_result1] PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_default_allowed_hosts __________________________
+tests/server/test_security.py:14: in test_default_allowed_hosts
+    assert "localhost:*" in hosts
+E   AssertionError: assert 'localhost:*' in ['localhost', '127.0.0.1', '0.0.0.0', '[::1]']
+        hosts      = ['localhost', '127.0.0.1', '0.0.0.0', '[::1]']
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+_ test_preflight_options_request[http://localhost:3000-http://localhost:3000] __
+tests/server/test_security.py:107: in test_preflight_options_request
+    assert response.status_code == 200
+E   assert 204 == 200
+E    +  where 204 = <TestResponse streamed [204 NO CONTENT]>.status_code
+        client     = <Client <Flask 'tests.server.conftest'>>
+        expected_cors_header = 'http://localhost:3000'
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6d9a80e750>
+        origin     = 'http://localhost:3000'
+        response   = <TestResponse streamed [204 NO CONTENT]>
+        test_app   = <Flask 'tests.server.conftest'>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+_____________ test_preflight_options_request[http://evil.com-None] _____________
+tests/server/test_security.py:107: in test_preflight_options_request
+    assert response.status_code == 200
+E   assert 204 == 200
+E    +  where 204 = <TestResponse streamed [204 NO CONTENT]>.status_code
+        client     = <Client <Flask 'tests.server.conftest'>>
+        expected_cors_header = None
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6d9a864ad0>
+        origin     = 'http://evil.com'
+        response   = <TestResponse streamed [204 NO CONTENT]>
+        test_app   = <Flask 'tests.server.conftest'>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+______________________ test_x_frame_options_configuration ______________________
+tests/server/test_security.py:159: in test_x_frame_options_configuration
+    assert "X-Frame-Options" not in response.headers
+E   AssertionError: assert 'X-Frame-Options' not in Headers([('Content-Type', 'text/html; charset=utf-8'), ('Content-Length', '2'), ('X-Content-Type-Options', 'nosniff'), ('X-Frame-Options', 'NONE'), ('Access-Control-Allow-Origin', '0.0.0.0'), ('Access-Control-Allow-Credentials', 'true'), ('Vary', 'Origin')])
+E    +  where Headers([('Content-Type', 'text/html; charset=utf-8'), ('Content-Length', '2'), ('X-Content-Type-Options', 'nosniff'), ('X-Frame-Options', 'NONE'), ('Access-Control-Allow-Origin', '0.0.0.0'), ('Access-Control-Allow-Credentials', 'true'), ('Vary', 'Origin')]) = <TestResponse streamed [200 OK]>.headers
+        app        = <Flask 'tests.server.test_security'>
+        app2       = <Flask 'tests.server.test_security'>
+        client     = <Client <Flask 'tests.server.test_security'>>
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6d9a803f10>
+        response   = <TestResponse streamed [200 OK]>
+        test       = <function test_x_frame_options_configuration.<locals>.test at 0x7f6d9a9c6c00>
+        test2      = <function test_x_frame_options_configuration.<locals>.test2 at 0x7f6d9a9c4400>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_host_validation[192.168.1.1-True] ____________________
+tests/server/test_security.py:241: in test_host_validation
+    assert is_allowed_host_header(hosts, hostname) == expected_valid
+E   AssertionError: assert False == True
+E    +  where False = is_allowed_host_header(['localhost', '127.0.0.1', '0.0.0.0', '[::1]'], '192.168.1.1')
+        expected_valid = True
+        hostname   = '192.168.1.1'
+        hosts      = ['localhost', '127.0.0.1', '0.0.0.0', '[::1]']
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________ test_host_validation[10.0.0.1-True] ______________________
+tests/server/test_security.py:241: in test_host_validation
+    assert is_allowed_host_header(hosts, hostname) == expected_valid
+E   AssertionError: assert False == True
+E    +  where False = is_allowed_host_header(['localhost', '127.0.0.1', '0.0.0.0', '[::1]'], '10.0.0.1')
+        expected_valid = True
+        hostname   = '10.0.0.1'
+        hosts      = ['localhost', '127.0.0.1', '0.0.0.0', '[::1]']
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_host_validation[172.16.0.1-True] _____________________
+tests/server/test_security.py:241: in test_host_validation
+    assert is_allowed_host_header(hosts, hostname) == expected_valid
+E   AssertionError: assert False == True
+E    +  where False = is_allowed_host_header(['localhost', '127.0.0.1', '0.0.0.0', '[::1]'], '172.16.0.1')
+        expected_valid = True
+        hostname   = '172.16.0.1'
+        hosts      = ['localhost', '127.0.0.1', '0.0.0.0', '[::1]']
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+_________________ test_host_validation[192.168.1.1:8080-True] __________________
+tests/server/test_security.py:241: in test_host_validation
+    assert is_allowed_host_header(hosts, hostname) == expected_valid
+E   AssertionError: assert False == True
+E    +  where False = is_allowed_host_header(['localhost', '127.0.0.1', '0.0.0.0', '[::1]'], '192.168.1.1:8080')
+        expected_valid = True
+        hostname   = '192.168.1.1:8080'
+        hosts      = ['localhost', '127.0.0.1', '0.0.0.0', '[::1]']
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:59:00 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_host_validation[[::1]:8080-True] _____________________
+tests/server/test_security.py:241: in test_host_validation
+    assert is_allowed_host_header(hosts, hostname) == expected_valid
+E   AssertionError: assert False == True
+E    +  where False = is_allowed_host_header(['localhost', '127.0.0.1', '0.0.0.0', '[::1]'], '[::1]:8080')
+        expected_valid = True
+        hostname   = '[::1]:8080'
+        hosts      = ['localhost', '127.0.0.1', '0.0.0.0', '[::1]']
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:59:00 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+___ test_dns_rebinding_protection[evil.attacker.com-403-Invalid Host header] ___
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 05:58:59 WARNING mlflow.server.security: Invalid host header: evil.attacker.com
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+______________ test_endpoint_security_bypass[/test-evil.com-403] _______________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 05:58:59 WARNING mlflow.server.security: Invalid host header: evil.com
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:58:59 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:59:00 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:59:00 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:59:00 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+0.01s call     tests/server/test_security.py::test_x_frame_options_configuration
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/server/test_security.py::test_default_allowed_hosts' 'tests/server/test_security.py::test_preflight_options_request[http://localhost:3000-http://localhost:3000]' 'tests/server/test_security.py::test_preflight_options_request[http://evil.com-None]' 'tests/server/test_security.py::test_x_frame_options_configuration' 'tests/server/test_security.py::test_host_validation[192.168.1.1-True]' 'tests/server/test_security.py::test_host_validation[10.0.0.1-True]' 'tests/server/test_security.py::test_host_validation[172.16.0.1-True]' 'tests/server/test_security.py::test_host_validation[192.168.1.1:8080-True]' 'tests/server/test_security.py::test_host_validation[[::1]:8080-True]'
+
+=========================== short test summary info ============================
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_custom_allowed_hosts
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_dns_rebinding_protection[localhost-200-None]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_dns_rebinding_protection[127.0.0.1-200-None]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_dns_rebinding_protection[evil.attacker.com-403-Invalid Host header]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_cors_protection[POST-http://localhost:3000-http://localhost:3000]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_cors_protection[POST-http://evil.com-None]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_cors_protection[POST-None-None]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_cors_protection[GET-http://evil.com-None]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_insecure_cors_mode
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_security_headers
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_disable_security_middleware
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_notebook_trace_renderer_skips_x_frame_options
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_wildcard_hosts
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_endpoint_security_bypass[/health-evil.com-200]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_endpoint_security_bypass[/test-evil.com-403]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[127.0.0.1-True]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[localhost-True]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[[::1]-True]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[evil.com-False]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_environment_variable_configuration[MLFLOW_SERVER_CORS_ALLOWED_ORIGINS-http://app1.com,http://app2.com-expected_result0]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_environment_variable_configuration[MLFLOW_SERVER_ALLOWED_HOSTS-app1.com,app2.com:8080-expected_result1]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_default_allowed_hosts
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_preflight_options_request[http://localhost:3000-http://localhost:3000]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_preflight_options_request[http://evil.com-None]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_x_frame_options_configuration
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[192.168.1.1-True]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[10.0.0.1-True]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[172.16.0.1-True]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[192.168.1.1:8080-True]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.5/19842.4 GB tests/server/test_security.py::test_host_validation[[::1]:8080-True]
+========================= 9 failed, 21 passed in 0.41s =========================

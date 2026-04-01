@@ -1,0 +1,209 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 13 items
+
+tests/workspaces/test_config.py FFFFFF.FFFFFF                            [100%]
+
+=================================== FAILURES ===================================
+______ TestWorkspaceConfiguration.test_workspace_members_editable_install ______
+/testbed/tests/workspaces/test_config.py:41: in test_workspace_members_editable_install
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+__________ TestWorkspaceConfiguration.test_workspace_exclude_patterns __________
+/testbed/tests/workspaces/test_config.py:83: in test_workspace_exclude_patterns
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+___ TestWorkspaceConfiguration.test_workspace_parallel_dependency_resolution ___
+/testbed/tests/workspaces/test_config.py:116: in test_workspace_parallel_dependency_resolution
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+__________ TestWorkspaceConfiguration.test_workspace_member_features ___________
+/testbed/tests/workspaces/test_config.py:152: in test_workspace_member_features
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+________ TestWorkspaceConfiguration.test_workspace_no_members_fallback _________
+/testbed/tests/workspaces/test_config.py:171: in test_workspace_no_members_fallback
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+_____ TestWorkspaceConfiguration.test_workspace_cross_member_dependencies ______
+/testbed/tests/workspaces/test_config.py:214: in test_workspace_cross_member_dependencies
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+____ TestWorkspaceConfiguration.test_environment_specific_workspace_slices _____
+/testbed/tests/workspaces/test_config.py:306: in test_environment_specific_workspace_slices
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+___________ TestWorkspaceConfiguration.test_workspace_test_matrices ____________
+/testbed/tests/workspaces/test_config.py:352: in test_workspace_test_matrices
+    result = hatch("env", "show", "test")
+/testbed/tests/conftest.py:55: in __call__
+    return self.invoke(self._command, args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/testing.py:504: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1406: in main
+    rv = self.invoke(ctx)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1873: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1873: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1269: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:824: in invoke
+    return callback(*args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/decorators.py:46: in new_func
+    return f(get_current_context().obj, *args, **kwargs)
+/testbed/src/hatch/cli/env/show.py:200: in show
+    app.display_table(
+E   AttributeError: 'Application' object has no attribute 'display_table'. Did you mean: 'display_debug'?
+________ TestWorkspaceConfiguration.test_workspace_library_with_plugins ________
+/testbed/tests/workspaces/test_config.py:447: in test_workspace_library_with_plugins
+    result = hatch("env", "create", "full")
+/testbed/tests/conftest.py:55: in __call__
+    return self.invoke(self._command, args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/testing.py:504: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1406: in main
+    rv = self.invoke(ctx)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1873: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1873: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1269: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:824: in invoke
+    return callback(*args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/decorators.py:46: in new_func
+    return f(get_current_context().obj, *args, **kwargs)
+/testbed/src/hatch/cli/env/create.py:38: in create
+    app.project.prepare_environment(environment)
+/testbed/src/hatch/project/core.py:222: in prepare_environment
+    new_dep_hash = environment.dependency_hash()
+/testbed/src/hatch/env/plugin/interface.py:760: in dependency_hash
+    return hash_dependencies(self.all_dependencies_complex)
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:400: in all_dependencies_complex
+    local_deps = list(self.local_dependencies_complex)
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:342: in local_dependencies_complex
+    if self.workspace.members:
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:1225: in members
+    for member_path in find_members(root, relative_path.split(os.sep)):
+E   NameError: name 'find_members' is not defined
+_____ TestWorkspaceConfiguration.test_workspace_multi_service_application ______
+/testbed/tests/workspaces/test_config.py:553: in test_workspace_multi_service_application
+    result = hatch("env", "create", "api")
+/testbed/tests/conftest.py:55: in __call__
+    return self.invoke(self._command, args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/testing.py:504: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1406: in main
+    rv = self.invoke(ctx)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1873: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1873: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1269: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:824: in invoke
+    return callback(*args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/decorators.py:46: in new_func
+    return f(get_current_context().obj, *args, **kwargs)
+/testbed/src/hatch/cli/env/create.py:38: in create
+    app.project.prepare_environment(environment)
+/testbed/src/hatch/project/core.py:222: in prepare_environment
+    new_dep_hash = environment.dependency_hash()
+/testbed/src/hatch/env/plugin/interface.py:760: in dependency_hash
+    return hash_dependencies(self.all_dependencies_complex)
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:400: in all_dependencies_complex
+    local_deps = list(self.local_dependencies_complex)
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:342: in local_dependencies_complex
+    if self.workspace.members:
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:1180: in members
+    normalized_feature = normalize_project_name(feature)
+E   NameError: name 'normalize_project_name' is not defined
+______ TestWorkspaceConfiguration.test_workspace_documentation_generation ______
+/testbed/tests/workspaces/test_config.py:611: in test_workspace_documentation_generation
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result SystemExit(1)>.exit_code
+________ TestWorkspaceConfiguration.test_workspace_development_workflow ________
+/testbed/tests/workspaces/test_config.py:694: in test_workspace_development_workflow
+    result = hatch("env", "create", "dev")
+/testbed/tests/conftest.py:55: in __call__
+    return self.invoke(self._command, args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/testing.py:504: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1406: in main
+    rv = self.invoke(ctx)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1873: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1873: in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:1269: in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/core.py:824: in invoke
+    return callback(*args, **kwargs)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/click/decorators.py:46: in new_func
+    return f(get_current_context().obj, *args, **kwargs)
+/testbed/src/hatch/cli/env/create.py:38: in create
+    app.project.prepare_environment(environment)
+/testbed/src/hatch/project/core.py:222: in prepare_environment
+    new_dep_hash = environment.dependency_hash()
+/testbed/src/hatch/env/plugin/interface.py:760: in dependency_hash
+    return hash_dependencies(self.all_dependencies_complex)
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:400: in all_dependencies_complex
+    local_deps = list(self.local_dependencies_complex)
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:342: in local_dependencies_complex
+    if self.workspace.members:
+/opt/miniconda3/envs/testbed/lib/python3.10/functools.py:981: in __get__
+    val = self.func(instance)
+/testbed/src/hatch/env/plugin/interface.py:1225: in members
+    for member_path in find_members(root, relative_path.split(os.sep)):
+E   NameError: name 'find_members' is not defined
+==================================== PASSES ====================================
+_________ TestWorkspaceConfiguration.test_workspace_build_all_members __________
+----------------------------- Captured stderr call -----------------------------
+dist/workspace_root-0.1.0.tar.gz
+dist/workspace_root-0.1.0-py2.py3-none-any.whl
+=========================== short test summary info ============================
+PASSED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_build_all_members
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_members_editable_install
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_exclude_patterns
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_parallel_dependency_resolution
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_member_features
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_no_members_fallback
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_cross_member_dependencies
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_environment_specific_workspace_slices
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_test_matrices
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_library_with_plugins
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_multi_service_application
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_documentation_generation
+FAILED tests/workspaces/test_config.py::TestWorkspaceConfiguration::test_workspace_development_workflow
+========================= 12 failed, 1 passed in 2.29s =========================

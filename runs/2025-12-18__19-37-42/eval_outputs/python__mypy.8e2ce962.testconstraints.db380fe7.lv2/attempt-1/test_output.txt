@@ -1,0 +1,116 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 10 items
+
+mypy/test/testconstraints.py FFF.FFFFF.                                  [100%]
+
+=================================== FAILURES ===================================
+__________________ ConstraintsSuite.test_basic_type_var_tuple __________________
+mypy/test/testconstraints.py:34: in test_basic_type_var_tuple
+    assert set(
+E   assert {1 :> tuple[A...: tuple[A, B]} == {Constraint(T... tuple[A, B])}
+E     
+E     Extra items in the left set:
+E     1 :> tuple[A, B]
+E     1 <: tuple[A, B]
+E     Extra items in the right set:
+E     Constraint(Ts`1 :> tuple[A, B])
+E     Constraint(Ts`1 <: tuple[A, B])
+E     Use -v to get more diff
+______________ ConstraintsSuite.test_basic_type_var_tuple_subtype ______________
+mypy/test/testconstraints.py:26: in test_basic_type_var_tuple_subtype
+    assert infer_constraints(
+E   assert [1 <: tuple[A, B]] == [Constraint(T... tuple[A, B])]
+E     
+E     At index 0 diff: 1 <: tuple[A, B] != Constraint(Ts`1 <: tuple[A, B])
+E     Use -v to get more diff
+__________________ ConstraintsSuite.test_basic_type_variable ___________________
+mypy/test/testconstraints.py:20: in test_basic_type_variable
+    assert infer_constraints(fx.gt, fx.ga, direction) == [
+E   assert [1 <: A] == [Constraint(T`1 <: A)]
+E     
+E     At index 0 diff: 1 <: A != Constraint(T`1 <: A)
+E     Use -v to get more diff
+_________ ConstraintsSuite.test_type_var_tuple_with_prefix_and_suffix __________
+mypy/test/testconstraints.py:49: in test_type_var_tuple_with_prefix_and_suffix
+    assert set(
+E   AssertionError: assert {1 <: tuple[B...B, C], 1 :> A} == {Constraint(T...int(S`2 :> D)}
+E     
+E     Extra items in the left set:
+E     1 <: tuple[B, C]
+E     2 :> D
+E     1 :> tuple[B, C]
+E     1 :> A
+E     Extra items in the right set:...
+E     
+E     ...Full output truncated (5 lines hidden), use '-vv' to show
+________________ ConstraintsSuite.test_unpack_homogeneous_tuple ________________
+mypy/test/testconstraints.py:68: in test_unpack_homogeneous_tuple
+    assert set(
+E   AssertionError: assert {1 <: B, 1 <:... :> B, 1 :> A} == {Constraint(T...int(T`1 :> B)}
+E     
+E     Extra items in the left set:
+E     1 <: B
+E     1 <: A
+E     1 :> B
+E     1 :> A
+E     Extra items in the right set:...
+E     
+E     ...Full output truncated (5 lines hidden), use '-vv' to show
+____ ConstraintsSuite.test_unpack_homogeneous_tuple_with_prefix_and_suffix _____
+mypy/test/testconstraints.py:83: in test_unpack_homogeneous_tuple_with_prefix_and_suffix
+    assert set(
+E   AssertionError: assert {3 :> D, 2 <:... <: B, 2 :> C} == {Constraint(S...int(T`1 :> A)}
+E     
+E     Extra items in the left set:
+E     2 :> C
+E     2 <: C
+E     2 :> B
+E     1 :> A
+E     2 <: B...
+E     
+E     ...Full output truncated (9 lines hidden), use '-vv' to show
+_____________ ConstraintsSuite.test_unpack_tuple_length_non_match ______________
+mypy/test/testconstraints.py:117: in test_unpack_tuple_length_non_match
+    assert set(
+E   assert {3 :> A, 3 :> D} == {Constraint(U...int(U`3 :> D)}
+E     
+E     Extra items in the left set:
+E     3 :> A
+E     3 :> D
+E     Extra items in the right set:
+E     Constraint(U`3 :> A)
+E     Constraint(U`3 :> D)
+E     Use -v to get more diff
+_____________ ConstraintsSuite.test_unpack_with_prefix_and_suffix ______________
+mypy/test/testconstraints.py:100: in test_unpack_with_prefix_and_suffix
+    assert set(
+E   AssertionError: assert {3 :> A, 2 <:... :> C, 1 <: B} == {Constraint(U...int(T`1 :> B)}
+E     
+E     Extra items in the left set:
+E     3 :> A
+E     2 <: C
+E     3 :> D
+E     1 :> B
+E     2 :> C...
+E     
+E     ...Full output truncated (9 lines hidden), use '-vv' to show
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED mypy/test/testconstraints.py::ConstraintsSuite::test_no_type_variables
+PASSED mypy/test/testconstraints.py::ConstraintsSuite::test_var_length_tuple_with_fixed_length_tuple
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_basic_type_var_tuple
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_basic_type_var_tuple_subtype
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_basic_type_variable
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_type_var_tuple_with_prefix_and_suffix
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_unpack_homogeneous_tuple
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_unpack_homogeneous_tuple_with_prefix_and_suffix
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_unpack_tuple_length_non_match
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_unpack_with_prefix_and_suffix
+========================= 8 failed, 2 passed in 0.61s ==========================

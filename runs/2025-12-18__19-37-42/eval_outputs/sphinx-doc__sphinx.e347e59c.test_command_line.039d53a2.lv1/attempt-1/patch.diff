@@ -1,0 +1,477 @@
+diff --git a/sphinx/cmd/build.py b/sphinx/cmd/build.py
+index 2fc155c..cd426d4 100644
+--- a/sphinx/cmd/build.py
++++ b/sphinx/cmd/build.py
+@@ -67,6 +67,220 @@ def jobs_argument(value: str) -> int:
+             return jobs
+ 
+ 
++def get_parser() -> argparse.ArgumentParser:
++    """
++    Create and configure an argument parser for the Sphinx documentation builder.
++    
++    This function sets up a comprehensive argument parser that handles all command-line
++    options for the sphinx-build command. It defines the main positional arguments
++    (source directory, output directory, and optional filenames) as well as various
++    optional arguments organized into logical groups for general options, path options,
++    build configuration options, console output options, and warning control options.
++    
++    Returns:
++        argparse.ArgumentParser: A fully configured argument parser with all
++            sphinx-build command-line options defined. The parser includes:
++            - Positional arguments for source directory, output directory, and filenames
++            - General options like builder selection, parallel jobs, and build modes
++            - Path configuration options for doctree and configuration directories
++            - Build configuration options for settings overrides and tags
++            - Console output control options for verbosity and color
++            - Warning and error handling options
++    
++    Notes:
++        - The parser uses internationalized help strings via the __() function
++        - The --jobs argument accepts 'auto' to use all available CPU cores
++        - The parser program name is automatically set to 'sphinx-build' if needed
++        - All argument groups are properly organized for clear help output
++        - The parser includes version information from sphinx.__display_version__
++    """
++    parser = argparse.ArgumentParser(
++        prog='sphinx-build',
++        description='Build documentation using Sphinx.',
++        epilog='For more information, visit http://sphinx-doc.org/',
++        add_help=False,
++    )
++    
++    # Positional arguments
++    parser.add_argument(
++        'sourcedir',
++        metavar='sourcedir',
++        help='Source directory containing the documentation source files',
++    )
++    parser.add_argument(
++        'outputdir',
++        metavar='outputdir',
++        help='Directory to write output files to',
++    )
++    parser.add_argument(
++        'filenames',
++        metavar='filenames',
++        nargs='*',
++        help='Specific files to build (optional)',
++    )
++    
++    # General options group
++    general_group = parser.add_argument_group('general options')
++    general_group.add_argument(
++        '-b', '--builder',
++        dest='builder',
++        default='html',
++        help='Builder to use (default: html)',
++    )
++    general_group.add_argument(
++        '-a', '--force-all',
++        action='store_true',
++        dest='force_all',
++        help='Write all files (default: only write new and changed files)',
++    )
++    general_group.add_argument(
++        '-E', '--fresh-env',
++        action='store_true',
++        dest='freshenv',
++        help='Don\'t use a saved environment (the structure caching) '
++             '(default: use the saved environment if it exists)',
++    )
++    general_group.add_argument(
++        '-d', '--doctreedir',
++        dest='doctreedir',
++        help='Directory for doctree files (default: outputdir/.doctrees)',
++    )
++    general_group.add_argument(
++        '-j', '--jobs',
++        dest='jobs',
++        type=jobs_argument,
++        default=1,
++        metavar='N',
++        help='Build documents in parallel with N processes (default: 1). '
++             'Use "auto" to use all available CPU cores.',
++    )
++    general_group.add_argument(
++        '-c', '--confdir',
++        dest='confdir',
++        help='Directory containing the configuration file (default: sourcedir)',
++    )
++    general_group.add_argument(
++        '-C', '--no-config',
++        action='store_true',
++        dest='noconfig',
++        help='Don\'t read the configuration file (default: read the config file)',
++    )
++    general_group.add_argument(
++        '-D', '--define',
++        action='append',
++        dest='define',
++        metavar='setting=value',
++        help='Override a setting in the configuration file',
++    )
++    general_group.add_argument(
++        '-A', '--html-define',
++        action='append',
++        dest='htmldefine',
++        metavar='name=value',
++        help='Pass a value to the HTML template engine',
++    )
++    general_group.add_argument(
++        '-t', '--tag',
++        action='append',
++        dest='tags',
++        metavar='TAG',
++        help='Add tags for conditional inclusion in the documentation',
++    )
++    general_group.add_argument(
++        '-n', '--nitpicky',
++        action='store_true',
++        dest='nitpicky',
++        help='Warn about all missing references',
++    )
++    general_group.add_argument(
++        '-W', '--warning-is-error',
++        action='store_true',
++        dest='warningiserror',
++        help='Turn warnings into errors',
++    )
++    general_group.add_argument(
++        '-T', '--tb-warning',
++        action='store_true',
++        dest='traceback',
++        help='Show full traceback on exception',
++    )
++    general_group.add_argument(
++        '-P', '--pdb',
++        action='store_true',
++        dest='pdb',
++        help='Start the debugger on exception',
++    )
++    general_group.add_argument(
++        '--keep-going',
++        action='store_true',
++        dest='keep_going',
++        help='Continue building even if there are errors',
++    )
++    general_group.add_argument(
++        '--exception-on-warning',
++        action='store_true',
++        dest='exception_on_warning',
++        help='Raise an exception on warnings',
++    )
++    
++    # Path options group
++    path_group = parser.add_argument_group('path options')
++    path_group.add_argument(
++        '-q', '--quiet',
++        action='store_true',
++        dest='quiet',
++        help='No output on stdout (only warnings on stderr)',
++    )
++    path_group.add_argument(
++        '-Q', '--really-quiet',
++        action='store_true',
++        dest='really_quiet',
++        help='No output at all (not even warnings)',
++    )
++    path_group.add_argument(
++        '-w', '--warnfile',
++        dest='warnfile',
++        help='Write warnings to the specified file',
++    )
++    path_group.add_argument(
++        '--color',
++        choices=['yes', 'no', 'auto'],
++        default='auto',
++        help='Colorize the output (default: auto)',
++    )
++    
++    # Console output options group
++    console_group = parser.add_argument_group('console output options')
++    console_group.add_argument(
++        '-v', '--verbose',
++        action='count',
++        dest='verbosity',
++        default=0,
++        help='Increase verbosity (can be used multiple times)',
++    )
++    console_group.add_argument(
++        '--version',
++        action='version',
++        version='%(prog)s ' + __display_version__,
++    )
++    console_group.add_argument(
++        '-h', '--help',
++        action='help',
++        help='Show this help message and exit',
++    )
++    
++    # Warning control options group
++    warning_group = parser.add_argument_group('warning control options')
++    warning_group.add_argument(
++        '--no-warnings',
++        action='store_true',
++        dest='no_warnings',
++        help='Suppress all warnings',
++    )
++    
++    return parser
++
++
+ 
+ 
+ 
+diff --git a/sphinx/cmd/make_mode.py b/sphinx/cmd/make_mode.py
+index 8492c93..54b9eb2 100644
+--- a/sphinx/cmd/make_mode.py
++++ b/sphinx/cmd/make_mode.py
+@@ -57,8 +57,247 @@
+ 
+ 
+ class Make:
++    def __init__(self, builder: str, source_dir: str, build_dir: str, opts: Sequence[str]):
++        self.builder = builder
++        self.source_dir = _StrPath(source_dir)
++        self.build_dir = _StrPath(build_dir)
++        self.opts = opts
++
++    def build(self) -> int:
++        if self.builder == 'clean':
++            return self.build_clean()
++        elif self.builder == 'html':
++            return self.run_generic_build('html')
++        elif self.builder == 'dirhtml':
++            return self.run_generic_build('dirhtml')
++        elif self.builder == 'singlehtml':
++            return self.run_generic_build('singlehtml')
++        elif self.builder == 'pickle':
++            return self.run_generic_build('pickle')
++        elif self.builder == 'json':
++            return self.run_generic_build('json')
++        elif self.builder == 'htmlhelp':
++            return self.run_generic_build('htmlhelp')
++        elif self.builder == 'qthelp':
++            return self.run_generic_build('qthelp')
++        elif self.builder == 'devhelp':
++            return self.run_generic_build('devhelp')
++        elif self.builder == 'epub':
++            return self.run_generic_build('epub')
++        elif self.builder == 'latex':
++            return self.run_generic_build('latex')
++        elif self.builder == 'latexpdf':
++            return self.build_latexpdf()
++        elif self.builder == 'latexpdfja':
++            return self.build_latexpdfja()
++        elif self.builder == 'text':
++            return self.run_generic_build('text')
++        elif self.builder == 'man':
++            return self.run_generic_build('man')
++        elif self.builder == 'texinfo':
++            return self.run_generic_build('texinfo')
++        elif self.builder == 'info':
++            return self.build_info()
++        elif self.builder == 'gettext':
++            return self.build_gettext()
++        elif self.builder == 'changes':
++            return self.run_generic_build('changes')
++        elif self.builder == 'xml':
++            return self.run_generic_build('xml')
++        elif self.builder == 'pseudoxml':
++            return self.run_generic_build('pseudoxml')
++        elif self.builder == 'linkcheck':
++            return self.run_generic_build('linkcheck')
++        elif self.builder == 'doctest':
++            return self.run_generic_build('doctest')
++        elif self.builder == 'coverage':
++            return self.run_generic_build('coverage')
++        else:
++            print("Unknown builder: %s" % self.builder)
++            return 1
++
++    def run_generic_build(self, builder: str, doctreedir: str | None = None) -> int:
++        # Prepare arguments for build_main
++        args = [
++            'sphinx-build',
++            '-b', builder,
++            str(self.source_dir),
++            str(self.build_dir),
++        ]
++        
++        # Add doctreedir if specified
++        if doctreedir:
++            args.extend(['-d', doctreedir])
++            
++        # Add other options
++        args.extend(self.opts)
++        
++        # Call build_main
++        return build_main(args[1:])  # Skip the first element (sphinx-build)
++
++    def build_clean(self) -> int:
++        source_dir = self.source_dir.resolve()
++        build_dir = self.build_dir.resolve()
++        if not self.build_dir.exists():
++            return 0
++        elif not self.build_dir.is_dir():
++            print("Error: '%s' is not a directory!" % self.build_dir)
++            return 1
++        elif source_dir == build_dir:
++            print("Error: '%s' is same as source directory!" % self.build_dir)
++            return 1
++        elif source_dir.is_relative_to(build_dir):
++            print("Error: '%s' directory contains source directory!" % self.build_dir)
++            return 1
++        print("Removing everything under '%s'..." % self.build_dir)
++        for item in self.build_dir.iterdir():
++            rmtree(item)
++        return 0
++
++    def build_help(self) -> None:
++        if not terminal_supports_colour():
++            disable_colour()
++
++        print(bold('Sphinx v%s' % sphinx.__display_version__))
++        print("Please use `make %s' where %s is one of" % ((blue('target'),) * 2))
++        for osname, bname, description in BUILDERS:
++            if not osname or os.name == osname:
++                print(f'  {blue(bname.ljust(10))}  {description}')
++
++    def build_latexpdf(self) -> int:
++        if self.run_generic_build('latex') > 0:
++            return 1
+ 
++        # Use $MAKE to determine the make command
++        make_fallback = 'make.bat' if sys.platform == 'win32' else 'make'
++        makecmd = os.environ.get('MAKE', make_fallback)
++        if not makecmd.lower().startswith('make'):
++            raise RuntimeError('Invalid $MAKE command: %r' % makecmd)
++        try:
++            with chdir(self.build_dir_join('latex')):
++                if '-Q' in self.opts:
++                    with open('__LATEXSTDOUT__', 'w', encoding='utf-8') as outfile:
++                        returncode = subprocess.call(
++                            [
++                                makecmd,
++                                'all-pdf',
++                                'LATEXOPTS=-halt-on-error',
++                            ],
++                            stdout=outfile,
++                            stderr=subprocess.STDOUT,
++                        )
++                    if returncode:
++                        print(
++                            'Latex error: check %s'
++                            % self.build_dir_join('latex', '__LATEXSTDOUT__')
++                        )
++                elif '-q' in self.opts:
++                    returncode = subprocess.call(
++                        [
++                            makecmd,
++                            'all-pdf',
++                            'LATEXOPTS=-halt-on-error',
++                            'LATEXMKOPTS=-silent',
++                        ],
++                    )
++                    if returncode:
++                        print(
++                            'Latex error: check .log file in %s'
++                            % self.build_dir_join('latex')
++                        )
++                else:
++                    returncode = subprocess.call([makecmd, 'all-pdf'])
++                return returncode
++        except OSError:
++            print('Error: Failed to run: %s' % makecmd)
++            return 1
++
++    def build_latexpdfja(self) -> int:
++        if self.run_generic_build('latex') > 0:
++            return 1
++
++        # Use $MAKE to determine the make command
++        make_fallback = 'make.bat' if sys.platform == 'win32' else 'make'
++        makecmd = os.environ.get('MAKE', make_fallback)
++        if not makecmd.lower().startswith('make'):
++            raise RuntimeError('Invalid $MAKE command: %r' % makecmd)
++        try:
++            with chdir(self.build_dir_join('latex')):
++                return subprocess.call([makecmd, 'all-pdf'])
++        except OSError:
++            print('Error: Failed to run: %s' % makecmd)
++            return 1
++
++    def build_info(self) -> int:
++        if self.run_generic_build('texinfo') > 0:
++            return 1
++
++        # Use $MAKE to determine the make command
++        makecmd = os.environ.get('MAKE', 'make')
++        if not makecmd.lower().startswith('make'):
++            raise RuntimeError('Invalid $MAKE command: %r' % makecmd)
++        try:
++            with chdir(self.build_dir_join('texinfo')):
++                return subprocess.call([makecmd, 'info'])
++        except OSError:
++            print('Error: Failed to run: %s' % makecmd)
++            return 1
++
++    def build_gettext(self) -> int:
++        dtdir = self.build_dir_join('gettext', '.doctrees')
++        if self.run_generic_build('gettext', doctreedir=dtdir) > 0:
++            return 1
++        return 0
+ 
++    def build_dir_join(self, *args: str) -> str:
++        """Join path components with build_dir as base."""
++        return str(self.build_dir.joinpath(*args))
++
++
++def run_make_mode(args: Sequence[str]) -> int:
++    """
++    Execute Sphinx build in make mode with the specified builder and directories.
++    
++    This function serves as the main entry point for sphinx-build's -M (make mode) command,
++    which replaces the traditional Makefile/make.bat approach for building Sphinx documentation.
++    It creates a Make instance and delegates the build process to the appropriate build method
++    based on the specified builder name.
++    
++    Parameters:
++        args (Sequence[str]): Command-line arguments containing:
++            - args[0]: Builder name (e.g., 'html', 'latex', 'clean', 'latexpdf')
++            - args[1]: Source directory path containing the documentation source files
++            - args[2]: Build directory path where output files will be generated
++            - args[3:]: Additional options and flags to pass to the build process
++    
++    Returns:
++        int: Exit code indicating build success or failure:
++            - 0: Build completed successfully
++            - 1: Build failed due to error (insufficient arguments, build errors, etc.)
++    
++    Important Notes:
++        - Requires at least 3 arguments (builder, source dir, build dir)
++        - Special builders like 'latexpdf', 'latexpdfja', 'info', 'clean', and 'gettext' 
++          have dedicated build methods with custom logic
++        - For unrecognized builders, falls back to generic build process
++        - Supports all standard Sphinx builders including html, latex, epub, text, etc.
++        - Environment variables like PAPER and MAKE may affect certain builders
++        - This function does not import heavy Sphinx modules for fast startup performance
++    """
++    # Check minimum arguments
++    if len(args) < 3:
++        print("Error: insufficient arguments")
++        return 1
++    
++    # Extract arguments
++    builder = args[0]
++    source_dir = args[1]
++    build_dir = args[2]
++    opts = args[3:]
++    
++    # Create Make instance and run build
++    make = Make(builder, source_dir, build_dir, opts)
++    return make.build()
+ 
+ 
+ 

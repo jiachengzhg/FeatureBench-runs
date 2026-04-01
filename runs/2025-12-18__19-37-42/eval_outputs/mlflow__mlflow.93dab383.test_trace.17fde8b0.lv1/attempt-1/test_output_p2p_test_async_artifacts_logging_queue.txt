@@ -1,0 +1,89 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+tests/utils/test_async_artifacts_logging_queue.py::test_single_thread_publish_consume_queue PASSED | MEM 99.7/944.8 GB | DISK 12489.1/19842.4 GB [ 20%]
+tests/utils/test_async_artifacts_logging_queue.py::test_queue_activation PASSED | MEM 99.7/944.8 GB | DISK 12489.1/19842.4 GB [ 40%]
+tests/utils/test_async_artifacts_logging_queue.py::test_partial_logging_failed PASSED | MEM 99.7/944.8 GB | DISK 12489.1/19842.4 GB [ 60%]
+tests/utils/test_async_artifacts_logging_queue.py::test_publish_multithread_consume_single_thread PASSED | MEM 100.5/944.8 GB | DISK 12489.3/19842.4 GB [ 80%]
+tests/utils/test_async_artifacts_logging_queue.py::test_async_logging_queue_pickle PASSED | MEM 100.8/944.8 GB | DISK 12489.3/19842.4 GB [100%]
+
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:02 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_partial_logging_failed __________________________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:09:02 ERROR mlflow.utils.async_logging.async_artifacts_logging_queue: Failed to log artifact image_2.png. Exception: Failed to log run data
+2025/12/19 06:09:02 ERROR mlflow.utils.async_logging.async_artifacts_logging_queue: Failed to log artifact image_3.png. Exception: Failed to log run data
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:02 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:14 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:09:16 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+12.00s call     tests/utils/test_async_artifacts_logging_queue.py::test_publish_multithread_consume_single_thread
+2.01s call     tests/utils/test_async_artifacts_logging_queue.py::test_async_logging_queue_pickle
+0.01s call     tests/utils/test_async_artifacts_logging_queue.py::test_single_thread_publish_consume_queue
+
+(7 durations < 0.005s hidden.  Use -vv to show these durations.)
+
+========================= per-file durations (sorted) ==========================
+::group::per-file durations (sorted)
+
+| Rank | File                                                | Duration | Tests | Min    | Max     | Avg    |
+| ---- | --------------------------------------------------- | -------- | ----- | ------ | ------- | ------ |
+| 1    | `tests/utils/test_async_artifacts_logging_queue.py` | 14.03s   | 5     | 0.003s | 12.005s | 2.807s |
+
+::endgroup::
+
+============================== Remaining threads ===============================
+1: <Thread(MLflowAsyncArtifactsLoggingLoop, started daemon 140258498823744)>
+2: <Thread(MLflowAsyncArtifactsLoggingLoop, started daemon 140258515609152)>
+3: <Thread(MLflowAsyncArtifactsLoggingLoop, started daemon 140258490431040)>
+4: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_0, started 140258507216448)>
+5: <Thread(MLflowArtifactsLoggingWorkerPool_0, started daemon 140258524001856)>
+6: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_1, started 140258482038336)>
+7: <Thread(MLflowAsyncArtifactsLoggingLoop, started daemon 140258129737280)>
+8: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_0, started 140258104559168)>
+9: <Thread(MLflowArtifactsLoggingWorkerPool_0, started daemon 140258096166464)>
+10: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_1, started 140258087773760)>
+11: <Thread(MLflowAsyncArtifactsLoggingLoop, started daemon 140258121344576)>
+12: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_0, started 140258112951872)>
+13: <Thread(MLflowArtifactsLoggingWorkerPool_0, started daemon 140258079381056)>
+14: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_1, started 140257525757504)>
+15: <Thread(MLflowArtifactsLoggingWorkerPool_1, started daemon 140257517364800)>
+16: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_2, started 140257508972096)>
+17: <Thread(MLflowArtifactsLoggingWorkerPool_2, started daemon 140257500579392)>
+18: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_3, started 140257492186688)>
+19: <Thread(MLflowArtifactsLoggingWorkerPool_3, started daemon 140257483793984)>
+20: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_4, started 140257475401280)>
+21: <Thread(MLflowArtifactsLoggingWorkerPool_4, started daemon 140256988886592)>
+22: <Thread(MLflowAsyncArtifactsLoggingLoop, started daemon 140256980493888)>
+23: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_0, started 140256972101184)>
+24: <Thread(MLflowArtifactsLoggingWorkerPool_0, started daemon 140256963708480)>
+25: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_1, started 140256955315776)>
+26: <Thread(MLflowArtifactsLoggingWorkerPool_1, started daemon 140256946923072)>
+27: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_2, started 140256938530368)>
+28: <Thread(MLflowArtifactsLoggingWorkerPool_2, started daemon 140256452015680)>
+29: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_3, started 140256443622976)>
+30: <Thread(MLflowArtifactsLoggingWorkerPool_3, started daemon 140256435230272)>
+31: <Thread(MLflowAsyncArtifactsLoggingStatusCheck_4, started 140256426837568)>
+32: <Thread(MLflowArtifactsLoggingWorkerPool_4, started daemon 140256418444864)>
+=========================== short test summary info ============================
+PASSED | MEM 100.8/944.8 GB | DISK 12489.3/19842.4 GB tests/utils/test_async_artifacts_logging_queue.py::test_single_thread_publish_consume_queue
+PASSED | MEM 100.8/944.8 GB | DISK 12489.3/19842.4 GB tests/utils/test_async_artifacts_logging_queue.py::test_queue_activation
+PASSED | MEM 100.8/944.8 GB | DISK 12489.3/19842.4 GB tests/utils/test_async_artifacts_logging_queue.py::test_partial_logging_failed
+PASSED | MEM 100.8/944.8 GB | DISK 12489.3/19842.4 GB tests/utils/test_async_artifacts_logging_queue.py::test_publish_multithread_consume_single_thread
+PASSED | MEM 100.8/944.8 GB | DISK 12489.3/19842.4 GB tests/utils/test_async_artifacts_logging_queue.py::test_async_logging_queue_pickle
+============================== 5 passed in 14.08s ==============================

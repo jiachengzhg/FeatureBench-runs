@@ -1,0 +1,690 @@
+diff --git a/agent_code.egg-info/PKG-INFO b/agent_code.egg-info/PKG-INFO
+new file mode 100644
+index 0000000..10ffa57
+--- /dev/null
++++ b/agent_code.egg-info/PKG-INFO
+@@ -0,0 +1,3 @@
++Metadata-Version: 2.4
++Name: agent_code
++Version: 0.1
+diff --git a/agent_code.egg-info/SOURCES.txt b/agent_code.egg-info/SOURCES.txt
+new file mode 100644
+index 0000000..292a2f2
+--- /dev/null
++++ b/agent_code.egg-info/SOURCES.txt
+@@ -0,0 +1,7 @@
++README.md
++setup.py
++agent_code/__init__.py
++agent_code.egg-info/PKG-INFO
++agent_code.egg-info/SOURCES.txt
++agent_code.egg-info/dependency_links.txt
++agent_code.egg-info/top_level.txt
+\ No newline at end of file
+diff --git a/agent_code.egg-info/dependency_links.txt b/agent_code.egg-info/dependency_links.txt
+new file mode 100644
+index 0000000..8b13789
+--- /dev/null
++++ b/agent_code.egg-info/dependency_links.txt
+@@ -0,0 +1 @@
++
+diff --git a/agent_code.egg-info/top_level.txt b/agent_code.egg-info/top_level.txt
+new file mode 100644
+index 0000000..ca7f879
+--- /dev/null
++++ b/agent_code.egg-info/top_level.txt
+@@ -0,0 +1 @@
++agent_code
+diff --git a/agent_code/__init__.py b/agent_code/__init__.py
+new file mode 100644
+index 0000000..b363b7b
+--- /dev/null
++++ b/agent_code/__init__.py
+@@ -0,0 +1,230 @@
++"""
++Statistical Correlation Analysis for Trace Data
++"""
++
++from dataclasses import dataclass
++from typing import Optional
++import math
++
++# Define constants
++JEFFREYS_PRIOR = 0.5
++
++
++@dataclass
++class NPMIResult:
++    """Dataclass to hold NPMI results."""
++    npmi: float
++    npmi_smoothed: Optional[float]
++
++
++def calculate_npmi_from_counts(joint_count: int, filter1_count: int, filter2_count: int, total_count: int) -> NPMIResult:
++    """
++    Calculate both unsmoothed and smoothed NPMI from count data.
++    
++    Implements the recommended policy for NPMI calculation:
++    - Returns NaN (undefined) when either filter has zero support (n1=0 or n2=0)
++    - Returns -1.0 for unsmoothed when filters never co-occur despite both having support
++    - Calculates smoothed version using Jeffreys prior for robustness
++    
++    NPMI measures the association between two events, normalized to [-1, 1]:
++    - -1: Perfect negative correlation (events never co-occur)
++    - 0: Independence (events occur independently)
++    - 1: Perfect positive correlation (events always co-occur)
++    - NaN: Undefined (when one or both events have zero count)
++    
++    Args:
++        joint_count (int): Number of times both events occur together
++        filter1_count (int): Number of times event 1 occurs
++        filter2_count (int): Number of times event 2 occurs
++        total_count (int): Total number of observations
++    
++    Returns:
++        NPMIResult: A dataclass containing both unsmoothed and smoothed NPMI values.
++            - npmi (float): Unsmoothed NPMI value with explicit -1.0 rule for zero joint count.
++              Returns NaN when undefined (e.g., when filter1_count=0 or filter2_count=0).
++            - npmi_smoothed (float | None): NPMI calculated with Jeffreys prior smoothing (alpha=0.5).
++              More robust for small sample sizes and confidence interval estimation.
++    
++    Raises:
++        No explicit exceptions are raised, but returns NaN values for undefined cases such as:
++        - When total_count <= 0
++        - When either filter1_count or filter2_count is 0
++        - When count values are inconsistent (negative derived counts)
++    
++    Examples:
++        Basic usage with valid counts:
++            result = calculate_npmi_from_counts(10, 20, 15, 100)
++            print(result.npmi)  # Unsmoothed value
++            print(result.npmi_smoothed)  # Smoothed value
++        
++        Perfect negative correlation (events never co-occur):
++            result = calculate_npmi_from_counts(0, 50, 50, 100)
++            print(result.npmi)  # -1.0
++        
++        Undefined case (one filter has zero support):
++            result = calculate_npmi_from_counts(0, 0, 50, 100)
++            print(result.npmi)  # nan
++    """
++    # Validate inputs
++    if total_count <= 0:
++        return NPMIResult(float('nan'), float('nan'))
++    
++    # Construct contingency table
++    n11 = joint_count
++    n10 = filter1_count - joint_count
++    n01 = filter2_count - joint_count
++    n00 = total_count - filter1_count - filter2_count + joint_count
++    
++    # Validate that all contingency table cells are non-negative
++    if n11 < 0 or n10 < 0 or n01 < 0 or n00 < 0:
++        return NPMIResult(float('nan'), float('nan'))
++    
++    # Check for undefined cases
++    if filter1_count == 0 or filter2_count == 0:
++        return NPMIResult(float('nan'), float('nan'))
++    
++    # Calculate unsmoothed NPMI
++    npmi_unsmoothed = _calculate_npmi_unsmoothed(n11, n10, n01, n00, total_count)
++    
++    # Calculate smoothed NPMI
++    npmi_smoothed = calculate_smoothed_npmi(joint_count, filter1_count, filter2_count, total_count, JEFFREYS_PRIOR)
++    
++    return NPMIResult(npmi_unsmoothed, npmi_smoothed)
++
++
++def _calculate_npmi_unsmoothed(n11: int, n10: int, n01: int, n00: int, total_count: int) -> float:
++    """Calculate unsmoothed NPMI."""
++    # Special case: if joint count is 0, but both filters have support, return -1.0
++    if n11 == 0 and (n10 + n01 + n00) > 0:
++        return -1.0
++    
++    # Calculate PMI in log space for numerical stability
++    # PMI = log((n11 * N) / (n1 * n2))
++    # PMI = (log(n11) + log(N)) - (log(n1) + log(n2))
++    
++    # Marginal counts
++    n1 = n11 + n10
++    n2 = n11 + n01
++    
++    # Check for zero probabilities
++    if n11 == 0 or n1 == 0 or n2 == 0 or total_count == 0:
++        return float('nan')
++    
++    # Calculate PMI in log space
++    pmi = (math.log(n11) + math.log(total_count)) - (math.log(n1) + math.log(n2))
++    
++    # Calculate normalization factor
++    # Normalization = -log(P(x,y)) = -(log(n11) - log(N))
++    normalization = -(math.log(n11) - math.log(total_count))
++    
++    # Handle special case where normalization is zero
++    if normalization == 0:
++        return float('nan')
++    
++    # Calculate NPMI
++    npmi = pmi / normalization
++    
++    # Clamp to [-1, 1] range to handle numerical errors
++    npmi = max(-1.0, min(1.0, npmi))
++    
++    return npmi
++
++
++def calculate_smoothed_npmi(joint_count: int, filter1_count: int, filter2_count: int, total_count: int, smoothing: float = JEFFREYS_PRIOR) -> float:
++    """
++    Calculate smoothed NPMI for confidence interval estimation.
++    
++    This function applies additive smoothing (Jeffreys prior by default) to all cells
++    of the contingency table before computing NPMI. The smoothing makes the estimate
++    more robust for small sample sizes and enables proper uncertainty quantification
++    via Dirichlet sampling for confidence intervals.
++    
++    NPMI (Normalized Pointwise Mutual Information) measures the association between
++    two events, normalized to the range [-1, 1]:
++    - -1: Perfect negative correlation (events never co-occur)
++    - 0: Independence (events occur independently) 
++    - 1: Perfect positive correlation (events always co-occur)
++    - NaN: Undefined (when counts are inconsistent or degenerate)
++    
++    The smoothing parameter adds a small constant to each cell of the 2x2 contingency
++    table, which helps avoid extreme values and provides better statistical properties
++    for downstream analysis.
++    
++    Args:
++        joint_count (int): Number of times both events occur together
++        filter1_count (int): Number of times event 1 occurs
++        filter2_count (int): Number of times event 2 occurs  
++        total_count (int): Total number of observations
++        smoothing (float, optional): Additive smoothing parameter applied to all
++            contingency table cells. Defaults to JEFFREYS_PRIOR (0.5), which
++            represents a Jeffreys prior that minimizes bias while providing
++            robust estimates.
++    
++    Returns:
++        float: Smoothed NPMI value in the range [-1, 1], or NaN if the calculation
++            is undefined due to inconsistent counts (e.g., negative cell values in
++            the contingency table) or degenerate cases (e.g., total_count <= 0).
++    
++    Notes:
++        - Unlike the unsmoothed version, this function does not apply the explicit
++          -1.0 rule for zero joint counts, as smoothing naturally handles this case
++        - The function constructs a 2x2 contingency table internally and validates
++          that all cell counts are non-negative
++        - Used primarily for uncertainty quantification and confidence interval
++          estimation rather than point estimates
++        - Returns NaN for mathematically undefined cases rather than sentinel values
++        1. The 2x2 contingency table must be constructed from the four input parameters as follows: n11 = joint_count (both events occur), n10 = filter1_count - joint_count (only event 1 occurs), n01 = filter2_count - joint_count (only event 2 occurs), n00 = total_count - filter1_count - filter2_count + joint_count (neither event occurs).
++        2. Additive smoothing is applied by adding the smoothing parameter to each of the four contingency table cells: n11_s = n11 + smoothing, n10_s = n10 + smoothing, n01_s = n01 + smoothing, n00_s = n00 + smoothing.
++        3. After smoothing, recalculate the total count and marginal counts from the smoothed cells: N = n11_s + n10_s + n01_s + n00_s, n1 = n11_s + n10_s (marginal for event 1), n2 = n11_s + n01_s (marginal for event 2).
++        4. PMI is calculated in log-space using the smoothed values: PMI = (log(n11_s) + log(N)) - (log(n1) + log(n2)), which corresponds to the formula PMI = log((n11_s * N) / (n1 * n2)).
++        5. NPMI is obtained by normalizing PMI with the formula: NPMI = PMI / (-(log(n11_s) - log(N))), ensuring the result is bounded in [-1, 1].
++        6. The function should validate that all derived contingency table cells (n11, n10, n01, n00) are non-negative before applying smoothing; if any cell is negative, the counts are inconsistent and the function should return NaN.
++    """
++    # Validate inputs
++    if total_count <= 0:
++        return float('nan')
++    
++    # Construct contingency table
++    n11 = joint_count
++    n10 = filter1_count - joint_count
++    n01 = filter2_count - joint_count
++    n00 = total_count - filter1_count - filter2_count + joint_count
++    
++    # Validate that all contingency table cells are non-negative
++    if n11 < 0 or n10 < 0 or n01 < 0 or n00 < 0:
++        return float('nan')
++    
++    # Apply smoothing to all cells
++    n11_s = n11 + smoothing
++    n10_s = n10 + smoothing
++    n01_s = n01 + smoothing
++    n00_s = n00 + smoothing
++    
++    # Recalculate total count and marginals
++    total_count_s = n11_s + n10_s + n01_s + n00_s
++    n1_s = n11_s + n10_s
++    n2_s = n11_s + n01_s
++    
++    # Check for zero probabilities after smoothing
++    if n11_s == 0 or n1_s == 0 or n2_s == 0 or total_count_s == 0:
++        return float('nan')
++    
++    # Calculate PMI in log space for numerical stability
++    # PMI = (log(n11_s) + log(N)) - (log(n1_s) + log(n2_s))
++    pmi = (math.log(n11_s) + math.log(total_count_s)) - (math.log(n1_s) + math.log(n2_s))
++    
++    # Calculate normalization factor
++    # Normalization = -log(P(x,y)) = -(log(n11_s) - log(N))
++    normalization = -(math.log(n11_s) - math.log(total_count_s))
++    
++    # Handle special case where normalization is zero
++    if normalization == 0:
++        return float('nan')
++    
++    # Calculate NPMI
++    npmi = pmi / normalization
++    
++    # Clamp to [-1, 1] range to handle numerical errors
++    npmi = max(-1.0, min(1.0, npmi))
++    
++    return npmi
+\ No newline at end of file
+diff --git a/build/lib/agent_code/__init__.py b/build/lib/agent_code/__init__.py
+new file mode 100644
+index 0000000..b363b7b
+--- /dev/null
++++ b/build/lib/agent_code/__init__.py
+@@ -0,0 +1,230 @@
++"""
++Statistical Correlation Analysis for Trace Data
++"""
++
++from dataclasses import dataclass
++from typing import Optional
++import math
++
++# Define constants
++JEFFREYS_PRIOR = 0.5
++
++
++@dataclass
++class NPMIResult:
++    """Dataclass to hold NPMI results."""
++    npmi: float
++    npmi_smoothed: Optional[float]
++
++
++def calculate_npmi_from_counts(joint_count: int, filter1_count: int, filter2_count: int, total_count: int) -> NPMIResult:
++    """
++    Calculate both unsmoothed and smoothed NPMI from count data.
++    
++    Implements the recommended policy for NPMI calculation:
++    - Returns NaN (undefined) when either filter has zero support (n1=0 or n2=0)
++    - Returns -1.0 for unsmoothed when filters never co-occur despite both having support
++    - Calculates smoothed version using Jeffreys prior for robustness
++    
++    NPMI measures the association between two events, normalized to [-1, 1]:
++    - -1: Perfect negative correlation (events never co-occur)
++    - 0: Independence (events occur independently)
++    - 1: Perfect positive correlation (events always co-occur)
++    - NaN: Undefined (when one or both events have zero count)
++    
++    Args:
++        joint_count (int): Number of times both events occur together
++        filter1_count (int): Number of times event 1 occurs
++        filter2_count (int): Number of times event 2 occurs
++        total_count (int): Total number of observations
++    
++    Returns:
++        NPMIResult: A dataclass containing both unsmoothed and smoothed NPMI values.
++            - npmi (float): Unsmoothed NPMI value with explicit -1.0 rule for zero joint count.
++              Returns NaN when undefined (e.g., when filter1_count=0 or filter2_count=0).
++            - npmi_smoothed (float | None): NPMI calculated with Jeffreys prior smoothing (alpha=0.5).
++              More robust for small sample sizes and confidence interval estimation.
++    
++    Raises:
++        No explicit exceptions are raised, but returns NaN values for undefined cases such as:
++        - When total_count <= 0
++        - When either filter1_count or filter2_count is 0
++        - When count values are inconsistent (negative derived counts)
++    
++    Examples:
++        Basic usage with valid counts:
++            result = calculate_npmi_from_counts(10, 20, 15, 100)
++            print(result.npmi)  # Unsmoothed value
++            print(result.npmi_smoothed)  # Smoothed value
++        
++        Perfect negative correlation (events never co-occur):
++            result = calculate_npmi_from_counts(0, 50, 50, 100)
++            print(result.npmi)  # -1.0
++        
++        Undefined case (one filter has zero support):
++            result = calculate_npmi_from_counts(0, 0, 50, 100)
++            print(result.npmi)  # nan
++    """
++    # Validate inputs
++    if total_count <= 0:
++        return NPMIResult(float('nan'), float('nan'))
++    
++    # Construct contingency table
++    n11 = joint_count
++    n10 = filter1_count - joint_count
++    n01 = filter2_count - joint_count
++    n00 = total_count - filter1_count - filter2_count + joint_count
++    
++    # Validate that all contingency table cells are non-negative
++    if n11 < 0 or n10 < 0 or n01 < 0 or n00 < 0:
++        return NPMIResult(float('nan'), float('nan'))
++    
++    # Check for undefined cases
++    if filter1_count == 0 or filter2_count == 0:
++        return NPMIResult(float('nan'), float('nan'))
++    
++    # Calculate unsmoothed NPMI
++    npmi_unsmoothed = _calculate_npmi_unsmoothed(n11, n10, n01, n00, total_count)
++    
++    # Calculate smoothed NPMI
++    npmi_smoothed = calculate_smoothed_npmi(joint_count, filter1_count, filter2_count, total_count, JEFFREYS_PRIOR)
++    
++    return NPMIResult(npmi_unsmoothed, npmi_smoothed)
++
++
++def _calculate_npmi_unsmoothed(n11: int, n10: int, n01: int, n00: int, total_count: int) -> float:
++    """Calculate unsmoothed NPMI."""
++    # Special case: if joint count is 0, but both filters have support, return -1.0
++    if n11 == 0 and (n10 + n01 + n00) > 0:
++        return -1.0
++    
++    # Calculate PMI in log space for numerical stability
++    # PMI = log((n11 * N) / (n1 * n2))
++    # PMI = (log(n11) + log(N)) - (log(n1) + log(n2))
++    
++    # Marginal counts
++    n1 = n11 + n10
++    n2 = n11 + n01
++    
++    # Check for zero probabilities
++    if n11 == 0 or n1 == 0 or n2 == 0 or total_count == 0:
++        return float('nan')
++    
++    # Calculate PMI in log space
++    pmi = (math.log(n11) + math.log(total_count)) - (math.log(n1) + math.log(n2))
++    
++    # Calculate normalization factor
++    # Normalization = -log(P(x,y)) = -(log(n11) - log(N))
++    normalization = -(math.log(n11) - math.log(total_count))
++    
++    # Handle special case where normalization is zero
++    if normalization == 0:
++        return float('nan')
++    
++    # Calculate NPMI
++    npmi = pmi / normalization
++    
++    # Clamp to [-1, 1] range to handle numerical errors
++    npmi = max(-1.0, min(1.0, npmi))
++    
++    return npmi
++
++
++def calculate_smoothed_npmi(joint_count: int, filter1_count: int, filter2_count: int, total_count: int, smoothing: float = JEFFREYS_PRIOR) -> float:
++    """
++    Calculate smoothed NPMI for confidence interval estimation.
++    
++    This function applies additive smoothing (Jeffreys prior by default) to all cells
++    of the contingency table before computing NPMI. The smoothing makes the estimate
++    more robust for small sample sizes and enables proper uncertainty quantification
++    via Dirichlet sampling for confidence intervals.
++    
++    NPMI (Normalized Pointwise Mutual Information) measures the association between
++    two events, normalized to the range [-1, 1]:
++    - -1: Perfect negative correlation (events never co-occur)
++    - 0: Independence (events occur independently) 
++    - 1: Perfect positive correlation (events always co-occur)
++    - NaN: Undefined (when counts are inconsistent or degenerate)
++    
++    The smoothing parameter adds a small constant to each cell of the 2x2 contingency
++    table, which helps avoid extreme values and provides better statistical properties
++    for downstream analysis.
++    
++    Args:
++        joint_count (int): Number of times both events occur together
++        filter1_count (int): Number of times event 1 occurs
++        filter2_count (int): Number of times event 2 occurs  
++        total_count (int): Total number of observations
++        smoothing (float, optional): Additive smoothing parameter applied to all
++            contingency table cells. Defaults to JEFFREYS_PRIOR (0.5), which
++            represents a Jeffreys prior that minimizes bias while providing
++            robust estimates.
++    
++    Returns:
++        float: Smoothed NPMI value in the range [-1, 1], or NaN if the calculation
++            is undefined due to inconsistent counts (e.g., negative cell values in
++            the contingency table) or degenerate cases (e.g., total_count <= 0).
++    
++    Notes:
++        - Unlike the unsmoothed version, this function does not apply the explicit
++          -1.0 rule for zero joint counts, as smoothing naturally handles this case
++        - The function constructs a 2x2 contingency table internally and validates
++          that all cell counts are non-negative
++        - Used primarily for uncertainty quantification and confidence interval
++          estimation rather than point estimates
++        - Returns NaN for mathematically undefined cases rather than sentinel values
++        1. The 2x2 contingency table must be constructed from the four input parameters as follows: n11 = joint_count (both events occur), n10 = filter1_count - joint_count (only event 1 occurs), n01 = filter2_count - joint_count (only event 2 occurs), n00 = total_count - filter1_count - filter2_count + joint_count (neither event occurs).
++        2. Additive smoothing is applied by adding the smoothing parameter to each of the four contingency table cells: n11_s = n11 + smoothing, n10_s = n10 + smoothing, n01_s = n01 + smoothing, n00_s = n00 + smoothing.
++        3. After smoothing, recalculate the total count and marginal counts from the smoothed cells: N = n11_s + n10_s + n01_s + n00_s, n1 = n11_s + n10_s (marginal for event 1), n2 = n11_s + n01_s (marginal for event 2).
++        4. PMI is calculated in log-space using the smoothed values: PMI = (log(n11_s) + log(N)) - (log(n1) + log(n2)), which corresponds to the formula PMI = log((n11_s * N) / (n1 * n2)).
++        5. NPMI is obtained by normalizing PMI with the formula: NPMI = PMI / (-(log(n11_s) - log(N))), ensuring the result is bounded in [-1, 1].
++        6. The function should validate that all derived contingency table cells (n11, n10, n01, n00) are non-negative before applying smoothing; if any cell is negative, the counts are inconsistent and the function should return NaN.
++    """
++    # Validate inputs
++    if total_count <= 0:
++        return float('nan')
++    
++    # Construct contingency table
++    n11 = joint_count
++    n10 = filter1_count - joint_count
++    n01 = filter2_count - joint_count
++    n00 = total_count - filter1_count - filter2_count + joint_count
++    
++    # Validate that all contingency table cells are non-negative
++    if n11 < 0 or n10 < 0 or n01 < 0 or n00 < 0:
++        return float('nan')
++    
++    # Apply smoothing to all cells
++    n11_s = n11 + smoothing
++    n10_s = n10 + smoothing
++    n01_s = n01 + smoothing
++    n00_s = n00 + smoothing
++    
++    # Recalculate total count and marginals
++    total_count_s = n11_s + n10_s + n01_s + n00_s
++    n1_s = n11_s + n10_s
++    n2_s = n11_s + n01_s
++    
++    # Check for zero probabilities after smoothing
++    if n11_s == 0 or n1_s == 0 or n2_s == 0 or total_count_s == 0:
++        return float('nan')
++    
++    # Calculate PMI in log space for numerical stability
++    # PMI = (log(n11_s) + log(N)) - (log(n1_s) + log(n2_s))
++    pmi = (math.log(n11_s) + math.log(total_count_s)) - (math.log(n1_s) + math.log(n2_s))
++    
++    # Calculate normalization factor
++    # Normalization = -log(P(x,y)) = -(log(n11_s) - log(N))
++    normalization = -(math.log(n11_s) - math.log(total_count_s))
++    
++    # Handle special case where normalization is zero
++    if normalization == 0:
++        return float('nan')
++    
++    # Calculate NPMI
++    npmi = pmi / normalization
++    
++    # Clamp to [-1, 1] range to handle numerical errors
++    npmi = max(-1.0, min(1.0, npmi))
++    
++    return npmi
+\ No newline at end of file
+diff --git a/comprehensive_test.py b/comprehensive_test.py
+new file mode 100644
+index 0000000..db2c792
+--- /dev/null
++++ b/comprehensive_test.py
+@@ -0,0 +1,83 @@
++#!/usr/bin/env python3
++"""Comprehensive test script for NPMI implementation."""
++
++import sys
++import os
++sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'agent_code'))
++
++from agent_code import calculate_npmi_from_counts, calculate_smoothed_npmi, NPMIResult
++import math
++
++def test_comprehensive():
++    """Run comprehensive tests."""
++    print("Running comprehensive tests...")
++    
++    # Test 1: Perfect positive correlation (both events always occur together)
++    print("1. Testing perfect positive correlation...")
++    result = calculate_npmi_from_counts(50, 50, 50, 100)
++    print(f"   Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert abs(result.npmi - 1.0) < 1e-10, f"Expected 1.0, got {result.npmi}"
++    # For smoothed version, it should be close to 1.0 but not exactly due to smoothing
++    assert result.npmi_smoothed > 0.9, f"Expected close to 1.0, got {result.npmi_smoothed}"
++    print("   ✓ Passed")
++    
++    # Test 2: Independence (events occur independently)
++    print("2. Testing independence...")
++    result = calculate_npmi_from_counts(25, 50, 50, 100)
++    print(f"   Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert result.npmi > -0.1 and result.npmi < 0.1, f"Expected near 0, got {result.npmi}"
++    assert result.npmi_smoothed > -0.1 and result.npmi_smoothed < 0.1, f"Expected near 0, got {result.npmi_smoothed}"
++    print("   ✓ Passed")
++    
++    # Test 3: Zero joint count with non-zero marginals
++    print("3. Testing zero joint count with non-zero marginals...")
++    result = calculate_npmi_from_counts(0, 50, 50, 100)
++    print(f"   Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert result.npmi == -1.0, f"Expected -1.0, got {result.npmi}"
++    print("   ✓ Passed")
++    
++    # Test 4: All zeros
++    print("4. Testing all zeros...")
++    result = calculate_npmi_from_counts(0, 0, 0, 100)
++    print(f"   Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert math.isnan(result.npmi), f"Expected NaN, got {result.npmi}"
++    assert math.isnan(result.npmi_smoothed), f"Expected NaN, got {result.npmi_smoothed}"
++    print("   ✓ Passed")
++    
++    # Test 5: Negative counts (should be invalid)
++    print("5. Testing negative counts...")
++    result = calculate_npmi_from_counts(10, 5, 10, 100)  # Invalid: joint > filter1
++    print(f"   Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert math.isnan(result.npmi), f"Expected NaN, got {result.npmi}"
++    assert math.isnan(result.npmi_smoothed), f"Expected NaN, got {result.npmi_smoothed}"
++    print("   ✓ Passed")
++    
++    # Test 6: Very small numbers
++    print("6. Testing very small numbers...")
++    result = calculate_npmi_from_counts(1, 10, 10, 100)
++    print(f"   Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert not math.isnan(result.npmi), f"Expected valid number, got NaN"
++    assert not math.isnan(result.npmi_smoothed), f"Expected valid number, got NaN"
++    print("   ✓ Passed")
++    
++    # Test 7: Direct smoothed NPMI function
++    print("7. Testing direct smoothed NPMI function...")
++    npmi = calculate_smoothed_npmi(10, 20, 15, 100, 0.5)
++    print(f"   Smoothed NPMI: {npmi}")
++    assert not math.isnan(npmi), f"Expected valid number, got NaN"
++    print("   ✓ Passed")
++    
++    # Test 8: Different smoothing parameter
++    print("8. Testing different smoothing parameter...")
++    npmi1 = calculate_smoothed_npmi(10, 20, 15, 100, 0.1)
++    npmi2 = calculate_smoothed_npmi(10, 20, 15, 100, 1.0)
++    print(f"   Smoothing 0.1: {npmi1}")
++    print(f"   Smoothing 1.0: {npmi2}")
++    assert not math.isnan(npmi1), f"Expected valid number, got NaN"
++    assert not math.isnan(npmi2), f"Expected valid number, got NaN"
++    print("   ✓ Passed")
++    
++    print("\nAll comprehensive tests passed! ✓")
++
++if __name__ == "__main__":
++    test_comprehensive()
+\ No newline at end of file
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..b2ab9e9
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,6 @@
++from setuptools import setup, find_packages
++setup(
++    name="agent_code",
++    version="0.1",
++    packages=find_packages(),
++)
+\ No newline at end of file
+diff --git a/test_npmi.py b/test_npmi.py
+new file mode 100644
+index 0000000..3a7bd88
+--- /dev/null
++++ b/test_npmi.py
+@@ -0,0 +1,69 @@
++#!/usr/bin/env python3
++"""Test script for NPMI implementation."""
++
++import sys
++import os
++sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'agent_code'))
++
++from agent_code import calculate_npmi_from_counts, calculate_smoothed_npmi, NPMIResult
++import math
++
++def test_basic_usage():
++    """Test basic usage with valid counts."""
++    print("Testing basic usage...")
++    result = calculate_npmi_from_counts(10, 20, 15, 100)
++    print(f"Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert not math.isnan(result.npmi)
++    assert not math.isnan(result.npmi_smoothed)
++    print("✓ Basic usage test passed")
++
++def test_perfect_negative_correlation():
++    """Test perfect negative correlation (events never co-occur)."""
++    print("Testing perfect negative correlation...")
++    result = calculate_npmi_from_counts(0, 50, 50, 100)
++    print(f"Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert result.npmi == -1.0
++    assert not math.isnan(result.npmi_smoothed)
++    print("✓ Perfect negative correlation test passed")
++
++def test_undefined_case():
++    """Test undefined case (one filter has zero support)."""
++    print("Testing undefined case...")
++    result = calculate_npmi_from_counts(0, 0, 50, 100)
++    print(f"Result: npmi={result.npmi}, npmi_smoothed={result.npmi_smoothed}")
++    assert math.isnan(result.npmi)
++    assert math.isnan(result.npmi_smoothed)
++    print("✓ Undefined case test passed")
++
++def test_smoothed_npmi():
++    """Test the smoothed NPMI function directly."""
++    print("Testing smoothed NPMI function...")
++    npmi_smoothed = calculate_smoothed_npmi(10, 20, 15, 100)
++    print(f"Smoothed NPMI: {npmi_smoothed}")
++    assert not math.isnan(npmi_smoothed)
++    print("✓ Smoothed NPMI test passed")
++
++def test_edge_cases():
++    """Test various edge cases."""
++    print("Testing edge cases...")
++    
++    # Test with zero total count
++    result = calculate_npmi_from_counts(0, 10, 10, 0)
++    assert math.isnan(result.npmi)
++    assert math.isnan(result.npmi_smoothed)
++    
++    # Test with inconsistent counts
++    result = calculate_npmi_from_counts(50, 10, 10, 100)  # Impossible counts
++    assert math.isnan(result.npmi)
++    assert math.isnan(result.npmi_smoothed)
++    
++    print("✓ Edge cases test passed")
++
++if __name__ == "__main__":
++    print("Running NPMI implementation tests...")
++    test_basic_usage()
++    test_perfect_negative_correlation()
++    test_undefined_case()
++    test_smoothed_npmi()
++    test_edge_cases()
++    print("\nAll tests passed! ✓")
+\ No newline at end of file

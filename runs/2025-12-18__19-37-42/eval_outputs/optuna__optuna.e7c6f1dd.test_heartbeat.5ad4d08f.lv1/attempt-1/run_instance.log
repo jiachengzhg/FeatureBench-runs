@@ -1,0 +1,103 @@
+2025-12-19 14:22:35,994 - INFO - ============================================================
+2025-12-19 14:22:35,994 - INFO - Starting evaluation for instance: optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1
+2025-12-19 14:22:35,994 - INFO - Level: 1
+2025-12-19 14:22:35,994 - INFO - Attempt: 1
+2025-12-19 14:22:35,994 - INFO - ============================================================
+2025-12-19 14:22:36,003 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:22:36,003 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_optuna-instance_4dd66aa3
+2025-12-19 14:22:36,006 - INFO - Image docker.io/libercoders/acebench-specs_optuna-instance_4dd66aa3 found locally
+2025-12-19 14:22:36,006 - INFO - Creating container: ace-eval-optuna__optuna-e7c6f1dd-test_heartbeat-5ad4d08f-lv1-attempt-1
+2025-12-19 14:22:36,007 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:22:36,007 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:22:36,472 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:22:36,472 - INFO - Container ace-eval-optuna__optuna-e7c6f1dd-test_heartbeat-5ad4d08f-lv1-attempt-1 created successfully
+2025-12-19 14:22:36,472 - INFO - Starting Level 1 evaluation for optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1
+2025-12-19 14:22:36,472 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:22:36,863 - INFO - Restore project exit code: 0
+2025-12-19 14:22:36,863 - INFO - Output: 
+2025-12-19 14:22:36,863 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:22:36,874 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:22:37,055 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:22:37,055 - INFO - Mask patch output: /tmp/mask_patch.diff:370: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 14:22:37,055 - INFO - Successfully applied mask patch
+2025-12-19 14:22:37,055 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:22:37,069 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:22:37,069 - INFO - Deleting F2P test file: /testbed/tests/storages_tests/test_heartbeat.py
+2025-12-19 14:22:37,208 - INFO - Successfully deleted F2P test file: /testbed/tests/storages_tests/test_heartbeat.py
+2025-12-19 14:22:37,208 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:22:38,339 - INFO - Step 4: Applying agent patch
+2025-12-19 14:22:38,349 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:22:38,496 - INFO - Patch apply exit code: 0
+2025-12-19 14:22:38,496 - INFO - Patch output: /tmp/agent_patch.diff:17: trailing whitespace.
+    
+/tmp/agent_patch.diff:20: trailing whitespace.
+    
+/tmp/agent_patch.diff:24: trailing whitespace.
+    
+/tmp/agent_patch.diff:28: trailing whitespace.
+    
+/tmp/agent_patch.diff:113: trailing whitespace.
+    
+Checking patch optuna/_experimental.py...
+Checking patch optuna/storages/_callbacks.py...
+Checking patch optuna/storages/_heartbeat.py...
+Applied patch optuna/_experimental.py cleanly.
+Applied patch optuna/storages/_callbacks.py cleanly.
+Applied patch optuna/storages/_heartbeat.py cleanly.
+warning: squelched 45 whitespace errors
+warning: 50 lines applied after fixing whitespace errors.
+
+2025-12-19 14:22:38,496 - INFO - >>>>> Applied Patch
+2025-12-19 14:22:38,496 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:22:38,497 - INFO - F2P test path: /testbed/tests/storages_tests/test_heartbeat.py
+2025-12-19 14:22:38,650 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:22:38,650 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:22:38,787 - INFO - Reverse apply exit code: 0
+2025-12-19 14:22:38,787 - INFO - Reverse apply output: 
+2025-12-19 14:22:38,787 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:22:38,787 - INFO - Step 6: Running tests
+2025-12-19 14:22:38,787 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:22:38,788 - INFO - Test timeout: 600s
+2025-12-19 14:22:38,788 - INFO - Running F2P test: /testbed/tests/storages_tests/test_heartbeat.py
+2025-12-19 14:22:47,568 - INFO - F2P test exit code: 1
+2025-12-19 14:22:47,568 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 28 items
+
+tests/storages_tests/test_heartbeat.py FFFF..FFFFFFFFFFFFFFFFFFFFFF      [100%]
+
+=================================== FAILURES ===================================
+_______________ test_repeatedly_
+2025-12-19 14:22:47,568 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1/attempt-1/test_output.txt
+2025-12-19 14:22:47,568 - INFO - Running 5 P2P tests
+2025-12-19 14:22:47,568 - INFO - Running P2P test: /testbed/tests/gp_tests/test_batched_lbfgsb.py
+2025-12-19 14:22:49,953 - INFO - P2P test /testbed/tests/gp_tests/test_batched_lbfgsb.py exit code: 0
+2025-12-19 14:22:49,953 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1/attempt-1/test_output_p2p_test_batched_lbfgsb.txt
+2025-12-19 14:22:49,954 - INFO - Running P2P test: /testbed/tests/visualization_tests/test_utils.py
+2025-12-19 14:22:54,644 - INFO - P2P test /testbed/tests/visualization_tests/test_utils.py exit code: 0
+2025-12-19 14:22:54,644 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1/attempt-1/test_output_p2p_test_utils.txt
+2025-12-19 14:22:54,644 - INFO - Running P2P test: /testbed/tests/samplers_tests/test_lazy_random_state.py
+2025-12-19 14:22:55,445 - INFO - P2P test /testbed/tests/samplers_tests/test_lazy_random_state.py exit code: 0
+2025-12-19 14:22:55,445 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1/attempt-1/test_output_p2p_test_lazy_random_state.txt
+2025-12-19 14:22:55,445 - INFO - Running P2P test: /testbed/tests/study_tests/test_dataframe.py
+2025-12-19 14:23:04,638 - INFO - P2P test /testbed/tests/study_tests/test_dataframe.py exit code: 0
+2025-12-19 14:23:04,639 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1/attempt-1/test_output_p2p_test_dataframe.txt
+2025-12-19 14:23:04,639 - INFO - Running P2P test: /testbed/tests/importance_tests/pedanova_tests/test_evaluator.py
+2025-12-19 14:23:06,378 - INFO - P2P test /testbed/tests/importance_tests/pedanova_tests/test_evaluator.py exit code: 0
+2025-12-19 14:23:06,379 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1/attempt-1/test_output_p2p_test_evaluator.txt
+2025-12-19 14:23:06,382 - INFO - ============================================================
+2025-12-19 14:23:06,382 - INFO - Evaluation completed for optuna__optuna.e7c6f1dd.test_heartbeat.5ad4d08f.lv1
+2025-12-19 14:23:06,382 - INFO - Resolved: False
+2025-12-19 14:23:06,382 - INFO - F2P Pass rate: 0.0714
+2025-12-19 14:23:06,382 - INFO - ============================================================
+2025-12-19 14:23:06,382 - INFO - Stopping and removing container
+2025-12-19 14:23:16,758 - INFO - Container removed successfully

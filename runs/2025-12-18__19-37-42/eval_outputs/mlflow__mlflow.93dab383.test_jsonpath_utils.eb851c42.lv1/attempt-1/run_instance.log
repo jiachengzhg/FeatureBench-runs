@@ -1,0 +1,99 @@
+2025-12-19 13:57:09,343 - INFO - ============================================================
+2025-12-19 13:57:09,344 - INFO - Starting evaluation for instance: mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1
+2025-12-19 13:57:09,344 - INFO - Level: 1
+2025-12-19 13:57:09,344 - INFO - Attempt: 1
+2025-12-19 13:57:09,344 - INFO - ============================================================
+2025-12-19 13:57:09,353 - INFO - Docker runtime config: shm_size=4g, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 13:57:09,353 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e
+2025-12-19 13:57:09,355 - INFO - Image docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e found locally
+2025-12-19 13:57:09,355 - INFO - Creating container: ace-eval-mlflow__mlflow-93dab383-test_jsonpath_utils-eb851c42-lv1-attempt-1
+2025-12-19 13:57:09,355 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 13:57:09,356 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 13:57:09,356 - INFO - Using shared memory size: 4g
+2025-12-19 13:57:09,863 - INFO - Container ace-eval-mlflow__mlflow-93dab383-test_jsonpath_utils-eb851c42-lv1-attempt-1 created successfully
+2025-12-19 13:57:09,863 - INFO - Starting Level 1 evaluation for mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1
+2025-12-19 13:57:09,863 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 13:57:11,775 - INFO - Restore project exit code: 0
+2025-12-19 13:57:11,775 - INFO - Output: 
+2025-12-19 13:57:11,775 - INFO - Step 2: Applying patch to mask files
+2025-12-19 13:57:11,783 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 13:57:11,933 - INFO - Mask patch apply exit code: 0
+2025-12-19 13:57:11,933 - INFO - Mask patch output: /tmp/mask_patch.diff:316: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 13:57:11,933 - INFO - Successfully applied mask patch
+2025-12-19 13:57:11,933 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 13:57:11,945 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 13:57:11,946 - INFO - Deleting F2P test file: /testbed/tests/utils/test_jsonpath_utils.py
+2025-12-19 13:57:12,085 - INFO - Successfully deleted F2P test file: /testbed/tests/utils/test_jsonpath_utils.py
+2025-12-19 13:57:12,085 - INFO - Step 3: Reinitializing git repository
+2025-12-19 13:57:45,979 - INFO - Step 4: Applying agent patch
+2025-12-19 13:57:45,991 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 13:57:46,142 - INFO - Patch apply exit code: 0
+2025-12-19 13:57:46,142 - INFO - Patch output: /tmp/agent_patch.diff:17: trailing whitespace.
+    
+/tmp/agent_patch.diff:22: trailing whitespace.
+    
+/tmp/agent_patch.diff:26: trailing whitespace.
+    
+/tmp/agent_patch.diff:39: trailing whitespace.
+    
+/tmp/agent_patch.diff:46: trailing whitespace.
+    
+Checking patch mlflow/utils/jsonpath_utils.py...
+Checking patch simple_test.py...
+Checking patch tests/utils/test_jsonpath_utils.py...
+Applied patch mlflow/utils/jsonpath_utils.py cleanly.
+Applied patch simple_test.py cleanly.
+Applied patch tests/utils/test_jsonpath_utils.py cleanly.
+warning: squelched 63 whitespace errors
+warning: 68 lines applied after fixing whitespace errors.
+
+2025-12-19 13:57:46,142 - INFO - >>>>> Applied Patch
+2025-12-19 13:57:46,142 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 13:57:46,143 - INFO - F2P test path: /testbed/tests/utils/test_jsonpath_utils.py
+2025-12-19 13:57:46,309 - INFO - Delete F2P file exit code: 0
+2025-12-19 13:57:46,309 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 13:57:46,456 - INFO - Reverse apply exit code: 0
+2025-12-19 13:57:46,456 - INFO - Reverse apply output: 
+2025-12-19 13:57:46,456 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 13:57:46,456 - INFO - Step 6: Running tests
+2025-12-19 13:57:46,456 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 13:57:46,456 - INFO - Test timeout: 1200s
+2025-12-19 13:57:46,456 - INFO - Running F2P test: /testbed/tests/utils/test_jsonpath_utils.py
+2025-12-19 13:57:49,525 - INFO - F2P test exit code: 1
+2025-12-19 13:57:49,525 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_d
+2025-12-19 13:57:49,526 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1/attempt-1/test_output.txt
+2025-12-19 13:57:49,526 - INFO - Running 5 P2P tests
+2025-12-19 13:57:49,526 - INFO - Running P2P test: /testbed/tests/tracing/export/test_inference_table_exporter.py
+2025-12-19 13:57:51,704 - INFO - P2P test /testbed/tests/tracing/export/test_inference_table_exporter.py exit code: 0
+2025-12-19 13:57:51,704 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1/attempt-1/test_output_p2p_test_inference_table_exporter.txt
+2025-12-19 13:57:51,704 - INFO - Running P2P test: /testbed/tests/tracing/utils/test_environment.py
+2025-12-19 13:57:53,741 - INFO - P2P test /testbed/tests/tracing/utils/test_environment.py exit code: 0
+2025-12-19 13:57:53,741 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1/attempt-1/test_output_p2p_test_environment.txt
+2025-12-19 13:57:53,741 - INFO - Running P2P test: /testbed/tests/utils/test_utils.py
+2025-12-19 13:57:55,790 - INFO - P2P test /testbed/tests/utils/test_utils.py exit code: 0
+2025-12-19 13:57:55,791 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1/attempt-1/test_output_p2p_test_utils.txt
+2025-12-19 13:57:55,791 - INFO - Running P2P test: /testbed/tests/integration/async_logging/test_async_logging_integration.py
+2025-12-19 13:58:08,297 - INFO - P2P test /testbed/tests/integration/async_logging/test_async_logging_integration.py exit code: 0
+2025-12-19 13:58:08,298 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1/attempt-1/test_output_p2p_test_async_logging_integration.txt
+2025-12-19 13:58:08,298 - INFO - Running P2P test: /testbed/tests/utils/test_class_utils.py
+2025-12-19 13:58:10,167 - INFO - P2P test /testbed/tests/utils/test_class_utils.py exit code: 0
+2025-12-19 13:58:10,167 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1/attempt-1/test_output_p2p_test_class_utils.txt
+2025-12-19 13:58:10,168 - INFO - ============================================================
+2025-12-19 13:58:10,168 - INFO - Evaluation completed for mlflow__mlflow.93dab383.test_jsonpath_utils.eb851c42.lv1
+2025-12-19 13:58:10,168 - INFO - Resolved: False
+2025-12-19 13:58:10,168 - INFO - F2P Pass rate: 0.88
+2025-12-19 13:58:10,168 - INFO - ============================================================
+2025-12-19 13:58:10,168 - INFO - Stopping and removing container
+2025-12-19 13:58:21,739 - INFO - Container removed successfully

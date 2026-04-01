@@ -1,0 +1,131 @@
+ImportError while loading conftest '/testbed/conftest.py'.
+conftest.py:27: in <module>
+    from transformers.testing_utils import (
+src/transformers/testing_utils.py:53: in <module>
+    from transformers import Trainer
+src/transformers/utils/import_utils.py:1933: in __getattr__
+    module = self._get_module(self._class_to_module[name])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/utils/import_utils.py:1963: in _get_module
+    raise e
+src/transformers/utils/import_utils.py:1961: in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/trainer.py:208: in <module>
+    from peft import PeftModel
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/peft/__init__.py:17: in <module>
+    from .auto import (
+/opt/miniconda3/envs/testbed/lib/python3.12/site-packages/peft/auto.py:21: in <module>
+    from transformers import (
+src/transformers/utils/import_utils.py:1933: in __getattr__
+    module = self._get_module(self._class_to_module[name])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/utils/import_utils.py:1963: in _get_module
+    raise e
+src/transformers/utils/import_utils.py:1961: in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/auto/tokenization_auto.py:923: in <module>
+    class AutoTokenizer:
+src/transformers/models/auto/tokenization_auto.py:938: in AutoTokenizer
+    @replace_list_option_in_docstrings(TOKENIZER_MAPPING_NAMES)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/transformers/models/auto/configuration_auto.py:1202: in docstring_decorator
+    raise ValueError(
+E   ValueError: The function <function AutoTokenizer.from_pretrained at 0x7faf74499620> should have an empty 'List options' in its docstring as placeholder, current docstring is:
+E
+E           Instantiate one of the tokenizer classes of the library from a pretrained model vocabulary.
+E
+E           The tokenizer class to instantiate is selected based on the `model_type` property of the config object (either
+E           passed as an argument or loaded from `pretrained_model_name_or_path` if possible), or when it's missing, by
+E           falling back to using pattern matching on `pretrained_model_name_or_path`.
+E
+E           Args:
+E               pretrained_model_name_or_path (`str` or `os.PathLike`):
+E                   Can be either:
+E                   - A string, the *model id* of a predefined tokenizer hosted inside a model repo on huggingface.co.
+E                   - A path to a *directory* containing vocabulary files required by the tokenizer, for instance saved
+E                     using the [`~PreTrainedTokenizer.save_pretrained`] method, e.g., `./my_model_directory/`.
+E                   - A path or url to a single saved vocabulary file if and only if the tokenizer only requires a
+E                     single vocabulary file (like Bert or XLNet), e.g.: `./my_model_directory/vocab.txt`. (Not
+E                     applicable to all derived classes)
+E               *inputs (additional positional arguments, *optional*):
+E                   Will be passed along to the Tokenizer `__init__()` method.
+E               config ([`PreTrainedConfig`], *optional*):
+E                   The configuration object used to determine the tokenizer class to instantiate.
+E               cache_dir (`str` or `os.PathLike`, *optional*):
+E                   Path to a directory in which a downloaded pretrained model configuration should be cached if the
+E                   standard cache should not be used.
+E               force_download (`bool`, *optional*, defaults to `False`):
+E                   Whether or not to force the (re-)download the model weights and configuration files and override the
+E                   cached versions if they exist.
+E               proxies (`dict[str, str]`, *optional*):
+E                   A dictionary of proxy servers to use by protocol or endpoint, e.g., `{'http': 'foo.bar:3128',
+E                   'http://hostname': 'foo.bar:4012'}`. The proxies are used on each request.
+E               revision (`str`, *optional*, defaults to `"main"`):
+E                   The specific model version to use. It can be a branch name, a tag name, or a commit id, since we use a
+E                   git-based system for storing models and other artifacts on huggingface.co, so `revision` can be any
+E                   identifier allowed by git.
+E               subfolder (`str`, *optional*):
+E                   In case the relevant files are located inside a subfolder of the model repo on huggingface.co (e.g. for
+E                   facebook/rag-token-base), specify it here.
+E               use_fast (`bool`, *optional*, defaults to `True`):
+E                   Use a [fast Rust-based tokenizer](https://huggingface.co/docs/tokenizers/index) if it is supported for
+E                   a given model. If a fast tokenizer is not available for a given model, a normal Python-based tokenizer
+E                   is returned instead.
+E               tokenizer_type (`str`, *optional*):
+E                   Tokenizer type to be loaded. Should be one of the supported tokenizer types from the TOKENIZER_MAPPING_NAMES.
+E               trust_remote_code (`bool`, *optional*, defaults to `False`):
+E                   Whether or not to allow for custom models defined on the Hub in their own modeling files. This option
+E                   should only be set to `True` for repositories you trust and in which you have read the code, as it will
+E                   execute code present on the Hub on your local machine.
+E               gguf_file (`str`, *optional*):
+E                   The name of the GGUF file to load the tokenizer configuration from, if applicable.
+E               **kwargs (additional keyword arguments, *optional*):
+E                   Will be passed to the Tokenizer `__init__()` method. Can be used to set special tokens like
+E                   `bos_token`, `eos_token`, `unk_token`, `sep_token`, `pad_token`, `cls_token`, `mask_token`,
+E                   `additional_special_tokens`. See parameters in the `__init__()` for more details.
+E
+E           Returns:
+E               Union[PreTrainedTokenizer, PreTrainedTokenizerFast]: An instance of a tokenizer class from the library.
+E                   The exact class depends on the model configuration and the `use_fast` parameter. Returns either a
+E                   slow tokenizer (PreTrainedTokenizer) or a fast tokenizer (PreTrainedTokenizerFast).
+E
+E           Raises:
+E               ValueError:
+E                   - If the passed `tokenizer_type` does not exist in TOKENIZER_MAPPING_NAMES.
+E                   - If the tokenizer class cannot be found or imported.
+E                   - If the configuration class is not recognized for building an AutoTokenizer.
+E                   - If both slow and fast tokenizer classes are None when registering.
+E                   - If required dependencies (like sentencepiece) are missing for certain tokenizers.
+E               OSError: If there are issues with file access or network connectivity when downloading models.
+E
+E           Note:
+E               - When `use_fast=True`, the method will attempt to load a fast tokenizer first. If not available,
+E                 it falls back to the slow tokenizer with a warning.
+E               - The `trust_remote_code=True` option should only be used with trusted repositories as it executes
+E                 remote code on your local machine.
+E               - Some tokenizers require additional dependencies like `sentencepiece` or `tokenizers` to be installed.
+E
+E           Examples:
+E               Basic usage with a pretrained model:
+E
+E               from transformers import AutoTokenizer
+E
+E               # Download vocabulary from huggingface.co and cache
+E               tokenizer = AutoTokenizer.from_pretrained("google-bert/bert-base-uncased")
+E
+E               # Download vocabulary from huggingface.co (user-uploaded) and cache
+E               tokenizer = AutoTokenizer.from_pretrained("dbmdz/bert-base-german-cased")
+E
+E               # Load from a local directory
+E               tokenizer = AutoTokenizer.from_pretrained("./test/bert_saved_model/")
+E
+E               # Download vocabulary and define model-specific arguments
+E               tokenizer = AutoTokenizer.from_pretrained("FacebookAI/roberta-base", add_prefix_space=True)
+E
+E               # Use a specific tokenizer type
+E               tokenizer = AutoTokenizer.from_pretrained("model_name", tokenizer_type="bert")
+E
+E               # Force use of slow tokenizer
+E               tokenizer = AutoTokenizer.from_pretrained("model_name", use_fast=False)

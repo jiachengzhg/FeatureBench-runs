@@ -1,0 +1,231 @@
+diff --git a/pydantic/main.py b/pydantic/main.py
+index b421a7e..601332a 100644
+--- a/pydantic/main.py
++++ b/pydantic/main.py
+@@ -543,6 +543,96 @@ class BaseModel(metaclass=_model_construction.ModelMetaclass):
+             serialize_as_any=serialize_as_any,
+         ).decode()
+ 
++    def model_dump(
++        self,
++        *,
++        mode: Literal['json', 'python'] = 'python',
++        include: IncEx | None = None,
++        exclude: IncEx | None = None,
++        context: Any | None = None,
++        by_alias: bool | None = None,
++        exclude_unset: bool = False,
++        exclude_defaults: bool = False,
++        exclude_none: bool = False,
++        exclude_computed_fields: bool = False,
++        round_trip: bool = False,
++        warnings: bool | Literal['none', 'warn', 'error'] = True,
++        fallback: Callable[[Any], Any] | None = None,
++        serialize_as_any: bool = False,
++    ) -> dict[str, Any]:
++        """!!! abstract "Usage Documentation"
++            [Serialization](../concepts/serialization.md)
++
++        Generate a dictionary representation of the model, optionally specifying which fields to include or exclude.
++
++        This method serializes the model instance into a Python dictionary. The output can be customized
++        using various parameters to control which fields are included, how they are serialized, and the
++        format of the output.
++
++        Parameters:
++            mode (Literal['json', 'python'] | str, optional): The serialization mode. Defaults to 'python'.
++                - 'json': Output contains only JSON-serializable types
++                - 'python': Output may contain non-JSON-serializable Python objects
++            include (IncEx | None, optional): Fields to include in the output. Can be a set of field names,
++                a mapping with nested inclusion rules, or None to include all fields. Defaults to None.
++            exclude (IncEx | None, optional): Fields to exclude from the output. Can be a set of field names,
++                a mapping with nested exclusion rules, or None to exclude no fields. Defaults to None.
++            context (Any | None, optional): Additional context to pass to the serializer for custom
++                serialization logic. Defaults to None.
++            by_alias (bool | None, optional): Whether to use field aliases as dictionary keys instead of
++                field names. If None, uses the model's configuration default. Defaults to None.
++            exclude_unset (bool, optional): Whether to exclude fields that were not explicitly set during
++                model instantiation. Defaults to False.
++            exclude_defaults (bool, optional): Whether to exclude fields that have their default values.
++                Defaults to False.
++            exclude_none (bool, optional): Whether to exclude fields with None values. Defaults to False.
++            exclude_computed_fields (bool, optional): Whether to exclude computed fields from the output.
++                Note that using round_trip=True is usually preferred over this parameter. Defaults to False.
++            round_trip (bool, optional): Whether the output should be suitable for round-trip serialization.
++                When True, ensures dumped values are valid input for reconstructing the model. Defaults to False.
++            warnings (bool | Literal['none', 'warn', 'error'], optional): How to handle serialization errors.
++                - False or 'none': Ignore errors silently
++                - True or 'warn': Log warnings for errors
++                - 'error': Raise PydanticSerializationError for errors
++                Defaults to True.
++            fallback (Callable[[Any], Any] | None, optional): A function to call when encountering values
++                that cannot be serialized. If None, raises PydanticSerializationError for unknown values.
++                Defaults to None.
++            serialize_as_any (bool, optional): Whether to use duck-typing serialization behavior for fields.
++                When True, fields are serialized based on their runtime type rather than their declared type.
++                Defaults to False.
++
++        Returns:
++            dict[str, Any]: A dictionary representation of the model with keys as field names (or aliases
++                if by_alias=True) and values as the serialized field values.
++
++        Raises:
++            PydanticSerializationError: When serialization fails and warnings='error', or when an unknown
++                value is encountered and no fallback function is provided.
++
++        Notes:
++            - The include and exclude parameters can be nested dictionaries for complex field selection
++            - When both include and exclude are specified, exclude takes precedence over include
++            - Computed fields are included by default unless exclude_computed_fields=True
++            - Private attributes (those starting with underscore) are never included in the output
++        """
++        return self.__pydantic_serializer__.to_python(
++            self,
++            mode=mode,
++            include=include,
++            exclude=exclude,
++            context=context,
++            by_alias=by_alias,
++            exclude_unset=exclude_unset,
++            exclude_defaults=exclude_defaults,
++            exclude_none=exclude_none,
++            exclude_computed_fields=exclude_computed_fields,
++            round_trip=round_trip,
++            warnings=warnings,
++            fallback=fallback,
++            serialize_as_any=serialize_as_any,
++        )
++
+     @classmethod
+     def model_json_schema(
+         cls,
+@@ -805,6 +895,59 @@ class BaseModel(metaclass=_model_construction.ModelMetaclass):
+             obj, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
+         )
+ 
++    @classmethod
++    def model_validate(
++        cls,
++        obj: Any,
++        *,
++        strict: bool | None = None,
++        extra: ExtraValues | None = None,
++        context: Any | None = None,
++        by_alias: bool | None = None,
++        by_name: bool | None = None,
++    ) -> Self:
++        """!!! abstract "Usage Documentation"
++            [Validation](../concepts/validation.md)
++
++        Validate a pydantic model instance.
++
++        This method validates the provided object against the model's schema and returns a validated instance of the model. It performs type checking, data conversion, and validation according to the model's field definitions and configuration.
++
++        Parameters:
++            obj: The object to validate. Can be a dictionary, another model instance, or any object that can be converted to the model's expected format.
++            strict (bool | None, optional): Whether to enforce types strictly. When True, no type coercion is performed and values must match the expected types exactly. When False, Pydantic will attempt to coerce values to the expected types. Defaults to None, which uses the model's configuration.
++            extra (ExtraValues | None, optional): Whether to ignore, allow, or forbid extra data during model validation. Overrides the model's `extra` configuration. Can be 'ignore', 'allow', or 'forbid'. Defaults to None.
++            context (Any | None, optional): Additional context to pass to the validator. This can be used by custom validators to access additional information during validation. Defaults to None.
++            by_alias (bool | None, optional): Whether to use the field's alias when validating against the provided input data. When True, field aliases are used for validation. Defaults to None.
++            by_name (bool | None, optional): Whether to use the field's name when validating against the provided input data. When True, field names are used for validation. Defaults to None.
++
++        Returns:
++            Self: The validated model instance with all fields properly typed and validated.
++
++        Raises:
++            ValidationError: If the object could not be validated against the model's schema. This includes type errors, missing required fields, constraint violations, and other validation failures.
++            PydanticUserError: If both `by_alias` and `by_name` are set to False, as at least one must be True for validation to work properly.
++
++        Important Notes:
++            - At least one of `by_alias` or `by_name` must be set to True for validation to proceed
++            - The method uses the model's configured validator (`__pydantic_validator__`) to perform the actual validation
++            - Type coercion behavior depends on the `strict` parameter and the model's configuration
++            - Custom validators and field validators defined on the model will be executed during validation
++            - The `__tracebackhide__` attribute is set to help with cleaner error tracebacks in testing frameworks
++        """
++        # `__tracebackhide__` tells pytest and some other tools to omit this function from tracebacks
++        __tracebackhide__ = True
++
++        if by_alias is False and by_name is not True:
++            raise PydanticUserError(
++                'At least one of `by_alias` or `by_name` must be set to True.',
++                code='validate-by-alias-and-name-false',
++            )
++
++        return cls.__pydantic_validator__.validate_python(
++            obj, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name
++        )
++
+     @classmethod
+     def __get_pydantic_core_schema__(cls, source: type[BaseModel], handler: GetCoreSchemaHandler, /) -> CoreSchema:
+         # This warning is only emitted when calling `super().__get_pydantic_core_schema__` from a model subclass.
+diff --git a/pydantic/type_adapter.py b/pydantic/type_adapter.py
+index 2a81887..aa7bcd4 100644
+--- a/pydantic/type_adapter.py
++++ b/pydantic/type_adapter.py
+@@ -448,6 +448,65 @@ class TypeAdapter(Generic[T]):
+ 
+ 
+ 
++
++    def validate_python(
++        self,
++        object: Any,
++        /,
++        *,
++        strict: bool | None = None,
++        extra: ExtraValues | None = None,
++        context: Any | None = None,
++        experimental_allow_partial: bool | Literal['off', 'on', 'trailing-strings'] = False,
++        by_alias: bool | None = None,
++        by_name: bool | None = None,
++    ) -> T:
++        """!!! abstract "Usage Documentation"
++            [Python Object Validation](../concepts/validation.md#python-object-validation)
++
++        Validate a Python object against the model.
++
++        Args:
++            object: The Python object to validate against the model.
++            strict: Whether to strictly check types. If None, uses the default strictness
++                setting from the model configuration.
++            extra: Whether to ignore, allow, or forbid extra data during model validation.
++                See the `extra` configuration value for details. Options are 'ignore', 'allow', or 'forbid'.
++            context: Additional context to pass to the validator. This can be used to provide
++                additional information that validators might need during the validation process.
++            experimental_allow_partial: **Experimental** whether to enable partial validation,
++                e.g. to process streams. Options are:
++                - False / 'off': Default behavior, no partial validation.
++                - True / 'on': Enable partial validation.
++                - 'trailing-strings': Enable partial validation and allow trailing strings in the input.
++            by_alias: Whether to use the field's alias when validating against the provided input data.
++                If None, uses the default alias behavior from the model configuration.
++            by_name: Whether to use the field's name when validating against the provided input data.
++                If None, uses the default name behavior from the model configuration.
++
++        Returns:
++            The validated object, cast to the TypeAdapter's generic type T.
++
++        Raises:
++            PydanticUserError: If both `by_alias` and `by_name` are set to False, as at least
++                one must be True for proper field resolution.
++            ValidationError: If the input object fails validation against the schema.
++        """
++        if by_alias is False and by_name is not True:
++            raise PydanticUserError(
++                'At least one of `by_alias` or `by_name` must be set to True.',
++                code='validate-by-alias-and-name-false',
++            )
++
++        return self.validator.validate_python(
++            object,
++            strict=strict,
++            extra=extra,
++            context=context,
++            allow_partial=experimental_allow_partial,
++            by_alias=by_alias,
++            by_name=by_name,
++        )
+ 
+     def validate_json(
+         self,

@@ -1,0 +1,114 @@
+2025-12-19 14:35:45,300 - INFO - ============================================================
+2025-12-19 14:35:45,300 - INFO - Starting evaluation for instance: scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1
+2025-12-19 14:35:45,300 - INFO - Level: 1
+2025-12-19 14:35:45,300 - INFO - Attempt: 1
+2025-12-19 14:35:45,300 - INFO - ============================================================
+2025-12-19 14:35:45,306 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:35:45,306 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_scikit_learn-instance_d734ea34
+2025-12-19 14:35:45,308 - INFO - Image docker.io/libercoders/acebench-specs_scikit_learn-instance_d734ea34 found locally
+2025-12-19 14:35:45,309 - INFO - Creating container: ace-eval-scikit-learn__scikit-learn-5741bac9-test_public_functions-28421aef-lv1-attempt-1
+2025-12-19 14:35:45,310 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:35:45,310 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:35:45,845 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:35:45,845 - INFO - Container ace-eval-scikit-learn__scikit-learn-5741bac9-test_public_functions-28421aef-lv1-attempt-1 created successfully
+2025-12-19 14:35:45,845 - INFO - Starting Level 1 evaluation for scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1
+2025-12-19 14:35:45,846 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:35:46,475 - INFO - Restore project exit code: 0
+2025-12-19 14:35:46,475 - INFO - Output: 
+2025-12-19 14:35:46,475 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:35:46,490 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:35:46,635 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:35:46,635 - INFO - Mask patch output: /tmp/mask_patch.diff:3308: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 14:35:46,635 - INFO - Successfully applied mask patch
+2025-12-19 14:35:46,635 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:35:46,642 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:35:46,643 - INFO - Deleting F2P test file: /testbed/sklearn/tests/test_public_functions.py
+2025-12-19 14:35:46,805 - INFO - Successfully deleted F2P test file: /testbed/sklearn/tests/test_public_functions.py
+2025-12-19 14:35:46,805 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:35:48,529 - INFO - Step 4: Applying agent patch
+2025-12-19 14:35:48,542 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:35:48,706 - INFO - Patch apply exit code: 0
+2025-12-19 14:35:48,706 - INFO - Patch output: /tmp/agent_patch.diff:18: trailing whitespace.
+    
+/tmp/agent_patch.diff:20: trailing whitespace.
+    
+/tmp/agent_patch.diff:25: trailing whitespace.
+    
+/tmp/agent_patch.diff:34: trailing whitespace.
+    
+/tmp/agent_patch.diff:38: trailing whitespace.
+    
+Checking patch sklearn/cluster/_affinity_propagation.py...
+Checking patch sklearn/cluster/_dbscan.py...
+Checking patch sklearn/cluster/_mean_shift.py...
+Checking patch sklearn/cluster/_spectral.py...
+Checking patch sklearn/covariance/_graph_lasso.py...
+Checking patch sklearn/covariance/_shrunk_covariance.py...
+Checking patch sklearn/decomposition/_dict_learning.py...
+Checking patch sklearn/decomposition/_nmf.py...
+Checking patch sklearn/utils/_param_validation.py...
+Applied patch sklearn/cluster/_affinity_propagation.py cleanly.
+Applied patch sklearn/cluster/_dbscan.py cleanly.
+Applied patch sklearn/cluster/_mean_shift.py cleanly.
+Applied patch sklearn/cluster/_spectral.py cleanly.
+Applied patch sklearn/covariance/_graph_lasso.py cleanly.
+Applied patch sklearn/covariance/_shrunk_covariance.py cleanly.
+Applied patch sklearn/decomposition/_dict_learning.py cleanly.
+Applied patch sklearn/decomposition/_nmf.py cleanly.
+Applied patch sklearn/utils/_param_validation.py cleanly.
+warning: squelched 314 whitespace errors
+warning: 319 lines applied after fixing whitespace errors.
+
+2025-12-19 14:35:48,706 - INFO - >>>>> Applied Patch
+2025-12-19 14:35:48,706 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:35:48,706 - INFO - F2P test path: /testbed/sklearn/tests/test_public_functions.py
+2025-12-19 14:35:48,855 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:35:48,855 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:35:49,016 - INFO - Reverse apply exit code: 0
+2025-12-19 14:35:49,016 - INFO - Reverse apply output: 
+2025-12-19 14:35:49,016 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:35:49,016 - INFO - Step 6: Running tests
+2025-12-19 14:35:49,016 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:35:49,016 - INFO - Test timeout: 1200s
+2025-12-19 14:35:49,016 - INFO - Running F2P test: /testbed/sklearn/tests/test_public_functions.py
+2025-12-19 14:36:24,549 - INFO - F2P test exit code: 1
+2025-12-19 14:36:24,549 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 218 items
+
+sklearn/tests/test_public_functions.py .FF..F...F....................... [ 15%]
+.........................FF...........FF.F.............................. [ 48%]
+.F....................
+2025-12-19 14:36:24,549 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1/attempt-1/test_output.txt
+2025-12-19 14:36:24,549 - INFO - Running 5 P2P tests
+2025-12-19 14:36:24,549 - INFO - Running P2P test: /testbed/sklearn/utils/tests/test_weight_vector.py
+2025-12-19 14:36:26,472 - INFO - P2P test /testbed/sklearn/utils/tests/test_weight_vector.py exit code: 0
+2025-12-19 14:36:26,472 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1/attempt-1/test_output_p2p_test_weight_vector.txt
+2025-12-19 14:36:26,472 - INFO - Running P2P test: /testbed/sklearn/tests/test_random_projection.py
+2025-12-19 14:36:32,412 - INFO - P2P test /testbed/sklearn/tests/test_random_projection.py exit code: 0
+2025-12-19 14:36:32,412 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1/attempt-1/test_output_p2p_test_random_projection.txt
+2025-12-19 14:36:32,412 - INFO - Running P2P test: /testbed/sklearn/feature_extraction/tests/test_image.py
+2025-12-19 14:36:34,113 - INFO - P2P test /testbed/sklearn/feature_extraction/tests/test_image.py exit code: 0
+2025-12-19 14:36:34,114 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1/attempt-1/test_output_p2p_test_image.txt
+2025-12-19 14:36:34,114 - INFO - Running P2P test: /testbed/sklearn/metrics/tests/test_dist_metrics.py
+2025-12-19 14:36:36,763 - INFO - P2P test /testbed/sklearn/metrics/tests/test_dist_metrics.py exit code: 0
+2025-12-19 14:36:36,764 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1/attempt-1/test_output_p2p_test_dist_metrics.txt
+2025-12-19 14:36:36,764 - INFO - Running P2P test: /testbed/sklearn/cluster/tests/test_k_means.py
+2025-12-19 14:36:47,165 - INFO - P2P test /testbed/sklearn/cluster/tests/test_k_means.py exit code: 0
+2025-12-19 14:36:47,165 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1/attempt-1/test_output_p2p_test_k_means.txt
+2025-12-19 14:36:47,171 - INFO - ============================================================
+2025-12-19 14:36:47,171 - INFO - Evaluation completed for scikit-learn__scikit-learn.5741bac9.test_public_functions.28421aef.lv1
+2025-12-19 14:36:47,171 - INFO - Resolved: False
+2025-12-19 14:36:47,171 - INFO - F2P Pass rate: 0.8945
+2025-12-19 14:36:47,171 - INFO - ============================================================
+2025-12-19 14:36:47,171 - INFO - Stopping and removing container
+2025-12-19 14:36:57,755 - INFO - Container removed successfully

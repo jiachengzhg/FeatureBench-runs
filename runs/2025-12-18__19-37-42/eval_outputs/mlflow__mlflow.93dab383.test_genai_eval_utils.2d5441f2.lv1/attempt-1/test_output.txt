@@ -1,0 +1,278 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 20 items
+
+tests/cli/test_genai_eval_utils.py::test_format_single_trace_with_result_and_rationale PASSED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [  5%]
+tests/cli/test_genai_eval_utils.py::test_format_multiple_traces_multiple_scorers PASSED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 10%]
+tests/cli/test_genai_eval_utils.py::test_format_long_rationale_not_truncated PASSED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 15%]
+tests/cli/test_genai_eval_utils.py::test_format_error_message_formatting PASSED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 20%]
+tests/cli/test_genai_eval_utils.py::test_format_na_for_missing_results PASSED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 25%]
+tests/cli/test_genai_eval_utils.py::test_format_result_only_without_rationale PASSED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 30%]
+tests/cli/test_genai_eval_utils.py::test_format_rationale_only_without_result PASSED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 35%]
+tests/cli/test_genai_eval_utils.py::test_format_with_different_assessment_names PASSED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 40%]
+tests/cli/test_genai_eval_utils.py::test_resolve_builtin_scorer FAILED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 45%]
+tests/cli/test_genai_eval_utils.py::test_resolve_builtin_scorer_snake_case FAILED | MEM 114.3/944.8 GB | DISK 12487.3/19842.4 GB [ 50%]
+tests/cli/test_genai_eval_utils.py::test_resolve_registered_scorer FAILED | MEM 114.2/944.8 GB | DISK 12487.3/19842.4 GB [ 55%]
+tests/cli/test_genai_eval_utils.py::test_resolve_mixed_scorers FAILED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [ 60%]
+tests/cli/test_genai_eval_utils.py::test_resolve_scorer_not_found_raises_error FAILED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [ 65%]
+tests/cli/test_genai_eval_utils.py::test_resolve_empty_scorers_raises_error FAILED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [ 70%]
+tests/cli/test_genai_eval_utils.py::test_extract_with_matching_run_id PASSED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [ 75%]
+tests/cli/test_genai_eval_utils.py::test_extract_with_different_assessment_name PASSED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [ 80%]
+tests/cli/test_genai_eval_utils.py::test_extract_filter_out_assessments_with_different_run_id PASSED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [ 85%]
+tests/cli/test_genai_eval_utils.py::test_extract_no_assessments_for_run_id PASSED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [ 90%]
+tests/cli/test_genai_eval_utils.py::test_extract_multiple_assessments_from_same_run PASSED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [ 95%]
+tests/cli/test_genai_eval_utils.py::test_extract_no_assessments_on_trace_shows_error PASSED | MEM 114.4/944.8 GB | DISK 12487.3/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_resolve_builtin_scorer __________________________
+tests/cli/test_genai_eval_utils.py:222: in test_resolve_builtin_scorer
+    scorers = resolve_scorers(["Correctness"], "experiment_123")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/cli/genai_eval_utils.py:295: in resolve_scorers
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        all_builtin_scorers = [ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's r...ed outputs for semantic equivalence.', required_columns={'outputs'}, model=None, sample_rate=None, filter_string=None)]
+        click      = <module 'click' from '/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/click/__init__.py'>
+        experiment_id = 'experiment_123'
+        get_all_scorers = <function get_all_scorers at 0x7f4e24cde2a0>
+        get_scorer = <function get_scorer at 0x7f4e258af2e0>
+        resolved_scorers = []
+        scorer_names = ['Correctness']
+mlflow/cli/genai_eval_utils.py:295: in <dictcomp>
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                            ^^^^^^^^^^^^^^^
+        .0         = <list_iterator object at 0x7f4e2438dde0>
+        scorer     = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pydantic/main.py:1023: in __getattr__
+    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ExpectationsGuidelines' object has no attribute '__name__'
+        __class__  = <class 'pydantic.main.BaseModel'>
+        item       = '__name__'
+        private_attributes = {'_cached_dump': ModelPrivateAttr(), '_registered_backend': ModelPrivateAttr(), '_sampling_config': ModelPrivateAttr()}
+        pydantic_extra = None
+        self       = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+____________________ test_resolve_builtin_scorer_snake_case ____________________
+tests/cli/test_genai_eval_utils.py:231: in test_resolve_builtin_scorer_snake_case
+    scorers = resolve_scorers(["correctness"], "experiment_123")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mlflow/cli/genai_eval_utils.py:295: in resolve_scorers
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        all_builtin_scorers = [ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's r...ed outputs for semantic equivalence.', required_columns={'outputs'}, model=None, sample_rate=None, filter_string=None)]
+        click      = <module 'click' from '/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/click/__init__.py'>
+        experiment_id = 'experiment_123'
+        get_all_scorers = <function get_all_scorers at 0x7f4e24cde2a0>
+        get_scorer = <function get_scorer at 0x7f4e258af2e0>
+        resolved_scorers = []
+        scorer_names = ['correctness']
+mlflow/cli/genai_eval_utils.py:295: in <dictcomp>
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                            ^^^^^^^^^^^^^^^
+        .0         = <list_iterator object at 0x7f4e242b3a30>
+        scorer     = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pydantic/main.py:1023: in __getattr__
+    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ExpectationsGuidelines' object has no attribute '__name__'
+        __class__  = <class 'pydantic.main.BaseModel'>
+        item       = '__name__'
+        private_attributes = {'_cached_dump': ModelPrivateAttr(), '_registered_backend': ModelPrivateAttr(), '_sampling_config': ModelPrivateAttr()}
+        pydantic_extra = None
+        self       = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_resolve_registered_scorer ________________________
+tests/cli/test_genai_eval_utils.py:249: in test_resolve_registered_scorer
+    scorers = resolve_scorers(["CustomScorer"], "experiment_123")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        mock_get_all_scorers = <MagicMock name='get_all_scorers' id='139973588883600'>
+        mock_get_scorer = <MagicMock name='get_scorer' id='139973587588368'>
+        mock_registered = <Mock id='139973588877840'>
+mlflow/cli/genai_eval_utils.py:295: in resolve_scorers
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        all_builtin_scorers = [ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's r...ed outputs for semantic equivalence.', required_columns={'outputs'}, model=None, sample_rate=None, filter_string=None)]
+        click      = <module 'click' from '/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/click/__init__.py'>
+        experiment_id = 'experiment_123'
+        get_all_scorers = <function get_all_scorers at 0x7f4e24cde2a0>
+        get_scorer = <function get_scorer at 0x7f4e258af2e0>
+        resolved_scorers = []
+        scorer_names = ['CustomScorer']
+mlflow/cli/genai_eval_utils.py:295: in <dictcomp>
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                            ^^^^^^^^^^^^^^^
+        .0         = <list_iterator object at 0x7f4e2425bfa0>
+        scorer     = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pydantic/main.py:1023: in __getattr__
+    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ExpectationsGuidelines' object has no attribute '__name__'
+        __class__  = <class 'pydantic.main.BaseModel'>
+        item       = '__name__'
+        private_attributes = {'_cached_dump': ModelPrivateAttr(), '_registered_backend': ModelPrivateAttr(), '_sampling_config': ModelPrivateAttr()}
+        pydantic_extra = None
+        self       = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_resolve_mixed_scorers __________________________
+tests/cli/test_genai_eval_utils.py:276: in test_resolve_mixed_scorers
+    scorers = resolve_scorers(["Safety", "CustomScorer"], "experiment_123")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        mock_builtin = <Safety id='139973587780432'>
+        mock_get_all_scorers = <MagicMock name='get_all_scorers' id='139973587785936'>
+        mock_get_scorer = <MagicMock name='get_scorer' id='139973589161808'>
+        mock_registered = <Mock id='139973592301904'>
+mlflow/cli/genai_eval_utils.py:295: in resolve_scorers
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        all_builtin_scorers = [ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's r...ed outputs for semantic equivalence.', required_columns={'outputs'}, model=None, sample_rate=None, filter_string=None)]
+        click      = <module 'click' from '/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/click/__init__.py'>
+        experiment_id = 'experiment_123'
+        get_all_scorers = <function get_all_scorers at 0x7f4e24cde2a0>
+        get_scorer = <function get_scorer at 0x7f4e258af2e0>
+        resolved_scorers = []
+        scorer_names = ['Safety', 'CustomScorer']
+mlflow/cli/genai_eval_utils.py:295: in <dictcomp>
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                            ^^^^^^^^^^^^^^^
+        .0         = <list_iterator object at 0x7f4e2428e500>
+        scorer     = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pydantic/main.py:1023: in __getattr__
+    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ExpectationsGuidelines' object has no attribute '__name__'
+        __class__  = <class 'pydantic.main.BaseModel'>
+        item       = '__name__'
+        private_attributes = {'_cached_dump': ModelPrivateAttr(), '_registered_backend': ModelPrivateAttr(), '_sampling_config': ModelPrivateAttr()}
+        pydantic_extra = None
+        self       = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+__________________ test_resolve_scorer_not_found_raises_error __________________
+tests/cli/test_genai_eval_utils.py:298: in test_resolve_scorer_not_found_raises_error
+    resolve_scorers(["UnknownScorer"], "experiment_123")
+        mock_get_all_scorers = <MagicMock name='get_all_scorers' id='139973590495632'>
+        mock_get_scorer = <MagicMock name='get_scorer' id='139973589279376'>
+mlflow/cli/genai_eval_utils.py:295: in resolve_scorers
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        all_builtin_scorers = [ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's r...ed outputs for semantic equivalence.', required_columns={'outputs'}, model=None, sample_rate=None, filter_string=None)]
+        click      = <module 'click' from '/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/click/__init__.py'>
+        experiment_id = 'experiment_123'
+        get_all_scorers = <function get_all_scorers at 0x7f4e24cde2a0>
+        get_scorer = <function get_scorer at 0x7f4e258af2e0>
+        resolved_scorers = []
+        scorer_names = ['UnknownScorer']
+mlflow/cli/genai_eval_utils.py:295: in <dictcomp>
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                            ^^^^^^^^^^^^^^^
+        .0         = <list_iterator object at 0x7f4e2568d0c0>
+        scorer     = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pydantic/main.py:1023: in __getattr__
+    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ExpectationsGuidelines' object has no attribute '__name__'
+        __class__  = <class 'pydantic.main.BaseModel'>
+        item       = '__name__'
+        private_attributes = {'_cached_dump': ModelPrivateAttr(), '_registered_backend': ModelPrivateAttr(), '_sampling_config': ModelPrivateAttr()}
+        pydantic_extra = None
+        self       = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_resolve_empty_scorers_raises_error ____________________
+tests/cli/test_genai_eval_utils.py:310: in test_resolve_empty_scorers_raises_error
+    resolve_scorers([], "experiment_123")
+mlflow/cli/genai_eval_utils.py:295: in resolve_scorers
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        all_builtin_scorers = [ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's r...ed outputs for semantic equivalence.', required_columns={'outputs'}, model=None, sample_rate=None, filter_string=None)]
+        click      = <module 'click' from '/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/click/__init__.py'>
+        experiment_id = 'experiment_123'
+        get_all_scorers = <function get_all_scorers at 0x7f4e24cde2a0>
+        get_scorer = <function get_scorer at 0x7f4e258af2e0>
+        resolved_scorers = []
+        scorer_names = []
+mlflow/cli/genai_eval_utils.py:295: in <dictcomp>
+    builtin_scorer_names = {scorer.__name__.lower(): scorer for scorer in all_builtin_scorers}
+                            ^^^^^^^^^^^^^^^
+        .0         = <list_iterator object at 0x7f4e242379a0>
+        scorer     = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/pydantic/main.py:1023: in __getattr__
+    return super().__getattribute__(item)  # Raises AttributeError if appropriate
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ExpectationsGuidelines' object has no attribute '__name__'
+        __class__  = <class 'pydantic.main.BaseModel'>
+        item       = '__name__'
+        private_attributes = {'_cached_dump': ModelPrivateAttr(), '_registered_backend': ModelPrivateAttr(), '_sampling_config': ModelPrivateAttr()}
+        pydantic_extra = None
+        self       = ExpectationsGuidelines(name='expectations_guidelines', aggregations=None, description="Evaluate whether the agent's re...h row in the input dataset.", required_columns={'inputs', 'outputs'}, model=None, sample_rate=None, filter_string=None)
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:01:44 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/cli/test_genai_eval_utils.py::test_resolve_builtin_scorer' 'tests/cli/test_genai_eval_utils.py::test_resolve_builtin_scorer_snake_case' 'tests/cli/test_genai_eval_utils.py::test_resolve_registered_scorer' 'tests/cli/test_genai_eval_utils.py::test_resolve_mixed_scorers' 'tests/cli/test_genai_eval_utils.py::test_resolve_scorer_not_found_raises_error' 'tests/cli/test_genai_eval_utils.py::test_resolve_empty_scorers_raises_error'
+
+=========================== short test summary info ============================
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_format_single_trace_with_result_and_rationale
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_format_multiple_traces_multiple_scorers
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_format_long_rationale_not_truncated
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_format_error_message_formatting
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_format_na_for_missing_results
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_format_result_only_without_rationale
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_format_rationale_only_without_result
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_format_with_different_assessment_names
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_extract_with_matching_run_id
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_extract_with_different_assessment_name
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_extract_filter_out_assessments_with_different_run_id
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_extract_no_assessments_for_run_id
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_extract_multiple_assessments_from_same_run
+PASSED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_extract_no_assessments_on_trace_shows_error
+FAILED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_resolve_builtin_scorer
+FAILED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_resolve_builtin_scorer_snake_case
+FAILED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_resolve_registered_scorer
+FAILED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_resolve_mixed_scorers
+FAILED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_resolve_scorer_not_found_raises_error
+FAILED | MEM 114.5/944.8 GB | DISK 12487.3/19842.4 GB tests/cli/test_genai_eval_utils.py::test_resolve_empty_scorers_raises_error
+========================= 6 failed, 14 passed in 0.67s =========================

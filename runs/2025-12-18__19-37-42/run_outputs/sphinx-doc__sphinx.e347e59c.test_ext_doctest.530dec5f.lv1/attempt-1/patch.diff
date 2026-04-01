@@ -1,0 +1,62 @@
+diff --git a/sphinx/ext/doctest.py b/sphinx/ext/doctest.py
+index 1133da0..6d59840 100644
+--- a/sphinx/ext/doctest.py
++++ b/sphinx/ext/doctest.py
+@@ -38,6 +38,57 @@
+ 
+ logger = logging.getLogger(__name__)
+ 
++
++def is_allowed_version(spec: str, version: str) -> bool:
++    """
++    Check if a version specification is satisfied by a given version string.
++    
++    This function validates whether a given version string satisfies the constraints
++    specified in a PEP-440 compliant version specifier string. It uses the packaging
++    library to parse and compare versions according to Python packaging standards.
++    
++    Parameters
++    ----------
++    spec : str
++        A PEP-440 compliant version specifier string that defines version constraints.
++        Examples include: ">=3.6", "<=3.5", ">3.2, <4.0", "==3.8.*", "~=3.7.0".
++        Multiple specifiers can be combined with commas.
++    version : str
++        The version string to check against the specification. Should be a valid
++        version string according to PEP-440, such as "3.8.0", "2.7.18", or "3.9.1".
++    
++    Returns
++    -------
++    bool
++        True if the version satisfies the specification, False otherwise.
++    
++    Raises
++    ------
++    InvalidSpecifier
++        If the spec parameter contains an invalid version specifier format.
++    InvalidVersion
++        If the version parameter is not a valid version string format.
++    
++    Notes
++    -----
++    This function follows PEP-440 (Python Package Index version identification
++    and dependency specification) for both version parsing and specifier matching.
++    The comparison is performed using the packaging library's SpecifierSet and
++    Version classes.
++    
++    Examples
++    --------
++    Basic version comparisons:
++        is_allowed_version('<=3.5', '3.3')  # Returns True
++        is_allowed_version('<=3.2', '3.3')  # Returns False
++    
++    Complex version specifications:
++        is_allowed_version('>3.2, <4.0', '3.3')  # Returns True
++        is_allowed_version('>=2.7, !=3.0.*, !=3.1.*', '2.7.18')  # Returns True
++    """
++    return Version(version) in SpecifierSet(spec)
++
++
+ blankline_re = re.compile(r'^\s*<BLANKLINE>', re.MULTILINE)
+ doctestopt_re = re.compile(r'[ \t]*#\s*doctest:.+$', re.MULTILINE)
+ 

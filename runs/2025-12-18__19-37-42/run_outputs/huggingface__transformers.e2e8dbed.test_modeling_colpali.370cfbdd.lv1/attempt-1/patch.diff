@@ -1,0 +1,198 @@
+diff --git a/src/transformers/models/colpali/configuration_colpali.py b/src/transformers/models/colpali/configuration_colpali.py
+index acae177..320c60e 100644
+--- a/src/transformers/models/colpali/configuration_colpali.py
++++ b/src/transformers/models/colpali/configuration_colpali.py
+@@ -19,6 +19,7 @@ from copy import deepcopy
+ 
+ from ...configuration_utils import PreTrainedConfig
+ from ..auto import CONFIG_MAPPING, AutoConfig
++from ..paligemma.configuration_paligemma import PaliGemmaConfig
+ 
+ 
+ logger = logging.getLogger(__name__)
+@@ -60,6 +61,88 @@ class ColPaliConfig(PreTrainedConfig):
+     model_type = "colpali"
+     sub_configs = {"vlm_config": PreTrainedConfig, "text_config": AutoConfig}
+ 
++    def __init__(self, vlm_config=None, text_config=None, embedding_dim: int = 128, **kwargs):
++        """
++        Initialize a ColPaliConfig instance for configuring ColPali models.
++        
++        This constructor sets up the configuration for a ColPali model, which implements the methodology
++        from the "ColPali: Efficient Document Retrieval with Vision Language Models" paper. The configuration
++        defines the architecture by combining a Vision Language Model (VLM) backbone with specific embedding
++        dimensions for document retrieval tasks.
++        
++        Parameters:
++            vlm_config (PreTrainedConfig, dict, or None, optional): 
++                Configuration for the VLM backbone model. Can be:
++                - A PreTrainedConfig instance for any supported VLM
++                - A dictionary containing configuration parameters (must include 'model_type' key)
++                - None (defaults to PaliGemmaConfig with default values)
++            text_config (PreTrainedConfig, dict, or None, optional):
++                Configuration for the text backbone model. If provided, this overrides the 
++                text_config attribute from vlm_config. Can be a PreTrainedConfig instance or 
++                dictionary. Defaults to None, which uses the text_config from vlm_config.
++            embedding_dim (int, optional):
++                Dimension of the multi-vector embeddings produced by the model. Defaults to 128.
++            **kwargs: Additional keyword arguments passed to the parent PreTrainedConfig constructor.
++        
++        Raises:
++            KeyError: If vlm_config is a dictionary but missing the required 'model_type' key.
++            ValueError: If the model_type specified in vlm_config dictionary is not supported.
++            TypeError: If vlm_config is not a PreTrainedConfig, dict, or None.
++        
++        Notes:
++            - When vlm_config is None, the configuration defaults to PaliGemma with standard settings
++            - The class name refers to the ColPali methodology, but other VLM backbones can be used
++            - If text_config is a dictionary without 'model_type', it defaults to 'gemma'
++            - The configuration inherits from PreTrainedConfig and supports all its functionality
++        """
++        # Handle vlm_config
++        if vlm_config is None:
++            # Default to PaliGemmaConfig
++            self.vlm_config = PaliGemmaConfig()
++        elif isinstance(vlm_config, PreTrainedConfig):
++            # Already a valid config object
++            self.vlm_config = vlm_config
++        elif isinstance(vlm_config, dict):
++            # Convert dict to config object
++            if "model_type" not in vlm_config:
++                raise KeyError("vlm_config dictionary must include 'model_type' key")
++            
++            model_type = vlm_config["model_type"]
++            if model_type not in CONFIG_MAPPING:
++                raise ValueError(f"Unsupported model_type '{model_type}' in vlm_config")
++            
++            # Get the config class and instantiate it
++            config_class = CONFIG_MAPPING[model_type]
++            self.vlm_config = config_class.from_dict(vlm_config)
++        else:
++            raise TypeError("vlm_config must be a PreTrainedConfig, dict, or None")
++        
++        # Handle text_config
++        if text_config is None:
++            # Use text_config from vlm_config if available
++            if hasattr(self.vlm_config, "text_config") and self.vlm_config.text_config is not None:
++                self.text_config = self.vlm_config.text_config
++            else:
++                # Default to Gemma config if no text_config in vlm_config
++                self.text_config = AutoConfig.for_model("gemma")
++        elif isinstance(text_config, PreTrainedConfig):
++            # Already a valid config object
++            self.text_config = text_config
++        elif isinstance(text_config, dict):
++            # Convert dict to config object
++            if "model_type" not in text_config:
++                # Default to gemma if no model_type specified
++                text_config["model_type"] = "gemma"
++            self.text_config = AutoConfig.for_model(text_config["model_type"], **text_config)
++        else:
++            raise TypeError("text_config must be a PreTrainedConfig, dict, or None")
++        
++        # Set embedding dimension
++        self.embedding_dim = embedding_dim
++        
++        # Call parent constructor
++        super().__init__(**kwargs)
++
+ 
+ 
+ 
+diff --git a/test_colpali_config.py b/test_colpali_config.py
+new file mode 100644
+index 0000000..b275d34
+--- /dev/null
++++ b/test_colpali_config.py
+@@ -0,0 +1,90 @@
++#!/usr/bin/env python3
++
++"""Test script for ColPaliConfig implementation"""
++
++from transformers.models.colpali.configuration_colpali import ColPaliConfig
++from transformers.models.paligemma.configuration_paligemma import PaliGemmaConfig
++from transformers import AutoConfig
++
++def test_default_config():
++    """Test default configuration creation"""
++    print("Testing default configuration...")
++    config = ColPaliConfig()
++    print(f"Created config with embedding_dim: {config.embedding_dim}")
++    print(f"VLM config type: {type(config.vlm_config)}")
++    print(f"Text config type: {type(config.text_config)}")
++    assert config.embedding_dim == 128
++    assert isinstance(config.vlm_config, PaliGemmaConfig)
++    print("✓ Default config test passed")
++
++def test_with_vlm_config_object():
++    """Test with explicit VLM config object"""
++    print("\nTesting with VLM config object...")
++    vlm_config = PaliGemmaConfig()
++    config = ColPaliConfig(vlm_config=vlm_config)
++    assert config.vlm_config is vlm_config
++    print("✓ VLM config object test passed")
++
++def test_with_vlm_config_dict():
++    """Test with VLM config as dictionary"""
++    print("\nTesting with VLM config as dict...")
++    vlm_config_dict = {"model_type": "paligemma", "hidden_size": 2048}
++    config = ColPaliConfig(vlm_config=vlm_config_dict)
++    assert isinstance(config.vlm_config, PaliGemmaConfig)
++    print("✓ VLM config dict test passed")
++
++def test_with_invalid_vlm_config_dict():
++    """Test with invalid VLM config dict (missing model_type)"""
++    print("\nTesting with invalid VLM config dict...")
++    try:
++        vlm_config_dict = {"hidden_size": 2048}
++        config = ColPaliConfig(vlm_config=vlm_config_dict)
++        print("✗ Should have raised KeyError")
++        assert False, "Should have raised KeyError"
++    except KeyError:
++        print("✓ Correctly raised KeyError for missing model_type")
++
++def test_with_invalid_model_type():
++    """Test with unsupported model type"""
++    print("\nTesting with unsupported model type...")
++    try:
++        vlm_config_dict = {"model_type": "nonexistent_model", "hidden_size": 2048}
++        config = ColPaliConfig(vlm_config=vlm_config_dict)
++        print("✗ Should have raised ValueError")
++        assert False, "Should have raised ValueError"
++    except ValueError:
++        print("✓ Correctly raised ValueError for unsupported model type")
++
++def test_with_text_config_object():
++    """Test with explicit text config object"""
++    print("\nTesting with text config object...")
++    text_config = AutoConfig.for_model("gemma")
++    config = ColPaliConfig(text_config=text_config)
++    assert config.text_config is text_config
++    print("✓ Text config object test passed")
++
++def test_with_text_config_dict():
++    """Test with text config as dictionary"""
++    print("\nTesting with text config as dict...")
++    text_config_dict = {"model_type": "gemma", "hidden_size": 2048}
++    config = ColPaliConfig(text_config=text_config_dict)
++    assert isinstance(config.text_config, AutoConfig)
++    print("✓ Text config dict test passed")
++
++def test_with_embedding_dim():
++    """Test with custom embedding dimension"""
++    print("\nTesting with custom embedding dimension...")
++    config = ColPaliConfig(embedding_dim=256)
++    assert config.embedding_dim == 256
++    print("✓ Custom embedding dim test passed")
++
++if __name__ == "__main__":
++    test_default_config()
++    test_with_vlm_config_object()
++    test_with_vlm_config_dict()
++    test_with_invalid_vlm_config_dict()
++    test_with_invalid_model_type()
++    test_with_text_config_object()
++    test_with_text_config_dict()
++    test_with_embedding_dim()
++    print("\n🎉 All tests passed!")
+\ No newline at end of file

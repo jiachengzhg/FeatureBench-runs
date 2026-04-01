@@ -1,0 +1,97 @@
+2025-12-19 14:15:05,128 - INFO - ============================================================
+2025-12-19 14:15:05,128 - INFO - Starting evaluation for instance: Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1
+2025-12-19 14:15:05,128 - INFO - Level: 1
+2025-12-19 14:15:05,128 - INFO - Attempt: 1
+2025-12-19 14:15:05,128 - INFO - ============================================================
+2025-12-19 14:15:05,135 - INFO - Docker runtime config: shm_size=None, number_once=2, env_vars=[], env_exports=0 items
+2025-12-19 14:15:05,135 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_pytorch_lightning-instance_83799db4
+2025-12-19 14:15:05,137 - INFO - Image docker.io/libercoders/acebench-specs_pytorch_lightning-instance_83799db4 found locally
+2025-12-19 14:15:05,137 - INFO - Creating container: ace-eval-Lightning-AI__pytorch-lightning-126fa6f1-test_model_parallel-7dec8f24-lv1-attempt-1
+2025-12-19 14:15:05,138 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:15:05,138 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:15:05,728 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:15:05,729 - INFO - Container ace-eval-Lightning-AI__pytorch-lightning-126fa6f1-test_model_parallel-7dec8f24-lv1-attempt-1 created successfully
+2025-12-19 14:15:05,729 - INFO - Starting Level 1 evaluation for Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1
+2025-12-19 14:15:05,729 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:15:06,136 - INFO - Restore project exit code: 0
+2025-12-19 14:15:06,136 - INFO - Output: 
+2025-12-19 14:15:06,136 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:15:06,147 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:15:06,323 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:15:06,323 - INFO - Mask patch output: /tmp/mask_patch.diff:39: new blank line at EOF.
++
+/tmp/mask_patch.diff:649: new blank line at EOF.
++
+warning: 2 lines add whitespace errors.
+
+2025-12-19 14:15:06,323 - INFO - Successfully applied mask patch
+2025-12-19 14:15:06,323 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:15:06,333 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:15:06,333 - INFO - Deleting F2P test file: /testbed/tests/tests_pytorch/strategies/test_model_parallel.py
+2025-12-19 14:15:06,478 - INFO - Successfully deleted F2P test file: /testbed/tests/tests_pytorch/strategies/test_model_parallel.py
+2025-12-19 14:15:06,478 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:15:08,376 - INFO - Step 4: Applying agent patch
+2025-12-19 14:15:08,386 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:15:08,523 - INFO - Patch apply exit code: 0
+2025-12-19 14:15:08,523 - INFO - Patch output: /tmp/agent_patch.diff:15: trailing whitespace.
+    
+/tmp/agent_patch.diff:19: trailing whitespace.
+    
+/tmp/agent_patch.diff:23: trailing whitespace.
+    
+/tmp/agent_patch.diff:27: trailing whitespace.
+    
+Checking patch src/lightning/fabric/strategies/fsdp.py...
+Applied patch src/lightning/fabric/strategies/fsdp.py cleanly.
+warning: 4 lines applied after fixing whitespace errors.
+
+2025-12-19 14:15:08,523 - INFO - >>>>> Applied Patch
+2025-12-19 14:15:08,523 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:15:08,523 - INFO - F2P test path: /testbed/tests/tests_pytorch/strategies/test_model_parallel.py
+2025-12-19 14:15:08,665 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:15:08,665 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:15:08,817 - INFO - Reverse apply exit code: 0
+2025-12-19 14:15:08,818 - INFO - Reverse apply output: 
+2025-12-19 14:15:08,818 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:15:08,818 - INFO - Step 6: Running tests
+2025-12-19 14:15:08,819 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:15:08,819 - INFO - Test timeout: 600s
+2025-12-19 14:15:08,819 - INFO - Running F2P test: /testbed/tests/tests_pytorch/strategies/test_model_parallel.py
+2025-12-19 14:15:16,649 - INFO - F2P test exit code: 2
+2025-12-19 14:15:16,649 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 0 items / 2 errors
+
+==================================== ERRORS ====================================
+____ ERROR collecting tests/tests_pytorch/strategies/test_model_parallel.py ____
+ImportError while
+2025-12-19 14:15:16,649 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1/attempt-1/test_output.txt
+2025-12-19 14:15:16,649 - INFO - Running 5 P2P tests
+2025-12-19 14:15:16,649 - INFO - Running P2P test: /testbed/tests/tests_pytorch/utilities/test_imports.py
+2025-12-19 14:15:30,312 - INFO - P2P test /testbed/tests/tests_pytorch/utilities/test_imports.py exit code: 0
+2025-12-19 14:15:30,313 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1/attempt-1/test_output_p2p_test_imports.txt
+2025-12-19 14:15:30,313 - INFO - Running P2P test: /testbed/src/lightning/pytorch/callbacks/finetuning.py
+2025-12-19 14:15:36,825 - INFO - P2P test /testbed/src/lightning/pytorch/callbacks/finetuning.py exit code: 0
+2025-12-19 14:15:36,825 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1/attempt-1/test_output_p2p_finetuning.txt
+2025-12-19 14:15:36,825 - INFO - Running P2P test: /testbed/tests/tests_pytorch/loops/test_double_iter_in_iterable_dataset.py
+2025-12-19 14:15:52,976 - INFO - P2P test /testbed/tests/tests_pytorch/loops/test_double_iter_in_iterable_dataset.py exit code: 1
+2025-12-19 14:15:52,976 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1/attempt-1/test_output_p2p_test_double_iter_in_iterable_dataset.txt
+2025-12-19 14:15:52,976 - INFO - Running P2P test: /testbed/tests/tests_fabric/utilities/test_optimizer.py
+2025-12-19 14:15:58,807 - INFO - P2P test /testbed/tests/tests_fabric/utilities/test_optimizer.py exit code: 0
+2025-12-19 14:15:58,808 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1/attempt-1/test_output_p2p_test_optimizer.txt
+2025-12-19 14:15:58,808 - INFO - Running P2P test: /testbed/tests/tests_pytorch/utilities/test_memory.py
+2025-12-19 14:16:04,685 - INFO - P2P test /testbed/tests/tests_pytorch/utilities/test_memory.py exit code: 0
+2025-12-19 14:16:04,686 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1/attempt-1/test_output_p2p_test_memory.txt
+2025-12-19 14:16:04,687 - INFO - ============================================================
+2025-12-19 14:16:04,687 - INFO - Evaluation completed for Lightning-AI__pytorch-lightning.126fa6f1.test_model_parallel.7dec8f24.lv1
+2025-12-19 14:16:04,687 - INFO - Resolved: False
+2025-12-19 14:16:04,687 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:16:04,687 - INFO - ============================================================
+2025-12-19 14:16:04,687 - INFO - Stopping and removing container
+2025-12-19 14:16:15,135 - INFO - Container removed successfully

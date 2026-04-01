@@ -1,0 +1,509 @@
+diff --git a/seaborn/_core/moves.py b/seaborn/_core/moves.py
+index 0812b7c..4054f7d 100644
+--- a/seaborn/_core/moves.py
++++ b/seaborn/_core/moves.py
+@@ -107,29 +107,51 @@ class Dodge(Move):
+         self, data: DataFrame, groupby: GroupBy, orient: str, scales: dict[str, Scale],
+     ) -> DataFrame:
+ 
++        def groupby_pos(data):
++            """Group data by spatial position coordinates."""
++            # Determine grouping columns by checking which exist in data
++            grouper_cols = [v for v in [orient, "col", "row"] if v in data]
++            # Create grouper by extracting Series from groups DataFrame
++            grouper = [data[v] for v in grouper_cols]
++            # Return GroupBy object
++            return GroupBy(grouper_cols).apply(data, lambda x: x, sort=False, observed=True)
++
++        def scale_widths(w):
++            """Scale widths proportionally within groups."""
++            # Handle missing values
++            if self.empty == "fill":
++                filled = w.fillna(0)
++            else:
++                filled = w.fillna(w.mean())
++            
++            # Compute normalization factor and scale
++            norm = filled.sum()
++            scale = filled.max()
++            
++            # Apply scaling formula
++            if norm > 0:
++                scaled_width = w / norm * scale
++            else:
++                scaled_width = w
++            
++            return scaled_width
++
++        def widths_to_offsets(w):
++            """Convert widths to positional offsets to prevent overlap."""
++            # Compute cumulative positions by shifting widths and accumulating them
++            cumulative = w.shift(1).fillna(0).cumsum()
++            # Apply centering adjustment
++            centering = (w - w.sum()) / 2
++            # Combine both adjustments
++            offset = cumulative + centering
++            return offset
++
+         grouping_vars = [v for v in groupby.order if v in data]
+         groups = groupby.agg(data, {"width": "max"})
+         if self.empty == "fill":
+             groups = groups.dropna()
+ 
+ 
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+         new_widths = groupby_pos(groups["width"]).transform(scale_widths)
+         offsets = groupby_pos(new_widths).transform(widths_to_offsets)
+ 
+diff --git a/seaborn/_core/moves.py.backup b/seaborn/_core/moves.py.backup
+new file mode 100644
+index 0000000..7b7ce90
+--- /dev/null
++++ b/seaborn/_core/moves.py.backup
+@@ -0,0 +1,274 @@
++from __future__ import annotations
++from dataclasses import dataclass
++from typing import ClassVar, Callable, Optional, Union, cast
++
++import numpy as np
++from pandas import DataFrame
++
++from seaborn._core.groupby import GroupBy
++from seaborn._core.scales import Scale
++from seaborn._core.typing import Default
++
++default = Default()
++
++
++@dataclass
++class Move:
++    """Base class for objects that apply simple positional transforms."""
++
++    group_by_orient: ClassVar[bool] = True
++
++    def __call__(
++        self, data: DataFrame, groupby: GroupBy, orient: str, scales: dict[str, Scale],
++    ) -> DataFrame:
++        raise NotImplementedError
++
++
++@dataclass
++class Jitter(Move):
++    """
++    Random displacement along one or both axes to reduce overplotting.
++
++    Parameters
++    ----------
++    width : float
++        Magnitude of jitter, relative to mark width, along the orientation axis.
++        If not provided, the default value will be 0 when `x` or `y` are set, otherwise
++        there will be a small amount of jitter applied by default.
++    x : float
++        Magnitude of jitter, in data units, along the x axis.
++    y : float
++        Magnitude of jitter, in data units, along the y axis.
++
++    Examples
++    --------
++    .. include:: ../docstrings/objects.Jitter.rst
++
++    """
++    width: float | Default = default
++    x: float = 0
++    y: float = 0
++    seed: int | None = None
++
++    def __call__(
++        self, data: DataFrame, groupby: GroupBy, orient: str, scales: dict[str, Scale],
++    ) -> DataFrame:
++
++        data = data.copy()
++        rng = np.random.default_rng(self.seed)
++
++        def jitter(data, col, scale):
++            noise = rng.uniform(-.5, +.5, len(data))
++            offsets = noise * scale
++            return data[col] + offsets
++
++        if self.width is default:
++            width = 0.0 if self.x or self.y else 0.2
++        else:
++            width = cast(float, self.width)
++
++        if self.width:
++            data[orient] = jitter(data, orient, width * data["width"])
++        if self.x:
++            data["x"] = jitter(data, "x", self.x)
++        if self.y:
++            data["y"] = jitter(data, "y", self.y)
++
++        return data
++
++
++@dataclass
++class Dodge(Move):
++    """
++    Displacement and narrowing of overlapping marks along orientation axis.
++
++    Parameters
++    ----------
++    empty : {'keep', 'drop', 'fill'}
++    gap : float
++        Size of gap between dodged marks.
++    by : list of variable names
++        Variables to apply the movement to, otherwise use all.
++
++    Examples
++    --------
++    .. include:: ../docstrings/objects.Dodge.rst
++
++    """
++    empty: str = "keep"  # Options: keep, drop, fill
++    gap: float = 0
++
++    # TODO accept just a str here?
++    # TODO should this always be present?
++    # TODO should the default be an "all" singleton?
++    by: Optional[list[str]] = None
++
++    def __call__(
++        self, data: DataFrame, groupby: GroupBy, orient: str, scales: dict[str, Scale],
++    ) -> DataFrame:
++
++        grouping_vars = [v for v in groupby.order if v in data]
++        groups = groupby.agg(data, {"width": "max"})
++        if self.empty == "fill":
++            groups = groups.dropna()
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++        if self.gap:
++            new_widths *= 1 - self.gap
++
++        groups["_dodged"] = groups[orient] + offsets
++        groups["width"] = new_widths
++
++        out = (
++            data
++            .drop("width", axis=1)
++            .merge(groups, on=grouping_vars, how="left")
++            .drop(orient, axis=1)
++            .rename(columns={"_dodged": orient})
++        )
++
++        return out
++
++
++@dataclass
++class Stack(Move):
++    """
++    Displacement of overlapping bar or area marks along the value axis.
++
++    Examples
++    --------
++    .. include:: ../docstrings/objects.Stack.rst
++
++    """
++    # TODO center? (or should this be a different move, eg. Stream())
++
++    def _stack(self, df, orient):
++
++        # TODO should stack do something with ymin/ymax style marks?
++        # Should there be an upstream conversion to baseline/height parameterization?
++
++        if df["baseline"].nunique() > 1:
++            err = "Stack move cannot be used when baselines are already heterogeneous"
++            raise RuntimeError(err)
++
++        other = {"x": "y", "y": "x"}[orient]
++        stacked_lengths = (df[other] - df["baseline"]).dropna().cumsum()
++        offsets = stacked_lengths.shift(1).fillna(0)
++
++        df[other] = stacked_lengths
++        df["baseline"] = df["baseline"] + offsets
++
++        return df
++
++    def __call__(
++        self, data: DataFrame, groupby: GroupBy, orient: str, scales: dict[str, Scale],
++    ) -> DataFrame:
++
++        # TODO where to ensure that other semantic variables are sorted properly?
++        # TODO why are we not using the passed in groupby here?
++        groupers = ["col", "row", orient]
++        return GroupBy(groupers).apply(data, self._stack, orient)
++
++
++@dataclass
++class Shift(Move):
++    """
++    Displacement of all marks with the same magnitude / direction.
++
++    Parameters
++    ----------
++    x, y : float
++        Magnitude of shift, in data units, along each axis.
++
++    Examples
++    --------
++    .. include:: ../docstrings/objects.Shift.rst
++
++    """
++    x: float = 0
++    y: float = 0
++
++    def __call__(
++        self, data: DataFrame, groupby: GroupBy, orient: str, scales: dict[str, Scale],
++    ) -> DataFrame:
++
++        data = data.copy(deep=False)
++        data["x"] = data["x"] + self.x
++        data["y"] = data["y"] + self.y
++        return data
++
++
++@dataclass
++class Norm(Move):
++    """
++    Divisive scaling on the value axis after aggregating within groups.
++
++    Parameters
++    ----------
++    func : str or callable
++        Function called on each group to define the comparison value.
++    where : str
++        Query string defining the subset used to define the comparison values.
++    by : list of variables
++        Variables used to define aggregation groups.
++    percent : bool
++        If True, multiply the result by 100.
++
++    Examples
++    --------
++    .. include:: ../docstrings/objects.Norm.rst
++
++    """
++
++    func: Union[Callable, str] = "max"
++    where: Optional[str] = None
++    by: Optional[list[str]] = None
++    percent: bool = False
++
++    group_by_orient: ClassVar[bool] = False
++
++    def _norm(self, df, var):
++
++        if self.where is None:
++            denom_data = df[var]
++        else:
++            denom_data = df.query(self.where)[var]
++        df[var] = df[var] / denom_data.agg(self.func)
++
++        if self.percent:
++            df[var] = df[var] * 100
++
++        return df
++
++    def __call__(
++        self, data: DataFrame, groupby: GroupBy, orient: str, scales: dict[str, Scale],
++    ) -> DataFrame:
++
++        other = {"x": "y", "y": "x"}[orient]
++        return groupby.apply(data, self._norm, other)
++
++
++# TODO
++# @dataclass
++# class Ridge(Move):
++#     ...
+\ No newline at end of file
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 9502c6f..7937629 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -447,8 +447,8 @@ class ContinuousBase(Scale):
+             a = forward(vmin)
+             b = forward(vmax) - forward(vmin)
+ 
+-
+-
++            def normalize(x):
++                return (forward(x) - a) / b
+ 
+         else:
+             normalize = vmin = vmax = None
+diff --git a/seaborn/_marks/line.py b/seaborn/_marks/line.py
+index f71612a..08ee251 100644
+--- a/seaborn/_marks/line.py
++++ b/seaborn/_marks/line.py
+@@ -157,6 +157,135 @@ class Paths(Mark):
+         # even when they are dashed. It's a slight inconsistency, but looks fine IMO.
+         self.artist_kws.setdefault("capstyle", mpl.rcParams["lines.solid_capstyle"])
+ 
++    def _legend_artist(self, variables, value, scales):
++        """
++        Create a legend artist for the Paths mark.
++        
++        This method generates a matplotlib Line2D artist that represents the visual
++        appearance of the Paths mark in a legend. The artist is configured with
++        the resolved visual properties (color, linewidth, linestyle) based on the
++        provided variables and values.
++        
++        Parameters
++        ----------
++        variables : list or sequence
++            The variable names that are being represented in the legend entry.
++        value : scalar
++            The specific value for the legend entry that determines the visual
++            properties of the artist.
++        scales : dict
++            A mapping of scale objects used to resolve the visual properties
++            from the raw values.
++        
++        Returns
++        -------
++        matplotlib.lines.Line2D
++            A Line2D artist with empty data ([], []) but configured with the
++            appropriate visual properties for legend display. The artist includes
++            color, linewidth, and linestyle properties resolved from the scales.
++        
++        Notes
++        -----
++        The returned Line2D artist has no actual data points (empty x and y arrays)
++        since it's only used for legend display purposes. The capstyle property
++        is handled specially by extracting it from artist_kws and applying it to
++        both solid_capstyle and dash_capstyle to ensure consistent appearance
++        across different line styles.
++        """
++        from seaborn._marks.base import resolve_properties, resolve_color
++        
++        keys = {v: value for v in variables}
++        vals = resolve_properties(self, keys, scales)
++        vals["color"] = resolve_color(self, keys, scales=scales)
++
++        # Extract capstyle from artist_kws and apply to both solid and dash capstyle
++        artist_kws = self.artist_kws.copy()
++        if "capstyle" in artist_kws:
++            capstyle = artist_kws.pop("capstyle")
++            vals["solid_capstyle"] = capstyle
++            vals["dash_capstyle"] = capstyle
++
++        return mpl.lines.Line2D(
++            [], [],
++            color=vals["color"],
++            linewidth=vals["linewidth"],
++            linestyle=vals["linestyle"],
++            alpha=vals["alpha"],
++            **artist_kws,
++        )
++
++    def _plot(self, split_gen, scales, orient):
++        """
++        Render multiple path segments as a LineCollection on matplotlib axes.
++        
++        This method processes data splits to create path segments and renders them efficiently
++        using matplotlib's LineCollection. It handles property resolution, color mapping,
++        and data sorting based on the orientation axis.
++        
++        Parameters
++        ----------
++        split_gen : generator
++            A generator that yields (keys, data, ax) tuples for each data split.
++            - keys: Dictionary of grouping variable values for the current split
++            - data: DataFrame containing x, y coordinates for the path
++            - ax: matplotlib Axes object to draw on
++        scales : dict
++            Dictionary mapping variable names to scale objects used for property resolution
++            and color transformation.
++        orient : str
++            The orientation axis ("x" or "y") used for sorting data when _sort is True.
++        
++        Returns
++        -------
++        None
++            This method modifies the axes in-place by adding LineCollection artists.
++        
++        Notes
++        -----
++        - Uses LineCollection for efficient rendering of multiple path segments
++        - Automatically handles data limits update due to matplotlib issue #23129
++        - Properties like color, linewidth, and linestyle are resolved per data split
++        - When _sort is True, data is sorted along the orientation axis before plotting
++        - The capstyle property is manually set from rcParams since LineCollection
++          doesn't source it automatically
++        - All segments in a single axes share the same capstyle, even for dashed lines
++        """
++        from matplotlib.collections import LineCollection
++        from seaborn._marks.base import resolve_properties, resolve_color
++        
++        for keys, data, ax in split_gen(keep_na=not self._sort):
++
++            vals = resolve_properties(self, keys, scales)
++            vals["color"] = resolve_color(self, keys, scales=scales)
++
++            if self._sort:
++                data = data.sort_values(orient, kind="mergesort")
++
++            # Get segments for this data split
++            segments = self._setup_segments(data, orient)
++
++            # Create LineCollection
++            collection = LineCollection(
++                segments,
++                colors=vals["color"],
++                linewidths=vals["linewidth"],
++                linestyles=vals["linestyle"],
++                alpha=vals["alpha"],
++                capstyle=self.artist_kws.get("capstyle", mpl.rcParams["lines.solid_capstyle"]),
++                **{k: v for k, v in self.artist_kws.items() if k != "capstyle"}
++            )
++
++            # Add collection to axes
++            ax.add_collection(collection)
++            
++            # Workaround for matplotlib issue #23129
++            # This ensures that the data limits are updated correctly
++            if hasattr(ax, 'dataLim'):
++                ax.dataLim.update_from_data_xy(
++                    np.column_stack([data["x"], data["y"]]), 
++                    ignore=True
++                )
++
+ 
+ 
+ 

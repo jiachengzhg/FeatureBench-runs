@@ -1,0 +1,455 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items
+
+tests/utils/test_databricks_tracing_utils.py::test_trace_location_to_proto_uc_schema FAILED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [  5%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_location_to_proto_mlflow_experiment PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 11%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_location_to_proto_inference_table PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 16%]
+tests/utils/test_databricks_tracing_utils.py::test_uc_schema_location_to_proto PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 22%]
+tests/utils/test_databricks_tracing_utils.py::test_uc_schema_location_from_proto PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 27%]
+tests/utils/test_databricks_tracing_utils.py::test_inference_table_location_to_proto PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 33%]
+tests/utils/test_databricks_tracing_utils.py::test_mlflow_experiment_location_to_proto PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 38%]
+tests/utils/test_databricks_tracing_utils.py::test_schema_location_to_proto PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 44%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_location_from_proto_uc_schema FAILED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 50%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_location_from_proto_mlflow_experiment PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 55%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_location_from_proto_inference_table PASSED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 61%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_info_to_v4_proto FAILED | MEM 99.3/944.8 GB | DISK 12488.0/19842.4 GB [ 66%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_to_proto_and_from_proto FAILED | MEM 99.4/944.8 GB | DISK 12488.5/19842.4 GB [ 72%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_from_proto_with_location_preserves_v4_trace_id FAILED | MEM 99.7/944.8 GB | DISK 12488.6/19842.4 GB [ 77%]
+tests/utils/test_databricks_tracing_utils.py::test_trace_info_from_proto_handles_uc_schema_location FAILED | MEM 99.7/944.8 GB | DISK 12488.6/19842.4 GB [ 83%]
+tests/utils/test_databricks_tracing_utils.py::test_add_size_stats_to_trace_metadata_for_v4_trace FAILED | MEM 99.6/944.8 GB | DISK 12488.6/19842.4 GB [ 88%]
+tests/utils/test_databricks_tracing_utils.py::test_assessment_to_proto FAILED | MEM 99.4/944.8 GB | DISK 12488.6/19842.4 GB [ 94%]
+tests/utils/test_databricks_tracing_utils.py::test_get_trace_id_from_assessment_proto FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+____________________ test_trace_location_to_proto_uc_schema ____________________
+tests/utils/test_databricks_tracing_utils.py:50: in test_trace_location_to_proto_uc_schema
+    proto = trace_location_to_proto(trace_location)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        trace_location = TraceLocation(type=<TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>, mlflow_experiment=None, inference_table=None, uc_schema...otel_spans_table_name='mlflow_experiment_trace_otel_spans', _otel_logs_table_name='mlflow_experiment_trace_otel_logs'))
+mlflow/utils/databricks_tracing_utils.py:475: in trace_location_to_proto
+    proto.type = trace_location.type.to_proto()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        proto      = 
+        trace_location = TraceLocation(type=<TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>, mlflow_experiment=None, inference_table=None, uc_schema...otel_spans_table_name='mlflow_experiment_trace_otel_spans', _otel_logs_table_name='mlflow_experiment_trace_otel_logs'))
+mlflow/entities/trace_location.py:143: in to_proto
+    return pb.TraceLocation.TraceLocationType.Value(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self       = <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/google/protobuf/internal/enum_type_wrapper.py:61: in Value
+    raise ValueError('Enum {} has no value defined for name {!r}'.format(
+E   ValueError: Enum TraceLocationType has no value defined for name <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+        name       = <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+        self       = <google.protobuf.internal.enum_type_wrapper.EnumTypeWrapper object at 0x7f08065536d0>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_trace_location_from_proto_uc_schema ___________________
+tests/utils/test_databricks_tracing_utils.py:132: in test_trace_location_from_proto_uc_schema
+    trace_location = trace_location_from_proto(proto)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        proto      = type: UC_SCHEMA
+uc_schema {
+  catalog_name: "catalog"
+  schema_name: "schema"
+  otel_spans_table_name: "spans"
+  otel_logs_table_name: "logs"
+}
+
+mlflow/utils/databricks_tracing_utils.py:409: in trace_location_from_proto
+    location_type = TraceLocationType.from_proto(proto.type)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        proto      = type: UC_SCHEMA
+uc_schema {
+  catalog_name: "catalog"
+  schema_name: "schema"
+  otel_spans_table_name: "spans"
+  otel_logs_table_name: "logs"
+}
+
+mlflow/entities/trace_location.py:147: in from_proto
+    return TraceLocationType(pb.TraceLocation.TraceLocationType.Name(proto))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        cls        = <enum 'TraceLocationType'>
+        proto      = 3
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/google/protobuf/internal/enum_type_wrapper.py:52: in Name
+    raise ValueError('Enum {} has no name defined for value {!r}'.format(
+E   ValueError: Enum TraceLocationType has no name defined for value 3
+        number     = 3
+        self       = <google.protobuf.internal.enum_type_wrapper.EnumTypeWrapper object at 0x7f08065536d0>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_trace_info_to_v4_proto __________________________
+tests/utils/test_databricks_tracing_utils.py:178: in test_trace_info_to_v4_proto
+    proto_trace_info = trace_info.to_proto()
+                       ^^^^^^^^^^^^^^^^^^^^^
+        otel_trace_id = '2efb31387ff19263f92b2c0a61b0a8bc'
+        trace_id   = 'trace:/catalog.schema/2efb31387ff19263f92b2c0a61b0a8bc'
+        trace_info = TraceInfo(trace_id='trace:/catalog.schema/2efb31387ff19263f92b2c0a61b0a8bc', trace_location=TraceLocation(type=<TraceL...ient_request_id='client_request_id', execution_duration=None, trace_metadata={}, tags={'key': 'value'}, assessments=[])
+mlflow/entities/trace_info.py:103: in to_proto
+    return trace_info_to_v4_proto(self)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'trace_info_to_v4_proto' is not defined
+        _truncate_request_metadata = <function _truncate_request_metadata at 0x7f08b773c2c0>
+        _truncate_tags = <function _truncate_tags at 0x7f08b773c360>
+        self       = TraceInfo(trace_id='trace:/catalog.schema/2efb31387ff19263f92b2c0a61b0a8bc', trace_location=TraceLocation(type=<TraceL...ient_request_id='client_request_id', execution_duration=None, trace_metadata={}, tags={'key': 'value'}, assessments=[])
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+______________________ test_trace_to_proto_and_from_proto ______________________
+tests/utils/test_databricks_tracing_utils.py:218: in test_trace_to_proto_and_from_proto
+    proto_trace_v4 = trace_to_proto(trace)
+                     ^^^^^^^^^^^^^^^^^^^^^
+        mlflow_span = Span(name='span', trace_id='trace:/catalog.schema/b22cc66a98cf31e74812c6756d14df65', span_id='c175acfca216dcc1', parent_id=None)
+        otel_trace_id = 'b22cc66a98cf31e74812c6756d14df65'
+        span       = LiveSpan(name='span', trace_id='trace:/catalog.schema/b22cc66a98cf31e74812c6756d14df65', span_id='c175acfca216dcc1', parent_id=None)
+        trace      = Trace(trace_id=trace:/catalog.schema/b22cc66a98cf31e74812c6756d14df65)
+        trace_id   = 'trace:/catalog.schema/b22cc66a98cf31e74812c6756d14df65'
+        uc_schema  = 'catalog.schema'
+mlflow/utils/databricks_tracing_utils.py:516: in trace_to_proto
+    proto_trace.trace_info.CopyFrom(trace.info.to_proto())
+                                    ^^^^^^^^^^^^^^^^^^^^^
+        proto_trace = 
+        trace      = Trace(trace_id=trace:/catalog.schema/b22cc66a98cf31e74812c6756d14df65)
+mlflow/entities/trace_info.py:103: in to_proto
+    return trace_info_to_v4_proto(self)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'trace_info_to_v4_proto' is not defined
+        _truncate_request_metadata = <function _truncate_request_metadata at 0x7f08b773c2c0>
+        _truncate_tags = <function _truncate_tags at 0x7f08b773c360>
+        self       = TraceInfo(trace_id='trace:/catalog.schema/b22cc66a98cf31e74812c6756d14df65', trace_location=TraceLocation(type=<TraceL...ient_request_id='client_request_id', execution_duration=None, trace_metadata={}, tags={'key': 'value'}, assessments=[])
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:08:43 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:08:43 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:08:43 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:08:43 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:08:43 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:08:43 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:08:43 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:08:43 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:08:43 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:08:44 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:08:44 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:08:44 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:08:44 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025/12/19 06:08:44 WARNING mlflow.entities.span: Failed to end span c175acfca216dcc1: 'LiveSpan' object has no attribute 'status'. For full traceback, set logging level to debug.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:44 INFO mlflow.tracking.fluent: Active model is cleared
+__________ test_trace_from_proto_with_location_preserves_v4_trace_id ___________
+tests/utils/test_databricks_tracing_utils.py:265: in test_trace_from_proto_with_location_preserves_v4_trace_id
+    proto_trace = trace_to_proto(trace)
+                  ^^^^^^^^^^^^^^^^^^^^^
+        mlflow_span = Span(name='span', trace_id='trace:/catalog.schema/cc2a8bc32356d61d355adbb3290bafa5', span_id='d83746ccf131a62a', parent_id=None)
+        otel_trace_id = 'cc2a8bc32356d61d355adbb3290bafa5'
+        span       = LiveSpan(name='span', trace_id='trace:/catalog.schema/cc2a8bc32356d61d355adbb3290bafa5', span_id='d83746ccf131a62a', parent_id=None)
+        trace      = Trace(trace_id=trace:/catalog.schema/cc2a8bc32356d61d355adbb3290bafa5)
+        trace_id_v4 = 'trace:/catalog.schema/cc2a8bc32356d61d355adbb3290bafa5'
+        uc_schema  = 'catalog.schema'
+mlflow/utils/databricks_tracing_utils.py:516: in trace_to_proto
+    proto_trace.trace_info.CopyFrom(trace.info.to_proto())
+                                    ^^^^^^^^^^^^^^^^^^^^^
+        proto_trace = 
+        trace      = Trace(trace_id=trace:/catalog.schema/cc2a8bc32356d61d355adbb3290bafa5)
+mlflow/entities/trace_info.py:103: in to_proto
+    return trace_info_to_v4_proto(self)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'trace_info_to_v4_proto' is not defined
+        _truncate_request_metadata = <function _truncate_request_metadata at 0x7f08b773c2c0>
+        _truncate_tags = <function _truncate_tags at 0x7f08b773c360>
+        self       = TraceInfo(trace_id='trace:/catalog.schema/cc2a8bc32356d61d355adbb3290bafa5', trace_location=TraceLocation(type=<TraceL...ne, response_preview=None, client_request_id=None, execution_duration=None, trace_metadata={}, tags={}, assessments=[])
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:08:44 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:08:45 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:08:45 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:08:45 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:08:45 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025/12/19 06:08:45 WARNING mlflow.entities.span: Failed to end span d83746ccf131a62a: 'LiveSpan' object has no attribute 'status'. For full traceback, set logging level to debug.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:45 INFO mlflow.tracking.fluent: Active model is cleared
+____________ test_trace_info_from_proto_handles_uc_schema_location _____________
+tests/utils/test_databricks_tracing_utils.py:284: in test_trace_info_from_proto_handles_uc_schema_location
+    trace_location=trace_location_to_proto(
+        request_time = seconds: 1234567
+nanos: 890000000
+
+mlflow/utils/databricks_tracing_utils.py:475: in trace_location_to_proto
+    proto.type = trace_location.type.to_proto()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        proto      = 
+        trace_location = TraceLocation(type=<TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>, mlflow_experiment=None, inference_table=None, uc_schema...otel_spans_table_name='mlflow_experiment_trace_otel_spans', _otel_logs_table_name='mlflow_experiment_trace_otel_logs'))
+mlflow/entities/trace_location.py:143: in to_proto
+    return pb.TraceLocation.TraceLocationType.Value(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self       = <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/google/protobuf/internal/enum_type_wrapper.py:61: in Value
+    raise ValueError('Enum {} has no value defined for name {!r}'.format(
+E   ValueError: Enum TraceLocationType has no value defined for name <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+        name       = <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+        self       = <google.protobuf.internal.enum_type_wrapper.EnumTypeWrapper object at 0x7f08065536d0>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:45 INFO mlflow.tracking.fluent: Active model is cleared
+______________ test_add_size_stats_to_trace_metadata_for_v4_trace ______________
+tests/utils/test_databricks_tracing_utils.py:329: in test_add_size_stats_to_trace_metadata_for_v4_trace
+    assert TraceMetadataKey.SIZE_STATS in trace.info.trace_metadata
+E   AssertionError: assert 'mlflow.trace.sizeStats' in {}
+E    +  where 'mlflow.trace.sizeStats' = TraceMetadataKey.SIZE_STATS
+E    +  and   {} = TraceInfo(trace_id='test_trace_id', trace_location=TraceLocation(type=<TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>, mlflow_experiment=None, inference_table=None, uc_schema=UCSchemaLocation(catalog_name='catalog', schema_name='schema', _otel_spans_table_name='mlflow_experiment_trace_otel_spans', _otel_logs_table_name='mlflow_experiment_trace_otel_logs')), request_time=0, state=<TraceState.OK: 'OK'>, request_preview='request', response_preview='response', client_request_id='client_request_id', execution_duration=None, trace_metadata={}, tags={'key': 'value'}, assessments=[]).trace_metadata
+E    +    where TraceInfo(trace_id='test_trace_id', trace_location=TraceLocation(type=<TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>, mlflow_experiment=None, inference_table=None, uc_schema=UCSchemaLocation(catalog_name='catalog', schema_name='schema', _otel_spans_table_name='mlflow_experiment_trace_otel_spans', _otel_logs_table_name='mlflow_experiment_trace_otel_logs')), request_time=0, state=<TraceState.OK: 'OK'>, request_preview='request', response_preview='response', client_request_id='client_request_id', execution_duration=None, trace_metadata={}, tags={'key': 'value'}, assessments=[]) = Trace(trace_id=test_trace_id).info
+        mlflow_span = Span(name='span', trace_id='trace:/catalog.schema/787de2fbffecef6d3117e8fac519732b', span_id='ad2eaeeb45ab3b89', parent_id=None)
+        otel_trace_id = '787de2fbffecef6d3117e8fac519732b'
+        span       = LiveSpan(name='span', trace_id='trace:/catalog.schema/787de2fbffecef6d3117e8fac519732b', span_id='ad2eaeeb45ab3b89', parent_id=None)
+        trace      = Trace(trace_id=test_trace_id)
+        trace_id   = 'trace:/catalog.schema/787de2fbffecef6d3117e8fac519732b'
+        uc_schema  = 'catalog.schema'
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:08:45 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:08:45 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:08:45 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:08:45 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:08:45 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:08:45 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:08:46 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025/12/19 06:08:46 WARNING mlflow.entities.span: Failed to end span ad2eaeeb45ab3b89: 'LiveSpan' object has no attribute 'status'. For full traceback, set logging level to debug.
+2025/12/19 06:08:46 WARNING mlflow.tracing.utils: Failed to add size stats to trace metadata.
+Traceback (most recent call last):
+  File "/testbed/mlflow/tracing/utils/__init__.py", line 496, in add_size_stats_to_trace_metadata
+    span_json = json.dumps(span.to_dict(), cls=TraceJSONEncoder)
+                           ^^^^^^^^^^^^^^
+  File "/testbed/mlflow/entities/span.py", line 294, in to_dict
+    "code": self.status.status_code.to_otel_proto_status_code_name(),
+            ^^^^^^^^^^^
+AttributeError: 'Span' object has no attribute 'status'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:46 INFO mlflow.tracking.fluent: Active model is cleared
+___________________________ test_assessment_to_proto ___________________________
+tests/utils/test_databricks_tracing_utils.py:347: in test_assessment_to_proto
+    proto_v4 = assessment_to_proto(feedback)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        feedback   = Feedback(name='correctness', source=AssessmentSource(source_type='LLM_JUDGE', source_id='gpt-4'), trace_id='trace:/cat...ror=None, expectation=None, feedback=FeedbackValue(value=0.95, error=None), overrides='old_assessment_id', valid=False)
+mlflow/utils/databricks_tracing_utils.py:119: in assessment_to_proto
+    feedback_proto = pb.Feedback()
+                     ^^^^^^^^^^^
+E   AttributeError: module 'mlflow.protos.databricks_tracing_pb2' has no attribute 'Feedback'
+        assessment = Feedback(name='correctness', source=AssessmentSource(source_type='LLM_JUDGE', source_id='gpt-4'), trace_id='trace:/cat...ror=None, expectation=None, feedback=FeedbackValue(value=0.95, error=None), overrides='old_assessment_id', valid=False)
+        key        = 'temperature'
+        proto_assessment = assessment_id: "assessment789"
+assessment_name: "correctness"
+trace_id: "trace:/catalog.schema/trace123"
+span_id: "spa...temperature"
+  value: "0.7"
+}
+metadata {
+  key: "model"
+  value: "gpt-4"
+}
+overrides: "old_assessment_id"
+valid: false
+
+        value      = '0.7'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:46 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_get_trace_id_from_assessment_proto ____________________
+tests/utils/test_databricks_tracing_utils.py:410: in test_get_trace_id_from_assessment_proto
+    trace_location=trace_location_to_proto(
+mlflow/utils/databricks_tracing_utils.py:475: in trace_location_to_proto
+    proto.type = trace_location.type.to_proto()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        proto      = 
+        trace_location = TraceLocation(type=<TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>, mlflow_experiment=None, inference_table=None, uc_schema...otel_spans_table_name='mlflow_experiment_trace_otel_spans', _otel_logs_table_name='mlflow_experiment_trace_otel_logs'))
+mlflow/entities/trace_location.py:143: in to_proto
+    return pb.TraceLocation.TraceLocationType.Value(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self       = <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/google/protobuf/internal/enum_type_wrapper.py:61: in Value
+    raise ValueError('Enum {} has no value defined for name {!r}'.format(
+E   ValueError: Enum TraceLocationType has no value defined for name <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+        name       = <TraceLocationType.UC_SCHEMA: 'UC_SCHEMA'>
+        self       = <google.protobuf.internal.enum_type_wrapper.EnumTypeWrapper object at 0x7f08065536d0>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:46 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:08:43 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+1.56s call     tests/utils/test_databricks_tracing_utils.py::test_trace_to_proto_and_from_proto
+0.77s call     tests/utils/test_databricks_tracing_utils.py::test_add_size_stats_to_trace_metadata_for_v4_trace
+0.75s call     tests/utils/test_databricks_tracing_utils.py::test_trace_from_proto_with_location_preserves_v4_trace_id
+
+(7 durations < 0.005s hidden.  Use -vv to show these durations.)
+
+========================= per-file durations (sorted) ==========================
+::group::per-file durations (sorted)
+
+| Rank | File                                           | Duration | Tests | Min    | Max    | Avg    |
+| ---- | ---------------------------------------------- | -------- | ----- | ------ | ------ | ------ |
+| 1    | `tests/utils/test_databricks_tracing_utils.py` | 3.30s    | 18    | 0.002s | 1.574s | 0.183s |
+
+::endgroup::
+
+========================= command to run failed tests ==========================
+pytest 'tests/utils/test_databricks_tracing_utils.py::test_trace_location_to_proto_uc_schema' 'tests/utils/test_databricks_tracing_utils.py::test_trace_location_from_proto_uc_schema' 'tests/utils/test_databricks_tracing_utils.py::test_trace_info_to_v4_proto' 'tests/utils/test_databricks_tracing_utils.py::test_trace_to_proto_and_from_proto' 'tests/utils/test_databricks_tracing_utils.py::test_trace_from_proto_with_location_preserves_v4_trace_id' 'tests/utils/test_databricks_tracing_utils.py::test_trace_info_from_proto_handles_uc_schema_location' 'tests/utils/test_databricks_tracing_utils.py::test_add_size_stats_to_trace_metadata_for_v4_trace' 'tests/utils/test_databricks_tracing_utils.py::test_assessment_to_proto' 'tests/utils/test_databricks_tracing_utils.py::test_get_trace_id_from_assessment_proto'
+
+=========================== short test summary info ============================
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_location_to_proto_mlflow_experiment
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_location_to_proto_inference_table
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_uc_schema_location_to_proto
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_uc_schema_location_from_proto
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_inference_table_location_to_proto
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_mlflow_experiment_location_to_proto
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_schema_location_to_proto
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_location_from_proto_mlflow_experiment
+PASSED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_location_from_proto_inference_table
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_location_to_proto_uc_schema
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_location_from_proto_uc_schema
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_info_to_v4_proto
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_to_proto_and_from_proto
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_from_proto_with_location_preserves_v4_trace_id
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_trace_info_from_proto_handles_uc_schema_location
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_add_size_stats_to_trace_metadata_for_v4_trace
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_assessment_to_proto
+FAILED | MEM 99.2/944.8 GB | DISK 12488.6/19842.4 GB tests/utils/test_databricks_tracing_utils.py::test_get_trace_id_from_assessment_proto
+========================= 9 failed, 9 passed in 3.38s ==========================

@@ -1,0 +1,101 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 10 items
+
+mypy/test/testconstraints.py FF..FFFFF.                                  [100%]
+
+=================================== FAILURES ===================================
+__________________ ConstraintsSuite.test_basic_type_var_tuple __________________
+mypy/test/testconstraints.py:33: in test_basic_type_var_tuple
+    assert set(
+E   assert set() == {1 <: tuple[A...> tuple[A, B]}
+E     
+E     Extra items in the right set:
+E     1 <: tuple[A, B]
+E     1 :> tuple[A, B]
+E     Use -v to get more diff
+______________ ConstraintsSuite.test_basic_type_var_tuple_subtype ______________
+mypy/test/testconstraints.py:25: in test_basic_type_var_tuple_subtype
+    assert infer_constraints(
+E   assert [] == [1 <: tuple[A, B]]
+E     
+E     Right contains one more item: 1 <: tuple[A, B]
+E     Use -v to get more diff
+_________ ConstraintsSuite.test_type_var_tuple_with_prefix_and_suffix __________
+mypy/test/testconstraints.py:49: in test_type_var_tuple_with_prefix_and_suffix
+    infer_constraints(
+mypy/constraints.py:341: in infer_constraints
+    res = _infer_constraints(template, actual, direction, skip_neg_op)
+mypy/constraints.py:452: in _infer_constraints
+    return template.accept(ConstraintBuilderVisitor(actual, direction, skip_neg_op))
+mypy/types.py:1681: in accept
+    return visitor.visit_instance(self)
+mypy/constraints.py:932: in visit_instance
+    t_prefix, t_middle, t_suffix = split_with_prefix_and_suffix(
+E   NameError: name 'split_with_prefix_and_suffix' is not defined
+________________ ConstraintsSuite.test_unpack_homogeneous_tuple ________________
+mypy/test/testconstraints.py:67: in test_unpack_homogeneous_tuple
+    assert set(
+E   assert set() == {1 <: B, 1 :>... :> B, 1 <: A}
+E     
+E     Extra items in the right set:
+E     1 <: B
+E     1 :> A
+E     1 :> B
+E     1 <: A
+E     Use -v to get more diff
+____ ConstraintsSuite.test_unpack_homogeneous_tuple_with_prefix_and_suffix _____
+mypy/test/testconstraints.py:83: in test_unpack_homogeneous_tuple_with_prefix_and_suffix
+    infer_constraints(
+mypy/constraints.py:341: in infer_constraints
+    res = _infer_constraints(template, actual, direction, skip_neg_op)
+mypy/constraints.py:452: in _infer_constraints
+    return template.accept(ConstraintBuilderVisitor(actual, direction, skip_neg_op))
+mypy/types.py:1681: in accept
+    return visitor.visit_instance(self)
+mypy/constraints.py:932: in visit_instance
+    t_prefix, t_middle, t_suffix = split_with_prefix_and_suffix(
+E   NameError: name 'split_with_prefix_and_suffix' is not defined
+_____________ ConstraintsSuite.test_unpack_tuple_length_non_match ______________
+mypy/test/testconstraints.py:117: in test_unpack_tuple_length_non_match
+    infer_constraints(
+mypy/constraints.py:341: in infer_constraints
+    res = _infer_constraints(template, actual, direction, skip_neg_op)
+mypy/constraints.py:452: in _infer_constraints
+    return template.accept(ConstraintBuilderVisitor(actual, direction, skip_neg_op))
+mypy/types.py:1681: in accept
+    return visitor.visit_instance(self)
+mypy/constraints.py:932: in visit_instance
+    t_prefix, t_middle, t_suffix = split_with_prefix_and_suffix(
+E   NameError: name 'split_with_prefix_and_suffix' is not defined
+_____________ ConstraintsSuite.test_unpack_with_prefix_and_suffix ______________
+mypy/test/testconstraints.py:100: in test_unpack_with_prefix_and_suffix
+    infer_constraints(
+mypy/constraints.py:341: in infer_constraints
+    res = _infer_constraints(template, actual, direction, skip_neg_op)
+mypy/constraints.py:452: in _infer_constraints
+    return template.accept(ConstraintBuilderVisitor(actual, direction, skip_neg_op))
+mypy/types.py:1681: in accept
+    return visitor.visit_instance(self)
+mypy/constraints.py:932: in visit_instance
+    t_prefix, t_middle, t_suffix = split_with_prefix_and_suffix(
+E   NameError: name 'split_with_prefix_and_suffix' is not defined
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED mypy/test/testconstraints.py::ConstraintsSuite::test_basic_type_variable
+PASSED mypy/test/testconstraints.py::ConstraintsSuite::test_no_type_variables
+PASSED mypy/test/testconstraints.py::ConstraintsSuite::test_var_length_tuple_with_fixed_length_tuple
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_basic_type_var_tuple
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_basic_type_var_tuple_subtype
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_type_var_tuple_with_prefix_and_suffix
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_unpack_homogeneous_tuple
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_unpack_homogeneous_tuple_with_prefix_and_suffix
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_unpack_tuple_length_non_match
+FAILED mypy/test/testconstraints.py::ConstraintsSuite::test_unpack_with_prefix_and_suffix
+========================= 7 failed, 3 passed in 0.92s ==========================

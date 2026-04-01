@@ -1,0 +1,94 @@
+2025-12-19 14:55:06,809 - INFO - ============================================================
+2025-12-19 14:55:06,809 - INFO - Starting evaluation for instance: mlflow__mlflow.93dab383.test_config.c63d41b0.lv2
+2025-12-19 14:55:06,809 - INFO - Level: 2
+2025-12-19 14:55:06,809 - INFO - Attempt: 1
+2025-12-19 14:55:06,809 - INFO - ============================================================
+2025-12-19 14:55:06,816 - INFO - Docker runtime config: shm_size=4g, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 14:55:06,817 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e
+2025-12-19 14:55:06,818 - INFO - Image docker.io/libercoders/acebench-specs_mlflow-instance_efffa87e found locally
+2025-12-19 14:55:06,818 - INFO - Creating container: ace-eval-mlflow__mlflow-93dab383-test_config-c63d41b0-lv2-attempt-1
+2025-12-19 14:55:06,819 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:55:06,819 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:55:06,819 - INFO - Using shared memory size: 4g
+2025-12-19 14:55:07,228 - INFO - Container ace-eval-mlflow__mlflow-93dab383-test_config-c63d41b0-lv2-attempt-1 created successfully
+2025-12-19 14:55:07,228 - INFO - Starting Level 2 evaluation for mlflow__mlflow.93dab383.test_config.c63d41b0.lv2
+2025-12-19 14:55:07,228 - INFO - Step 1: Activating conda environment
+2025-12-19 14:55:07,505 - INFO - Step 2: Cleaning /testbed/ and initializing git
+2025-12-19 14:55:09,386 - INFO - Step 3: Applying agent patch
+2025-12-19 14:55:09,396 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:55:09,591 - INFO - Patch apply exit code: 0
+2025-12-19 14:55:09,592 - INFO - Patch output: /tmp/agent_patch.diff:68: trailing whitespace.
+    'get_tracing_status', 
+/tmp/agent_patch.diff:104: trailing whitespace.
+    
+/tmp/agent_patch.diff:108: trailing whitespace.
+    
+/tmp/agent_patch.diff:113: trailing whitespace.
+    
+/tmp/agent_patch.diff:118: trailing whitespace.
+    
+Checking patch agent_code.egg-info/PKG-INFO...
+Checking patch agent_code.egg-info/SOURCES.txt...
+Checking patch agent_code.egg-info/dependency_links.txt...
+Checking patch agent_code.egg-info/top_level.txt...
+Checking patch agent_code/__init__.py...
+Checking patch agent_code/config_manager.py...
+Checking patch build/lib/agent_code/__init__.py...
+Checking patch build/lib/agent_code/config_manager.py...
+Checking patch setup.py...
+Checking patch test_config_manager.py...
+Applied patch agent_code.egg-info/PKG-INFO cleanly.
+Applied patch agent_code.egg-info/SOURCES.txt cleanly.
+Applied patch agent_code.egg-info/dependency_links.txt cleanly.
+Applied patch agent_code.egg-info/top_level.txt cleanly.
+Applied patch agent_code/__init__.py cleanly.
+Applied patch agent_code/config_manager.py cleanly.
+Applied patch build/lib/agent_code/__init__.py cleanly.
+Applied patch build/lib/agent_code/config_manager.py cleanly.
+Applied patch setup.py cleanly.
+Applied patch test_config_manager.py cleanly.
+warning: squelched 76 whitespace errors
+warning: 80 lines applied after fixing whitespace errors.
+
+2025-12-19 14:55:09,592 - INFO - >>>>> Applied Patch
+2025-12-19 14:55:09,592 - INFO - Step 4: Installing agent's implementation
+2025-12-19 14:56:15,939 - INFO - Install exit code: 0
+2025-12-19 14:56:15,940 - INFO - Install output (truncated): Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Processing /testbed
+  Installing build dependencies: started
+  Installing build dependencies: still running...
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages:
+2025-12-19 14:56:15,940 - INFO - Step 5: Restoring original project
+2025-12-19 14:56:17,368 - INFO - Step 6: Applying test_patch to modify test files
+2025-12-19 14:56:17,377 - INFO - Copied test_patch to container: /tmp/test_patch.diff
+2025-12-19 14:56:17,521 - INFO - Test patch apply exit code: 0
+2025-12-19 14:56:17,521 - INFO - Test patch output: 
+2025-12-19 14:56:17,521 - INFO - Successfully applied test_patch
+2025-12-19 14:56:17,521 - INFO - Step 7: Running F2P tests
+2025-12-19 14:56:17,521 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=20
+2025-12-19 14:56:17,521 - INFO - Test timeout: 1200s
+2025-12-19 14:56:17,521 - INFO - Running F2P test: /testbed/tests/claude_code/test_config.py
+2025-12-19 14:56:20,662 - INFO - F2P test exit code: 1
+2025-12-19 14:56:20,662 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_d
+2025-12-19 14:56:20,662 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/mlflow__mlflow.93dab383.test_config.c63d41b0.lv2/attempt-1/test_output.txt
+2025-12-19 14:56:20,663 - INFO - ============================================================
+2025-12-19 14:56:20,663 - INFO - Evaluation completed for mlflow__mlflow.93dab383.test_config.c63d41b0.lv2
+2025-12-19 14:56:20,663 - INFO - Resolved: False
+2025-12-19 14:56:20,663 - INFO - F2P Pass rate: 0.8462
+2025-12-19 14:56:20,663 - INFO - ============================================================
+2025-12-19 14:56:20,663 - INFO - Stopping and removing container
+2025-12-19 14:56:32,793 - INFO - Container removed successfully

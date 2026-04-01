@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 11 items
+
+tests/store/db/test_utils.py::test_create_sqlalchemy_engine_inject_pool_options PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [  9%]
+tests/store/db/test_utils.py::test_create_sqlalchemy_engine_null_pool PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 18%]
+tests/store/db/test_utils.py::test_create_sqlalchemy_engine_invalid_pool PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 27%]
+tests/store/db/test_utils.py::test_create_sqlalchemy_engine_no_pool_options PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 36%]
+tests/store/db/test_utils.py::test_alembic_escape_logic PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 45%]
+tests/store/db/test_utils.py::test_create_sqlalchemy_engine_with_retry_success PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 54%]
+tests/store/db/test_utils.py::test_create_sqlalchemy_engine_with_retry_success_after_third_call PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 63%]
+tests/store/db/test_utils.py::test_create_sqlalchemy_engine_with_retry_fail PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 72%]
+tests/store/db/test_utils.py::test_mysql_ssl_params PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 81%]
+tests/store/db/test_utils.py::test_mysql_ssl_params_partial PASSED | MEM 114.2/944.8 GB | DISK 12487.5/19842.4 GB [ 90%]
+tests/store/db/test_utils.py::test_non_mysql_no_ssl_params PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB [100%]
+
+==================================== PASSES ====================================
+______________ test_create_sqlalchemy_engine_inject_pool_options _______________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:04:07 INFO mlflow.store.db.utils: Create SQLAlchemy engine with pool options {'pool_size': 2, 'max_overflow': 4, 'pool_recycle': 3600, 'echo': True, 'poolclass': <class 'sqlalchemy.pool.impl.QueuePool'>}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_create_sqlalchemy_engine_null_pool ____________________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:04:07 INFO mlflow.store.db.utils: Create SQLAlchemy engine with pool options {'poolclass': <class 'sqlalchemy.pool.impl.NullPool'>}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+__________________ test_create_sqlalchemy_engine_invalid_pool __________________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: Invalid poolclass parameter: SomethingInvalid. Set environment variable poolclass to empty or one of the following values: AssertionPool AsyncAdaptedQueuePool FallbackAsyncAdaptedQueuePool NullPool QueuePool SingletonThreadPool StaticPool
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+______ test_create_sqlalchemy_engine_with_retry_success_after_third_call _______
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+
+Operation will be retried in 0.1 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+
+Operation will be retried in 0.3 seconds
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+________________ test_create_sqlalchemy_engine_with_retry_fail _________________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 0.1 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 0.3 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 0.7 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 1.5 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 3.1 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 6.3 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 12.7 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 25.5 seconds
+2025/12/19 06:04:07 WARNING mlflow.store.db.utils: SQLAlchemy engine could not be created. The following exception is caught.
+failed
+Operation will be retried in 51.1 seconds
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+____________________________ test_mysql_ssl_params _____________________________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:04:07 INFO mlflow.store.db.utils: Create SQLAlchemy engine with pool options {'poolclass': <class 'sqlalchemy.pool.impl.NullPool'>}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_mysql_ssl_params_partial _________________________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:04:07 INFO mlflow.store.db.utils: Create SQLAlchemy engine with pool options {'poolclass': <class 'sqlalchemy.pool.impl.NullPool'>}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_non_mysql_no_ssl_params _________________________
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:04:07 INFO mlflow.store.db.utils: Create SQLAlchemy engine with pool options {'poolclass': <class 'sqlalchemy.pool.impl.NullPool'>}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:04:07 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_create_sqlalchemy_engine_inject_pool_options
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_create_sqlalchemy_engine_null_pool
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_create_sqlalchemy_engine_invalid_pool
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_create_sqlalchemy_engine_no_pool_options
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_alembic_escape_logic
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_create_sqlalchemy_engine_with_retry_success
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_create_sqlalchemy_engine_with_retry_success_after_third_call
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_create_sqlalchemy_engine_with_retry_fail
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_mysql_ssl_params
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_mysql_ssl_params_partial
+PASSED | MEM 114.3/944.8 GB | DISK 12487.5/19842.4 GB tests/store/db/test_utils.py::test_non_mysql_no_ssl_params
+============================== 11 passed in 0.35s ==============================

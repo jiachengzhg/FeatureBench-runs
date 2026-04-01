@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 31 items
+
+test/cmd/develop/test_stub_generator.py .........F.....................  [100%]
+
+=================================== FAILURES ===================================
+_________________ TestStubGenerator.test_class_stub_generation _________________
+test/cmd/develop/test_stub_generator.py:171: in test_class_stub_generation
+    assert "class TestClassWithMethods" in stub
+E   AssertionError: assert 'class TestClassWithMethods' in ''
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_basic_types
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_class_objects
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_generic_alias_with_class_objects
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_nested_generics
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_callable_with_class_args
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_forward_references
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_string_annotations
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_self_reference
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_function_stub_generation
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_exploit_annotation_method
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_imports_and_typing_imports
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_safe_module_aliasing
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_union_types
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_tuple_types
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_tuple_with_ellipsis
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_callable_with_ellipsis
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_newtype
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_classvar
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_final
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_literal
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_deeply_nested
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_error_handling_none_module
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_error_handling_eval_failure
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_generic_origin_without_name
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_builtin_collections
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_type_with_special_chars
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_nested_classes
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_generator_state_isolation
+PASSED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_get_element_name_nonetype_handling
+PASSED test/cmd/develop/test_stub_generator.py::test_class_objects_in_generic_types_no_leakage
+FAILED test/cmd/develop/test_stub_generator.py::TestStubGenerator::test_class_stub_generation
+========================= 1 failed, 30 passed in 0.61s =========================

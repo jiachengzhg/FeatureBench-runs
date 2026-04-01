@@ -1,0 +1,108 @@
+2025-12-19 14:13:44,516 - INFO - ============================================================
+2025-12-19 14:13:44,516 - INFO - Starting evaluation for instance: Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1
+2025-12-19 14:13:44,516 - INFO - Level: 1
+2025-12-19 14:13:44,516 - INFO - Attempt: 1
+2025-12-19 14:13:44,516 - INFO - ============================================================
+2025-12-19 14:13:44,523 - INFO - Docker runtime config: shm_size=None, number_once=2, env_vars=[], env_exports=0 items
+2025-12-19 14:13:44,523 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_pytorch_lightning-instance_83799db4
+2025-12-19 14:13:44,525 - INFO - Image docker.io/libercoders/acebench-specs_pytorch_lightning-instance_83799db4 found locally
+2025-12-19 14:13:44,525 - INFO - Creating container: ace-eval-Lightning-AI__pytorch-lightning-126fa6f1-test_xla-7c94e7d2-lv1-attempt-1
+2025-12-19 14:13:44,527 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 14:13:44,527 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 14:13:45,034 - INFO - Container can access 4 GPU(s)
+2025-12-19 14:13:45,034 - INFO - Container ace-eval-Lightning-AI__pytorch-lightning-126fa6f1-test_xla-7c94e7d2-lv1-attempt-1 created successfully
+2025-12-19 14:13:45,034 - INFO - Starting Level 1 evaluation for Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1
+2025-12-19 14:13:45,034 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 14:13:45,391 - INFO - Restore project exit code: 0
+2025-12-19 14:13:45,392 - INFO - Output: 
+2025-12-19 14:13:45,392 - INFO - Step 2: Applying patch to mask files
+2025-12-19 14:13:45,403 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 14:13:45,550 - INFO - Mask patch apply exit code: 0
+2025-12-19 14:13:45,550 - INFO - Mask patch output: /tmp/mask_patch.diff:31: new blank line at EOF.
++
+/tmp/mask_patch.diff:125: new blank line at EOF.
++
+/tmp/mask_patch.diff:254: new blank line at EOF.
++
+/tmp/mask_patch.diff:309: new blank line at EOF.
++
+/tmp/mask_patch.diff:1698: new blank line at EOF.
++
+warning: squelched 1 whitespace error
+warning: 6 lines add whitespace errors.
+
+2025-12-19 14:13:45,550 - INFO - Successfully applied mask patch
+2025-12-19 14:13:45,550 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 14:13:45,558 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 14:13:45,558 - INFO - Deleting F2P test file: /testbed/tests/tests_pytorch/accelerators/test_xla.py
+2025-12-19 14:13:45,725 - INFO - Successfully deleted F2P test file: /testbed/tests/tests_pytorch/accelerators/test_xla.py
+2025-12-19 14:13:45,725 - INFO - Step 3: Reinitializing git repository
+2025-12-19 14:13:47,736 - INFO - Step 4: Applying agent patch
+2025-12-19 14:13:47,747 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 14:13:47,880 - INFO - Patch apply exit code: 0
+2025-12-19 14:13:47,880 - INFO - Patch output: /tmp/agent_patch.diff:56: trailing whitespace.
+        
+/tmp/agent_patch.diff:60: trailing whitespace.
+        
+/tmp/agent_patch.diff:62: trailing whitespace.
+            accelerator: The accelerator to use for training. Can be "cpu", "gpu", "tpu", "hpu", "mps", 
+/tmp/agent_patch.diff:64: trailing whitespace.
+            
+/tmp/agent_patch.diff:65: trailing whitespace.
+            strategy: The training strategy to use. Supports strategy names like "ddp", "fsdp", etc., 
+Checking patch src/lightning/pytorch/trainer/trainer.py...
+Applied patch src/lightning/pytorch/trainer/trainer.py cleanly.
+warning: squelched 94 whitespace errors
+warning: 99 lines applied after fixing whitespace errors.
+
+2025-12-19 14:13:47,880 - INFO - >>>>> Applied Patch
+2025-12-19 14:13:47,880 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 14:13:47,880 - INFO - F2P test path: /testbed/tests/tests_pytorch/accelerators/test_xla.py
+2025-12-19 14:13:48,017 - INFO - Delete F2P file exit code: 0
+2025-12-19 14:13:48,017 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 14:13:48,184 - INFO - Reverse apply exit code: 0
+2025-12-19 14:13:48,185 - INFO - Reverse apply output: 
+2025-12-19 14:13:48,185 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 14:13:48,185 - INFO - Step 6: Running tests
+2025-12-19 14:13:48,185 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 14:13:48,185 - INFO - Test timeout: 600s
+2025-12-19 14:13:48,185 - INFO - Running F2P test: /testbed/tests/tests_pytorch/accelerators/test_xla.py
+2025-12-19 14:13:56,484 - INFO - F2P test exit code: 1
+2025-12-19 14:13:56,484 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, hydra-core-1.3.2
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 21 items
+
+tests/tests_pytorch/accelerators/test_xla.py ssFFFFsFFsssFFsFFFFFF       [100%]
+
+=================================== FAILURES ===================================
+___________________ test_ac
+2025-12-19 14:13:56,484 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1/attempt-1/test_output.txt
+2025-12-19 14:13:56,484 - INFO - Running 5 P2P tests
+2025-12-19 14:13:56,485 - INFO - Running P2P test: /testbed/tests/tests_pytorch/core/test_results.py
+2025-12-19 14:14:06,951 - INFO - P2P test /testbed/tests/tests_pytorch/core/test_results.py exit code: 0
+2025-12-19 14:14:06,952 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1/attempt-1/test_output_p2p_test_results.txt
+2025-12-19 14:14:06,952 - INFO - Running P2P test: /testbed/tests/tests_fabric/utilities/test_seed.py
+2025-12-19 14:14:20,213 - INFO - P2P test /testbed/tests/tests_fabric/utilities/test_seed.py exit code: 0
+2025-12-19 14:14:20,214 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1/attempt-1/test_output_p2p_test_seed.txt
+2025-12-19 14:14:20,214 - INFO - Running P2P test: /testbed/tests/tests_pytorch/graveyard/test_tpu.py
+2025-12-19 14:14:26,014 - INFO - P2P test /testbed/tests/tests_pytorch/graveyard/test_tpu.py exit code: 0
+2025-12-19 14:14:26,015 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1/attempt-1/test_output_p2p_test_tpu.txt
+2025-12-19 14:14:26,015 - INFO - Running P2P test: /testbed/tests/tests_fabric/plugins/environments/test_lsf.py
+2025-12-19 14:14:31,896 - INFO - P2P test /testbed/tests/tests_fabric/plugins/environments/test_lsf.py exit code: 0
+2025-12-19 14:14:31,896 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1/attempt-1/test_output_p2p_test_lsf.txt
+2025-12-19 14:14:31,896 - INFO - Running P2P test: /testbed/tests/tests_pytorch/plugins/precision/test_all.py
+2025-12-19 14:14:37,553 - INFO - P2P test /testbed/tests/tests_pytorch/plugins/precision/test_all.py exit code: 0
+2025-12-19 14:14:37,554 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1/attempt-1/test_output_p2p_test_all.txt
+2025-12-19 14:14:37,558 - INFO - ============================================================
+2025-12-19 14:14:37,558 - INFO - Evaluation completed for Lightning-AI__pytorch-lightning.126fa6f1.test_xla.7c94e7d2.lv1
+2025-12-19 14:14:37,558 - INFO - Resolved: False
+2025-12-19 14:14:37,558 - INFO - F2P Pass rate: 0.0
+2025-12-19 14:14:37,558 - INFO - ============================================================
+2025-12-19 14:14:37,558 - INFO - Stopping and removing container
+2025-12-19 14:14:48,098 - INFO - Container removed successfully

@@ -1,0 +1,59 @@
+diff --git a/src/_pytest/raises.py b/src/_pytest/raises.py
+index 34619cd..692cc47 100644
+--- a/src/_pytest/raises.py
++++ b/src/_pytest/raises.py
+@@ -23,6 +23,54 @@ from _pytest.outcomes import fail
+ from _pytest.warning_types import PytestWarning
+ 
+ 
++def unescape(s: str) -> str:
++    """
++    Unescape a regular expression string by removing backslash escapes from regex metacharacters.
++    
++    This function removes backslash escapes from common regex metacharacters and whitespace
++    characters, effectively converting an escaped regex pattern back to its literal form.
++    
++    Args:
++        s (str): The escaped regular expression string to unescape.
++    
++    Returns:
++        str: The unescaped string with backslash escapes removed from metacharacters.
++    
++    Note:
++        This function specifically unescapes the following characters when they are
++        preceded by a backslash: {}()+-.*?^$[]\\s (curly braces, parentheses, plus,
++        minus, dot, asterisk, question mark, caret, dollar sign, square brackets,
++        whitespace, and backslash itself).
++    
++        This is used internally by pytest's exception matching logic to convert
++        fully escaped regex patterns back to their literal string representation
++        for better error reporting and diffs.
++    
++    Example:
++        >>> unescape(r"Hello\.\*World")
++        'Hello.*World'
++        >>> unescape(r"\[test\]")
++        '[test]'
++    """
++    # Characters that need to be unescaped when preceded by backslash
++    # These are regex metacharacters and whitespace characters
++    # The string contains: {}()+-.*?^$[]\s
++    unescape_chars = "{}()+-.*?^$[]\\s"
++    
++    result = []
++    i = 0
++    while i < len(s):
++        if i + 1 < len(s) and s[i] == '\\' and s[i + 1] in unescape_chars:
++            # Skip the backslash and add the character as-is
++            result.append(s[i + 1])
++            i += 2
++        else:
++            result.append(s[i])
++            i += 1
++    
++    return ''.join(result)
++
++
+ if TYPE_CHECKING:
+     from collections.abc import Callable
+     from collections.abc import Sequence

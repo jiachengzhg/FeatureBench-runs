@@ -1,0 +1,277 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 33 items
+
+tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000-gateway/test/invocations] PASSED | MEM 113.3/944.8 GB | DISK 12486.8/19842.4 GB [  3%]
+tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/-/gateway/test/invocations] PASSED | MEM 113.3/944.8 GB | DISK 12486.8/19842.4 GB [  6%]
+tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/gateway-/test/invocations] PASSED | MEM 113.3/944.8 GB | DISK 12486.8/19842.4 GB [  9%]
+tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/gateway/-/test/invocations] PASSED | MEM 113.3/944.8 GB | DISK 12486.8/19842.4 GB [ 12%]
+tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/gateway-test/invocations] PASSED | MEM 113.3/944.8 GB | DISK 12486.8/19842.4 GB [ 15%]
+tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/gateway/-test/invocations] PASSED | MEM 113.3/944.8 GB | DISK 12486.8/19842.4 GB [ 18%]
+tests/gateway/test_utils.py::test_resolve_route_url_qualified_url_ignores_base[databricks] PASSED | MEM 113.3/944.8 GB | DISK 12486.8/19842.4 GB [ 21%]
+tests/gateway/test_utils.py::test_resolve_route_url_qualified_url_ignores_base[databricks://my.workspace] PASSED | MEM 113.3/944.8 GB | DISK 12486.8/19842.4 GB [ 24%]
+tests/gateway/test_utils.py::test_is_valid_endpoint_name[validName-True] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 27%]
+tests/gateway/test_utils.py::test_is_valid_endpoint_name[invalid name-False] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 30%]
+tests/gateway/test_utils.py::test_is_valid_endpoint_name[invalid/name-False] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 33%]
+tests/gateway/test_utils.py::test_is_valid_endpoint_name[invalid?name-False] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 36%]
+tests/gateway/test_utils.py::test_is_valid_endpoint_name[-False] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 39%]
+tests/gateway/test_utils.py::test_check_configuration_route_name_collisions FAILED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 42%]
+tests/gateway/test_utils.py::test__is_valid_uri[http://localhost-True] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 45%]
+tests/gateway/test_utils.py::test__is_valid_uri[databricks-True] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 48%]
+tests/gateway/test_utils.py::test__is_valid_uri[localhost-False] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 51%]
+tests/gateway/test_utils.py::test__is_valid_uri[http:/localhost-False] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 54%]
+tests/gateway/test_utils.py::test__is_valid_uri[-False] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 57%]
+tests/gateway/test_utils.py::test_assemble_uri_path[paths0-/path1/path2/path3] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 60%]
+tests/gateway/test_utils.py::test_assemble_uri_path[paths1-/path1/path2/path3] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 63%]
+tests/gateway/test_utils.py::test_assemble_uri_path[paths2-/path1/path2/path3] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 66%]
+tests/gateway/test_utils.py::test_assemble_uri_path[paths3-/path1/path3] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 69%]
+tests/gateway/test_utils.py::test_assemble_uri_path[paths4-/] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 72%]
+tests/gateway/test_utils.py::test_assemble_uri_path[paths5-/] PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 75%]
+tests/gateway/test_utils.py::test_set_gateway_uri FAILED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 78%]
+tests/gateway/test_utils.py::test_get_gateway_uri FAILED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 81%]
+tests/gateway/test_utils.py::test_search_routes_token_decodes_correctly PASSED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 84%]
+tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[not an integer] FAILED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 87%]
+tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[-1] FAILED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 90%]
+tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[None] FAILED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 93%]
+tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[index3] FAILED | MEM 113.4/944.8 GB | DISK 12486.8/19842.4 GB [ 96%]
+tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[index4] FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+________________ test_check_configuration_route_name_collisions ________________
+tests/gateway/test_utils.py:59: in test_check_configuration_route_name_collisions
+    check_configuration_route_name_collisions(config)
+        config     = {'endpoints': [{'name': 'name1'}, {'name': 'name2'}, {'name': 'name1'}]}
+mlflow/gateway/utils.py:539: in check_configuration_route_name_collisions
+    raise MlflowException.invalid_parameter_value(
+E   mlflow.exceptions.MlflowException: Duplicate endpoint name found: 'name1'
+        config     = {'endpoints': [{'name': 'name1'}, {'name': 'name2'}, {'name': 'name1'}]}
+        endpoint   = {'name': 'name1'}
+        endpoint_names = {'name1', 'name2'}
+        endpoint_types = {'name1': None, 'name2': None}
+        endpoints  = [{'name': 'name1'}, {'name': 'name2'}, {'name': 'name1'}]
+        name       = 'name1'
+        routes     = []
+
+During handling of the above exception, another exception occurred:
+tests/gateway/test_utils.py:56: in test_check_configuration_route_name_collisions
+    with pytest.raises(
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'Duplicate names found in endpoint / route configurations'
+E     Actual message: "Duplicate endpoint name found: 'name1'"
+        config     = {'endpoints': [{'name': 'name1'}, {'name': 'name2'}, {'name': 'name1'}]}
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________________ test_set_gateway_uri _____________________________
+tests/gateway/test_utils.py:100: in test_set_gateway_uri
+    set_gateway_uri(invalid_uri)
+        invalid_uri = 'localhost'
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7faa47925ed0>
+        valid_uri  = 'http://localhost'
+mlflow/gateway/utils.py:171: in wrapper
+    return obj(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+        args       = ('localhost',)
+        kwargs     = {}
+        msg        = 'MLflow AI gateway is deprecated and has been replaced by the deployments API for generative AI. See https://mlflow.org/docs/latest/llms/gateway/migration.html for migration.'
+        obj        = <function set_gateway_uri at 0x7faa47990720>
+mlflow/gateway/utils.py:767: in set_gateway_uri
+    raise MlflowException.invalid_parameter_value(
+E   mlflow.exceptions.MlflowException: Invalid gateway URI: 'localhost'. Must be a valid URI with scheme and netloc, or the special value 'databricks'.
+        gateway_uri = 'localhost'
+
+During handling of the above exception, another exception occurred:
+tests/gateway/test_utils.py:99: in test_set_gateway_uri
+    with pytest.raises(MlflowException, match="The gateway uri provided is missing required"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'The gateway uri provided is missing required'
+E     Actual message: "Invalid gateway URI: 'localhost'. Must be a valid URI with scheme and netloc, or the special value 'databricks'."
+        invalid_uri = 'localhost'
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7faa47925ed0>
+        valid_uri  = 'http://localhost'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________________ test_get_gateway_uri _____________________________
+tests/gateway/test_utils.py:108: in test_get_gateway_uri
+    get_gateway_uri()
+        monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7faa479a9f90>
+mlflow/gateway/utils.py:644: in get_gateway_uri
+    raise MlflowException.missing_required_parameter(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'MlflowException' has no attribute 'missing_required_parameter'
+        env_uri    = None
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+______ test_search_routes_token_with_invalid_token_values[not an integer] ______
+tests/gateway/test_utils.py:137: in test_search_routes_token_with_invalid_token_values
+    token = SearchRoutesToken(index)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+        index      = 'not an integer'
+mlflow/gateway/utils.py:269: in __init__
+    if index < 0:
+       ^^^^^^^^^
+E   TypeError: '<' not supported between instances of 'str' and 'int'
+        index      = 'not an integer'
+        self       = <mlflow.gateway.utils.SearchRoutesToken object at 0x7faa479265d0>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+____________ test_search_routes_token_with_invalid_token_values[-1] ____________
+tests/gateway/test_utils.py:137: in test_search_routes_token_with_invalid_token_values
+    token = SearchRoutesToken(index)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+        index      = -1
+mlflow/gateway/utils.py:270: in __init__
+    raise MlflowException.invalid_parameter_value(
+E   mlflow.exceptions.MlflowException: Index must be a non-negative integer.
+        index      = -1
+        self       = <mlflow.gateway.utils.SearchRoutesToken object at 0x7faa47998710>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+___________ test_search_routes_token_with_invalid_token_values[None] ___________
+tests/gateway/test_utils.py:137: in test_search_routes_token_with_invalid_token_values
+    token = SearchRoutesToken(index)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+        index      = None
+mlflow/gateway/utils.py:269: in __init__
+    if index < 0:
+       ^^^^^^^^^
+E   TypeError: '<' not supported between instances of 'NoneType' and 'int'
+        index      = None
+        self       = <mlflow.gateway.utils.SearchRoutesToken object at 0x7faa477f7290>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+__________ test_search_routes_token_with_invalid_token_values[index3] __________
+tests/gateway/test_utils.py:137: in test_search_routes_token_with_invalid_token_values
+    token = SearchRoutesToken(index)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+        index      = [1, 2, 3]
+mlflow/gateway/utils.py:269: in __init__
+    if index < 0:
+       ^^^^^^^^^
+E   TypeError: '<' not supported between instances of 'list' and 'int'
+        index      = [1, 2, 3]
+        self       = <mlflow.gateway.utils.SearchRoutesToken object at 0x7faa4795ce90>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+__________ test_search_routes_token_with_invalid_token_values[index4] __________
+tests/gateway/test_utils.py:137: in test_search_routes_token_with_invalid_token_values
+    token = SearchRoutesToken(index)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+        index      = {'key': 'value'}
+mlflow/gateway/utils.py:269: in __init__
+    if index < 0:
+       ^^^^^^^^^
+E   TypeError: '<' not supported between instances of 'dict' and 'int'
+        index      = {'key': 'value'}
+        self       = <mlflow.gateway.utils.SearchRoutesToken object at 0x7faa47946390>
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+=============================== warnings summary ===============================
+tests/gateway/test_utils.py::test_set_gateway_uri
+  /testbed/tests/gateway/test_utils.py:95: FutureWarning: MLflow AI gateway is deprecated and has been replaced by the deployments API for generative AI. See https://mlflow.org/docs/latest/llms/gateway/migration.html for migration.
+    set_gateway_uri(valid_uri)
+
+tests/gateway/test_utils.py::test_set_gateway_uri
+  /testbed/tests/gateway/test_utils.py:100: FutureWarning: MLflow AI gateway is deprecated and has been replaced by the deployments API for generative AI. See https://mlflow.org/docs/latest/llms/gateway/migration.html for migration.
+    set_gateway_uri(invalid_uri)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 05:54:53 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= command to run failed tests ==========================
+pytest 'tests/gateway/test_utils.py::test_check_configuration_route_name_collisions' 'tests/gateway/test_utils.py::test_set_gateway_uri' 'tests/gateway/test_utils.py::test_get_gateway_uri' 'tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[not an integer]' 'tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[-1]' 'tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[None]' 'tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[index3]' 'tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[index4]'
+
+=========================== short test summary info ============================
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000-gateway/test/invocations]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/-/gateway/test/invocations]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/gateway-/test/invocations]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/gateway/-/test/invocations]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/gateway-test/invocations]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_resolve_route_url[http://127.0.0.1:6000/gateway/-test/invocations]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_resolve_route_url_qualified_url_ignores_base[databricks]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_resolve_route_url_qualified_url_ignores_base[databricks://my.workspace]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_is_valid_endpoint_name[validName-True]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_is_valid_endpoint_name[invalid name-False]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_is_valid_endpoint_name[invalid/name-False]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_is_valid_endpoint_name[invalid?name-False]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_is_valid_endpoint_name[-False]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test__is_valid_uri[http://localhost-True]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test__is_valid_uri[databricks-True]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test__is_valid_uri[localhost-False]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test__is_valid_uri[http:/localhost-False]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test__is_valid_uri[-False]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_assemble_uri_path[paths0-/path1/path2/path3]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_assemble_uri_path[paths1-/path1/path2/path3]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_assemble_uri_path[paths2-/path1/path2/path3]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_assemble_uri_path[paths3-/path1/path3]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_assemble_uri_path[paths4-/]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_assemble_uri_path[paths5-/]
+PASSED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_search_routes_token_decodes_correctly
+FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_check_configuration_route_name_collisions
+FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_set_gateway_uri
+FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_get_gateway_uri
+FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[not an integer]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[-1]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[None]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[index3]
+FAILED | MEM 113.5/944.8 GB | DISK 12486.8/19842.4 GB tests/gateway/test_utils.py::test_search_routes_token_with_invalid_token_values[index4]
+=================== 8 failed, 25 passed, 2 warnings in 0.24s ===================

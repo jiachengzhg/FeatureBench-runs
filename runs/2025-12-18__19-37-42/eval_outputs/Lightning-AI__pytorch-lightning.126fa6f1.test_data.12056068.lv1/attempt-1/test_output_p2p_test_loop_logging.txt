@@ -1,0 +1,33 @@
+ImportError while loading conftest '/testbed/tests/tests_pytorch/conftest.py'.
+tests/tests_pytorch/conftest.py:28: in <module>
+    import lightning.fabric
+src/lightning/__init__.py:18: in <module>
+    from lightning.fabric.fabric import Fabric  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/__init__.py:35: in <module>
+    from lightning.fabric.fabric import Fabric  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/fabric/fabric.py:39: in <module>
+    from lightning.fabric.accelerators.accelerator import Accelerator
+src/lightning/fabric/accelerators/__init__.py:15: in <module>
+    from lightning.fabric.accelerators.accelerator import Accelerator
+src/lightning/fabric/accelerators/accelerator.py:19: in <module>
+    from lightning.fabric.accelerators.registry import _AcceleratorRegistry
+src/lightning/fabric/accelerators/registry.py:18: in <module>
+    from lightning.fabric.utilities.exceptions import MisconfigurationException
+src/lightning/fabric/utilities/__init__.py:17: in <module>
+    from lightning.fabric.utilities.data import AttributeDict
+src/lightning/fabric/utilities/data.py:32: in <module>
+    from lightning.pytorch.trainer.states import RunningStage
+src/lightning/pytorch/__init__.py:27: in <module>
+    from lightning.pytorch.callbacks import Callback  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/lightning/pytorch/callbacks/__init__.py:14: in <module>
+    from lightning.pytorch.callbacks.batch_size_finder import BatchSizeFinder
+src/lightning/pytorch/callbacks/batch_size_finder.py:26: in <module>
+    from lightning.pytorch.callbacks.callback import Callback
+src/lightning/pytorch/callbacks/callback.py:22: in <module>
+    from lightning.pytorch.utilities.types import STEP_OUTPUT
+src/lightning/pytorch/utilities/__init__.py:18: in <module>
+    from lightning.fabric.utilities import LightningEnum, disable_possible_user_warnings, is_shared_filesystem, measure_flops, move_data_to_device
+E   ImportError: cannot import name 'LightningEnum' from partially initialized module 'lightning.fabric.utilities' (most likely due to a circular import) (/testbed/src/lightning/fabric/utilities/__init__.py)

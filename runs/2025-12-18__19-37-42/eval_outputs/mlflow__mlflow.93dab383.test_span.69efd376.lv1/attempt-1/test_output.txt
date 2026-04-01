@@ -1,0 +1,1513 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0 -- /opt/miniconda3/envs/testbed/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1, anyio-4.11.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 32 items
+
+tests/entities/test_span.py::test_create_live_span FAILED | MEM 114.4/944.8 GB | DISK 12487.6/19842.4 GB [  3%]
+tests/entities/test_span.py::test_create_non_live_span FAILED | MEM 114.4/944.8 GB | DISK 12487.6/19842.4 GB [  6%]
+tests/entities/test_span.py::test_create_noop_span PASSED | MEM 114.4/944.8 GB | DISK 12487.6/19842.4 GB [  9%]
+tests/entities/test_span.py::test_create_raise_for_invalid_otel_span PASSED | MEM 114.4/944.8 GB | DISK 12487.6/19842.4 GB [ 12%]
+tests/entities/test_span.py::test_set_status[status0] FAILED | MEM 114.3/944.8 GB | DISK 12487.6/19842.4 GB [ 15%]
+tests/entities/test_span.py::test_set_status[status1] FAILED | MEM 114.4/944.8 GB | DISK 12487.6/19842.4 GB [ 18%]
+tests/entities/test_span.py::test_set_status[OK] FAILED | MEM 114.5/944.8 GB | DISK 12487.6/19842.4 GB [ 21%]
+tests/entities/test_span.py::test_set_status[ERROR] FAILED | MEM 114.4/944.8 GB | DISK 12487.6/19842.4 GB [ 25%]
+tests/entities/test_span.py::test_set_status_raise_for_invalid_value FAILED | MEM 114.6/944.8 GB | DISK 12487.7/19842.4 GB [ 28%]
+tests/entities/test_span.py::test_dict_conversion FAILED | MEM 114.6/944.8 GB | DISK 12487.7/19842.4 GB [ 31%]
+tests/entities/test_span.py::test_dict_conversion_with_exception_event FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 34%]
+tests/entities/test_span.py::test_from_v2_dict FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 37%]
+tests/entities/test_span.py::test_to_immutable_span FAILED | MEM 115.3/944.8 GB | DISK 12487.7/19842.4 GB [ 40%]
+tests/entities/test_span.py::test_from_dict_raises_when_trace_id_is_empty PASSED | MEM 115.3/944.8 GB | DISK 12487.7/19842.4 GB [ 43%]
+tests/entities/test_span.py::test_set_attribute_directly_to_otel_span FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 46%]
+tests/entities/test_span.py::test_otel_attribute_conversion[attributes0] PASSED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 50%]
+tests/entities/test_span.py::test_otel_attribute_conversion[attributes1] FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 53%]
+tests/entities/test_span.py::test_otel_attribute_conversion[attributes2] FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 56%]
+tests/entities/test_span.py::test_otel_attribute_conversion[attributes3] FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 59%]
+tests/entities/test_span.py::test_otel_attribute_conversion[attributes4] FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 62%]
+tests/entities/test_span.py::test_otel_attribute_conversion[attributes5] FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 65%]
+tests/entities/test_span.py::test_otel_attribute_conversion[attributes6] FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 68%]
+tests/entities/test_span.py::test_otel_attribute_conversion[attributes7] FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 71%]
+tests/entities/test_span.py::test_span_to_otel_proto_conversion FAILED | MEM 115.1/944.8 GB | DISK 12487.7/19842.4 GB [ 75%]
+tests/entities/test_span.py::test_span_from_otel_proto_conversion FAILED | MEM 115.2/944.8 GB | DISK 12487.7/19842.4 GB [ 78%]
+tests/entities/test_span.py::test_span_from_otel_proto_with_location FAILED | MEM 115.2/944.8 GB | DISK 12487.7/19842.4 GB [ 81%]
+tests/entities/test_span.py::test_otel_roundtrip_conversion FAILED | MEM 115.2/944.8 GB | DISK 12487.7/19842.4 GB [ 84%]
+tests/entities/test_span.py::test_span_from_dict_old_format FAILED | MEM 115.2/944.8 GB | DISK 12487.7/19842.4 GB [ 87%]
+tests/entities/test_span.py::test_span_dict_v4_with_no_parent FAILED | MEM 115.2/944.8 GB | DISK 12487.8/19842.4 GB [ 90%]
+tests/entities/test_span.py::test_span_from_dict_supports_both_status_code_formats FAILED | MEM 115.2/944.8 GB | DISK 12487.8/19842.4 GB [ 93%]
+tests/entities/test_span.py::test_load_from_old_span_dict FAILED | MEM 115.2/944.8 GB | DISK 12487.8/19842.4 GB [ 96%]
+tests/entities/test_span.py::test_load_from_3_5_0_span_dict FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_create_live_span _____________________________
+tests/entities/test_span.py:30: in test_create_live_span
+    with tracer.start_as_current_span("parent") as parent_span:
+        trace_id   = 'tr-12345'
+        tracer     = <opentelemetry.sdk.trace.Tracer object at 0x7f79f9fbe550>
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/util/_decorator.py:61: in __enter__
+    return next(self.gen)  # type: ignore
+           ^^^^^^^^^^^^^^
+        self       = <opentelemetry.util._decorator._AgnosticContextManager object at 0x7f79f9fbe590>
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:1089: in start_as_current_span
+    span = self.start_span(
+        attributes = None
+        context    = None
+        end_on_exit = True
+        kind       = <SpanKind.INTERNAL: 0>
+        links      = ()
+        name       = 'parent'
+        record_exception = True
+        self       = <opentelemetry.sdk.trace.Tracer object at 0x7f79f9fbe550>
+        set_status_on_exception = True
+        start_time = None
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:1178: in start_span
+    span.start(start_time=start_time, parent_context=context)
+        attributes = None
+        context    = None
+        kind       = <SpanKind.INTERNAL: 0>
+        links      = ()
+        name       = 'parent'
+        parent_span_context = None
+        record_exception = True
+        sampling_result = SamplingResult(Decision.RECORD_AND_SAMPLE, attributes={})
+        self       = <opentelemetry.sdk.trace.Tracer object at 0x7f79f9fbe550>
+        set_status_on_exception = True
+        span       = _Span(name="parent", context=SpanContext(trace_id=0xfaf7ea66abcc2e12bdacb87e91de5614, span_id=0x69699225a74674fd, trace_flags=0x01, trace_state=[], is_remote=False))
+        span_context = SpanContext(trace_id=0xfaf7ea66abcc2e12bdacb87e91de5614, span_id=0x69699225a74674fd, trace_flags=0x01, trace_state=[], is_remote=False)
+        start_time = None
+        trace_flags = 1
+        trace_id   = 333594250488575676717258934118632019476
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:936: in start
+    self._span_processor.on_start(self, parent_context=parent_context)
+        parent_context = None
+        self       = _Span(name="parent", context=SpanContext(trace_id=0xfaf7ea66abcc2e12bdacb87e91de5614, span_id=0x69699225a74674fd, trace_flags=0x01, trace_state=[], is_remote=False))
+        start_time = None
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:171: in on_start
+    sp.on_start(span, parent_context=parent_context)
+        parent_context = None
+        self       = <opentelemetry.sdk.trace.SynchronousMultiSpanProcessor object at 0x7f79f9fbee50>
+        sp         = <mlflow.tracing.processor.mlflow_v3.MlflowV3SpanProcessor object at 0x7f79fa0bae10>
+        span       = _Span(name="parent", context=SpanContext(trace_id=0xfaf7ea66abcc2e12bdacb87e91de5614, span_id=0x69699225a74674fd, trace_flags=0x01, trace_state=[], is_remote=False))
+mlflow/tracing/processor/base_mlflow.py:87: in on_start
+    InMemoryTraceManager.get_instance().register_span(create_mlflow_span(span, trace_id))
+                                                      ^^^^^^^^^^^^^^^^^^
+E   NameError: name 'create_mlflow_span' is not defined
+        parent_context = None
+        self       = <mlflow.tracing.processor.mlflow_v3.MlflowV3SpanProcessor object at 0x7f79fa0bae10>
+        span       = _Span(name="parent", context=SpanContext(trace_id=0xfaf7ea66abcc2e12bdacb87e91de5614, span_id=0x69699225a74674fd, trace_flags=0x01, trace_state=[], is_remote=False))
+        trace_id   = 'tr-faf7ea66abcc2e12bdacb87e91de5614'
+        trace_info = TraceInfo(trace_id='tr-faf7ea66abcc2e12bdacb87e91de5614', trace_location=TraceLocation(type=<TraceLocationType.MLFLOW_...source.git.branch': 'master', 'mlflow.trace_schema.version': '3'}, tags={'mlflow.traceName': 'parent'}, assessments=[])
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:03 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:03 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:03 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:03 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:03 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:03 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:04 INFO mlflow.tracking.fluent: Active model is cleared
+__________________________ test_create_non_live_span ___________________________
+tests/entities/test_span.py:113: in test_create_non_live_span
+    assert span.status == SpanStatus(SpanStatusCode.UNSET, description="")
+           ^^^^^^^^^^^
+        parent_span_context = SpanContext(trace_id=0x00000000000000000000000000003039, span_id=0x000000000000006f, trace_flags=0x01, trace_state=[], is_remote=False)
+        readable_span = <opentelemetry.sdk.trace.ReadableSpan object at 0x7f79f97ff390>
+        span       = Span(name='test', trace_id='tr-12345', span_id='00000000000000de', parent_id='000000000000006f')
+        trace_id   = 'tr-12345'
+mlflow/entities/span.py:156: in status
+    return SpanStatus.from_otel_status(self._span.status)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'SpanStatus' has no attribute 'from_otel_status'
+        self       = Span(name='test', trace_id='tr-12345', span_id='00000000000000de', parent_id='000000000000006f')
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:04 INFO mlflow.tracking.fluent: Active model is cleared
+___________________________ test_set_status[status0] ___________________________
+tests/entities/test_span.py:149: in test_set_status
+    assert isinstance(span.status, SpanStatus)
+E   AssertionError: assert False
+E    +  where False = isinstance(None, SpanStatus)
+E    +    where None = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None).status
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+        status     = SpanStatus(status_code=<SpanStatusCode.OK: 'OK'>, description='')
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:04 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:04 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:04 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:04 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:04 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:04 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:05 INFO mlflow.tracking.fluent: Active model is cleared
+___________________________ test_set_status[status1] ___________________________
+tests/entities/test_span.py:149: in test_set_status
+    assert isinstance(span.status, SpanStatus)
+E   AssertionError: assert False
+E    +  where False = isinstance(None, SpanStatus)
+E    +    where None = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None).status
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+        status     = SpanStatus(status_code=<SpanStatusCode.ERROR: 'ERROR'>, description='Error!')
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:05 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:05 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:05 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:05 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:05 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:05 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:05 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________________ test_set_status[OK] ______________________________
+tests/entities/test_span.py:149: in test_set_status
+    assert isinstance(span.status, SpanStatus)
+E   AssertionError: assert False
+E    +  where False = isinstance(None, SpanStatus)
+E    +    where None = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None).status
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+        status     = 'OK'
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:05 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:06 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:06 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:06 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:06 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:06 INFO mlflow.tracking.fluent: Active model is cleared
+____________________________ test_set_status[ERROR] ____________________________
+tests/entities/test_span.py:149: in test_set_status
+    assert isinstance(span.status, SpanStatus)
+E   AssertionError: assert False
+E    +  where False = isinstance(None, SpanStatus)
+E    +    where None = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None).status
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+        status     = 'ERROR'
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:06 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:06 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:06 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:06 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:06 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:06 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:07 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_set_status_raise_for_invalid_value ____________________
+mlflow/tracing/fluent.py:480: in start_span
+    otel_span = provider.start_span_in_context(
+        attributes = None
+        mlflow_span = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+        name       = 'test_span'
+        span_type  = 'UNKNOWN'
+        trace_destination = None
+mlflow/tracing/provider.py:133: in start_span_in_context
+    span = _get_tracer(__name__).start_span(name, attributes=attributes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        attributes = {}
+        experiment_id = None
+        name       = 'test_span'
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:1178: in start_span
+    span.start(start_time=start_time, parent_context=context)
+        attributes = {}
+        context    = None
+        kind       = <SpanKind.INTERNAL: 0>
+        links      = ()
+        name       = 'test_span'
+        parent_span_context = None
+        record_exception = True
+        sampling_result = SamplingResult(Decision.RECORD_AND_SAMPLE, attributes={})
+        self       = <opentelemetry.sdk.trace.Tracer object at 0x7f79f839f010>
+        set_status_on_exception = True
+        span       = _Span(name="test_span", context=SpanContext(trace_id=0xe5a1d16bb6a1f014516f8e2f320711f6, span_id=0x6066300aa8d9e79c, trace_flags=0x01, trace_state=[], is_remote=False))
+        span_context = SpanContext(trace_id=0xe5a1d16bb6a1f014516f8e2f320711f6, span_id=0x6066300aa8d9e79c, trace_flags=0x01, trace_state=[], is_remote=False)
+        start_time = None
+        trace_flags = 1
+        trace_id   = 305233418386512436955769547364845949430
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:936: in start
+    self._span_processor.on_start(self, parent_context=parent_context)
+        parent_context = None
+        self       = _Span(name="test_span", context=SpanContext(trace_id=0xe5a1d16bb6a1f014516f8e2f320711f6, span_id=0x6066300aa8d9e79c, trace_flags=0x01, trace_state=[], is_remote=False))
+        start_time = None
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:171: in on_start
+    sp.on_start(span, parent_context=parent_context)
+        parent_context = None
+        self       = <opentelemetry.sdk.trace.SynchronousMultiSpanProcessor object at 0x7f79f86e6450>
+        sp         = <mlflow.tracing.processor.mlflow_v3.MlflowV3SpanProcessor object at 0x7f79f8548a90>
+        span       = _Span(name="test_span", context=SpanContext(trace_id=0xe5a1d16bb6a1f014516f8e2f320711f6, span_id=0x6066300aa8d9e79c, trace_flags=0x01, trace_state=[], is_remote=False))
+mlflow/tracing/processor/base_mlflow.py:87: in on_start
+    InMemoryTraceManager.get_instance().register_span(create_mlflow_span(span, trace_id))
+                                                      ^^^^^^^^^^^^^^^^^^
+E   NameError: name 'create_mlflow_span' is not defined
+        parent_context = None
+        self       = <mlflow.tracing.processor.mlflow_v3.MlflowV3SpanProcessor object at 0x7f79f8548a90>
+        span       = _Span(name="test_span", context=SpanContext(trace_id=0xe5a1d16bb6a1f014516f8e2f320711f6, span_id=0x6066300aa8d9e79c, trace_flags=0x01, trace_state=[], is_remote=False))
+        trace_id   = 'tr-e5a1d16bb6a1f014516f8e2f320711f6'
+        trace_info = TraceInfo(trace_id='tr-e5a1d16bb6a1f014516f8e2f320711f6', trace_location=TraceLocation(type=<TraceLocationType.MLFLOW_...rce.git.branch': 'master', 'mlflow.trace_schema.version': '3'}, tags={'mlflow.traceName': 'test_span'}, assessments=[])
+
+During handling of the above exception, another exception occurred:
+tests/entities/test_span.py:154: in test_set_status_raise_for_invalid_value
+    with pytest.raises(MlflowException, match=r"INVALID is not a valid SpanStatusCode value."):
+E   Failed: DID NOT RAISE <class 'mlflow.exceptions.MlflowException'>
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:07 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:07 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:07 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:07 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:07 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:07 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:08 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________________ test_dict_conversion _____________________________
+tests/entities/test_span.py:167: in test_dict_conversion
+    span_dict = span.to_dict()
+                ^^^^^^^^^^^^
+E   AttributeError: 'NoOpSpan' object has no attribute 'to_dict'
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:08 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:08 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:08 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:08 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:08 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:08 INFO mlflow.tracking.fluent: Active model is cleared
+__________________ test_dict_conversion_with_exception_event ___________________
+tests/entities/test_span.py:194: in test_dict_conversion_with_exception_event
+    span_dict = span.to_dict()
+                ^^^^^^^^^^^^
+E   AttributeError: 'NoOpSpan' object has no attribute 'to_dict'
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:08 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:08 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:08 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:09 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:09 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:09 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:09 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:10 INFO mlflow.tracking.fluent: Active model is cleared
+______________________________ test_from_v2_dict _______________________________
+mlflow/entities/span.py:270: in from_dict
+    if Span._is_span_v2_schema(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'Span' has no attribute '_is_span_v2_schema'
+        cls        = <class 'mlflow.entities.span.Span'>
+        data       = {'attributes': {'key': '3', 'mlflow.spanInputs': '{"input": 1}', 'mlflow.spanOutputs': '2', 'mlflow.spanType': '"LLM"'...8a90fc46e65ea5a4', 'trace_id': '0125978dc5c5a9456d7ca9ef1f7cf4af'}, 'end_time': 1738662899068969049, 'events': [], ...}
+        request_id = '"tr-123"'
+
+The above exception was the direct cause of the following exception:
+tests/entities/test_span.py:217: in test_from_v2_dict
+    span = Span.from_dict(
+mlflow/entities/span.py:327: in from_dict
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Failed to create a Span object from the given dictionary
+        cls        = <class 'mlflow.entities.span.Span'>
+        data       = {'attributes': {'key': '3', 'mlflow.spanInputs': '{"input": 1}', 'mlflow.spanOutputs': '2', 'mlflow.spanType': '"LLM"'...8a90fc46e65ea5a4', 'trace_id': '0125978dc5c5a9456d7ca9ef1f7cf4af'}, 'end_time': 1738662899068969049, 'events': [], ...}
+        request_id = '"tr-123"'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:10 INFO mlflow.tracking.fluent: Active model is cleared
+____________________________ test_to_immutable_span ____________________________
+tests/entities/test_span.py:254: in test_to_immutable_span
+    with tracer.start_as_current_span("parent") as parent_span:
+        trace_id   = 'tr-12345'
+        tracer     = <opentelemetry.sdk.trace.Tracer object at 0x7f79f3b9d350>
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/util/_decorator.py:61: in __enter__
+    return next(self.gen)  # type: ignore
+           ^^^^^^^^^^^^^^
+        self       = <opentelemetry.util._decorator._AgnosticContextManager object at 0x7f79f3b9d3d0>
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:1089: in start_as_current_span
+    span = self.start_span(
+        attributes = None
+        context    = None
+        end_on_exit = True
+        kind       = <SpanKind.INTERNAL: 0>
+        links      = ()
+        name       = 'parent'
+        record_exception = True
+        self       = <opentelemetry.sdk.trace.Tracer object at 0x7f79f3b9d350>
+        set_status_on_exception = True
+        start_time = None
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:1178: in start_span
+    span.start(start_time=start_time, parent_context=context)
+        attributes = None
+        context    = None
+        kind       = <SpanKind.INTERNAL: 0>
+        links      = ()
+        name       = 'parent'
+        parent_span_context = None
+        record_exception = True
+        sampling_result = SamplingResult(Decision.RECORD_AND_SAMPLE, attributes={})
+        self       = <opentelemetry.sdk.trace.Tracer object at 0x7f79f3b9d350>
+        set_status_on_exception = True
+        span       = _Span(name="parent", context=SpanContext(trace_id=0x600cf3a41cb3e4e7529a633aa1c72572, span_id=0x65a631aee03cd02b, trace_flags=0x01, trace_state=[], is_remote=False))
+        span_context = SpanContext(trace_id=0x600cf3a41cb3e4e7529a633aa1c72572, span_id=0x65a631aee03cd02b, trace_flags=0x01, trace_state=[], is_remote=False)
+        start_time = None
+        trace_flags = 1
+        trace_id   = 127673136785489740388989063079712466290
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:936: in start
+    self._span_processor.on_start(self, parent_context=parent_context)
+        parent_context = None
+        self       = _Span(name="parent", context=SpanContext(trace_id=0x600cf3a41cb3e4e7529a633aa1c72572, span_id=0x65a631aee03cd02b, trace_flags=0x01, trace_state=[], is_remote=False))
+        start_time = None
+/opt/miniconda3/envs/testbed/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py:171: in on_start
+    sp.on_start(span, parent_context=parent_context)
+        parent_context = None
+        self       = <opentelemetry.sdk.trace.SynchronousMultiSpanProcessor object at 0x7f79f3b8d010>
+        sp         = <mlflow.tracing.processor.mlflow_v3.MlflowV3SpanProcessor object at 0x7f79f3cbd510>
+        span       = _Span(name="parent", context=SpanContext(trace_id=0x600cf3a41cb3e4e7529a633aa1c72572, span_id=0x65a631aee03cd02b, trace_flags=0x01, trace_state=[], is_remote=False))
+mlflow/tracing/processor/base_mlflow.py:87: in on_start
+    InMemoryTraceManager.get_instance().register_span(create_mlflow_span(span, trace_id))
+                                                      ^^^^^^^^^^^^^^^^^^
+E   NameError: name 'create_mlflow_span' is not defined
+        parent_context = None
+        self       = <mlflow.tracing.processor.mlflow_v3.MlflowV3SpanProcessor object at 0x7f79f3cbd510>
+        span       = _Span(name="parent", context=SpanContext(trace_id=0x600cf3a41cb3e4e7529a633aa1c72572, span_id=0x65a631aee03cd02b, trace_flags=0x01, trace_state=[], is_remote=False))
+        trace_id   = 'tr-600cf3a41cb3e4e7529a633aa1c72572'
+        trace_info = TraceInfo(trace_id='tr-600cf3a41cb3e4e7529a633aa1c72572', trace_location=TraceLocation(type=<TraceLocationType.MLFLOW_...source.git.branch': 'master', 'mlflow.trace_schema.version': '3'}, tags={'mlflow.traceName': 'parent'}, assessments=[])
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:10 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:10 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:10 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:10 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:10 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:10 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:11 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_set_attribute_directly_to_otel_span ___________________
+tests/entities/test_span.py:309: in test_set_attribute_directly_to_otel_span
+    assert span.get_attribute("int") == 1
+E   AssertionError: assert None == 1
+E    +  where None = get_attribute('int')
+E    +    where get_attribute = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None).get_attribute
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:11 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:11 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:11 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:11 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:11 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:11 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_________________ test_otel_attribute_conversion[attributes1] __________________
+tests/entities/test_span.py:390: in test_otel_attribute_conversion
+    decoded[kv.key] = _decode_otel_proto_anyvalue(kv.value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        KeyValue   = <class 'opentelemetry.proto.common.v1.common_pb2.KeyValue'>
+        _decode_otel_proto_anyvalue = <function _decode_otel_proto_anyvalue at 0x7f7aaeecf2e0>
+        _set_otel_proto_anyvalue = <function _set_otel_proto_anyvalue at 0x7f7aaeecf240>
+        attributes = {'str_key': 'str_value'}
+        decoded    = {}
+        key        = 'str_key'
+        kv         = key: "str_key"
+value {
+  string_value: "str_value"
+}
+
+        proto_attrs = [key: "str_key"
+value {
+  string_value: "str_value"
+}
+]
+        value      = 'str_value'
+mlflow/tracing/utils/otlp.py:187: in _decode_otel_proto_anyvalue
+    if not pb_any_value.HasField('type'):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: Protocol message AnyValue has no "type" field.
+        pb_any_value = string_value: "str_value"
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_________________ test_otel_attribute_conversion[attributes2] __________________
+tests/entities/test_span.py:390: in test_otel_attribute_conversion
+    decoded[kv.key] = _decode_otel_proto_anyvalue(kv.value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        KeyValue   = <class 'opentelemetry.proto.common.v1.common_pb2.KeyValue'>
+        _decode_otel_proto_anyvalue = <function _decode_otel_proto_anyvalue at 0x7f7aaeecf2e0>
+        _set_otel_proto_anyvalue = <function _set_otel_proto_anyvalue at 0x7f7aaeecf240>
+        attributes = {'float_key': 3.14, 'int_key': 42}
+        decoded    = {}
+        key        = 'float_key'
+        kv         = key: "int_key"
+value {
+  int_value: 42
+}
+
+        proto_attrs = [key: "int_key"
+value {
+  int_value: 42
+}
+, key: "float_key"
+value {
+  double_value: 3.14
+}
+]
+        value      = 3.14
+mlflow/tracing/utils/otlp.py:187: in _decode_otel_proto_anyvalue
+    if not pb_any_value.HasField('type'):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: Protocol message AnyValue has no "type" field.
+        pb_any_value = int_value: 42
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_________________ test_otel_attribute_conversion[attributes3] __________________
+tests/entities/test_span.py:390: in test_otel_attribute_conversion
+    decoded[kv.key] = _decode_otel_proto_anyvalue(kv.value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        KeyValue   = <class 'opentelemetry.proto.common.v1.common_pb2.KeyValue'>
+        _decode_otel_proto_anyvalue = <function _decode_otel_proto_anyvalue at 0x7f7aaeecf2e0>
+        _set_otel_proto_anyvalue = <function _set_otel_proto_anyvalue at 0x7f7aaeecf240>
+        attributes = {'bool_key': True, 'false_key': False}
+        decoded    = {}
+        key        = 'false_key'
+        kv         = key: "bool_key"
+value {
+  bool_value: true
+}
+
+        proto_attrs = [key: "bool_key"
+value {
+  bool_value: true
+}
+, key: "false_key"
+value {
+  bool_value: false
+}
+]
+        value      = False
+mlflow/tracing/utils/otlp.py:187: in _decode_otel_proto_anyvalue
+    if not pb_any_value.HasField('type'):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: Protocol message AnyValue has no "type" field.
+        pb_any_value = bool_value: true
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_________________ test_otel_attribute_conversion[attributes4] __________________
+tests/entities/test_span.py:390: in test_otel_attribute_conversion
+    decoded[kv.key] = _decode_otel_proto_anyvalue(kv.value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        KeyValue   = <class 'opentelemetry.proto.common.v1.common_pb2.KeyValue'>
+        _decode_otel_proto_anyvalue = <function _decode_otel_proto_anyvalue at 0x7f7aaeecf2e0>
+        _set_otel_proto_anyvalue = <function _set_otel_proto_anyvalue at 0x7f7aaeecf240>
+        attributes = {'bytes_key': b'binary_data'}
+        decoded    = {}
+        key        = 'bytes_key'
+        kv         = key: "bytes_key"
+value {
+  bytes_value: "binary_data"
+}
+
+        proto_attrs = [key: "bytes_key"
+value {
+  bytes_value: "binary_data"
+}
+]
+        value      = b'binary_data'
+mlflow/tracing/utils/otlp.py:187: in _decode_otel_proto_anyvalue
+    if not pb_any_value.HasField('type'):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: Protocol message AnyValue has no "type" field.
+        pb_any_value = bytes_value: "binary_data"
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_________________ test_otel_attribute_conversion[attributes5] __________________
+tests/entities/test_span.py:390: in test_otel_attribute_conversion
+    decoded[kv.key] = _decode_otel_proto_anyvalue(kv.value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        KeyValue   = <class 'opentelemetry.proto.common.v1.common_pb2.KeyValue'>
+        _decode_otel_proto_anyvalue = <function _decode_otel_proto_anyvalue at 0x7f7aaeecf2e0>
+        _set_otel_proto_anyvalue = <function _set_otel_proto_anyvalue at 0x7f7aaeecf240>
+        attributes = {'list_float': [1.1, 2.2], 'list_int': [1, 2, 3], 'list_str': ['a', 'b', 'c']}
+        decoded    = {}
+        key        = 'list_float'
+        kv         = key: "list_str"
+value {
+  array_value {
+    values {
+      string_value: "a"
+    }
+    values {
+      string_value: "b"
+    }
+    values {
+      string_value: "c"
+    }
+  }
+}
+
+        proto_attrs = [key: "list_str"
+value {
+  array_value {
+    values {
+      string_value: "a"
+    }
+    values {
+      string_value: "..."
+value {
+  array_value {
+    values {
+      double_value: 1.1
+    }
+    values {
+      double_value: 2.2
+    }
+  }
+}
+]
+        value      = [1.1, 2.2]
+mlflow/tracing/utils/otlp.py:187: in _decode_otel_proto_anyvalue
+    if not pb_any_value.HasField('type'):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: Protocol message AnyValue has no "type" field.
+        pb_any_value = array_value {
+  values {
+    string_value: "a"
+  }
+  values {
+    string_value: "b"
+  }
+  values {
+    string_value: "c"
+  }
+}
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_________________ test_otel_attribute_conversion[attributes6] __________________
+tests/entities/test_span.py:390: in test_otel_attribute_conversion
+    decoded[kv.key] = _decode_otel_proto_anyvalue(kv.value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        KeyValue   = <class 'opentelemetry.proto.common.v1.common_pb2.KeyValue'>
+        _decode_otel_proto_anyvalue = <function _decode_otel_proto_anyvalue at 0x7f7aaeecf2e0>
+        _set_otel_proto_anyvalue = <function _set_otel_proto_anyvalue at 0x7f7aaeecf240>
+        attributes = {'dict_key': {'nested': 'value', 'number': 123}}
+        decoded    = {}
+        key        = 'dict_key'
+        kv         = key: "dict_key"
+value {
+  kvlist_value {
+    values {
+      key: "nested"
+      value {
+        string_value: "value"
+      }
+    }
+    values {
+      key: "number"
+      value {
+        int_value: 123
+      }
+    }
+  }
+}
+
+        proto_attrs = [key: "dict_key"
+value {
+  kvlist_value {
+    values {
+      key: "nested"
+      value {
+        string_value: "value"
+      }
+    }
+    values {
+      key: "number"
+      value {
+        int_value: 123
+      }
+    }
+  }
+}
+]
+        value      = {'nested': 'value', 'number': 123}
+mlflow/tracing/utils/otlp.py:187: in _decode_otel_proto_anyvalue
+    if not pb_any_value.HasField('type'):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: Protocol message AnyValue has no "type" field.
+        pb_any_value = kvlist_value {
+  values {
+    key: "nested"
+    value {
+      string_value: "value"
+    }
+  }
+  values {
+    key: "number"
+    value {
+      int_value: 123
+    }
+  }
+}
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_________________ test_otel_attribute_conversion[attributes7] __________________
+tests/entities/test_span.py:390: in test_otel_attribute_conversion
+    decoded[kv.key] = _decode_otel_proto_anyvalue(kv.value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        KeyValue   = <class 'opentelemetry.proto.common.v1.common_pb2.KeyValue'>
+        _decode_otel_proto_anyvalue = <function _decode_otel_proto_anyvalue at 0x7f7aaeecf2e0>
+        _set_otel_proto_anyvalue = <function _set_otel_proto_anyvalue at 0x7f7aaeecf240>
+        attributes = {'complex': {'nested_dict': {'deep': {'deeper': 'value'}}, 'nested_list': [1, 'two', 3.0]}, 'simple': 'string'}
+        decoded    = {}
+        key        = 'simple'
+        kv         = key: "complex"
+value {
+  kvlist_value {
+    values {
+      key: "nested_list"
+      value {
+        array_value {
+    ... "value"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+        proto_attrs = [key: "complex"
+value {
+  kvlist_value {
+    values {
+      key: "nested_list"
+      value {
+        array_value {
+   ...         }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+, key: "simple"
+value {
+  string_value: "string"
+}
+]
+        value      = 'string'
+mlflow/tracing/utils/otlp.py:187: in _decode_otel_proto_anyvalue
+    if not pb_any_value.HasField('type'):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: Protocol message AnyValue has no "type" field.
+        pb_any_value = kvlist_value {
+  values {
+    key: "nested_list"
+    value {
+      array_value {
+        values {
+          int_value:...       string_value: "value"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+______________________ test_span_to_otel_proto_conversion ______________________
+tests/entities/test_span.py:401: in test_span_to_otel_proto_conversion
+    otel_proto = mlflow_span.to_otel_proto()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Span' object has no attribute 'to_otel_proto'
+        mlflow_span = Span(name='test_span', trace_id='tr-12345678901234567890123456789012', span_id='1234567890123456', parent_id='0987654321098765')
+        sample_otel_span_for_conversion = <opentelemetry.sdk.trace.ReadableSpan object at 0x7f79f80be790>
+---------------------------- Captured stderr setup -----------------------------
+2025-12-19 06:05:12 WARNI [opentelemetry.trace.status] description should only be set when status_code is set to StatusCode.ERROR
+------------------------------ Captured log setup ------------------------------
+WARNING  opentelemetry.trace.status:status.py:57 description should only be set when status_code is set to StatusCode.ERROR
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_____________________ test_span_from_otel_proto_conversion _____________________
+tests/entities/test_span.py:465: in test_span_from_otel_proto_conversion
+    mlflow_span = Span.from_otel_proto(otel_proto)
+                  ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'Span' has no attribute 'from_otel_proto'
+        _set_otel_proto_anyvalue = <function _set_otel_proto_anyvalue at 0x7f7aaeecf240>
+        attr2      = key: "mlflow.spanType"
+value {
+  string_value: "CHAIN"
+}
+
+        attr3      = key: "custom"
+value {
+  kvlist_value {
+    values {
+      key: "nested"
+      value {
+        kvlist_value {
+         ... key: "value"
+            value {
+              int_value: 123
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+        event      = time_unix_nano: 1500000000
+name: "test_event"
+attributes {
+  key: "event_data"
+  value {
+    string_value: "event_value"
+  }
+}
+
+        event_attr = key: "event_data"
+value {
+  string_value: "event_value"
+}
+
+        otel_proto = trace_id: "\0224Vx\220\0224Vx\220\0224Vx\220\022"
+span_id: "\0224Vx\220\0224V"
+parent_span_id: "\t\207eC!\t\207e"
+name...value {
+      string_value: "event_value"
+    }
+  }
+}
+status {
+  message: "Error occurred"
+  code: STATUS_CODE_ERROR
+}
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+___________________ test_span_from_otel_proto_with_location ____________________
+tests/entities/test_span.py:513: in test_span_from_otel_proto_with_location
+    mlflow_span = Span.from_otel_proto(otel_proto, location_id=location)
+                  ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'Span' has no attribute 'from_otel_proto'
+        attr1      = key: "mlflow.spanType"
+value {
+  string_value: "LLM"
+}
+
+        location   = 'catalog.schema'
+        otel_proto = trace_id: "\0224Vx\220\0224Vx\220\0224Vx\220\022"
+span_id: "\0224Vx\220\0224V"
+parent_span_id: "\t\207eC!\t\207e"
+name...000000
+attributes {
+  key: "mlflow.spanType"
+  value {
+    string_value: "LLM"
+  }
+}
+status {
+  code: STATUS_CODE_OK
+}
+
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_otel_roundtrip_conversion ________________________
+tests/entities/test_span.py:539: in test_otel_roundtrip_conversion
+    otel_proto = mlflow_span.to_otel_proto()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Span' object has no attribute 'to_otel_proto'
+        mlflow_span = Span(name='test_span', trace_id='tr-12345678901234567890123456789012', span_id='1234567890123456', parent_id='0987654321098765')
+        sample_otel_span_for_conversion = <opentelemetry.sdk.trace.ReadableSpan object at 0x7f79f38d3450>
+---------------------------- Captured stderr setup -----------------------------
+2025-12-19 06:05:12 WARNI [opentelemetry.trace.status] description should only be set when status_code is set to StatusCode.ERROR
+------------------------------ Captured log setup ------------------------------
+WARNING  opentelemetry.trace.status:status.py:57 description should only be set when status_code is set to StatusCode.ERROR
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_span_from_dict_old_format ________________________
+mlflow/entities/span.py:270: in from_dict
+    if Span._is_span_v2_schema(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'Span' has no attribute '_is_span_v2_schema'
+        cls        = <class 'mlflow.entities.span.Span'>
+        data       = {'attributes': {'custom': 'value', 'mlflow.spanInputs': '{"query": "test"}', 'mlflow.spanOutputs': '{"result": "succes...d': '"tr-e924fb24dabc042e09469d0703fbc3e9"'}, 'end_time_unix_nano': 2000000000, 'events': [], 'name': 'test_span', ...}
+        request_id = '"tr-e924fb24dabc042e09469d0703fbc3e9"'
+
+The above exception was the direct cause of the following exception:
+tests/entities/test_span.py:613: in test_span_from_dict_old_format
+    recovered_span = Span.from_dict(span_dict)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+        span_dict  = {'attributes': {'custom': 'value', 'mlflow.spanInputs': '{"query": "test"}', 'mlflow.spanOutputs': '{"result": "succes...d': '"tr-e924fb24dabc042e09469d0703fbc3e9"'}, 'end_time_unix_nano': 2000000000, 'events': [], 'name': 'test_span', ...}
+mlflow/entities/span.py:327: in from_dict
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Failed to create a Span object from the given dictionary
+        cls        = <class 'mlflow.entities.span.Span'>
+        data       = {'attributes': {'custom': 'value', 'mlflow.spanInputs': '{"query": "test"}', 'mlflow.spanOutputs': '{"result": "succes...d': '"tr-e924fb24dabc042e09469d0703fbc3e9"'}, 'end_time_unix_nano': 2000000000, 'events': [], 'name': 'test_span', ...}
+        request_id = '"tr-e924fb24dabc042e09469d0703fbc3e9"'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+_______________________ test_span_dict_v4_with_no_parent _______________________
+tests/entities/test_span.py:633: in test_span_dict_v4_with_no_parent
+    span_dict = span.to_dict()
+                ^^^^^^^^^^^^
+E   AttributeError: 'NoOpSpan' object has no attribute 'to_dict'
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:12 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:12 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:12 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:12 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:12 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:12 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:13 INFO mlflow.tracking.fluent: Active model is cleared
+____________ test_span_from_dict_supports_both_status_code_formats _____________
+tests/entities/test_span.py:650: in test_span_from_dict_supports_both_status_code_formats
+    span_dict = span.to_dict()
+                ^^^^^^^^^^^^
+E   AttributeError: 'NoOpSpan' object has no attribute 'to_dict'
+        span       = NoOpSpan(name=None, trace_id='MLFLOW_NO_OP_SPAN_TRACE_ID', span_id=None, parent_id=None)
+----------------------------- Captured stderr call -----------------------------
+2025/12/19 06:05:13 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/19 06:05:13 INFO mlflow.store.db.utils: Updating database tables
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+2025-12-19 06:05:13 INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+2025-12-19 06:05:13 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+2025-12-19 06:05:13 INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 4465047574b1 -> f5a4f2784254, increase run tag value limit to 8000
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade f5a4f2784254 -> 0584bdc529eb, add cascading deletion to datasets from experiments
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 0584bdc529eb -> 400f98739977, add logged model tables
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 400f98739977 -> 6953534de441, add step to inputs table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 6953534de441 -> bda7b8c39065, increase_model_version_tag_value_limit
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade bda7b8c39065 -> cbc13b556ace, add V3 trace schema columns
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade cbc13b556ace -> 770bee3ae1dd, add assessments table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 770bee3ae1dd -> a1b2c3d4e5f6, add spans table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> de4033877273, create entity_associations table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade de4033877273 -> 1a0cddfcaa16, Add webhooks and webhook_events tables
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 1a0cddfcaa16 -> 534353b11cbc, add scorer tables
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 534353b11cbc -> 71994744cf8e, add evaluation datasets
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 71994744cf8e -> 3da73c924c2f, add outputs to dataset record
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Running upgrade 3da73c924c2f -> bf29a5ff90ea, add jobs table
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+2025-12-19 06:05:13 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:13 INFO mlflow.tracking.fluent: Active model is cleared
+_________________________ test_load_from_old_span_dict _________________________
+mlflow/entities/span.py:270: in from_dict
+    if Span._is_span_v2_schema(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'Span' has no attribute '_is_span_v2_schema'
+        cls        = <class 'mlflow.entities.span.Span'>
+        data       = {'attributes': {'delta': '1', 'mlflow.spanFunctionName': '"add_one"', 'mlflow.spanInputs': '{"z": 3}', 'mlflow.spanOut...tool_input': '"What is MLflow?"'}, 'name': 'agent_action', 'time_unix_nano': 1761105506649041}], 'name': 'custom', ...}
+        request_id = '"tr-66aa81ba5c65ab67304427ca1f198354"'
+
+The above exception was the direct cause of the following exception:
+tests/entities/test_span.py:705: in test_load_from_old_span_dict
+    span = Span.from_dict(span_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        span_dict  = {'attributes': {'delta': '1', 'mlflow.spanFunctionName': '"add_one"', 'mlflow.spanInputs': '{"z": 3}', 'mlflow.spanOut...tool_input': '"What is MLflow?"'}, 'name': 'agent_action', 'time_unix_nano': 1761105506649041}], 'name': 'custom', ...}
+mlflow/entities/span.py:327: in from_dict
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Failed to create a Span object from the given dictionary
+        cls        = <class 'mlflow.entities.span.Span'>
+        data       = {'attributes': {'delta': '1', 'mlflow.spanFunctionName': '"add_one"', 'mlflow.spanInputs': '{"z": 3}', 'mlflow.spanOut...tool_input': '"What is MLflow?"'}, 'name': 'agent_action', 'time_unix_nano': 1761105506649041}], 'name': 'custom', ...}
+        request_id = '"tr-66aa81ba5c65ab67304427ca1f198354"'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:13 INFO mlflow.tracking.fluent: Active model is cleared
+________________________ test_load_from_3_5_0_span_dict ________________________
+mlflow/entities/span.py:270: in from_dict
+    if Span._is_span_v2_schema(data):
+       ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'Span' has no attribute '_is_span_v2_schema'
+        cls        = <class 'mlflow.entities.span.Span'>
+        data       = {'attributes': {'delta': '1', 'mlflow.spanFunctionName': '"add_one"', 'mlflow.spanInputs': '{"z": 3}', 'mlflow.spanOut...tool_input': '"What is MLflow?"'}, 'name': 'agent_action', 'time_unix_nano': 1761105506649041}], 'name': 'custom', ...}
+        request_id = '"tr-66aa81ba5c65ab67304427ca1f198354"'
+
+The above exception was the direct cause of the following exception:
+tests/entities/test_span.py:755: in test_load_from_3_5_0_span_dict
+    span = Span.from_dict(span_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        span_dict  = {'attributes': {'delta': '1', 'mlflow.spanFunctionName': '"add_one"', 'mlflow.spanInputs': '{"z": 3}', 'mlflow.spanOut...tool_input': '"What is MLflow?"'}, 'name': 'agent_action', 'time_unix_nano': 1761105506649041}], 'name': 'custom', ...}
+mlflow/entities/span.py:327: in from_dict
+    raise MlflowException(
+E   mlflow.exceptions.MlflowException: Failed to create a Span object from the given dictionary
+        cls        = <class 'mlflow.entities.span.Span'>
+        data       = {'attributes': {'delta': '1', 'mlflow.spanFunctionName': '"add_one"', 'mlflow.spanInputs': '{"z": 3}', 'mlflow.spanOut...tool_input': '"What is MLflow?"'}, 'name': 'agent_action', 'time_unix_nano': 1761105506649041}], 'name': 'custom', ...}
+        request_id = '"tr-66aa81ba5c65ab67304427ca1f198354"'
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:14 INFO mlflow.tracking.fluent: Active model is cleared
+==================================== PASSES ====================================
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:04 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:04 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:11 INFO mlflow.tracking.fluent: Active model is cleared
+--------------------------- Captured stderr teardown ---------------------------
+2025/12/19 06:05:12 INFO mlflow.tracking.fluent: Active model is cleared
+============================= slowest 10 durations =============================
+1.64s call     tests/entities/test_span.py::test_dict_conversion_with_exception_event
+1.46s call     tests/entities/test_span.py::test_create_live_span
+0.93s call     tests/entities/test_span.py::test_set_attribute_directly_to_otel_span
+0.84s call     tests/entities/test_span.py::test_set_status[status1]
+0.72s call     tests/entities/test_span.py::test_span_dict_v4_with_no_parent
+0.71s call     tests/entities/test_span.py::test_set_status[ERROR]
+0.67s call     tests/entities/test_span.py::test_set_status[OK]
+0.67s call     tests/entities/test_span.py::test_set_status[status0]
+0.65s call     tests/entities/test_span.py::test_dict_conversion
+0.64s call     tests/entities/test_span.py::test_to_immutable_span
+
+========================= per-file durations (sorted) ==========================
+::group::per-file durations (sorted)
+
+| Rank | File                          | Duration | Tests | Min    | Max    | Avg    |
+| ---- | ----------------------------- | -------- | ----- | ------ | ------ | ------ |
+| 1    | `tests/entities/test_span.py` | 11.34s   | 32    | 0.002s | 1.656s | 0.354s |
+
+::endgroup::
+
+========================= command to run failed tests ==========================
+pytest 'tests/entities/test_span.py::test_create_live_span' 'tests/entities/test_span.py::test_create_non_live_span' 'tests/entities/test_span.py::test_set_status[status0]' 'tests/entities/test_span.py::test_set_status[status1]' 'tests/entities/test_span.py::test_set_status[OK]' 'tests/entities/test_span.py::test_set_status[ERROR]' 'tests/entities/test_span.py::test_set_status_raise_for_invalid_value' 'tests/entities/test_span.py::test_dict_conversion' 'tests/entities/test_span.py::test_dict_conversion_with_exception_event' 'tests/entities/test_span.py::test_from_v2_dict' 'tests/entities/test_span.py::test_to_immutable_span' 'tests/entities/test_span.py::test_set_attribute_directly_to_otel_span' 'tests/entities/test_span.py::test_otel_attribute_conversion[attributes1]' 'tests/entities/test_span.py::test_otel_attribute_conversion[attributes2]' 'tests/entities/test_span.py::test_otel_attribute_conversion[attributes3]' 'tests/entities/test_span.py::test_otel_attribute_conversion[attributes4]' 'tests/entities/test_span.py::test_otel_attribute_conversion[attributes5]' 'tests/entities/test_span.py::test_otel_attribute_conversion[attributes6]' 'tests/entities/test_span.py::test_otel_attribute_conversion[attributes7]' 'tests/entities/test_span.py::test_span_to_otel_proto_conversion' 'tests/entities/test_span.py::test_span_from_otel_proto_conversion' 'tests/entities/test_span.py::test_span_from_otel_proto_with_location' 'tests/entities/test_span.py::test_otel_roundtrip_conversion' 'tests/entities/test_span.py::test_span_from_dict_old_format' 'tests/entities/test_span.py::test_span_dict_v4_with_no_parent' 'tests/entities/test_span.py::test_span_from_dict_supports_both_status_code_formats' 'tests/entities/test_span.py::test_load_from_old_span_dict' 'tests/entities/test_span.py::test_load_from_3_5_0_span_dict'
+
+=========================== short test summary info ============================
+PASSED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_create_noop_span
+PASSED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_create_raise_for_invalid_otel_span
+PASSED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_from_dict_raises_when_trace_id_is_empty
+PASSED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_attribute_conversion[attributes0]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_create_live_span
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_create_non_live_span
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_set_status[status0]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_set_status[status1]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_set_status[OK]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_set_status[ERROR]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_set_status_raise_for_invalid_value
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_dict_conversion
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_dict_conversion_with_exception_event
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_from_v2_dict
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_to_immutable_span
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_set_attribute_directly_to_otel_span
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_attribute_conversion[attributes1]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_attribute_conversion[attributes2]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_attribute_conversion[attributes3]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_attribute_conversion[attributes4]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_attribute_conversion[attributes5]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_attribute_conversion[attributes6]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_attribute_conversion[attributes7]
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_span_to_otel_proto_conversion
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_span_from_otel_proto_conversion
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_span_from_otel_proto_with_location
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_otel_roundtrip_conversion
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_span_from_dict_old_format
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_span_dict_v4_with_no_parent
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_span_from_dict_supports_both_status_code_formats
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_load_from_old_span_dict
+FAILED | MEM 115.3/944.8 GB | DISK 12487.8/19842.4 GB tests/entities/test_span.py::test_load_from_3_5_0_span_dict
+======================== 28 failed, 4 passed in 11.47s =========================

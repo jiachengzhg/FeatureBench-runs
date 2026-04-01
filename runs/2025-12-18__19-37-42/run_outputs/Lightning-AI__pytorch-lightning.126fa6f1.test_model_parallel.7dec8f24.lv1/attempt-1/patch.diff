@@ -1,0 +1,39 @@
+diff --git a/src/lightning/fabric/strategies/fsdp.py b/src/lightning/fabric/strategies/fsdp.py
+index 322c2cf..05c755d 100644
+--- a/src/lightning/fabric/strategies/fsdp.py
++++ b/src/lightning/fabric/strategies/fsdp.py
+@@ -67,6 +67,34 @@ from lightning.fabric.utilities.rank_zero import rank_zero_deprecation, rank_zer
+ 
+ from lightning.fabric.utilities.types import _PATH, _Stateful
+ 
++_METADATA_FILENAME = "meta.pt"
++
++
++def _is_sharded_checkpoint(path: Path) -> bool:
++    """
++    Check if a given path points to a sharded checkpoint directory.
++    
++    This function performs a heuristic check to determine whether the provided path
++    represents a directory containing FSDP checkpoint shards. A sharded checkpoint
++    is identified by being a directory that contains the metadata file.
++    
++    Parameters:
++        path (Path): The filesystem path to check. Should be a Path object pointing
++            to a potential checkpoint location.
++    
++    Returns:
++        bool: True if the path points to a directory containing a sharded checkpoint
++            (i.e., the path is a directory and contains the metadata file), False otherwise.
++    
++    Notes:
++        This is a heuristic check that relies on the presence of the metadata file
++        (_METADATA_FILENAME) within a directory to identify sharded checkpoints.
++        The function does not validate the actual contents or structure of the
++        checkpoint files beyond checking for the metadata file's existence.
++    """
++    return path.is_dir() and (path / _METADATA_FILENAME).exists()
++
++
+ if TYPE_CHECKING:
+     from torch.distributed.device_mesh import DeviceMesh
+     from torch.distributed.fsdp.fully_sharded_data_parallel import CPUOffload, MixedPrecision, ShardingStrategy

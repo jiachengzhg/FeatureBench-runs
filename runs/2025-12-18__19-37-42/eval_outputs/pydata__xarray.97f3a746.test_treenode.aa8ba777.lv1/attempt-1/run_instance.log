@@ -1,0 +1,95 @@
+2025-12-19 15:00:42,705 - INFO - ============================================================
+2025-12-19 15:00:42,705 - INFO - Starting evaluation for instance: pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1
+2025-12-19 15:00:42,705 - INFO - Level: 1
+2025-12-19 15:00:42,705 - INFO - Attempt: 1
+2025-12-19 15:00:42,705 - INFO - ============================================================
+2025-12-19 15:00:42,711 - INFO - Docker runtime config: shm_size=None, number_once=1, env_vars=[], env_exports=0 items
+2025-12-19 15:00:42,711 - INFO - Using Docker image: docker.io/libercoders/acebench-specs_xarray-instance_62de996a
+2025-12-19 15:00:42,713 - INFO - Image docker.io/libercoders/acebench-specs_xarray-instance_62de996a found locally
+2025-12-19 15:00:42,713 - INFO - Creating container: ace-eval-pydata__xarray-97f3a746-test_treenode-aa8ba777-lv1-attempt-1
+2025-12-19 15:00:42,714 - INFO - GPU access requested for specific GPUs: 4,5,6,7
+2025-12-19 15:00:42,714 - INFO - Using bridge network with proxy via Docker host gateway: http://172.17.0.1:17890
+2025-12-19 15:00:43,173 - INFO - Container can access 4 GPU(s)
+2025-12-19 15:00:43,173 - INFO - Container ace-eval-pydata__xarray-97f3a746-test_treenode-aa8ba777-lv1-attempt-1 created successfully
+2025-12-19 15:00:43,173 - INFO - Starting Level 1 evaluation for pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1
+2025-12-19 15:00:43,173 - INFO - Step 1: Activating conda environment and restoring project
+2025-12-19 15:00:43,501 - INFO - Restore project exit code: 0
+2025-12-19 15:00:43,501 - INFO - Output: 
+2025-12-19 15:00:43,501 - INFO - Step 2: Applying patch to mask files
+2025-12-19 15:00:43,512 - INFO - Copied mask patch to container: /tmp/mask_patch.diff
+2025-12-19 15:00:43,666 - INFO - Mask patch apply exit code: 0
+2025-12-19 15:00:43,666 - INFO - Mask patch output: /tmp/mask_patch.diff:1002: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+
+2025-12-19 15:00:43,666 - INFO - Successfully applied mask patch
+2025-12-19 15:00:43,666 - INFO - Step 2b: Preparing test_patch and deleting F2P test files
+2025-12-19 15:00:43,678 - INFO - Saved test_patch to container: /tmp/test_patch.diff (for later reverse apply)
+2025-12-19 15:00:43,678 - INFO - Deleting F2P test file: /testbed/xarray/tests/test_treenode.py
+2025-12-19 15:00:43,809 - INFO - Successfully deleted F2P test file: /testbed/xarray/tests/test_treenode.py
+2025-12-19 15:00:43,809 - INFO - Step 3: Reinitializing git repository
+2025-12-19 15:00:44,972 - INFO - Step 4: Applying agent patch
+2025-12-19 15:00:44,982 - INFO - Copied patch file to container: /tmp/agent_patch.diff
+2025-12-19 15:00:45,127 - INFO - Patch apply exit code: 0
+2025-12-19 15:00:45,127 - INFO - Patch output: /tmp/agent_patch.diff:23: trailing whitespace.
+        
+/tmp/agent_patch.diff:25: trailing whitespace.
+        and return the target node or DataArray. The path can be either absolute 
+/tmp/agent_patch.diff:27: trailing whitespace.
+        
+/tmp/agent_patch.diff:37: trailing whitespace.
+        
+/tmp/agent_patch.diff:42: trailing whitespace.
+        
+Checking patch xarray/core/treenode.py...
+Applied patch xarray/core/treenode.py cleanly.
+warning: squelched 146 whitespace errors
+warning: 151 lines applied after fixing whitespace errors.
+
+2025-12-19 15:00:45,127 - INFO - >>>>> Applied Patch
+2025-12-19 15:00:45,127 - INFO - Step 5: Preparing for testing - cleaning up and restoring F2P test
+2025-12-19 15:00:45,127 - INFO - F2P test path: /testbed/xarray/tests/test_treenode.py
+2025-12-19 15:00:45,259 - INFO - Delete F2P file exit code: 0
+2025-12-19 15:00:45,259 - INFO - Reverse applying test_patch to restore F2P test file
+2025-12-19 15:00:45,398 - INFO - Reverse apply exit code: 0
+2025-12-19 15:00:45,398 - INFO - Reverse apply output: 
+2025-12-19 15:00:45,398 - INFO - Successfully restored F2P test file using test_patch
+2025-12-19 15:00:45,398 - INFO - Step 6: Running tests
+2025-12-19 15:00:45,398 - INFO - Test command: pytest -rA --tb=short --color=no --timeout=10
+2025-12-19 15:00:45,398 - INFO - Test timeout: 600s
+2025-12-19 15:00:45,398 - INFO - Running F2P test: /testbed/xarray/tests/test_treenode.py
+2025-12-19 15:00:53,353 - INFO - F2P test exit code: 1
+2025-12-19 15:00:53,353 - INFO - F2P output (truncated): ============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, zarr-3.1.3, mypy-plugins-3.2.0, xdist-3.8.0, cov-7.0.0, env-1.2.0, hypothesis-6.147.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+col
+2025-12-19 15:00:53,353 - INFO - Saved F2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1/attempt-1/test_output.txt
+2025-12-19 15:00:53,353 - INFO - Running 5 P2P tests
+2025-12-19 15:00:53,353 - INFO - Running P2P test: /testbed/xarray/tests/test_deprecation_helpers.py
+2025-12-19 15:00:57,297 - INFO - P2P test /testbed/xarray/tests/test_deprecation_helpers.py exit code: 0
+2025-12-19 15:00:57,297 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1/attempt-1/test_output_p2p_test_deprecation_helpers.txt
+2025-12-19 15:00:57,297 - INFO - Running P2P test: /testbed/properties/test_encode_decode.py
+2025-12-19 15:01:06,599 - INFO - P2P test /testbed/properties/test_encode_decode.py exit code: 0
+2025-12-19 15:01:06,599 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1/attempt-1/test_output_p2p_test_encode_decode.txt
+2025-12-19 15:01:06,599 - INFO - Running P2P test: /testbed/xarray/tests/test_nd_point_index.py
+2025-12-19 15:01:10,503 - INFO - P2P test /testbed/xarray/tests/test_nd_point_index.py exit code: 0
+2025-12-19 15:01:10,503 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1/attempt-1/test_output_p2p_test_nd_point_index.txt
+2025-12-19 15:01:10,503 - INFO - Running P2P test: /testbed/xarray/tests/test_coordinates.py
+2025-12-19 15:01:15,146 - INFO - P2P test /testbed/xarray/tests/test_coordinates.py exit code: 0
+2025-12-19 15:01:15,147 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1/attempt-1/test_output_p2p_test_coordinates.txt
+2025-12-19 15:01:15,147 - INFO - Running P2P test: /testbed/xarray/tests/test_print_versions.py
+2025-12-19 15:01:19,756 - INFO - P2P test /testbed/xarray/tests/test_print_versions.py exit code: 0
+2025-12-19 15:01:19,756 - INFO - Saved P2P test output to runs/2025-12-18__19-37-42/eval_outputs/pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1/attempt-1/test_output_p2p_test_print_versions.txt
+2025-12-19 15:01:19,757 - INFO - ============================================================
+2025-12-19 15:01:19,757 - INFO - Evaluation completed for pydata__xarray.97f3a746.test_treenode.aa8ba777.lv1
+2025-12-19 15:01:19,757 - INFO - Resolved: False
+2025-12-19 15:01:19,757 - INFO - F2P Pass rate: 0.1176
+2025-12-19 15:01:19,757 - INFO - ============================================================
+2025-12-19 15:01:19,757 - INFO - Stopping and removing container
+2025-12-19 15:01:30,406 - INFO - Container removed successfully

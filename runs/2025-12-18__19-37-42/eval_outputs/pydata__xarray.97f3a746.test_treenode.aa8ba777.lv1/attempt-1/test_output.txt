@@ -1,0 +1,428 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: timeout-2.4.0, asyncio-1.3.0, zarr-3.1.3, mypy-plugins-3.2.0, xdist-3.8.0, cov-7.0.0, env-1.2.0, hypothesis-6.147.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 34 items
+
+xarray/tests/test_treenode.py ..FF.FFFFFFFFFFFFFFFFFFFFFFFFFFFF.         [100%]
+
+=================================== FAILURES ===================================
+_________________ TestFamilyTree.test_no_time_traveller_loops __________________
+/testbed/xarray/tests/test_treenode.py:35: in test_no_time_traveller_loops
+    john._set_parent(john, "John")
+/testbed/xarray/core/treenode.py:328: in _set_parent
+    raise InvalidTreeError("Cannot set a node as its own parent")
+E   xarray.core.treenode.InvalidTreeError: Cannot set a node as its own parent
+
+During handling of the above exception, another exception occurred:
+/testbed/xarray/tests/test_treenode.py:34: in test_no_time_traveller_loops
+    with pytest.raises(InvalidTreeError, match="cannot be a parent of itself"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'cannot be a parent of itself'
+E     Actual message: 'Cannot set a node as its own parent'
+_______________________ TestFamilyTree.test_parent_swap ________________________
+/testbed/xarray/tests/test_treenode.py:57: in test_parent_swap
+    mary._set_parent(steve, "Mary")
+/testbed/xarray/core/treenode.py:344: in _set_parent
+    self._post_detach(old_parent, child_name)
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_post_detach'
+_______________ TestFamilyTree.test_dont_modify_children_inplace _______________
+/testbed/xarray/tests/test_treenode.py:75: in test_dont_modify_children_inplace
+    TreeNode(children={"child": child})
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+____________________ TestFamilyTree.test_multi_child_family ____________________
+/testbed/xarray/tests/test_treenode.py:79: in test_multi_child_family
+    john: TreeNode = TreeNode(children={"Mary": TreeNode(), "Kate": TreeNode()})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+_______________________ TestFamilyTree.test_disown_child _______________________
+/testbed/xarray/tests/test_treenode.py:92: in test_disown_child
+    john: TreeNode = TreeNode(children={"Mary": TreeNode()})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+____________________ TestFamilyTree.test_doppelganger_child ____________________
+/testbed/xarray/tests/test_treenode.py:106: in test_doppelganger_child
+    john.children = {"Kate": kate, "Evil_Kate": kate}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+__________________ TestFamilyTree.test_sibling_relationships ___________________
+/testbed/xarray/tests/test_treenode.py:114: in test_sibling_relationships
+    john: TreeNode = TreeNode(
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+_______________________ TestFamilyTree.test_copy_subtree _______________________
+/testbed/xarray/tests/test_treenode.py:123: in test_copy_subtree
+    michael: TreeNode = TreeNode(children={"Tony": tony})
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+_________________________ TestFamilyTree.test_parents __________________________
+/testbed/xarray/tests/test_treenode.py:132: in test_parents
+    children={"Michael": TreeNode(children={"Tony": TreeNode()})},
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+_________________________ TestGetNodes.test_get_child __________________________
+/testbed/xarray/tests/test_treenode.py:146: in test_get_child
+    children={"Sue": TreeNode(children={"Steven": TreeNode()})}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+________________________ TestGetNodes.test_get_upwards _________________________
+/testbed/xarray/tests/test_treenode.py:174: in test_get_upwards
+    "Mary": TreeNode(children={"Sue": TreeNode(), "Kate": TreeNode()})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+_______________________ TestGetNodes.test_get_from_root ________________________
+/testbed/xarray/tests/test_treenode.py:189: in test_get_from_root
+    children={"Mary": TreeNode(children={"Sue": TreeNode()})}
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+_______________________ TestSetNodes.test_set_child_node _______________________
+/testbed/xarray/tests/test_treenode.py:201: in test_set_child_node
+    john._set_item("Mary", mary)
+/testbed/xarray/core/treenode.py:219: in _set_item
+    path = self.path + "/" + str(path) if self.path != "/" else str(path)
+                                          ^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute 'path'
+____________________ TestSetNodes.test_child_already_exists ____________________
+/testbed/xarray/tests/test_treenode.py:210: in test_child_already_exists
+    john: TreeNode = TreeNode(children={"Mary": mary})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute '_pre_detach_children'
+_______________________ TestSetNodes.test_set_grandchild _______________________
+/testbed/xarray/tests/test_treenode.py:220: in test_set_grandchild
+    john._set_item("Mary", mary)
+/testbed/xarray/core/treenode.py:219: in _set_item
+    path = self.path + "/" + str(path) if self.path != "/" else str(path)
+                                          ^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute 'path'
+_________________ TestSetNodes.test_create_intermediate_child __________________
+/testbed/xarray/tests/test_treenode.py:234: in test_create_intermediate_child
+    john._set_item(path="Mary/Rose", item=rose, new_nodes_along_path=False)
+/testbed/xarray/core/treenode.py:219: in _set_item
+    path = self.path + "/" + str(path) if self.path != "/" else str(path)
+                                          ^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute 'path'
+______________________ TestSetNodes.test_overwrite_child _______________________
+/testbed/xarray/tests/test_treenode.py:248: in test_overwrite_child
+    john._set_item("Mary", mary)
+/testbed/xarray/core/treenode.py:219: in _set_item
+    path = self.path + "/" + str(path) if self.path != "/" else str(path)
+                                          ^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute 'path'
+__________________________ TestPruning.test_del_child __________________________
+/testbed/xarray/tests/test_treenode.py:268: in test_del_child
+    john._set_item("Mary", mary)
+/testbed/xarray/core/treenode.py:219: in _set_item
+    path = self.path + "/" + str(path) if self.path != "/" else str(path)
+                                          ^^^^^^^^^
+E   AttributeError: 'TreeNode' object has no attribute 'path'
+_______________________ TestGroupSubtrees.test_one_tree ________________________
+/testbed/xarray/tests/test_treenode.py:309: in test_one_tree
+    root, _ = create_test_tree()
+              ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+____________________ TestGroupSubtrees.test_different_order ____________________
+/testbed/xarray/tests/test_treenode.py:342: in test_different_order
+    first: NamedNode = NamedNode(
+/testbed/xarray/core/treenode.py:1540: in __init__
+    super().__init__(children=children)
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+__________________ TestGroupSubtrees.test_different_structure __________________
+/testbed/xarray/tests/test_treenode.py:358: in test_different_structure
+    first: NamedNode = NamedNode(name="a", children={"b": NamedNode()})
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:1540: in __init__
+    super().__init__(children=children)
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+__________________________ TestAncestry.test_parents ___________________________
+/testbed/xarray/tests/test_treenode.py:375: in test_parents
+    _, leaf_f = create_test_tree()
+                ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+__________________________ TestAncestry.test_lineage ___________________________
+/testbed/xarray/tests/test_treenode.py:380: in test_lineage
+    _, leaf_f = create_test_tree()
+                ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+_________________________ TestAncestry.test_ancestors __________________________
+/testbed/xarray/tests/test_treenode.py:386: in test_ancestors
+    _, leaf_f = create_test_tree()
+                ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+__________________________ TestAncestry.test_subtree ___________________________
+/testbed/xarray/tests/test_treenode.py:394: in test_subtree
+    root, _ = create_test_tree()
+              ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+_____________________ TestAncestry.test_subtree_with_keys ______________________
+/testbed/xarray/tests/test_treenode.py:410: in test_subtree_with_keys
+    root, _ = create_test_tree()
+              ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+________________________ TestAncestry.test_descendants _________________________
+/testbed/xarray/tests/test_treenode.py:440: in test_descendants
+    root, _ = create_test_tree()
+              ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+___________________________ TestAncestry.test_leaves ___________________________
+/testbed/xarray/tests/test_treenode.py:456: in test_leaves
+    tree, _ = create_test_tree()
+              ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+___________________________ TestAncestry.test_levels ___________________________
+/testbed/xarray/tests/test_treenode.py:468: in test_levels
+    a, f = create_test_tree()
+           ^^^^^^^^^^^^^^^^^^
+/testbed/xarray/tests/test_treenode.py:298: in create_test_tree
+    a.children = {"b": b, "c": c}
+    ^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+_____________________ TestRenderTree.test_render_nodetree ______________________
+/testbed/xarray/tests/test_treenode.py:484: in test_render_nodetree
+    "Mary": NamedNode(children={"Sam": NamedNode(), "Ben": NamedNode()}),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:1540: in __init__
+    super().__init__(children=children)
+/testbed/xarray/core/treenode.py:87: in __init__
+    self.children = {name: child.copy() for name, child in children.items()}
+    ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:435: in children
+    del self.children
+        ^^^^^^^^^^^^^
+/testbed/xarray/core/treenode.py:451: in children
+    self._pre_detach_children(children)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NamedNode' object has no attribute '_pre_detach_children'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED xarray/tests/test_treenode.py::TestFamilyTree::test_lonely
+PASSED xarray/tests/test_treenode.py::TestFamilyTree::test_parenting
+PASSED xarray/tests/test_treenode.py::TestFamilyTree::test_forbid_setting_parent_directly
+PASSED xarray/tests/test_treenode.py::test_nodepath
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_no_time_traveller_loops
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_parent_swap - Attr...
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_dont_modify_children_inplace
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_multi_child_family
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_disown_child - Att...
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_doppelganger_child
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_sibling_relationships
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_copy_subtree - Att...
+FAILED xarray/tests/test_treenode.py::TestFamilyTree::test_parents - Attribut...
+FAILED xarray/tests/test_treenode.py::TestGetNodes::test_get_child - Attribut...
+FAILED xarray/tests/test_treenode.py::TestGetNodes::test_get_upwards - Attrib...
+FAILED xarray/tests/test_treenode.py::TestGetNodes::test_get_from_root - Attr...
+FAILED xarray/tests/test_treenode.py::TestSetNodes::test_set_child_node - Att...
+FAILED xarray/tests/test_treenode.py::TestSetNodes::test_child_already_exists
+FAILED xarray/tests/test_treenode.py::TestSetNodes::test_set_grandchild - Att...
+FAILED xarray/tests/test_treenode.py::TestSetNodes::test_create_intermediate_child
+FAILED xarray/tests/test_treenode.py::TestSetNodes::test_overwrite_child - At...
+FAILED xarray/tests/test_treenode.py::TestPruning::test_del_child - Attribute...
+FAILED xarray/tests/test_treenode.py::TestGroupSubtrees::test_one_tree - Attr...
+FAILED xarray/tests/test_treenode.py::TestGroupSubtrees::test_different_order
+FAILED xarray/tests/test_treenode.py::TestGroupSubtrees::test_different_structure
+FAILED xarray/tests/test_treenode.py::TestAncestry::test_parents - AttributeE...
+FAILED xarray/tests/test_treenode.py::TestAncestry::test_lineage - AttributeE...
+FAILED xarray/tests/test_treenode.py::TestAncestry::test_ancestors - Attribut...
+FAILED xarray/tests/test_treenode.py::TestAncestry::test_subtree - AttributeE...
+FAILED xarray/tests/test_treenode.py::TestAncestry::test_subtree_with_keys - ...
+FAILED xarray/tests/test_treenode.py::TestAncestry::test_descendants - Attrib...
+FAILED xarray/tests/test_treenode.py::TestAncestry::test_leaves - AttributeEr...
+FAILED xarray/tests/test_treenode.py::TestAncestry::test_levels - AttributeEr...
+FAILED xarray/tests/test_treenode.py::TestRenderTree::test_render_nodetree - ...
+========================= 30 failed, 4 passed in 1.89s =========================

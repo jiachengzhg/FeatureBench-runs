@@ -1,0 +1,624 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0
+rootdir: /testbed
+configfile: setup.cfg
+plugins: timeout-2.4.0, xdist-3.8.0, cov-7.0.0, mock-3.15.1
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collected 16 items
+
+unittests/cargotests.py ... [ 18%]
+.F...........                                                     [100%]
+
+=================================== FAILURES ===================================
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['== 1'] != ['= 1']
+E   
+E   First differing element 0:
+E   '== 1'
+E   '= 1'
+E   
+E   - ['== 1']
+E   ?    -
+E   
+E   + ['= 1']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['== 1'] != ['>= 1', '< 2']
+E   
+E   First differing element 0:
+E   '== 1'
+E   '>= 1'
+E   
+E   Second list contains 1 additional elements.
+E   First extra element 1:
+E   '< 2'
+E   
+E   - ['== 1']
+E   + ['>= 1', '< 2']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 1.1.2', '< 1.2'] != ['>= 1.1.2', '< 1.2.0']
+E   
+E   First differing element 1:
+E   '< 1.2'
+E   '< 1.2.0'
+E   
+E   - ['>= 1.1.2', '< 1.2']
+E   + ['>= 1.1.2', '< 1.2.0']
+E   ?                    ++
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['== '] != []
+E   
+E   First list contains 1 additional elements.
+E   First extra element 0:
+E   '== '
+E   
+E   - ['== ']
+E   + []
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/version.py:148: in convert
+    next_minor = str(int(minor) + 1)
+E   ValueError: invalid literal for int() with base 10: ''
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 2.3.', '< 2.4'] != ['>= 2.3', '< 2.4']
+E   
+E   First differing element 0:
+E   '>= 2.3.'
+E   '>= 2.3'
+E   
+E   - ['>= 2.3.', '< 2.4']
+E   ?         -
+E   
+E   + ['>= 2.3', '< 2.4']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 2', '< 3.0.0'] != ['>= 2', '< 3']
+E   
+E   First differing element 1:
+E   '< 3.0.0'
+E   '< 3'
+E   
+E   - ['>= 2', '< 3.0.0']
+E   ?              ----
+E   
+E   + ['>= 2', '< 3']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 2.4', '< 3.0.0'] != ['>= 2.4', '< 3']
+E   
+E   First differing element 1:
+E   '< 3.0.0'
+E   '< 3'
+E   
+E   - ['>= 2.4', '< 3.0.0']
+E   ?                ----
+E   
+E   + ['>= 2.4', '< 3']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 2.4.5', '< 3.0.0'] != ['>= 2.4.5', '< 3']
+E   
+E   First differing element 1:
+E   '< 3.0.0'
+E   '< 3'
+E   
+E   - ['>= 2.4.5', '< 3.0.0']
+E   ?                  ----
+E   
+E   + ['>= 2.4.5', '< 3']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.0.0', '< 1.0.0'] != ['< 1']
+E   
+E   First differing element 0:
+E   '>= 0.0.0'
+E   '< 1'
+E   
+E   First list contains 1 additional elements.
+E   First extra element 1:
+E   '< 1.0.0'
+E   
+E   - ['>= 0.0.0', '< 1.0.0']
+E   + ['< 1']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.0', '< 1.0.0'] != ['< 1']
+E   
+E   First differing element 0:
+E   '>= 0.0'
+E   '< 1'
+E   
+E   First list contains 1 additional elements.
+E   First extra element 1:
+E   '< 1.0.0'
+E   
+E   - ['>= 0.0', '< 1.0.0']
+E   + ['< 1']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0', '< 1.0.0'] != ['< 1']
+E   
+E   First differing element 0:
+E   '>= 0'
+E   '< 1'
+E   
+E   First list contains 1 additional elements.
+E   First extra element 1:
+E   '< 1.0.0'
+E   
+E   - ['>= 0', '< 1.0.0']
+E   + ['< 1']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.0.5', '< 1.0.0'] != ['>= 0.0.5', '< 0.0.6']
+E   
+E   First differing element 1:
+E   '< 1.0.0'
+E   '< 0.0.6'
+E   
+E   - ['>= 0.0.5', '< 1.0.0']
+E   ?                 ^   ^
+E   
+E   + ['>= 0.0.5', '< 0.0.6']
+E   ?                 ^   ^
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.5.0', '< 1.0.0'] != ['>= 0.5.0', '< 0.6']
+E   
+E   First differing element 1:
+E   '< 1.0.0'
+E   '< 0.6'
+E   
+E   - ['>= 0.5.0', '< 1.0.0']
+E   ?                 --  ^
+E   
+E   + ['>= 0.5.0', '< 0.6']
+E   ?                   ^
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.5', '< 1.0.0'] != ['>= 0.5', '< 0.6']
+E   
+E   First differing element 1:
+E   '< 1.0.0'
+E   '< 0.6'
+E   
+E   - ['>= 0.5', '< 1.0.0']
+E   ?               --  ^
+E   
+E   + ['>= 0.5', '< 0.6']
+E   ?                 ^
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 1.0.45', '< 2.0.0'] != ['>= 1.0.45', '< 2']
+E   
+E   First differing element 1:
+E   '< 2.0.0'
+E   '< 2'
+E   
+E   - ['>= 1.0.45', '< 2.0.0']
+E   ?                   ----
+E   
+E   + ['>= 1.0.45', '< 2']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 2', '< 3.0.0'] != ['>= 2', '< 3']
+E   
+E   First differing element 1:
+E   '< 3.0.0'
+E   '< 3'
+E   
+E   - ['>= 2', '< 3.0.0']
+E   ?              ----
+E   
+E   + ['>= 2', '< 3']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 2.4', '< 3.0.0'] != ['>= 2.4', '< 3']
+E   
+E   First differing element 1:
+E   '< 3.0.0'
+E   '< 3'
+E   
+E   - ['>= 2.4', '< 3.0.0']
+E   ?                ----
+E   
+E   + ['>= 2.4', '< 3']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 2.4.5', '< 3.0.0'] != ['>= 2.4.5', '< 3']
+E   
+E   First differing element 1:
+E   '< 3.0.0'
+E   '< 3'
+E   
+E   - ['>= 2.4.5', '< 3.0.0']
+E   ?                  ----
+E   
+E   + ['>= 2.4.5', '< 3']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.0.0', '< 1.0.0'] != ['< 1']
+E   
+E   First differing element 0:
+E   '>= 0.0.0'
+E   '< 1'
+E   
+E   First list contains 1 additional elements.
+E   First extra element 1:
+E   '< 1.0.0'
+E   
+E   - ['>= 0.0.0', '< 1.0.0']
+E   + ['< 1']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.0', '< 1.0.0'] != ['< 1']
+E   
+E   First differing element 0:
+E   '>= 0.0'
+E   '< 1'
+E   
+E   First list contains 1 additional elements.
+E   First extra element 1:
+E   '< 1.0.0'
+E   
+E   - ['>= 0.0', '< 1.0.0']
+E   + ['< 1']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0', '< 1.0.0'] != ['< 1']
+E   
+E   First differing element 0:
+E   '>= 0'
+E   '< 1'
+E   
+E   First list contains 1 additional elements.
+E   First extra element 1:
+E   '< 1.0.0'
+E   
+E   - ['>= 0', '< 1.0.0']
+E   + ['< 1']
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.0.5', '< 1.0.0'] != ['>= 0.0.5', '< 0.0.6']
+E   
+E   First differing element 1:
+E   '< 1.0.0'
+E   '< 0.0.6'
+E   
+E   - ['>= 0.0.5', '< 1.0.0']
+E   ?                 ^   ^
+E   
+E   + ['>= 0.0.5', '< 0.0.6']
+E   ?                 ^   ^
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.5.0', '< 1.0.0'] != ['>= 0.5.0', '< 0.6']
+E   
+E   First differing element 1:
+E   '< 1.0.0'
+E   '< 0.6'
+E   
+E   - ['>= 0.5.0', '< 1.0.0']
+E   ?                 --  ^
+E   
+E   + ['>= 0.5.0', '< 0.6']
+E   ?                   ^
+_______________ CargoVersionTest.test_cargo_to_meson (<subtest>) _______________
+unittests/cargotests.py:70: in test_cargo_to_meson
+    self.assertListEqual(agent_code.convert(data), expected)
+E   AssertionError: Lists differ: ['>= 0.5', '< 1.0.0'] != ['>= 0.5', '< 0.6']
+E   
+E   First differing element 1:
+E   '< 1.0.0'
+E   '< 0.6'
+E   
+E   - ['>= 0.5', '< 1.0.0']
+E   ?               --  ^
+E   
+E   + ['>= 0.5', '< 0.6']
+E   ?                 ^
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+____________________ CargoCfgTest.test_eval_ir (<subtest>) _____________________
+unittests/cargotests.py:180: in test_eval_ir
+    value = cfg.agent_code.eval_cfg(data, d)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+______________________ CargoCfgTest.test_lex (<subtest>) _______________________
+unittests/cargotests.py:117: in test_lex
+    self.assertListEqual(list(cfg.agent_code.lexer(data)), expected)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+______________________ CargoCfgTest.test_lex (<subtest>) _______________________
+unittests/cargotests.py:117: in test_lex
+    self.assertListEqual(list(cfg.agent_code.lexer(data)), expected)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+______________________ CargoCfgTest.test_lex (<subtest>) _______________________
+unittests/cargotests.py:117: in test_lex
+    self.assertListEqual(list(cfg.agent_code.lexer(data)), expected)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+______________________ CargoCfgTest.test_lex (<subtest>) _______________________
+unittests/cargotests.py:117: in test_lex
+    self.assertListEqual(list(cfg.agent_code.lexer(data)), expected)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+______________________ CargoCfgTest.test_lex (<subtest>) _______________________
+unittests/cargotests.py:117: in test_lex
+    self.assertListEqual(list(cfg.agent_code.lexer(data)), expected)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+______________________ CargoCfgTest.test_lex (<subtest>) _______________________
+unittests/cargotests.py:117: in test_lex
+    self.assertListEqual(list(cfg.agent_code.lexer(data)), expected)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+______________________ CargoCfgTest.test_lex (<subtest>) _______________________
+unittests/cargotests.py:117: in test_lex
+    self.assertListEqual(list(cfg.agent_code.lexer(data)), expected)
+E   AttributeError: module 'mesonbuild.cargo.cfg' has no attribute 'agent_code'
+_____________________ CargoCfgTest.test_parse (<subtest>) ______________________
+unittests/cargotests.py:156: in test_parse
+    self.assertEqual(agent_code.parse(iter(cfg.lexer(data))), expected)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:271: in parse
+    return parse_expression()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:268: in parse_expression
+    return parse_function_call()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:264: in parse_function_call
+    return parse_equality()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:208: in parse_equality
+    left = parse_primary()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:204: in parse_primary
+    raise Exception(f"Unexpected token in primary expression: {token[0]}")
+E   Exception: Unexpected token in primary expression: TokenType.EQUAL
+_____________________ CargoCfgTest.test_parse (<subtest>) ______________________
+unittests/cargotests.py:156: in test_parse
+    self.assertEqual(agent_code.parse(iter(cfg.lexer(data))), expected)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:271: in parse
+    return parse_expression()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:268: in parse_expression
+    return parse_function_call()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:264: in parse_function_call
+    return parse_equality()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:208: in parse_equality
+    left = parse_primary()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:204: in parse_primary
+    raise Exception(f"Unexpected token in primary expression: {token[0]}")
+E   Exception: Unexpected token in primary expression: TokenType.EQUAL
+_____________________ CargoCfgTest.test_parse (<subtest>) ______________________
+unittests/cargotests.py:156: in test_parse
+    self.assertEqual(agent_code.parse(iter(cfg.lexer(data))), expected)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:271: in parse
+    return parse_expression()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:268: in parse_expression
+    return parse_function_call()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:264: in parse_function_call
+    return parse_equality()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:208: in parse_equality
+    left = parse_primary()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:204: in parse_primary
+    raise Exception(f"Unexpected token in primary expression: {token[0]}")
+E   Exception: Unexpected token in primary expression: TokenType.EQUAL
+_____________________ CargoCfgTest.test_parse (<subtest>) ______________________
+unittests/cargotests.py:156: in test_parse
+    self.assertEqual(agent_code.parse(iter(cfg.lexer(data))), expected)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:271: in parse
+    return parse_expression()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:268: in parse_expression
+    return parse_function_call()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:264: in parse_function_call
+    return parse_equality()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:208: in parse_equality
+    left = parse_primary()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:204: in parse_primary
+    raise Exception(f"Unexpected token in primary expression: {token[0]}")
+E   Exception: Unexpected token in primary expression: TokenType.LPAREN
+_____________________ CargoCfgTest.test_parse (<subtest>) ______________________
+unittests/cargotests.py:156: in test_parse
+    self.assertEqual(agent_code.parse(iter(cfg.lexer(data))), expected)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:271: in parse
+    return parse_expression()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:268: in parse_expression
+    return parse_function_call()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:264: in parse_function_call
+    return parse_equality()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:208: in parse_equality
+    left = parse_primary()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:204: in parse_primary
+    raise Exception(f"Unexpected token in primary expression: {token[0]}")
+E   Exception: Unexpected token in primary expression: TokenType.LPAREN
+_____________________ CargoCfgTest.test_parse (<subtest>) ______________________
+unittests/cargotests.py:156: in test_parse
+    self.assertEqual(agent_code.parse(iter(cfg.lexer(data))), expected)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:271: in parse
+    return parse_expression()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:268: in parse_expression
+    return parse_function_call()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:264: in parse_function_call
+    return parse_equality()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:208: in parse_equality
+    left = parse_primary()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:204: in parse_primary
+    raise Exception(f"Unexpected token in primary expression: {token[0]}")
+E   Exception: Unexpected token in primary expression: TokenType.LPAREN
+_____________________ CargoCfgTest.test_parse (<subtest>) ______________________
+unittests/cargotests.py:156: in test_parse
+    self.assertEqual(agent_code.parse(iter(cfg.lexer(data))), expected)
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:271: in parse
+    return parse_expression()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:268: in parse_expression
+    return parse_function_call()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:264: in parse_function_call
+    return parse_equality()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:208: in parse_equality
+    left = parse_primary()
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/cfg.py:204: in parse_primary
+    raise Exception(f"Unexpected token in primary expression: {token[0]}")
+E   Exception: Unexpected token in primary expression: TokenType.LPAREN
+___________________________ CargoLockTest.test_wraps ___________________________
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/lock.py:201: in load_cargo_lock
+    clean_url, revision, directory = _parse_git_url(package.source, package.branch)
+E   AttributeError: 'CargoLockPackage' object has no attribute 'branch'
+
+During handling of the above exception, another exception occurred:
+unittests/cargotests.py:204: in test_wraps
+    cargolock = agent_code.load_cargo_lock(filename, 'subprojects')
+/opt/miniconda3/envs/testbed/lib/python3.10/site-packages/agent_code/lock.py:205: in load_cargo_lock
+    revision = package.rev or package.branch or 'master'
+E   AttributeError: 'CargoLockPackage' object has no attribute 'rev'
+==================================== PASSES ====================================
+_____________________ CargoVersionTest.test_cargo_to_meson _____________________
+----------------------------- Captured stdout call -----------------------------
+uuuuuuuuuuuuuuuuuuuuuuuuu
+__________________________ CargoCfgTest.test_eval_ir ___________________________
+----------------------------- Captured stdout call -----------------------------
+uuuuuuuuuuuuu
+____________________________ CargoCfgTest.test_lex _____________________________
+----------------------------- Captured stdout call -----------------------------
+uuuuuuu
+___________________________ CargoCfgTest.test_parse ____________________________
+----------------------------- Captured stdout call -----------------------------
+uuuuuuu
+____________________ CargoTomlTest.test_cargo_toml_package _____________________
+----------------------------- Captured stdout call -----------------------------
+{'docs': {'rs': {'all-features': True, 'rustc-args': ['--cfg', 'docsrs'], 'rustdoc-args': ['--cfg', 'docsrs', '--generate-link-to-definition']}}}
+=========================== short test summary info ============================
+PASSED unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+PASSED unittests/cargotests.py::CargoCfgTest::test_eval_ir
+PASSED unittests/cargotests.py::CargoCfgTest::test_lex
+PASSED unittests/cargotests.py::CargoCfgTest::test_parse
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_dependencies
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_features
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_lints
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_lints_to_args
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_package
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_proc_macro
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_system_deps
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_targets
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_ws_dependency
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_ws_lints
+PASSED unittests/cargotests.py::CargoTomlTest::test_cargo_toml_ws_package
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoVersionTest::test_cargo_to_meson
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_eval_ir - At...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_lex - Attrib...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_lex - Attrib...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_lex - Attrib...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_lex - Attrib...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_lex - Attrib...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_lex - Attrib...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_lex - Attrib...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_parse - Exce...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_parse - Exce...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_parse - Exce...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_parse - Exce...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_parse - Exce...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_parse - Exce...
+SUBFAILED(<subtest>) unittests/cargotests.py::CargoCfgTest::test_parse - Exce...
+FAILED unittests/cargotests.py::CargoLockTest::test_wraps - AttributeError: '...
+======================== 53 failed, 15 passed in 0.89s =========================
